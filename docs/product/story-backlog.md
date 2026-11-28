@@ -8,20 +8,58 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Zusätzliche Podcasts zu aktualisierten Themen erstellen
+## Fehlende Zusatzfolgen zu Agentenprotokollen und Context7 beauftragen
 
-Aufbauend auf der Quellenprüfung „Themen aktualisieren“ zusätzliche Podcasts zu wesentlichen Änderungen erstellen. Bestehende Podcasts erhalten; die neuen Folgen auf den unten genannten geänderten oder neuen Primärquellen aufbauen. Vor Produktion Aktualität und Nutzungsumfang erneut prüfen. Reihenfolge nach Wartungs- und Migrationsrisiko:
+**Termin / Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal.**
 
-1. **Java-KI-Anwendungen:** Spring AI 2.1/2.0.3, Boot 4.2, Session Memory und DecisionModel; verfügbare Funktionen von angekündigtem Spring AI Agent unterscheiden. [GA 20.11.2026](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/) und [Upgrade Notes](https://docs.spring.io/spring-ai/reference/upgrade-notes.html).
-2. **Agentenprotokolle:** Java SDK 2.2.0, moderne/ältere MCP-Revision und ACP stable/unstable unterscheiden; konkrete Releasebelege statt veralteter Roadmap. [SDK-Release](https://github.com/modelcontextprotocol/java-sdk/releases/tag/v2.2.0), [ACP-Changelog](https://github.com/agentclientprotocol/agent-client-protocol/blob/main/CHANGELOG.md).
-3. **Altsoftware verstehen und sicher weiterentwickeln:** reproduzierbarer Ausgangszustand, echte Ausführungspfade und schrittweise Java-Restaurierung; Fachfehler nicht konservieren. [Malykhin, Juli 2026](https://www.martinfowler.com/articles/archaeologist-copilot.html), neu ergänzter älterer Praxisbericht.
-4. **Tokenwerkzeuge und Datenfluss:** Caveman Code wieder aktiv; Skill, Kompression, Routing und Telemetrie trennen, Herstellerbenchmarks eingrenzen. [Aktuelle Projektquelle](https://github.com/JuliusBrussee/caveman).
-5. **OKF 0.3:** neue Projektheimat, Linkauflösung und Gültigkeit von Prüfereignissen nach Inhaltsänderungen; v0.2 als historischen Vertrag einordnen. [Neue Spezifikation](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md).
-6. **OpenRewrite-Migrationen:** Boot 4, Framework/Security, aussagekräftige Bestandstests und konkrete Rezeptlizenz. [Boot-4-Rezeptdefinition](https://github.com/openrewrite/rewrite-spring/blob/main/src/main/resources/META-INF/rewrite/spring-boot-40.yml), neu ergänzte Quelle.
-7. **Modelllebenszyklen:** automatische Anbieterumleitungen trotz unveränderter Modell-ID; angekündigten Termin vom beobachteten Verhalten unterscheiden. [Gemini-Abkündigungen](https://ai.google.dev/gemini-api/docs/deprecations).
-8. **Versionsdokumentation mit Context7:** verified-Version und Fallback auf aktuelle Dokumentation bei fehlendem Index; Altversionen gegen Originalreferenz prüfen. [Aktualisierter API-Guide](https://github.com/upstash/context7/blob/master/docs/api-guide.mdx).
+Die zwei verbleibenden Aktualisierungsfolgen zu `agent-protocol-integration` und
+`versioned-library-docs-with-context7` beauftragen. Fachliche Schwerpunkte und
+geprüfte Primärquellen aus der [Vorbereitung](../changes/implemented/0088-updated-topic-podcasts.md)
+übernehmen und vor Produktion erneut auf Aktualität prüfen. Bei Agentenprotokollen
+die vollständige, fachlich ausreichende ACP-Quellenauswahl und ihren Import klären.
+Vor jedem Start lokale Zuordnung und vorhandene Studio-Aufträge prüfen; keine
+Doppelaufträge, keine bereits gestarteten Folgen erneut absenden.
 
-Abnahme: zusätzliche statt ersetzte Folgen, fachlich abgegrenzte Skripte, geprüfte Primärquellen und Prioritäten; Produktion und Integration nach dem NotebookLM-Podcast-Ablauf. Keine neuen Lernfragen als Nebenarbeit.
+Bestehende Notebooks bevorzugen, soweit Quellenanzahl und gezielte Auswahl es
+erlauben; bei Schwierigkeiten neue mit Datum im Namen anlegen. Für jede Folge die
+vorgesehenen Primärquellen ausdrücklich auswählen, nicht standardmäßig alle
+Notebook-Quellen. Bestehende Podcasts erhalten. Nur kostenlose Erzeugungswege nach
+dem [Podcast-Ablauf](../content/notebooklm-podcasts.md) verwenden. Der Termin ist
+eine Wiedervorlage, keine Zusage der Verfügbarkeit und keine automatische Ausführung.
+
+Abnahme: beide zusätzlichen deutschen Folgen mit abgegrenztem Fokus abgesendet und
+unmittelbare Start- oder Planungsbestätigung lokal nachgewiesen. Danach auf ein
+weiteres Fortsetzungssignal zur Fertigstellungsprüfung warten.
+
+## Heruntergeladene und weitere Zusatzfolgen ergänzend integrieren
+
+**Termin / erste Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal; weitere Übernahme nach Fertigstellung der beiden fehlenden Folgen.**
+
+Die Zusatzfolgen zu Java-KI-Anwendungen, Agentenprotokollen, Altsoftware,
+Tokenwerkzeugen, OKF, OpenRewrite, Modelllebenszyklen und Context7 nach dem
+[Podcast-Ablauf](../content/notebooklm-podcasts.md) auf Fertigstellung prüfen.
+Die fertigen Audios zu Java-KI-Anwendungen, Altsoftware und Tokenwerkzeugen wurden
+am 28.11.2026 bereits lokal heruntergeladen und anhand von Dateikopf und Prüfsumme
+verifiziert. Diese Downloads nicht wiederholen; lokale Dateien und Nachweise für
+die weitere Übernahme verwenden. Speicherorte und Zuordnungen bleiben außerhalb
+von Git. Die Integration dieser drei Folgen ist noch offen.
+Weitere Folgen nach Fertigstellung lokal herunterladen und anschließend übernehmen;
+der Download ist ausdrücklich Teil dieser Restarbeit.
+Lokale Zuordnungen und vorhandene Themenlinks gemeinsam abgleichen; die vorstehende
+Story liefert die noch fehlenden Beauftragungen. Vorhandene Aufträge erhalten und
+keine Folge neu erzeugen, nur weil sie noch nicht fertig ist.
+
+Fertige Folgen mit tatsächlicher Laufzeit, Deutsch, öffentlichem Audio-Link und
+Prüftag als zusätzliche Sekundärquellen übernehmen; bestehende Podcasts und Links
+erhalten. Quellenobergrenze und Reihenfolge vor bisherigen Sekundärquellen beachten.
+Öffentliche fachliche Vorbereitung: [Podcast-Spec](../changes/implemented/0088-updated-topic-podcasts.md).
+Konto-, Zuordnungs- und Erzeugungsdaten bleiben ausschließlich lokal.
+
+Abnahme: alle acht Zusatzfolgen integriert, ohne alte Folgen zu ersetzen;
+RED → GREEN für Inhaltsänderungen, genau ein fokussiertes Subagentenreview nach
+letztem GREEN, grüne Pflichtsuite und lokaler Browsernachweis. Manueller Nutzertest
+und ausdrückliche Commit-Freigabe bleiben erforderlich. Kein automatisches Polling
+oder Terminauftrag; noch nicht fertige Folgen bei der Wiedervorlage offen benennen.
 
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
