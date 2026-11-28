@@ -8,6 +8,9 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## OKF einführen?
+OKF prüfen (welche Vor- und Nachteile; Tokenverbrauch), ggf. Einführen
+
 ## Fehlende Zusatzfolgen zu Agentenprotokollen und Context7 beauftragen
 
 **Termin / Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal.**
@@ -155,9 +158,6 @@ Entwicklung und CI sollen eine einheitliche, unterstützte Node-24-Version verwe
 ## Generell Subagenten für Kontextintensive Aufgaben einsetzen, wenn danach weitergearbeitet werden soll - oder für klar eingegrenzte Aufgaben, die Fokus brauchen
 Generell Subagenten für Kontextintensive Aufgaben einsetzen, wenn danach weitergearbeitet werden soll - oder für klar eingegrenzte Aufgaben, die Fokus brauchen
 - Zusätzlichen Context-Bedarf reduzieren.
-
-## OKF einführen?
-OKF prüfen (welche Vor- und Nachteile; Tokenverbrauch), ggf. Einführen
 
 ## Regelmäßige Aktivitäten planen und zeitgesteuert auf Ausführung hinweisen
 
