@@ -31,35 +31,20 @@ Abnahme: beide zusätzlichen deutschen Folgen mit abgegrenztem Fokus abgesendet 
 unmittelbare Start- oder Planungsbestätigung lokal nachgewiesen. Danach auf ein
 weiteres Fortsetzungssignal zur Fertigstellungsprüfung warten.
 
-## Heruntergeladene und weitere Zusatzfolgen ergänzend integrieren
+## Weitere Zusatzfolgen nach Fertigstellung herunterladen und integrieren
 
-**Termin / erste Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal; weitere Übernahme nach Fertigstellung der beiden fehlenden Folgen.**
+**Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal.**
 
-Die Zusatzfolgen zu Java-KI-Anwendungen, Agentenprotokollen, Altsoftware,
-Tokenwerkzeugen, OKF, OpenRewrite, Modelllebenszyklen und Context7 nach dem
-[Podcast-Ablauf](../content/notebooklm-podcasts.md) auf Fertigstellung prüfen.
-Die fertigen Audios zu Java-KI-Anwendungen, Altsoftware und Tokenwerkzeugen wurden
-am 28.11.2026 bereits lokal heruntergeladen und anhand von Dateikopf und Prüfsumme
-verifiziert. Diese Downloads nicht wiederholen; lokale Dateien und Nachweise für
-die weitere Übernahme verwenden. Speicherorte und Zuordnungen bleiben außerhalb
-von Git. Die Integration dieser drei Folgen ist noch offen.
-Weitere Folgen nach Fertigstellung lokal herunterladen und anschließend übernehmen;
-der Download ist ausdrücklich Teil dieser Restarbeit.
-Lokale Zuordnungen und vorhandene Themenlinks gemeinsam abgleichen; die vorstehende
-Story liefert die noch fehlenden Beauftragungen. Vorhandene Aufträge erhalten und
-keine Folge neu erzeugen, nur weil sie noch nicht fertig ist.
+Nach ihrer Beauftragung die Zusatzfolgen zu Agentenprotokollen und Context7 prüfen,
+lokal herunterladen und ergänzend integrieren. Bereits integrierte Folgen anhand
+der Themenlinks und lokalen Zuordnungen erkennen; keine Doppelaufträge oder
+ersetzten Altfolgen. Vorbereitung: [Spec 0088](../changes/implemented/0088-updated-topic-podcasts.md).
+Bereits abgeschlossene Übernahme fertiger Folgen: [Integrations-Spec 0089](../changes/implemented/0089-integrate-ready-update-podcasts.md).
 
-Fertige Folgen mit tatsächlicher Laufzeit, Deutsch, öffentlichem Audio-Link und
-Prüftag als zusätzliche Sekundärquellen übernehmen; bestehende Podcasts und Links
-erhalten. Quellenobergrenze und Reihenfolge vor bisherigen Sekundärquellen beachten.
-Öffentliche fachliche Vorbereitung: [Podcast-Spec](../changes/implemented/0088-updated-topic-podcasts.md).
-Konto-, Zuordnungs- und Erzeugungsdaten bleiben ausschließlich lokal.
-
-Abnahme: alle acht Zusatzfolgen integriert, ohne alte Folgen zu ersetzen;
-RED → GREEN für Inhaltsänderungen, genau ein fokussiertes Subagentenreview nach
-letztem GREEN, grüne Pflichtsuite und lokaler Browsernachweis. Manueller Nutzertest
-und ausdrückliche Commit-Freigabe bleiben erforderlich. Kein automatisches Polling
-oder Terminauftrag; noch nicht fertige Folgen bei der Wiedervorlage offen benennen.
+Abnahme: tatsächliche Laufzeit, Deutsch, öffentlicher Audio-Link und Prüftag;
+alle bisherigen Quellen erhalten. RED → GREEN, genau ein Subagentenreview,
+grüne Pflichtsuite, Browsernachweis, manueller Nutzertest und Commit-Freigabe.
+Kein automatisches Polling; persönliche Zuordnungen und Erzeugungsdaten bleiben lokal.
 
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen

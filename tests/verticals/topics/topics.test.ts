@@ -692,6 +692,18 @@ describe("public content topics", () => {
   });
   it("places the new primary-source podcasts first and retains the earlier audio", () => {
     // Bewusste redaktionelle Abnahme der geprüften Laufzeiten und Bestandsquellen.
+    const updateUrls: Record<string, string> = {
+      "design-and-legacy-specification":
+        "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
+      "token-efficiency-tools":
+        "https://notebook.google.com/notebook/2bd3ad40-6db7-4ef5-8dac-350448099a89/artifact/d6ff40b6-78ec-47f6-bf4c-1d58bd14af6d",
+      "open-knowledge-format":
+        "https://notebook.google.com/notebook/f4fdeb4c-1bf6-4afb-a262-575ee3d26afe/artifact/88fad341-ba98-4457-8af3-b5bbf3c5e42f",
+      "refactorings-and-migrations-with-openrewrite":
+        "https://notebook.google.com/notebook/36d5b562-aed2-4927-85ea-eccb53409037/artifact/7a6fd3f0-fcc1-4fa3-9c16-e7e91655a9d3",
+      "model-and-api-lifecycle":
+        "https://notebook.google.com/notebook/5baa409a-dcbf-4afb-858c-7508f2411dba/artifact/221e6e34-b7f9-48c6-b429-515667650442",
+    };
     for (const [id, duration, checkedAt, oldUrls] of [
       [
         "agent-skills-and-commands",
@@ -740,18 +752,20 @@ describe("public content topics", () => {
       ],
       [
         "model-and-api-lifecycle",
-        "14:37",
-        "2026-11-03",
+        "21:11",
+        "2026-11-28",
         [
+          "https://notebook.google.com/notebook/4db1470e-29f0-46d0-a10f-79c2d6a5d232/artifact/0efb3e6f-d82e-4913-b717-1eb581ebb103",
           "https://notebooklm.link.google/dJnOZfMw39BC",
           "https://martinfowler.com/articles/gen-ai-patterns/",
         ],
       ],
       [
         "refactorings-and-migrations-with-openrewrite",
-        "23:39",
-        "2026-11-03",
+        "18:12",
+        "2026-11-28",
         [
+          "https://notebook.google.com/notebook/4a21743d-3270-4920-a694-4c25f4e531e3/artifact/d63f9455-4c09-4a79-97d9-fe08f6f6dccc",
           "https://notebooklm.link.google/koj4x9y1KFDR",
           "https://www.youtube.com/watch?v=e4R6AZHpAD8",
           "https://www.youtube.com/watch?v=6LGL64AwEEY",
@@ -760,9 +774,10 @@ describe("public content topics", () => {
       ],
       [
         "design-and-legacy-specification",
-        "18:01",
-        "2026-11-03",
+        "12:58",
+        "2026-11-28",
         [
+          "https://notebook.google.com/notebook/e3146540-4862-4f85-a548-e13ceb9b0ad6/artifact/10bf36a3-b005-438a-ae65-35c950f738eb",
           "https://notebooklm.link.google/FkCKFPc1qhmF",
           "https://www.youtube.com/watch?v=3wPZGfSiWYw",
           "https://www.youtube.com/watch?v=2q5PdGdlL8Y",
@@ -878,6 +893,18 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=005JLRt3gXI",
         ],
       ],
+      [
+        "token-efficiency-tools",
+        "23:22",
+        "2026-11-28",
+        ["https://notebooklm.link.google/PfVKsYCYeOHz"],
+      ],
+      [
+        "open-knowledge-format",
+        "28:26",
+        "2026-11-28",
+        ["https://notebooklm.link.google/3F9u8SJass7g"],
+      ],
     ] as const) {
       const topic = topics.items.find((item) => item.id === id);
       const [newest, ...earlier] =
@@ -890,6 +917,7 @@ describe("public content topics", () => {
         language: "de",
         checkedAt,
         duration,
+        ...(updateUrls[id] ? { url: updateUrls[id] } : {}),
       });
       expect
         .soft(newest?.duration, id + ": Laufzeit")
@@ -902,24 +930,34 @@ describe("public content topics", () => {
         .toEqual(expect.arrayContaining([...oldUrls]));
     }
   });
-  it("offers architecture and Spring implementation podcasts before the earlier Java audio", () => {
+  it("offers the Spring update before architecture and earlier Java podcasts", () => {
     const topic = topics.items.find(
       (item) => item.id === "java-ai-applications",
     );
     const secondary =
       topic?.sources.filter((source) => source.origin === "secondary") ?? [];
     const audio = secondary.filter((source) => source.mediaType === "audio");
-    expect.soft(audio).toHaveLength(3);
+    expect.soft(audio).toHaveLength(4);
     expect
-      .soft(secondary[2]?.url)
+      .soft(secondary[3]?.url)
       .toBe("https://notebooklm.link.google/u0T0goRCcnks");
-    // Redaktionelle Abnahme der Zweiteilung; die inhaltliche Abgrenzung wird
+    expect.soft(secondary[0]).toMatchObject({
+      type: "audio-summary",
+      mediaType: "audio",
+      origin: "secondary",
+      title: "Spring AI 2.1 Upgrade und Breaking Changes",
+      url: "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
+      language: "de",
+      duration: "25:12",
+      checkedAt: "2026-11-28",
+    });
+    // Redaktionelle Abnahme der früheren Zweiteilung; die inhaltliche Abgrenzung wird
     // zusätzlich am erzeugten Audio/Transkript geprüft, nicht durch Netzaufrufe.
     for (const [index, title] of [
       /Architektur|Konzepte/i,
       /Spring AI/i,
     ].entries()) {
-      const source = secondary[index];
+      const source = secondary[index + 1];
       expect.soft(source, `Java-KI-Podcast ${index + 1}`).toMatchObject({
         title: expect.stringMatching(title),
         type: "audio-summary",
@@ -930,7 +968,7 @@ describe("public content topics", () => {
         duration: expect.stringMatching(/^(?:\d+:)?\d{1,2}:[0-5]\d$/),
       });
     }
-    expect.soft(new Set(audio.map((source) => source.url)).size).toBe(3);
+    expect.soft(new Set(audio.map((source) => source.url)).size).toBe(4);
   });
   it("includes an independent research and planning practice as a textual primary source", () => {
     const topic = topics.items.find(
