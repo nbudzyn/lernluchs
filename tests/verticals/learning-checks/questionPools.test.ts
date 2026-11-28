@@ -56,6 +56,11 @@ const weakExamples: Record<string, string[]> = {
 };
 
 describe("questionPools", () => {
+  it("removes the obsolete Caveman Code maintenance claim without replacing it", () => {
+    const questions = questionsForTopic("token-efficiency-tools")!;
+    expect.soft(questions).toHaveLength(24);
+    expect(questions.map(({ id }) => id)).not.toContain("TK21");
+  });
   it("reuses deeply immutable pools and the published topic ID list", () => {
     expect(Object.isFrozen(availableLearningCheckTopicIds)).toBe(true);
     for (const id of availableLearningCheckTopicIds) {
@@ -151,13 +156,13 @@ describe("questionPools", () => {
     }
   });
 
-  it("preserves unchanged questions, answers, sources and IDs after merging and deduplication", async () => {
+  it("preserves the reviewed questions after consolidation, TK21 removal and OKF source migration", async () => {
     const questions = availableLearningCheckTopicIds
       .flatMap((id) => questionsForTopic(id)!)
       .sort((a, b) => a.id.localeCompare(b.id));
     expect(availableLearningCheckTopicIds).toHaveLength(42);
     expect(await fingerprint(questions)).toBe(
-      "a0fb39192cd37da1e476380da29b9b97210f20cc7e5d274bb03017bb60fbe5e1",
+      "0cb1ca9188d1e480903f1d671399f78dc87d9cbaf888601d6d487f48c006e450",
     );
   });
 });

@@ -8,7 +8,10 @@ export function validateQuestionPool(
 ): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
-  if (questions.length < 25) errors.push(`${item.id}: fewer than 25 questions`);
+  // Quellenprüfung November 2026: TK21 entfernt, keine Ersatzfragen beauftragt.
+  const minimum = item.id === "token-efficiency-tools" ? 24 : 25;
+  if (questions.length < minimum)
+    errors.push(`${item.id}: fewer than ${minimum} questions`);
 
   for (const question of questions) {
     if (!question.id.trim() || seen.has(question.id))

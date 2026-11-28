@@ -24,8 +24,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -36,7 +36,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "KI Risikomanagement jenseits grüner Pipelines",
@@ -95,7 +95,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -117,8 +117,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -129,7 +129,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Best practices for using GitHub Copilot to work on tasks",
@@ -138,7 +138,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "GOV.UK Service Manual – How the discovery phase works",
@@ -147,7 +147,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "GOV.UK Service Manual – Writing user stories",
@@ -156,7 +156,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -166,7 +166,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spezifikationen sind der neue Quellcode",
@@ -257,7 +257,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Jesse Vincent – bedarfsgerechtes Brainstorming",
@@ -266,7 +266,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -288,8 +288,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -362,7 +362,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -379,14 +379,14 @@ export const topics: Topics = {
         coreConcept:
           "Beobachtungen aus Code, Tests, Anwenderbeobachtung und Fachgespräch werden getrennt von Annahmen festgehalten. Für riskante Änderungen skizzieren Datenstrukturen, Pseudocode und Gegenbeispiele die beabsichtigte Lösung.",
         javaWebUse:
-          "Vor dem Ersatz einer Java-Berechnungsroutine werden repräsentative Ein- und Ausgaben aufgenommen und als Regressionstests festgehalten; erst danach wird die neue Struktur entworfen. Majors betont beobachtetes Verhalten als zusätzliche Grundlage: Charakterisierungstests und Capture/Replay können vorhandene Erwartungen vor einer Migration sichtbar machen. Für einen Spring-Dienst lassen sich bereinigte Beispielanfragen gegen alte und neue Implementierung vergleichen. Das ist eine redaktionelle Übertragung ihrer Betriebsperspektive; Beobachtung beweist nicht, dass das Altverhalten fachlich richtig ist.",
+          "Vor dem Ersatz einer Java-Berechnungsroutine werden repräsentative Ein- und Ausgaben aufgenommen und als Regressionstests festgehalten; erst danach wird die neue Struktur entworfen. Majors betont beobachtetes Verhalten als zusätzliche Grundlage: Charakterisierungstests und Capture/Replay können vorhandene Erwartungen vor einer Migration sichtbar machen. Für einen Spring-Dienst lassen sich bereinigte Beispielanfragen gegen alte und neue Implementierung vergleichen. Das ist eine redaktionelle Übertragung ihrer Betriebsperspektive; Beobachtung beweist nicht, dass das Altverhalten fachlich richtig ist. Nik Malykhin beschreibt im Juli 2026 die Wiederherstellung alter Java-Bestandssoftware: zunächst einen reproduzierbaren Ausgangszustand schaffen und prüfen, ob Tests den echten Netzwerkpfad abdecken. Danach folgen begrenzte Änderungen an Build, Tests und Code. Das ergänzt sowohl die Weiterentwicklung als auch eine Technologiemigration.",
         boundary:
-          "Eine von KI erzeugte Spezifikation bleibt eine Hypothese, bis sie gegen Systemverhalten und Fachwissen geprüft wurde. GOAP ist ein Planungsmodell, kein Standard für jede Webänderung.",
+          "Eine von KI erzeugte Spezifikation bleibt eine Hypothese, bis sie gegen Systemverhalten und Fachwissen geprüft wurde. Beobachtetes Altverhalten kann Fehler enthalten; Fachleute entscheiden, was erhalten bleiben soll. Ein einzelner Restaurierungsbericht belegt keine allgemeine Beschleunigung. GOAP ist ein Planungsmodell, kein Standard für jede Webänderung.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -397,7 +397,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Legacy Code mit KI sicher rekonstruieren",
@@ -473,7 +473,16 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
+        },
+        {
+          title: "Nik Malykhin – The Archaeologist’s Copilot",
+          url: "https://www.martinfowler.com/articles/archaeologist-copilot.html",
+          type: "reference-site",
+          origin: "primary",
+          language: "en",
+          mediaType: "text",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -495,8 +504,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -507,7 +516,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP ASVS – repository and version guidance",
@@ -516,7 +525,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP ASVS – scope and requirements",
@@ -525,7 +534,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP ASVS – assessment and certification",
@@ -534,7 +543,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP ASVS – changes from version 4",
@@ -543,7 +552,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Sicherer KI Code durch Spec Driven Development",
@@ -594,7 +603,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -615,8 +624,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -627,7 +636,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -637,7 +646,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Warum KI-Assistenten Entwicklern nach dem Mund reden",
@@ -720,8 +729,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -732,7 +741,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Diátaxis – Tutorials",
@@ -741,7 +750,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Diátaxis – How-to guides",
@@ -750,7 +759,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Diátaxis – Reference",
@@ -759,7 +768,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Diátaxis – Explanation",
@@ -768,7 +777,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Diátaxis – The map",
@@ -777,7 +786,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "The Scrum Guide – Definition of Done",
@@ -786,7 +795,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "KI-Halluzinationen mit Diátaxis und Gates stoppen",
@@ -851,37 +860,19 @@ export const topics: Topics = {
         problem:
           "In größeren Projekten ist das Wissen über die Fachlichkeit auf viele Köpfe und in vielen Dateien verteilt; Herkunft und Gültigkeit einer Aussage bleiben oft unklar.",
         coreConcept:
-          "Open Knowledge Format beschreibt Wissenseinheiten als Markdown mit YAML-Metadaten und Verweisen auf Quellen. Ein Bündel kann versioniert und von Menschen sowie Werkzeugen gelesen werden.",
+          "Open Knowledge Format beschreibt Wissenseinheiten als Markdown mit YAML-Metadaten und Quellenverweisen. Die aktuelle Spec 0.3 wird im Repository open-knowledge-format/open-knowledge-format gepflegt; das frühere GoogleCloudPlatform-Repository ist abgekündigt. Ein Bundle lässt sich versionieren und von Menschen sowie Werkzeugen lesen.",
         javaWebUse:
-          "Für einen Java-Webdienst können die Bedeutungen der Elemente der API und Geschäftsbegriffe in einem Repository als Wissenseinträge zusammengestellt sein - mit Angaben über ihre Herkunft.",
+          "Für einen bestehenden Java-Webdienst hält ein Bundle API-Begriffe, Herkunft und Gültigkeit fachlicher Aussagen fest. Bei der Migration von 0.2 auf 0.3 werden relative Links von der jeweiligen Datei aus aufgelöst; Prüfereignisse zählen nur, wenn sie mindestens so neu wie generated.at sind. Ändert ein Agent den Inhalt nach der menschlichen Prüfung, gilt diese Prüfung nicht für die neue Fassung.",
         boundary:
-          "OKF ist nur bei wirklichem Pflegebedarf sinnvoll. Es ersetzt weder ausführbare Tests noch API-Schemata und kann veralten.",
+          "OKF ist nur bei wirklichem Pflegebedarf sinnvoll. Es ersetzt weder ausführbare Tests noch API-Schemata. Vertrauensmetadaten sind Hinweise, keine Zugriffskontrolle; ein abgelaufener Prüftermin beweist keinen fachlichen Fehler.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
-        {
-          title: "Open Knowledge Format – canonical repository",
-          url: "https://github.com/GoogleCloudPlatform/open-knowledge-format",
-          type: "repository",
-          mediaType: "text",
-          origin: "primary",
-          language: "en",
-          checkedAt: "2026-09-27",
-        },
-        {
-          title: "Open Knowledge Format v0.2 – specification",
-          url: "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md",
-          type: "official-publication",
-          mediaType: "text",
-          origin: "primary",
-          language: "en",
-          checkedAt: "2026-09-27",
-        },
         {
           title: "Warum viel Kontext Java KI Agenten schadet",
           url: "https://notebooklm.link.google/3F9u8SJass7g",
@@ -933,6 +924,15 @@ export const topics: Topics = {
           language: "en",
           checkedAt: "2026-09-30",
         },
+        {
+          title: "Open Knowledge Format v0.3 – aktuelle Spezifikation",
+          url: "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md",
+          type: "official-guide",
+          origin: "primary",
+          language: "en",
+          mediaType: "text",
+          checkedAt: "2026-11-28",
+        },
       ],
     },
     {
@@ -953,8 +953,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -965,7 +965,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Use custom instructions in VS Code",
@@ -974,7 +974,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "KI-Agenten bändigen mit AGENTS.md",
@@ -1046,8 +1046,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-09-26",
-        reviewDueAt: "2027-03-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -1058,7 +1058,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Eindeutige Anforderungen mit EARS",
@@ -1121,8 +1121,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-10-21",
-        reviewDueAt: "2026-12-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -1133,7 +1133,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1143,7 +1143,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1153,7 +1153,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Boris Tane – How I Use Claude Code",
@@ -1162,7 +1162,7 @@ export const topics: Topics = {
           origin: "primary",
           mediaType: "text",
           language: "en",
-          checkedAt: "2026-10-21",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Warum KI-Agenten ohne Markdown-Plan scheitern",
@@ -1244,8 +1244,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -1256,7 +1256,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Managing context in GitHub Copilot CLI – GitHub Docs",
@@ -1265,7 +1265,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "RAG und KI-Agenten in Java",
@@ -1327,7 +1327,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1337,7 +1337,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1347,7 +1347,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -1360,27 +1360,27 @@ export const topics: Topics = {
         problem:
           "Ein Support-Endpunkt soll Fragen mit Bezug auf interne Dokumente beantworten. Ein Prompt allein löst weder die Suche nach passenden Daten noch kontrollierte Toolaufrufe, Quellenbezug und Fehlerbehandlung.",
         coreConcept:
-          "Spring AI und LangChain4j verbinden Modellzugriff mit Tools, strukturierter Ausgabe, Chat Memory und Retrieval-Augmented Generation (RAG). Spring AI 2.0 organisiert Toolschleifen über Advisors und integriert MCP-Server und -Clients. LangChain4j bietet AI Services und eine Quarkus-Integration. Ein direktes Anbieter-SDK passt für begrenzte API-Nutzung; Spring AI Alibaba ist eine weitere Integrationsoption für Agentenabläufe.",
+          "Spring AI und LangChain4j verbinden Modellzugriff mit Tools, strukturierter Ausgabe, Memory und Retrieval-Augmented Generation (RAG). Spring AI organisiert Toolschleifen über Advisors und integriert MCP-Server und -Clients. LangChain4j bietet AI Services und eine Quarkus-Integration. Ein direktes Anbieter-SDK passt für begrenzte API-Nutzung; Spring AI Alibaba ist eine weitere Integrationsoption für Agentenabläufe.",
         javaWebUse:
-          "Der Support-Endpunkt sucht berechtigte Dokumentabschnitte, erzeugt eine Antwort mit Quellenbezug und validiert die Ausgabe. Das Team wählt nach Webframework, Modellfähigkeiten und Betriebsintegration. Stand der Prüfung ist Spring AI 2.0.2 stabil; 2.1.0-M1 bietet als Milestone unter anderem die OpenAI Responses API und ein neues Message-Modell. Neue Funktionen werden erst in einem begrenzten Versuch mit eigenen Evals, Latenz- und Kostenmessungen geprüft.",
+          "Ein Support-Endpunkt sucht berechtigte Dokumentabschnitte, erzeugt eine Antwort mit Quellenbezug und validiert die Ausgabe. Seit 20. November 2026 ist Spring AI 2.1.0 stabil; 2.0.3 enthält Sicherheitskorrekturen für die vorherige Linie. Die Migration auf 2.1 erfolgt zusammen mit Spring Boot 4.2. Session Memory ersetzt die abgekündigte ChatMemory-API; bestehende Anwendungen prüfen Speicheradapter, Toolschleifen und Gesprächsverlauf mit eigenen Regressionstests.",
         boundary:
-          "Strukturierte Ausgabe kann formal gültig und fachlich falsch sein; RAG braucht Berechtigungsfilter, Tools brauchen fachliche Kontrolle. Spring AI 2.0 setzt auf Spring Boot 4, und der Milestone 2.1.0-M1 hebt seine Baseline auf Spring Boot 4.2-Milestone an. Die separate Spring-Agentenunterstützung ist für November 2026 angekündigt, nicht als stabile Funktion verfügbar. Frameworks und direkte SDKs sind keine vollständig austauschbaren Bausteine.",
+          "Strukturierte Ausgabe kann formal gültig und fachlich falsch sein; RAG braucht Berechtigungsfilter, Tools brauchen fachliche Kontrolle. ChatMemory wird erst in 3.0 entfernt; noch fehlende Session-Speicheradapter sind eine Migrationsgrenze. Das separate Spring AI Agent-Projekt ist für Anfang Dezember 2026 angekündigt. Verfügbare ChatClient-Toolschleifen sind davon zu unterscheiden; Frameworks und direkte SDKs sind keine vollständig austauschbaren Bausteine.",
       },
       editorial: {
         publishedAt: "2026-10-03",
-        reviewedAt: "2026-10-24",
-        reviewDueAt: "2027-01-24",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
         {
-          title: "Spring AI 2.0.0 GA – Toolschleife und MCP-Integration",
-          url: "https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/",
+          title: "Spring AI 2.1.0 und 2.0.3 GA – Funktionen und Migration",
+          url: "https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/",
           type: "official-publication",
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "LangChain4j – Introduction",
@@ -1389,7 +1389,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "LangChain4j – Quarkus integration",
@@ -1398,7 +1398,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Google Gen AI Java SDK",
@@ -1407,7 +1407,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI Alibaba – Agent Framework",
@@ -1416,7 +1416,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1426,17 +1426,16 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
-          title:
-            "Spring AI 2.1.0-M1 – neue APIs und angekündigte Agentenunterstützung",
-          url: "https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/",
+          title: "Spring AI 2.1 – Upgrade Notes",
+          url: "https://docs.spring.io/spring-ai/reference/upgrade-notes.html",
           type: "official-guide",
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Building effective agents",
@@ -1445,7 +1444,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP Top 10 for LLM Applications 2025",
@@ -1454,7 +1453,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Getting Started",
@@ -1463,7 +1462,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Chat Client API",
@@ -1472,7 +1471,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Retrieval Augmented Generation",
@@ -1481,7 +1480,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Tool Calling",
@@ -1490,7 +1489,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Chat Memory",
@@ -1499,7 +1498,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Output Converters",
@@ -1508,7 +1507,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring AI – Observability",
@@ -1517,7 +1516,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-24",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Sichere KI Architektur für Java Backends",
@@ -1572,14 +1571,14 @@ export const topics: Topics = {
         coreConcept:
           "Modell-Routing ordnet eine Anfrage anhand von Aufgabe, benötigten Fähigkeiten, Qualitätsziel, Latenz und Kosten einem passenden Modell zu. Regeln oder ein Klassifikator wählen die Route; bei unklarer Zuordnung gibt es eine festgelegte Rückfallroute. Jev und Clef sind Beispiele für Decision Models: Sie liefern strukturierte Entscheidungen aus vorgegebenen Optionen statt freier Antwortprosa. Die Anwendung entscheidet, wie sie das Ergebnis verwendet.",
         javaWebUse:
-          "Vor dem Modellaufruf klassifiziert ein Spring-Dienst Standardauskunft, Dokumentenfrage oder komplexen Toolablauf und wählt den dafür konfigurierten ChatClient. Bei fehlenden Fähigkeiten oder unklarer Route eskaliert er zum stärkeren Modell oder zu einem Menschen. Sensible Anfragen gelangen nur zu freigegebenen Anbietern; repräsentative Aufgaben zeigen, ob Qualität, Kosten und Laufzeit zum Bedarf passen.",
+          "Vor dem Modellaufruf klassifiziert ein Spring-Dienst Standardauskunft, Dokumentenfrage oder komplexen Toolablauf und wählt den dafür konfigurierten ChatClient. Bei fehlenden Fähigkeiten oder unklarer Route eskaliert er zum stärkeren Modell oder zu einem Menschen. Sensible Anfragen gelangen nur zu freigegebenen Anbietern; repräsentative Aufgaben zeigen, ob Qualität, Kosten und Laufzeit zum Bedarf passen. Spring AI 2.1 bietet mit DecisionModel eine eigene API für typisierte Auswahl-, Ja/Nein- und Score-Entscheidungen. Solche Modelle sind nicht deterministisch: Ein Router muss Fehlentscheidungen messen und bei unsicherer Zuordnung kontrolliert eskalieren.",
         boundary:
           "Routing selbst kostet Zeit und kann die falsche Route wählen. Typkonforme Entscheidungen und hohe Konfidenz sind keine Garantie fachlicher Korrektheit. Bei gleichartigen Aufgaben kann ein einzelnes Modell einfacher sein. Eine Rückfallroute benötigt passende Datenfreigaben und Budgets; Herstellerwerte sind keine zugesicherten Einsparungen im eigenen Dienst.",
       },
       editorial: {
         publishedAt: "2026-10-09",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -1590,7 +1589,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "RouteLLM – Routing anhand von Präferenzdaten",
@@ -1599,7 +1598,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "TypeSafe – Jev und strukturierte System-One-Entscheidungen",
@@ -1608,7 +1607,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Ollama – Clef als Decision Model",
@@ -1617,7 +1616,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Model Routing für KI Backends",
@@ -1658,6 +1657,15 @@ export const topics: Topics = {
           duration: "11:10",
           checkedAt: "2026-10-09",
         },
+        {
+          title: "Spring AI 2.1 – Decision Models und Migrationshinweise",
+          url: "https://docs.spring.io/spring-ai/reference/upgrade-notes.html",
+          type: "official-guide",
+          origin: "primary",
+          language: "en",
+          mediaType: "text",
+          checkedAt: "2026-11-28",
+        },
       ],
     },
     {
@@ -1679,8 +1687,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-10-09",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -1691,7 +1699,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1701,7 +1709,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -1711,7 +1719,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "de",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "EU AI Act Umsetzung in Java",
@@ -1753,8 +1761,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -1765,7 +1773,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP A01:2025 Broken Access Control",
@@ -1774,7 +1782,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP A02:2025 Security Misconfiguration",
@@ -1783,7 +1791,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP A05:2025 Injection",
@@ -1792,7 +1800,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP Top 10 for LLM Applications",
@@ -1801,7 +1809,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP LLM01:2025 Prompt Injection",
@@ -1810,7 +1818,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OWASP LLM06:2025 Excessive Agency",
@@ -1819,7 +1827,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "MDN practical security implementation guides",
@@ -1828,7 +1836,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Sichere Java Architektur für KI Agenten",
@@ -1913,8 +1921,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -1925,7 +1933,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Risks and mitigations for GitHub Copilot cloud agent",
@@ -1934,7 +1942,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Wie unsichtbare Prompts KI-Agenten manipulieren",
@@ -2016,8 +2024,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -2028,7 +2036,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Keeping your API credentials secure - GitHub Docs",
@@ -2037,7 +2045,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Warum Systemprompts keine Geschäftsgeheimnisse schützen",
@@ -2121,8 +2129,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -2133,7 +2141,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Hermes Agent",
@@ -2142,7 +2150,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Bionic",
@@ -2151,7 +2159,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Ersetzen KI-Agenten bald unsere REST-APIs",
@@ -2234,8 +2242,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -2246,7 +2254,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "GitHub Copilot Plan mode",
@@ -2255,7 +2263,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Claude Code overview",
@@ -2264,7 +2272,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Kiro first project",
@@ -2273,7 +2281,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Gemini Gems help",
@@ -2282,7 +2290,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Junie – Coding-Agent in JetBrains-IDE und Terminal",
@@ -2291,7 +2299,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Copilot cloud agent – Recherche, Plan, Branch und PR",
@@ -2300,7 +2308,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Claude Code Copilot und Kiro im Vergleich",
@@ -2360,7 +2368,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -2370,7 +2378,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -2392,8 +2400,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-10-08",
-        reviewDueAt: "2026-12-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -2404,7 +2412,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OpenSpec spec-driven schema",
@@ -2413,7 +2421,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OpenSpec CLI documentation",
@@ -2422,7 +2430,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-26",
+          checkedAt: "2026-11-28",
         },
         {
           title: "OpenSpec",
@@ -2431,7 +2439,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "GitHub Spec Kit",
@@ -2440,7 +2448,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Kiro Specs",
@@ -2449,7 +2457,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Kiro Specs workflow",
@@ -2458,7 +2466,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "GitHub Spec Kit – Convergence Loop nach der Implementierung",
@@ -2467,16 +2475,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
-        },
-        {
-          title: "GitHub Spec Kit – Entwicklung des Prozessmodells",
-          url: "https://github.com/github/spec-kit/blob/main/docs/history.md",
-          type: "official-guide",
-          mediaType: "text",
-          origin: "primary",
-          language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spec-Driven Development macht Doku zum Boss",
@@ -2601,8 +2600,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-21",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -2613,7 +2612,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Build skills – OpenAI",
@@ -2622,7 +2621,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Plugin security and privacy – OpenAI",
@@ -2631,7 +2630,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Testing Agent Skills Systematically with Evals – OpenAI",
@@ -2640,7 +2639,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Agent Skills – offenes Format und bedarfsgerechtes Laden",
@@ -2649,7 +2648,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Agent Skills und Evals für verlässlichen Code",
@@ -2719,7 +2718,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -2729,7 +2728,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -2739,7 +2738,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -2753,16 +2752,16 @@ export const topics: Topics = {
         problem:
           "Wo wird ein Java-Service aufgerufen, und welche Web-Routen wären von einer Änderung betroffen? In großen oder verteilten Repositories liefert das Öffnen immer weiterer Dateien darauf oft nur Bruchstücke.",
         coreConcept:
-          "Ein Codegraph hält Symbole und ihre Beziehungen fest; Codebase Memory MCP macht solche Struktur- und Abhängigkeitsfragen abfragbar. Eine semantische Suche wie JetBrains Context sucht dagegen nach passenden Begriffen und Codeabschnitten, auch über mehrere Repositories. Der JetBrains MCP-Server bietet IDE-Werkzeuge wie Symbolinformationen und Refactorings. Diese Zugänge ergänzen sich, haben aber unterschiedliche Aufgaben.",
+          "Ein Codegraph hält Symbole und ihre Beziehungen fest; Codebase Memory MCP macht solche Struktur- und Abhängigkeitsfragen abfragbar. Eine semantische Suche wie Air Context (früher JetBrains Context) sucht dagegen nach passenden Begriffen und Codeabschnitten, auch über mehrere Repositories. Der JetBrains MCP-Server bietet IDE-Werkzeuge wie Symbolinformationen und Refactorings. Diese Zugänge ergänzen sich, haben aber unterschiedliche Aufgaben.",
         javaWebUse:
           "Vor dem Umbau eines Spring-Service sucht das Team im Codegraphen nach Aufrufern und über semantische Suche nach ähnlichen Implementierungen in anderen Projekten. Die gefundenen Stellen werden im aktuellen Code geprüft; die IDE hilft anschließend bei Navigation und Refactoring.",
         boundary:
-          "Ein Index kann veralten und dynamische Beziehungen übersehen. JetBrains Context sendet laut Dokumentation Codeabschnitte mit Dateipfaden an seinen Server; vor dem Einsatz müssen Datenfluss und Projektfreigabe passen. Hersteller-Benchmarks zu Zeit und Tokenverbrauch sind ein Ausgangspunkt für eigene Messungen, kein zugesicherter Gewinn im eigenen Repository.",
+          "Ein Index kann veralten und dynamische Beziehungen übersehen. Air Context ist ein Cloud-Dienst und berechnet Code-Embeddings auf seinem Server; vor dem Einsatz müssen Datenfluss und Projektfreigabe passen. Bei vertraulicher Bestandssoftware ist eine lokale IDE- oder Graphanalyse gesondert abzuwägen. Hersteller-Benchmarks belegen keinen zugesicherten Gewinn im eigenen Repository.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-07",
-        reviewDueAt: "2027-01-07",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -2773,7 +2772,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "JetBrains MCP-Server – IDE-Werkzeuge und Symbolinformationen",
@@ -2782,16 +2781,16 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
-          title: "JetBrains Context – semantische Suche und Datenfluss",
-          url: "https://www.jetbrains.com/help/jetbrains-console/getting-started-with-jetbrains-context.html",
+          title: "Air Context – semantische Codesuche als Cloud-Dienst",
+          url: "https://www.jetbrains.com/help/air/air-context.html",
           type: "official-guide",
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Warum KI-Agenten Codegraphen für Legacy-Java brauchen",
@@ -2874,8 +2873,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -2886,7 +2885,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Penpot components",
@@ -2895,7 +2894,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Storybook stories",
@@ -2904,7 +2903,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Storybook args",
@@ -2913,7 +2912,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Storybook interaction tests",
@@ -2931,7 +2930,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Storybook visual tests",
@@ -2940,7 +2939,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Penpot variants",
@@ -2949,7 +2948,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Intro to Design Systems | Penpot Hands-On Demo",
@@ -3025,8 +3024,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -3037,7 +3036,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Modules - Dev.java",
@@ -3046,7 +3045,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Modules - TypeScript Handbook",
@@ -3055,7 +3054,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Modulsysteme in Java und TypeScript",
@@ -3136,8 +3135,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -3148,7 +3147,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "KI bremst Senior-Devs ohne TDD aus",
@@ -3231,8 +3230,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -3243,7 +3242,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Architekturgrenzen in Java mit ArchUnit absichern",
@@ -3327,8 +3326,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -3339,7 +3338,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Best practices for using GitHub Copilot to work on tasks",
@@ -3348,7 +3347,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "KI Agenten in deterministische Bahnen lenken",
@@ -3421,8 +3420,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -3433,7 +3432,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "How we built our multi-agent research system - Anthropic",
@@ -3442,7 +3441,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Custom agents and sub-agent orchestration - GitHub Docs",
@@ -3451,7 +3450,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Architektur-Leitplanken für sichere KI-Code-Agenten",
@@ -3564,7 +3563,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -3586,8 +3585,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -3598,7 +3597,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Git-Worktrees für isolierte Änderungen nutzen",
@@ -3663,16 +3662,16 @@ export const topics: Topics = {
         problem:
           "Ein Coding-Agent kann Beispiele für eine falsche Bibliotheksversion übernehmen und dadurch veraltete oder nicht vorhandene APIs vorschlagen.",
         coreConcept:
-          "Context7 liefert Bibliotheksdokumentation anhand einer Bibliotheks-ID und kann eine Version eingrenzen. Die gefundene Passage wird der tatsächlich eingesetzten Version und der Originaldokumentation des Herstellers gegenübergestellt.",
+          "Context7 liefert Bibliotheksdokumentation anhand einer Bibliotheks-ID und kann eine Version eingrenzen. Versionierte IDs oder die Frage nach einer Version helfen bei alten Anwendungen. Die Antwortmetadaten können die indexierte Fassung als verified ausweisen. Die gefundene Passage wird der tatsächlich eingesetzten Version und der Originaldokumentation des Herstellers gegenübergestellt.",
         javaWebUse:
           "Bei einem Spring-Boot-3.5-Projekt wird zuerst die verwendete Version im Build geprüft, dann passende Dokumentation gesucht und eine relevante Aussage mit der Spring-Boot-3.5-Referenz abgeglichen.",
         boundary:
-          "Context7 ist ein Such- und Kontextwerkzeug, keine Autorität für Korrektheit oder Aktualität. Eine Versionsnennung garantiert keinen passenden Treffer; bei Abweichungen zählt letztlich doch nur wieder die Originaldokumentation.",
+          "Context7 ist ein Such- und Kontextwerkzeug, keine Autorität für Korrektheit. Fehlt eine passende indexierte Version, kann die aktuelle Dokumentation ohne Versionsobjekt zurückkommen, während die gewünschte Fassung zur Indexierung vorgemerkt wird. verified bezeichnet die Versionszuordnung, keinen Beweis fachlicher Korrektheit; bei Migrationen zählen Build-Version und Originalreferenz.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -3683,7 +3682,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Context7 API Guide - Upstash",
@@ -3692,7 +3691,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Spring Boot 3.5 Reference",
@@ -3701,7 +3700,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Wie llms.txt und Context7 KI-Halluzinationen verhindern",
@@ -3766,16 +3765,16 @@ export const topics: Topics = {
         problem:
           "Lange Terminalausgaben und wiederholter Kontext können Agentensitzungen verteuern, ohne bessere Entscheidungen zu liefern.",
         coreConcept:
-          "RTK verdichtet typische Kommandoausgaben; Headroom komprimiert eingehenden Kontext und hält Originale für erneuten Abruf vor. Caveman kürzt die Antwortprosa, Ponytail vermeidet unnötigen Code durch Wiederverwendung und begrenzten Umfang. Die Werkzeuge greifen an verschiedenen Stellen ein.",
+          "RTK verdichtet typische Kommandoausgaben; Headroom komprimiert eingehenden Kontext und hält Originale für erneuten Abruf vor. Caveman bietet neben kürzerer Antwortprosa inzwischen auch Werkzeugausgabe-Kompression, Routing und Code Mode. Ponytail vermeidet unnötigen Code durch Wiederverwendung und begrenzten Umfang. Die Werkzeuge greifen an verschiedenen Stellen ein.",
         javaWebUse:
           "Ein Java-/Web-Team vergleicht einen Testlauf mit und ohne Verdichtung und kontrolliert, ob Fehlermeldungen und relevante Testnamen vollständig auffindbar bleiben. Code Mode ergänzt Ausgabefilter: Der Agent schreibt begrenzten Code, der strukturierte Werkzeugergebnisse kombiniert und nur relevante Befunde ins Modellfenster zurückgibt. Bei hundert Java-Buildmeldungen werden etwa Fehler nach Modul gruppiert; vollständige Diagnosen bleiben lokal auffindbar. Ronacher beschreibt dies im Oktober 2026 als Ergänzung zu Shell und MCP.",
         boundary:
-          "Die ältere Variante Caveman Code wird seit August 2026 nicht mehr gepflegt. Projektbenchmarks und Videoangaben garantieren keine Einsparung im eigenen Ablauf. Verdichtung kann Fehlerdetails verlieren; knappe Antworten und weniger Code müssen die Anforderungen weiterhin vollständig erfüllen. Datenfluss und Zugriff auf Originale vor dem Einsatz prüfen.",
+          "Caveman Code wird im November 2026 wieder als aktives Produkt angeboten; die frühere Aussage über das Pflegeende ist überholt. Bei Caveman sind lokale Verdichtung, abschaltbare CLI-Telemetrie und optionales Cloud-Routing getrennt zu prüfen: Routing kann Prompts und angehängten Kontext übertragen. Projektbenchmarks garantieren keine Einsparung. Vollständige Fehlerdetails und Originale müssen zugänglich bleiben; knappe Antworten müssen die Anforderungen weiterhin erfüllen.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -3786,7 +3785,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Ponytail – unnötigen Code vermeiden",
@@ -3795,7 +3794,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "RTK – Rust Token Killer",
@@ -3804,7 +3803,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Caveman",
@@ -3813,7 +3812,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Token-Verschwendung bei KI-Coding-Agenten stoppen",
@@ -3874,7 +3873,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -3896,8 +3895,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -3908,7 +3907,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "A practical guide to building agents - OpenAI",
@@ -3917,7 +3916,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Warum Multi-Agenten-Systeme beim Handoff scheitern",
@@ -3967,7 +3966,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -3989,8 +3988,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-28",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -4001,7 +4000,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Sandbox security - OpenAI Agents API",
@@ -4010,7 +4009,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Sichere Architekturen für KI-Coding-Agenten",
@@ -4080,16 +4079,16 @@ export const topics: Topics = {
         problem:
           "Ein Java-Service soll Werkzeuge anbieten, ein anderer Agent übernimmt eine Recherche, und der Entwickler steuert seinen Coding-Agenten im Editor. Für diese drei Verbindungen werden unterschiedliche Protokolle und Lebenszyklen gebraucht.",
         coreConcept:
-          "MCP verbindet eine KI-Anwendung mit Werkzeugen und Kontextquellen; A2A verbindet Agenten über Nachrichten, Tasks und Ergebnisse. ACP meint hier Agent Client Protocol und verbindet Editor beziehungsweise Client und Coding-Agent. MCP 2026-07-28 führt einen zustandslosen Protokollkern ein: Anfragen tragen ihre nötigen Angaben selbst, Rückfragen verwenden Multi Round-Trip Requests, und Zusatzfähigkeiten werden über Erweiterungen organisiert. Im ACP-Changelog 1.11.0 vom 9. Oktober 2026 sind Sitzungsmeldungen und Compaction stabilisiert; als unstable oder v2 markierte Erweiterungen sind davon zu unterscheiden. Bei MCP 2026-07-28 entfallen initialize/initialized und der Mcp-Session-Id-Header. Eine Anwendung mit älterer Revision braucht weiterhin deren Vertrag; Schema-/SDK-Versionen sind keine Protokollrevisionen.",
+          "MCP verbindet eine KI-Anwendung mit Werkzeugen und Kontextquellen; A2A verbindet Agenten über Nachrichten, Tasks und Ergebnisse. ACP meint hier Agent Client Protocol und verbindet Editor beziehungsweise Client und Coding-Agent. MCP 2026-07-28 führt einen zustandslosen Protokollkern ein: Rückfragen verwenden Multi Round-Trip Requests, Zusatzfähigkeiten werden über Erweiterungen organisiert. initialize/initialized und Mcp-Session-Id entfallen für diese Revision. ACP stabilisierte im Oktober Sitzungsmeldungen und Compaction; Changelog 1.22.0 vom 23. November enthält weitere Schema-Korrekturen und weiterhin als unstable markierte Erweiterungen. Schema-/SDK-Versionen sind keine Protokollrevisionen.",
         javaWebUse:
-          "Das Team bietet einen begrenzten Recherche-Service als MCP-Werkzeug an und delegiert längere Arbeit über A2A. Vor der Verbindung prüft es die tatsächlich unterstützte Protokollrevision: Die aktive Java-SDK-Linie 2.0.x unterstützt MCP 2025-11-25; die Roadmap sieht 2026-07-28 für 3.x vor. Der Editor nutzt ACP für Sitzungen, Fortschritt und Berechtigungsanfragen.",
+          "Ein Java-Team bietet Werkzeuge über MCP an und delegiert längere Arbeit über A2A. Das MCP Java SDK 2.2.0 vom 16. November unterstützt 2026-07-28 in io.modelcontextprotocol.modern neben den älteren Implementierungen für 2025-11-25. Bei einer Migration wählt das Team Revision, Transport und Fähigkeiten ausdrücklich und testet Authentifizierung, Rückfragen und Abbruch mit dem tatsächlichen Gegenüber. Maßgeblich für die verfügbaren Fähigkeiten ist der konkrete Releasebeleg.",
         boundary:
           "Eine aktuelle Spezifikation ist noch kein Nachweis, dass das eingesetzte SDK sie unterstützt. Auch ein zustandsloses Protokoll macht die Anwendung nicht zustandslos: Eine Recherche kann weiterhin eine explizite Task-Kennung brauchen. Erweiterungen, Authentifizierung, Abbruch und fachliche Zugriffsrechte müssen auf beiden Seiten passen.",
       },
       editorial: {
         publishedAt: "2026-10-03",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -4100,7 +4099,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "A2A – Life of a Task",
@@ -4109,7 +4108,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Agent Client Protocol – Overview",
@@ -4118,7 +4117,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "MCP – Authorization, Spezifikation 2025-11-25",
@@ -4127,7 +4126,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "MCP 2026-07-28 – zustandsloser Kern und Erweiterungen",
@@ -4136,25 +4135,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-20",
-        },
-        {
-          title: "MCP Java SDK – gepflegte Linien und Protokollrevisionen",
-          url: "https://github.com/modelcontextprotocol/java-sdk/blob/main/CHANGELOG.md",
-          type: "official-guide",
-          mediaType: "text",
-          origin: "primary",
-          language: "en",
-          checkedAt: "2026-10-20",
-        },
-        {
-          title: "MCP Java SDK – Roadmap für die nächste Protokollrevision",
-          url: "https://github.com/modelcontextprotocol/java-sdk/blob/main/ROADMAP.md",
-          type: "official-guide",
-          mediaType: "text",
-          origin: "primary",
-          language: "en",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Softwarearchitektur mit ACP A2A und MCP",
@@ -4194,7 +4175,17 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "MCP Java SDK 2.2.0 – freigegebene moderne Protokollimplementierung",
+          url: "https://github.com/modelcontextprotocol/java-sdk/releases/tag/v2.2.0",
+          type: "official-guide",
+          origin: "primary",
+          language: "en",
+          mediaType: "text",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -4216,8 +4207,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -4228,7 +4219,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Evaluate agent workflows - OpenAI",
@@ -4237,7 +4228,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "How to use GitHub Actions | GitHub for Beginners",
@@ -4297,7 +4288,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -4307,7 +4298,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Geoffrey Huntley – Loop Engineering und Systemverifikation",
@@ -4316,7 +4307,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -4339,8 +4330,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-10-07",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -4352,7 +4343,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -4362,7 +4353,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -4372,7 +4363,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Google ADK – Ergebnisse und Toolabläufe getrennt evaluieren",
@@ -4381,7 +4372,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Wie man autonome KI-Agenten richtig testet",
@@ -4421,7 +4412,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Proving Test Set Contamination in Black Box Language Models",
@@ -4430,7 +4421,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -4440,7 +4431,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -4456,14 +4447,14 @@ export const topics: Topics = {
         coreConcept:
           "OpenRewrite führt ausgewählte, wiederholbare Rezepte aus. Ein Rezept beschreibt konkrete Quellcode- oder Build-Transformationen für eine Zielmigration.",
         javaWebUse:
-          "Für ein Spring-Boot-Upgrade wird ein passendes Rezept ausgewählt, in einem isolierten Branch ausgeführt und der Diff mit Build, Tests und Laufzeitprüfung gegen die Migrationsziele geprüft.",
+          "Für Bestandssoftware wird zuerst ein reproduzierbarer Build mit aussagekräftigen Tests hergestellt. Für ein Spring-Boot-Upgrade wählt das Team dann ein passendes Rezept, führt es im isolierten Branch aus und prüft Diff, Build und Laufzeit gegen das Migrationsziel. Das Rezept für Spring Boot 4 bezieht unter anderem Spring Framework 7 und Spring Security 7 ein. Build- und API-Änderungen werden von beabsichtigten fachlichen Änderungen getrennt.",
         boundary:
-          "Ein Refactoring-Rezept ersetzt keine fachliche Abnahme. Zielversion, Rezeptumfang, Verfügbarkeit und Lizenz sind vor dem Einsatz zu prüfen; oft sind zusätzlich projektspezifische Anpassungen nötig.",
+          "Ein Refactoring-Rezept ersetzt keine fachliche Abnahme. Zielversion, Rezeptumfang und Lizenz sind vor dem Einsatz zu prüfen: Die verlinkte Boot-4-Rezeptdefinition steht unter der Moderne Source Available License. Das ist keine pauschale Aussage über die Lizenz aller OpenRewrite-Bausteine. Projektspezifische Anpassungen bleiben nötig.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-07",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -4474,7 +4465,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Migrate to Spring Boot 3.5 - OpenRewrite",
@@ -4537,6 +4528,16 @@ export const topics: Topics = {
           language: "en",
           checkedAt: "2026-09-30",
         },
+        {
+          title:
+            "OpenRewrite – Rezeptdefinition für Spring Boot 4.0 und Lizenz",
+          url: "https://github.com/openrewrite/rewrite-spring/blob/main/src/main/resources/META-INF/rewrite/spring-boot-40.yml",
+          type: "official-guide",
+          origin: "primary",
+          language: "en",
+          mediaType: "text",
+          checkedAt: "2026-11-28",
+        },
       ],
     },
     {
@@ -4557,8 +4558,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -4569,7 +4570,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Playwright Locators",
@@ -4578,7 +4579,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Selbstheilende E2E Tests mit Playwright und KI",
@@ -4654,8 +4655,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -4666,7 +4667,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Wie KI Assistenten XSS Payloads ins Frontend bringen",
@@ -4740,8 +4741,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-07",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -4752,7 +4753,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "JavaDoc Documentation Comment Specification – JDK 26",
@@ -4761,7 +4762,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "The javadoc Command – JDK 26",
@@ -4770,7 +4771,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Javadoc als ausführbarer KI-Vertrag",
@@ -4843,8 +4844,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -4855,7 +4856,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Dependency review - GitHub Docs",
@@ -4864,7 +4865,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Sichere Open-Source-Abhängigkeiten mit OpenSSF und GitHub",
@@ -4949,8 +4950,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -4961,7 +4962,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Safety in building agents – OpenAI",
@@ -4970,7 +4971,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -4980,7 +4981,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "KI-Code sicher prüfen statt blind absegnen",
@@ -5040,7 +5041,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Addy Osmani – Agentic Code Review",
@@ -5049,7 +5050,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -5059,7 +5060,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -5081,8 +5082,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -5093,7 +5094,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Evaluate agent workflows - OpenAI",
@@ -5102,7 +5103,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Warum KI-generierter Code Entwickler bremst",
@@ -5165,8 +5166,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2026-12-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -5177,7 +5178,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Creating an issue – GitHub Docs",
@@ -5186,7 +5187,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -5196,7 +5197,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Using GitHub Copilot cloud agent to improve a project",
@@ -5205,7 +5206,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Unberechenbare KI-Agenten im Code sicher bändigen",
@@ -5224,7 +5225,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "How the GitHub Copilot coding agent works | GitHub Checkout",
@@ -5278,8 +5279,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-10-20",
-        reviewDueAt: "2027-01-20",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -5290,7 +5291,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Agents API Architecture – OpenAI",
@@ -5299,7 +5300,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Self-hosted sandboxes – OpenAI",
@@ -5308,7 +5309,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "MCP connections – OpenAI",
@@ -5317,7 +5318,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-09-28",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Run and continue sessions – OpenAI",
@@ -5326,7 +5327,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Agents API – verwalteter Harness und Ausführungsumgebung",
@@ -5335,7 +5336,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-07",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Der Agent Harness macht KI produktionsreif",
@@ -5396,7 +5397,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "LangGraph – explizite Orchestrierung, Zustand und Memory",
@@ -5405,7 +5406,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title: "LangGraph Persistence – Checkpoints und Wiederaufnahme",
@@ -5414,7 +5415,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -5424,7 +5425,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -5434,7 +5435,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -5444,7 +5445,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-20",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -5460,14 +5461,14 @@ export const topics: Topics = {
         coreConcept:
           "Modell-IDs, API- und SDK-Versionen, benötigte Tool- und Ausgabeformate sowie Abkündigungen werden als Wartungsgegenstand erfasst. Ein Wechsel wird mit repräsentativen Aufgaben auf Qualität, Regression, Latenz und Kosten geprüft; Freigabekriterien und eine verfügbare Rückfallstrategie gehören vorab dazu. Beim Wechsel werden auch bisherige Prompt-Annahmen und Harness-Anweisungen an die dokumentierte Modellcharakteristik angepasst.",
         javaWebUse:
-          "Ein Java-Team vergleicht für einen Support-Assistenten das bisherige und das Ersatzmodell mit denselben Testfällen: korrekte Toolargumente, gültige strukturierte Ausgabe, fachliche Antworten und Fehlerbehandlung. Erst nach der Auswertung wird die Konfiguration umgestellt; Zugangsdaten und sensible Testdaten bleiben geschützt.",
+          "Ein Java-Team vergleicht für einen Support-Assistenten das bisherige und das Ersatzmodell mit denselben Testfällen: korrekte Toolargumente, gültige strukturierte Ausgabe, fachliche Antworten und Fehlerbehandlung. Erst nach der Auswertung wird die Konfiguration umgestellt; Zugangsdaten und sensible Testdaten bleiben geschützt. Auch automatische Anbieterumleitungen brauchen einen geplanten Vergleich: Google kündigt für gemini-2.5-flash ab 1. Dezember 2026 eine automatische Weiterleitung auf gemini-3.5-flash-lite an. Eine unveränderte Modell-ID schützt damit nicht vor geänderter Antwortqualität; das Team prüft solche Termine vorab.",
         boundary:
           "Eine kompatible API oder ein empfohlenes Ersatzmodell garantiert keine gleiche Antwortqualität. Eine Rückfallstrategie kann auf ein weiterhin verfügbares Modell oder eine begrenzte Funktion führen, aber kein abgeschaltetes Modell wieder verfügbar machen. Anbietertermine und Preview-Funktionen regelmäßig neu prüfen. Die Leitfäden für Fable 5 und Opus 5 sind modellbezogene Hinweise; sie heben keine eigenen verbindlichen Tests oder Kontrollpunkte auf.",
       },
       editorial: {
         publishedAt: "2026-10-03",
-        reviewedAt: "2026-10-09",
-        reviewDueAt: "2027-01-09",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
@@ -5478,7 +5479,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Gemini API – Release notes",
@@ -5487,7 +5488,7 @@ export const topics: Topics = {
           mediaType: "text",
           origin: "primary",
           language: "en",
-          checkedAt: "2026-10-03",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Java Backends gegen sterbende KI-Modelle absichern",
@@ -5526,7 +5527,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
         {
           title:
@@ -5536,7 +5537,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-10-09",
+          checkedAt: "2026-11-28",
         },
       ],
     },
@@ -5558,8 +5559,8 @@ export const topics: Topics = {
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-09-27",
-        reviewDueAt: "2027-03-27",
+        reviewedAt: "2026-11-28",
+        reviewDueAt: "2027-05-28",
         status: "active",
       },
       sources: [
@@ -5570,7 +5571,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Git: git-commit Documentation",
@@ -5579,7 +5580,7 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           mediaType: "text",
-          checkedAt: "2026-09-27",
+          checkedAt: "2026-11-28",
         },
         {
           title: "Der Git Commit als semantische KI Schnittstelle",

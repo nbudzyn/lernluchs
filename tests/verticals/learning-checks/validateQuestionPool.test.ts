@@ -52,6 +52,14 @@ describe("question pool validation", () => {
     ]);
   });
 
+  it("allows only the reviewed 24-question token pool after removing obsolete guidance", () => {
+    const tokenTopic = { ...item, id: "token-efficiency-tools" };
+    expect.soft(validateQuestionPool(tokenTopic, pool().slice(1))).toEqual([]);
+    expect
+      .soft(validateQuestionPool(tokenTopic, pool().slice(2)))
+      .toEqual(["token-efficiency-tools: fewer than 24 questions"]);
+  });
+
   it("requires nonempty unique question IDs", () => {
     for (const id of ["", " ", "q-1"]) {
       const questions = pool();

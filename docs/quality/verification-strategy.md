@@ -17,7 +17,7 @@ Browser-E2E und benötigt nur Chromium für die Unit-Suite.
 2. Type-Aware-Oxlint; Warnungen lassen das Gate scheitern.
 3. TypeScript-Typprüfung.
 4. Unit-/Komponententests mit Vitest und Runner-Selbsttests.
-5. Themenvalidierung: eindeutige IDs, vollständige Inhalte/Metadaten und HTTPS-Quellen. Vorhandene Fragenpools: mindestens 25 Fragen, genau eine richtige Antwort, Erklärungen und Bindung an Themenquellen.
+5. Themenvalidierung: eindeutige IDs, vollständige Inhalte/Metadaten und HTTPS-Quellen. Vorhandene Fragenpools: mindestens 25 Fragen, genau eine richtige Antwort, Erklärungen und Bindung an Themenquellen. Ausnahme nach Quellenprüfung: `token-efficiency-tools` hat nach Entfernung der veralteten TK21 ohne Ersatz 24 Fragen; nur für diesen Pool gilt das Minimum 24.
 6. dependency-cruiser, Prüfung statischer Modulverbindungen und Tests öffentlicher Einstiegspunkte, E2E-Ablage und Vertikalzählung.
 7. Lizenzprüfung: unbekannte, GPL-, AGPL-, SSPL- und nicht quelloffene Lizenzen scheitern; LGPL/MPL brauchen dokumentierte Einzelfallfreigabe.
 8. Produktionsbuild mit Prüfung der erzeugten Dateien.

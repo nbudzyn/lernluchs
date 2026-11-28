@@ -47,7 +47,6 @@ describe("central topic editing", () => {
       ],
       "spec-driven-development-openspec": [
         "https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md",
-        "https://github.com/github/spec-kit/blob/main/docs/history.md",
         "https://github.com/github/spec-kit/blob/main/docs/index.md",
         "https://github.com/github/spec-kit/blob/main/newsletters/2026-June.md",
         "https://kiro.dev/docs/getting-started/first-project/",

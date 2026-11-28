@@ -11948,21 +11948,21 @@
           "text": "Ein Verzeichnisbaum aus Markdown-Dateien",
           "correct": true,
           "explanation": "Ein Bundle ist ein Verzeichnisbaum mit Konzeptdateien im Markdown-Format.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         },
         {
           "id": "b",
           "text": "Eine einzelne JSON-Datenbank",
           "correct": false,
           "explanation": "Strukturierte Daten können beschrieben werden; das Bundle selbst besteht aus Markdown-Dateien.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         },
         {
           "id": "c",
           "text": "Eine Sammlung ausführbarer API-Schemata",
           "correct": false,
           "explanation": "OKF kann auf Schemata verweisen, ersetzt sie aber nicht.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         }
       ]
     },
@@ -11975,21 +11975,21 @@
           "text": "YAML-Frontmatter und einen Markdown-Textkörper",
           "correct": true,
           "explanation": "Die Spezifikation teilt jede Konzeptdatei in diese beiden Teile.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#4-concept-documents"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#4-concept-documents"
         },
         {
           "id": "b",
           "text": "Nur YAML-Felder ohne Textkörper",
           "correct": false,
           "explanation": "YAML trägt Metadaten; der freie Textkörper gehört ebenfalls zur Datei.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#4-concept-documents"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#4-concept-documents"
         },
         {
           "id": "c",
           "text": "Nur Markdown-Text ohne Metadatenblock",
           "correct": false,
           "explanation": "Freier Text ist vorgesehen, aber die Datei beginnt mit Frontmatter.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#4-concept-documents"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#4-concept-documents"
         }
       ]
     },
@@ -12002,21 +12002,21 @@
           "text": "type",
           "correct": true,
           "explanation": "type kennzeichnet die Art des Konzepts und ist das einzige immer erforderliche Feld.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         },
         {
           "id": "b",
           "text": "title",
           "correct": false,
           "explanation": "Ein Titel ist für die Anzeige hilfreich, aber optional.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         },
         {
           "id": "c",
           "text": "resource",
           "correct": false,
           "explanation": "Eine Ressourcen-URI ist bei abstrakten Konzepten nicht erforderlich.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         }
       ]
     },
@@ -12029,21 +12029,21 @@
           "text": "Das Feld kann fehlen",
           "correct": true,
           "explanation": "resource ist optional und kann bei abstrakten Konzepten entfallen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         },
         {
           "id": "b",
           "text": "Das Feld muss eine erfundene URI enthalten",
           "correct": false,
           "explanation": "Eine künstliche URI ist keine Pflicht; resource identifiziert einen tatsächlichen zugrunde liegenden Gegenstand.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         },
         {
           "id": "c",
           "text": "Das Feld muss auf das Bundle-Verzeichnis zeigen",
           "correct": false,
           "explanation": "Ein Bundle-Pfad ist nicht automatisch die Ressource des beschriebenen Begriffs.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         }
       ]
     },
@@ -12056,21 +12056,21 @@
           "text": "Das unbekannte Feld tolerieren",
           "correct": true,
           "explanation": "Erweiterungen sind erlaubt; Konsumenten dürfen unbekannte Felder nicht zum Ablehnungsgrund machen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         },
         {
           "id": "b",
           "text": "Das gesamte Konzept als ungültig verwerfen",
           "correct": false,
           "explanation": "Unbekannte Felder sind ausdrücklich zulässig.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         },
         {
           "id": "c",
           "text": "Das Feld als Ersatz für type auswerten",
           "correct": false,
           "explanation": "Ein Erweiterungsfeld ersetzt das erforderliche type nicht.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter"
         }
       ]
     },
@@ -12083,21 +12083,21 @@
           "text": "Mit strukturellem Markdown wie Überschriften und Listen",
           "correct": true,
           "explanation": "Die Spezifikation empfiehlt strukturelles Markdown für Lesen und Wiederfinden.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#42-body"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#42-body"
         },
         {
           "id": "b",
           "text": "Nur als durchgehender Fließtext",
           "correct": false,
           "explanation": "Fließtext ist möglich, aber die Quelle empfiehlt Struktur für den Textkörper.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#42-body"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#42-body"
         },
         {
           "id": "c",
           "text": "Nur als YAML im Frontmatter",
           "correct": false,
           "explanation": "Frontmatter trägt Metadaten; Erläuterungen gehören in den Markdown-Textkörper.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#42-body"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#42-body"
         }
       ]
     },
@@ -12110,21 +12110,21 @@
           "text": "Es bietet eine optionale Übersicht über Inhalte",
           "correct": true,
           "explanation": "index.md dient der schrittweisen Orientierung im Verzeichnis.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         },
         {
           "id": "b",
           "text": "Es speichert verpflichtend jedes Konzept vollständig",
           "correct": false,
           "explanation": "Konzepte liegen in eigenen Markdown-Dateien; index.md ist optional.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         },
         {
           "id": "c",
           "text": "Es definiert die Pflichtfelder aller Konzepte",
           "correct": false,
           "explanation": "Der Index beschreibt Einträge; Pflichtfelder stehen in der Format-Spezifikation.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         }
       ]
     },
@@ -12137,21 +12137,21 @@
           "text": "Ein tar- oder zip-Archiv des Verzeichnisses",
           "correct": true,
           "explanation": "Neben einem Git-Repository sind Verzeichnisarchive als Verteilungsform möglich.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         },
         {
           "id": "b",
           "text": "Einen Export der Konzepte in eine SQL-Datenbank",
           "correct": false,
           "explanation": "Eine Datenbank kann Inhalte aufnehmen, ist aber nicht die beschriebene Bundle-Form.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         },
         {
           "id": "c",
           "text": "Einen generierten Suchindex ohne Konzeptdateien",
           "correct": false,
           "explanation": "Ein Index kann die Nutzung erleichtern, ersetzt aber das Markdown-Bundle nicht.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure"
         }
       ]
     },
@@ -12164,21 +12164,21 @@
           "text": "index.md und log.md",
           "correct": true,
           "explanation": "Diese beiden Namen haben im Bundle eine festgelegte Sonderrolle.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#31-reserved-filenames"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#31-reserved-filenames"
         },
         {
           "id": "b",
           "text": "README.md und CHANGELOG.md",
           "correct": false,
           "explanation": "Solche Namen können in Projekten üblich sein, sind aber nicht die reservierten OKF-Namen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#31-reserved-filenames"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#31-reserved-filenames"
         },
         {
           "id": "c",
           "text": "schema.md und sources.md",
           "correct": false,
           "explanation": "Schema und Quellen können Inhalt sein, sind aber keine reservierten Dateinamen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#31-reserved-filenames"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#31-reserved-filenames"
         }
       ]
     },
@@ -12191,21 +12191,21 @@
           "text": "Im Frontmatter-Feld sources",
           "correct": true,
           "explanation": "sources verzeichnet die Herkunftsmaterialien eines Konzepts.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "b",
           "text": "Ausschließlich im Verzeichnisnamen",
           "correct": false,
           "explanation": "Ein Verzeichnispfad zeigt Gruppierung, nicht die einzelnen Herkunftsmaterialien.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "c",
           "text": "Ausschließlich in einem zentralen Bundle-Manifest",
           "correct": false,
           "explanation": "Die Quelle beschreibt sources als Feld des jeweiligen Konzepts.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         }
       ]
     },
@@ -12218,21 +12218,21 @@
           "text": "resource",
           "correct": true,
           "explanation": "resource benennt das Herkunftsartefakt oder einen beschriebenen Geltungsbereich.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "b",
           "text": "usage_count",
           "correct": false,
           "explanation": "Ein Nutzungszähler ist nur ein optionales Glaubwürdigkeitssignal.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "c",
           "text": "author",
           "correct": false,
           "explanation": "Die Urheberangabe ist nützlich, aber optional.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         }
       ]
     },
@@ -12245,21 +12245,21 @@
           "text": "Um einzelne Aussagen über Fußnoten einer Quelle zuzuordnen",
           "correct": true,
           "explanation": "Die id verbindet Fußnoten im Text mit dem Quellen-Eintrag.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "b",
           "text": "Um die Reihenfolge der Quellen festzuschreiben",
           "correct": false,
           "explanation": "Stabile IDs verhindern gerade eine falsche Zuordnung nach Umordnungen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "c",
           "text": "Um einen externen Link zu ersetzen",
           "correct": false,
           "explanation": "Die id ist ein Zuordnungsschlüssel; resource benennt die Quelle.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         }
       ]
     },
@@ -12272,21 +12272,21 @@
           "text": "Fußnoten mit sources-IDs",
           "correct": true,
           "explanation": "Eine benannte ID bleibt bei einer neuen Listenreihenfolge derselben Quelle zugeordnet.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "b",
           "text": "Fußnoten mit Listenpositionen",
           "correct": false,
           "explanation": "Positionsnummern können nach Umsortierung auf andere Quellen zeigen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "c",
           "text": "Aussagen ohne Quellenbezug",
           "correct": false,
           "explanation": "Ohne Bezug ist die Herkunft einzelner Aussagen nicht nachvollziehbar.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         }
       ]
     },
@@ -12299,21 +12299,21 @@
           "text": "Als grobes Signal für Nutzung und Verlauf",
           "correct": true,
           "explanation": "Die Spezifikation warnt vor präzisen Vergleichen zwischen unterschiedlichen Nutzungsarten.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "b",
           "text": "Als universeller Qualitätswert aller Quellen",
           "correct": false,
           "explanation": "Ein Abrufzähler misst keine allgemeine fachliche Qualität.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         },
         {
           "id": "c",
           "text": "Als Beweis für die Richtigkeit jeder Aussage",
           "correct": false,
           "explanation": "Nutzung ersetzt keine inhaltliche Prüfung der Quelle.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#51-provenance-sources"
         }
       ]
     },
@@ -12326,21 +12326,21 @@
           "text": "Erstellung und Bestätigung können von verschiedenen Akteuren stammen",
           "correct": true,
           "explanation": "generated beschreibt die Herstellung, verified eine Prüfung gegen Quelle oder Ressource.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#52-trust-generated-and-verified"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#52-trust-generated-and-verified"
         },
         {
           "id": "b",
           "text": "Damit jede Änderung automatisch als geprüft gilt",
           "correct": false,
           "explanation": "Eine Inhaltsänderung und eine erneute Bestätigung sind unabhängige Vorgänge.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#52-trust-generated-and-verified"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#52-trust-generated-and-verified"
         },
         {
           "id": "c",
           "text": "Damit Quellenlinks entfallen können",
           "correct": false,
           "explanation": "Die Felder ersetzen die dokumentierte Herkunft nicht.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#52-trust-generated-and-verified"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#52-trust-generated-and-verified"
         }
       ]
     },
@@ -12353,21 +12353,21 @@
           "text": "Unverified",
           "correct": true,
           "explanation": "Ohne verified leitet ein Konsument die Stufe unverified ab.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
         },
         {
           "id": "b",
           "text": "Machine-confirmed",
           "correct": false,
           "explanation": "Diese Stufe braucht mindestens eine Bestätigung durch einen nicht-menschlichen Akteur.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
         },
         {
           "id": "c",
           "text": "Human-reviewed",
           "correct": false,
           "explanation": "Diese Stufe setzt einen Eintrag mit human:-Akteur voraus.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
         }
       ]
     },
@@ -12380,21 +12380,21 @@
           "text": "Machine-confirmed",
           "correct": true,
           "explanation": "Nicht-menschliche verified-Akteure ergeben machine-confirmed.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
         },
         {
           "id": "b",
           "text": "Human-reviewed",
           "correct": false,
           "explanation": "Für diese Stufe muss ein human:-Akteur bestätigt haben.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
         },
         {
           "id": "c",
           "text": "Unverified",
           "correct": false,
           "explanation": "Ein verified-Ereignis ist vorhanden; unverified gilt ohne solchen Eintrag.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#53-trust-tiers"
         }
       ]
     },
@@ -12407,21 +12407,21 @@
           "text": "stable",
           "correct": true,
           "explanation": "Fehlt status, ist stable der definierte Standardwert.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#54-lifecycle-status"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#54-lifecycle-status"
         },
         {
           "id": "b",
           "text": "draft",
           "correct": false,
           "explanation": "draft muss angegeben werden und bezeichnet noch nicht geprüftes Wissen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#54-lifecycle-status"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#54-lifecycle-status"
         },
         {
           "id": "c",
           "text": "deprecated",
           "correct": false,
           "explanation": "deprecated markiert ein nicht mehr aktuelles Konzept und ist kein Standardwert.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#54-lifecycle-status"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#54-lifecycle-status"
         }
       ]
     },
@@ -12434,21 +12434,21 @@
           "text": "Wenn der aktuelle Zeitpunkt stale_after erreicht oder überschreitet",
           "correct": true,
           "explanation": "Die Spezifikation definiert einen absoluten Vergleich now >= stale_after.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#55-lifecycle-stale_after"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#55-lifecycle-stale_after"
         },
         {
           "id": "b",
           "text": "Nach einer festen Frist seit dem letzten Lesezugriff",
           "correct": false,
           "explanation": "Der Zeitpunkt hängt nicht von einem späteren Zugriff ab.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#55-lifecycle-stale_after"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#55-lifecycle-stale_after"
         },
         {
           "id": "c",
           "text": "Nach einer festen Frist seit generated.at",
           "correct": false,
           "explanation": "stale_after ist ein absoluter Zeitpunkt, keine relative Frist seit der Erstellung.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#55-lifecycle-stale_after"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#55-lifecycle-stale_after"
         }
       ]
     },
@@ -12461,21 +12461,21 @@
           "text": "Durch einen Markdown-Link mit erklärendem Kontext",
           "correct": true,
           "explanation": "Der Link setzt die Verbindung; die umgebende Formulierung erklärt ihre Art.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
         },
         {
           "id": "b",
           "text": "Durch eine verpflichtende zentrale Beziehungstabelle",
           "correct": false,
           "explanation": "Eine solche Tabelle ist in OKF nicht erforderlich.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
         },
         {
           "id": "c",
           "text": "Durch ein gemeinsames Tag in beiden Konzepten",
           "correct": false,
           "explanation": "Tags erlauben Kategorisierung, drücken aber keinen gerichteten Bezug mit Bedeutung aus.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
         }
       ]
     },
@@ -12488,21 +12488,21 @@
           "text": "Den defekten Link tolerieren",
           "correct": true,
           "explanation": "Ein noch nicht vorhandenes Ziel macht das Ausgangskonzept laut Spezifikation nicht ungültig.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
         },
         {
           "id": "b",
           "text": "Das gesamte Bundle zurückweisen",
           "correct": false,
           "explanation": "OKF verlangt Toleranz für fehlende Linkziele.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
         },
         {
           "id": "c",
           "text": "Den Link als Beweis für eine geprüfte Quelle werten",
           "correct": false,
           "explanation": "Ein Link kann auf noch nicht erstelltes Wissen zeigen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#61-links-between-concepts"
         }
       ]
     },
@@ -12515,21 +12515,21 @@
           "text": "Er zeigt erst die verfügbaren Einträge eines Verzeichnisses",
           "correct": true,
           "explanation": "Die Übersicht unterstützt schrittweises Öffnen relevanter Konzepte.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#8-index-files"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#8-index-files"
         },
         {
           "id": "b",
           "text": "Er bündelt die Volltexte aller Unterverzeichnisse",
           "correct": false,
           "explanation": "Der Index verweist auf Einträge, damit Inhalte bei Bedarf einzeln geöffnet werden.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#8-index-files"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#8-index-files"
         },
         {
           "id": "c",
           "text": "Er ersetzt die einzelnen Konzeptdateien",
           "correct": false,
           "explanation": "Der Index verweist auf die Inhalte, statt sie vollständig zu ersetzen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#8-index-files"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#8-index-files"
         }
       ]
     },
@@ -12542,21 +12542,21 @@
           "text": "Für einen datierten Änderungsverlauf im Verzeichnis",
           "correct": true,
           "explanation": "log.md kann Änderungen eines Verzeichnisses zeitlich geordnet erfassen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#9-log-files"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#9-log-files"
         },
         {
           "id": "b",
           "text": "Für den einzigen Speicherort aller Quellen",
           "correct": false,
           "explanation": "Herkunft wird pro Konzept im Feld sources erfasst.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#9-log-files"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#9-log-files"
         },
         {
           "id": "c",
           "text": "Für ein verpflichtendes Ausführungsprotokoll jedes Konsumenten",
           "correct": false,
           "explanation": "log.md ist optional und beschreibt Aktualisierungen des Bundle-Inhalts.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#9-log-files"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#9-log-files"
         }
       ]
     },
@@ -12569,21 +12569,21 @@
           "text": "Als eigenes Attested-Computation-Konzept mit Verweisen darauf",
           "correct": true,
           "explanation": "Eine eigenständige Berechnung kann von mehreren Konzepten verlinkt werden.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#101-a-computation-is-its-own-concept"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#101-a-computation-is-its-own-concept"
         },
         {
           "id": "b",
           "text": "Als jeweils eigenes Frontmatter-Feld in allen Verbrauchern",
           "correct": false,
           "explanation": "Das würde eine Berechnung mehrfach statt als eigenständiges Konzept pflegen.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#101-a-computation-is-its-own-concept"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#101-a-computation-is-its-own-concept"
         },
         {
           "id": "c",
           "text": "Nur als Zahl ohne Berechnungsregel",
           "correct": false,
           "explanation": "Der Wert allein beschreibt keine sanktionierte Berechnung.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#101-a-computation-is-its-own-concept"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#101-a-computation-is-its-own-concept"
         }
       ]
     },
@@ -12596,21 +12596,21 @@
           "text": "verified bestätigt die Definition; Attestation prüft einen einzelnen Lauf",
           "correct": true,
           "explanation": "Die Quelle trennt dokumentbezogene Bestätigung von der Prüfung eines konkreten Ausführungsergebnisses.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#106-verification-versus-attestation"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#106-verification-and-attestation"
         },
         {
           "id": "b",
           "text": "verified prüft jeden Lauf; Attestation nur den Dateinamen",
           "correct": false,
           "explanation": "Die Rollen sind umgekehrt: Attestation betrifft den Lauf, verified die Definition.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#106-verification-versus-attestation"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#106-verification-and-attestation"
         },
         {
           "id": "c",
           "text": "Beide Felder bestätigen lediglich dieselbe Quellen-URL",
           "correct": false,
           "explanation": "Die Attestation vergleicht Laufbeleg und Ergebnis, nicht nur einen Link.",
-          "sourceUrl": "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#106-verification-versus-attestation"
+          "sourceUrl": "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#106-verification-and-attestation"
         }
       ]
     }
@@ -16537,33 +16537,6 @@
           "text": "Nur die Größe der Quelldateien als Kostenfaktor ansehen.",
           "correct": false,
           "explanation": "Auch Instruktionen belegen Modellkontext.",
-          "sourceUrl": "https://github.com/JuliusBrussee/caveman"
-        }
-      ]
-    },
-    {
-      "id": "TK21",
-      "prompt": "Welche ältere Caveman-Variante ist eingefroren, während Skill und Proxy aktiv sind?",
-      "options": [
-        {
-          "id": "TK21-1",
-          "text": "caveman-code als vollständigen Agenten.",
-          "correct": true,
-          "explanation": "Die README kennzeichnet diesen Zweig als frozen.",
-          "sourceUrl": "https://github.com/JuliusBrussee/caveman"
-        },
-        {
-          "id": "TK21-2",
-          "text": "Den aktuellen Hauptzweig caveman als eingefroren ansehen.",
-          "correct": false,
-          "explanation": "Er ist in der Übersicht als live markiert.",
-          "sourceUrl": "https://github.com/JuliusBrussee/caveman"
-        },
-        {
-          "id": "TK21-3",
-          "text": "RTK als Teil des eingefrorenen Caveman-Code-Zweigs ansehen.",
-          "correct": false,
-          "explanation": "RTK ist ein anderes Projekt.",
           "sourceUrl": "https://github.com/JuliusBrussee/caveman"
         }
       ]

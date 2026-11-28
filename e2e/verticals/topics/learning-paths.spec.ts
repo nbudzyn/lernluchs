@@ -37,7 +37,11 @@ test("zeigt einen Lernpfad und ein quellengebundenes Thema", async ({
       name: sourceTitle("open-knowledge-format", 0),
     }),
   ).toBeVisible();
-  await expect(article.getByText("2026-12-27")).toBeVisible();
+  // Exakte Redaktionstermine prüft topics.test.ts; hier ihre Anzeige.
+  const topic = topics.items.find(
+    (item) => item.id === "open-knowledge-format",
+  )!;
+  await expect(article.getByText(topic.editorial.reviewDueAt)).toBeVisible();
   if ((page.viewportSize()?.width ?? 0) < 800) {
     await page.getByRole("button", { name: "Zur Themenliste" }).click();
   }

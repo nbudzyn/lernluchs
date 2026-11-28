@@ -8,24 +8,20 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Themen aktualisieren
-Alle Themen aktualisieren:
-- Primärquellen prüfen (gibt es Aktualisierungen? - ggf. ersetzen)
-- Gibt es einzelne zusätzliche Primärquellen, die erst in letzter Zeit an Bedeutung gewonnen haben? Praktiker der Software-Entwicklung nicht vergessen
-- Immer auch die folgenden Aspekte mitbedenken:
-  - Weiterentwicklung von Altsoftware (i.d.R. nicht mit KI generiert)
-  - Migration von Altsoftware in neue Technologie
+## Zusätzliche Podcasts zu aktualisierten Themen erstellen
 
-Wenn es Änderungen gab, sodass die Texte der Themen veraltet sind und Wichtiges fehlt, Texte ändern!
+Aufbauend auf der Quellenprüfung „Themen aktualisieren“ zusätzliche Podcasts zu wesentlichen Änderungen erstellen. Bestehende Podcasts erhalten; die neuen Folgen auf den unten genannten geänderten oder neuen Primärquellen aufbauen. Vor Produktion Aktualität und Nutzungsumfang erneut prüfen. Reihenfolge nach Wartungs- und Migrationsrisiko:
 
-Lernfragen:
-- Keine neuen Lernfragen generieren.
-- Wenn es deutliche Änderungen gab, Lernfragen durchgehen und KLARE VERALTUNGEN / FEHLER entfernen (auch wenn die Anzahl unter Minimum sinkt)
+1. **Java-KI-Anwendungen:** Spring AI 2.1/2.0.3, Boot 4.2, Session Memory und DecisionModel; verfügbare Funktionen von angekündigtem Spring AI Agent unterscheiden. [GA 20.11.2026](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/) und [Upgrade Notes](https://docs.spring.io/spring-ai/reference/upgrade-notes.html).
+2. **Agentenprotokolle:** Java SDK 2.2.0, moderne/ältere MCP-Revision und ACP stable/unstable unterscheiden; konkrete Releasebelege statt veralteter Roadmap. [SDK-Release](https://github.com/modelcontextprotocol/java-sdk/releases/tag/v2.2.0), [ACP-Changelog](https://github.com/agentclientprotocol/agent-client-protocol/blob/main/CHANGELOG.md).
+3. **Altsoftware verstehen und sicher weiterentwickeln:** reproduzierbarer Ausgangszustand, echte Ausführungspfade und schrittweise Java-Restaurierung; Fachfehler nicht konservieren. [Malykhin, Juli 2026](https://www.martinfowler.com/articles/archaeologist-copilot.html), neu ergänzter älterer Praxisbericht.
+4. **Tokenwerkzeuge und Datenfluss:** Caveman Code wieder aktiv; Skill, Kompression, Routing und Telemetrie trennen, Herstellerbenchmarks eingrenzen. [Aktuelle Projektquelle](https://github.com/JuliusBrussee/caveman).
+5. **OKF 0.3:** neue Projektheimat, Linkauflösung und Gültigkeit von Prüfereignissen nach Inhaltsänderungen; v0.2 als historischen Vertrag einordnen. [Neue Spezifikation](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md).
+6. **OpenRewrite-Migrationen:** Boot 4, Framework/Security, aussagekräftige Bestandstests und konkrete Rezeptlizenz. [Boot-4-Rezeptdefinition](https://github.com/openrewrite/rewrite-spring/blob/main/src/main/resources/META-INF/rewrite/spring-boot-40.yml), neu ergänzte Quelle.
+7. **Modelllebenszyklen:** automatische Anbieterumleitungen trotz unveränderter Modell-ID; angekündigten Termin vom beobachteten Verhalten unterscheiden. [Gemini-Abkündigungen](https://ai.google.dev/gemini-api/docs/deprecations).
+8. **Versionsdokumentation mit Context7:** verified-Version und Fallback auf aktuelle Dokumentation bei fehlendem Index; Altversionen gegen Originalreferenz prüfen. [Aktualisierter API-Guide](https://github.com/upstash/context7/blob/master/docs/api-guide.mdx).
 
-Außerdem eine neue Story ganz oben im Backlog erstellen:
-- Bei den Themen, wo sich wesentliche Dinge geändert haben, neue (zusätzliche!) Podcasts erstellen
-  - Diese Podcasts auf den *geänderten oder neuen* Primärquellen basieren
-- Priorisierte Reihenfolge! 
+Abnahme: zusätzliche statt ersetzte Folgen, fachlich abgegrenzte Skripte, geprüfte Primärquellen und Prioritäten; Produktion und Integration nach dem NotebookLM-Podcast-Ablauf. Keine neuen Lernfragen als Nebenarbeit.
 
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen

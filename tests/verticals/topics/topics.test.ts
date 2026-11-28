@@ -3,60 +3,106 @@ import { topics } from "../../../src/verticals/topics/topics";
 
 import { validateTopics } from "../../../src/verticals/topics/validateTopics";
 
+it("removes superseded OKF and MCP references and the unavailable Spec Kit history", () => {
+  const obsolete =
+    /GoogleCloudPlatform\/open-knowledge-format|modelcontextprotocol\/java-sdk\/blob\/main\/(?:ROADMAP|CHANGELOG)\.md|github\/spec-kit\/blob\/main\/docs\/history\.md/;
+  expect(
+    topics.items
+      .flatMap((topic) => topic.sources.map((source) => source.url))
+      .filter((url) => obsolete.test(url)),
+  ).toEqual([]);
+});
+
+// Redaktionelle Abnahme der Quellenprüfung vom 28.11.2026, keine Netztests.
+it("explains the November updates and their migration boundaries", () => {
+  const requirements = [
+    ["open-knowledge-format", ["0.3", "generated.at", "Bundle"]],
+    [
+      "design-and-legacy-specification",
+      ["Malykhin", "Bestandssoftware", "Ausgangszustand"],
+    ],
+    ["java-ai-applications", ["2.1.0", "2.0.3", "Session Memory", "Dezember"]],
+    ["task-based-model-routing", ["DecisionModel", "nicht deterministisch"]],
+    ["codegraphs-for-large-repos", ["Air Context", "Cloud"]],
+    ["token-efficiency-tools", ["Caveman Code", "Routing", "Telemetrie"]],
+    [
+      "versioned-library-docs-with-context7",
+      ["verified", "aktuelle Dokumentation"],
+    ],
+    [
+      "agent-protocol-integration",
+      ["2.2.0", "io.modelcontextprotocol.modern", "1.22.0"],
+    ],
+    [
+      "refactorings-and-migrations-with-openrewrite",
+      ["Spring Boot 4", "Lizenz", "Bestandssoftware"],
+    ],
+    ["model-and-api-lifecycle", ["automatische", "1. Dezember 2026"]],
+  ] as const;
+  const missing: string[] = [];
+  for (const [id, concepts] of requirements) {
+    const topic = topics.items.find((item) => item.id === id);
+    const text = Object.values(topic?.content ?? {}).join(" ");
+    for (const concept of concepts)
+      if (!text.includes(concept)) missing.push(`${id}: ${concept}`);
+  }
+  expect(missing).toEqual([]);
+});
+
 // Bewusste redaktionelle Abnahme: exakte Prüfdaten nur an dieser Stelle.
 const expectedEditorialDatesByTopic: Record<string, readonly [string, string]> =
   {
-    "human-ai-responsibility": ["2026-10-09", "2027-01-09"],
-    "problem-understanding-and-change-boundaries": ["2026-10-20", "2027-01-20"],
-    "domain-language-and-complexity": ["2026-10-09", "2027-01-09"],
-    "design-and-legacy-specification": ["2026-10-20", "2027-01-20"],
-    "standards-and-constraint-rationale": ["2026-10-09", "2027-01-09"],
-    "llm-fallibility-and-counterchecks": ["2026-09-27", "2027-03-27"],
-    "project-documentation-and-checklists": ["2026-09-27", "2027-03-27"],
-    "open-knowledge-format": ["2026-09-27", "2026-12-27"],
-    "agents-md": ["2026-10-09", "2027-01-09"],
-    "ears-requirements": ["2026-09-26", "2027-03-20"],
-    "research-plan-tasks": ["2026-10-21", "2026-12-20"],
-    "context-selection-and-reset": ["2026-10-20", "2027-01-20"],
-    "java-ai-applications": ["2026-10-24", "2027-01-24"],
-    "task-based-model-routing": ["2026-10-09", "2027-01-09"],
-    "ai-content-provenance-and-disclosure": ["2026-10-09", "2027-01-09"],
-    "web-security-baseline": ["2026-09-27", "2026-12-27"],
-    "coding-agent-context-and-trust-boundaries": ["2026-09-27", "2027-03-27"],
-    "protect-secrets-and-sensitive-data-with-ai": ["2026-09-27", "2027-03-27"],
-    "local-model-stack-evaluation": ["2026-09-27", "2026-12-27"],
-    "coding-agent-interface-selection": ["2026-10-20", "2027-01-20"],
-    "spec-driven-development-openspec": ["2026-10-08", "2026-12-20"],
-    "agent-skills-and-commands": ["2026-10-21", "2027-01-20"],
-    "codegraphs-for-large-repos": ["2026-10-07", "2027-01-07"],
-    "ui-design-system-workflow": ["2026-09-27", "2026-12-27"],
-    "module-boundaries-and-public-interfaces": ["2026-09-27", "2027-03-27"],
-    "tdd-for-domain-behavior": ["2026-09-27", "2027-03-27"],
-    "archunit-for-java-architecture": ["2026-10-09", "2027-01-09"],
-    "automation-value-and-gates": ["2026-09-27", "2026-12-27"],
-    "parallel-agent-task-boundaries": ["2026-10-20", "2027-01-20"],
-    "git-worktrees-for-isolated-changes": ["2026-09-27", "2027-03-27"],
-    "versioned-library-docs-with-context7": ["2026-09-27", "2026-12-27"],
-    "token-efficiency-tools": ["2026-10-20", "2027-01-20"],
-    "agent-context-handoffs": ["2026-10-09", "2027-01-09"],
-    "agent-tool-and-mcp-permissions": ["2026-09-28", "2026-12-27"],
-    "agent-protocol-integration": ["2026-10-20", "2027-01-20"],
-    "deterministic-agent-verification-gates": ["2026-10-20", "2027-01-20"],
-    "agent-evals-and-traces": ["2026-10-20", "2027-01-20"],
+    "human-ai-responsibility": ["2026-11-28", "2027-02-28"],
+    "problem-understanding-and-change-boundaries": ["2026-11-28", "2027-02-28"],
+    "domain-language-and-complexity": ["2026-11-28", "2027-02-28"],
+    "design-and-legacy-specification": ["2026-11-28", "2027-02-28"],
+    "standards-and-constraint-rationale": ["2026-11-28", "2027-02-28"],
+    "llm-fallibility-and-counterchecks": ["2026-11-28", "2027-05-28"],
+    "project-documentation-and-checklists": ["2026-11-28", "2027-05-28"],
+    "open-knowledge-format": ["2026-11-28", "2027-02-28"],
+    "agents-md": ["2026-11-28", "2027-02-28"],
+    "ears-requirements": ["2026-11-28", "2027-05-28"],
+    "research-plan-tasks": ["2026-11-28", "2027-02-28"],
+    "context-selection-and-reset": ["2026-11-28", "2027-02-28"],
+    "java-ai-applications": ["2026-11-28", "2027-02-28"],
+    "task-based-model-routing": ["2026-11-28", "2027-02-28"],
+    "ai-content-provenance-and-disclosure": ["2026-11-28", "2027-02-28"],
+    "web-security-baseline": ["2026-11-28", "2027-02-28"],
+    "coding-agent-context-and-trust-boundaries": ["2026-11-28", "2027-05-28"],
+    "protect-secrets-and-sensitive-data-with-ai": ["2026-11-28", "2027-05-28"],
+    "local-model-stack-evaluation": ["2026-11-28", "2027-02-28"],
+    "coding-agent-interface-selection": ["2026-11-28", "2027-02-28"],
+    "spec-driven-development-openspec": ["2026-11-28", "2027-02-28"],
+    "agent-skills-and-commands": ["2026-11-28", "2027-02-28"],
+    "codegraphs-for-large-repos": ["2026-11-28", "2027-02-28"],
+    "ui-design-system-workflow": ["2026-11-28", "2027-02-28"],
+    "module-boundaries-and-public-interfaces": ["2026-11-28", "2027-05-28"],
+    "tdd-for-domain-behavior": ["2026-11-28", "2027-05-28"],
+    "archunit-for-java-architecture": ["2026-11-28", "2027-02-28"],
+    "automation-value-and-gates": ["2026-11-28", "2027-02-28"],
+    "parallel-agent-task-boundaries": ["2026-11-28", "2027-02-28"],
+    "git-worktrees-for-isolated-changes": ["2026-11-28", "2027-05-28"],
+    "versioned-library-docs-with-context7": ["2026-11-28", "2027-02-28"],
+    "token-efficiency-tools": ["2026-11-28", "2027-02-28"],
+    "agent-context-handoffs": ["2026-11-28", "2027-02-28"],
+    "agent-tool-and-mcp-permissions": ["2026-11-28", "2027-02-28"],
+    "agent-protocol-integration": ["2026-11-28", "2027-02-28"],
+    "deterministic-agent-verification-gates": ["2026-11-28", "2027-02-28"],
+    "agent-evals-and-traces": ["2026-11-28", "2027-02-28"],
     "refactorings-and-migrations-with-openrewrite": [
-      "2026-10-07",
-      "2026-12-27",
+      "2026-11-28",
+      "2027-02-28",
     ],
-    "playwright-for-web-flows": ["2026-09-27", "2027-03-27"],
-    "web-xss-and-safe-dom": ["2026-09-27", "2027-03-27"],
-    "technical-documentation-generation": ["2026-10-07", "2027-03-27"],
-    "dependency-security-assessment": ["2026-09-27", "2027-03-27"],
-    "review-and-accept-ai-generated-changes": ["2026-10-20", "2027-01-20"],
-    "compare-parallel-and-serial-agent-work": ["2026-09-27", "2026-12-27"],
-    "bug-triage-and-pr-automation": ["2026-09-27", "2026-12-27"],
-    "coding-harness-design": ["2026-10-20", "2027-01-20"],
-    "model-and-api-lifecycle": ["2026-10-09", "2027-01-09"],
-    "focused-git-commits": ["2026-09-27", "2027-03-27"],
+    "playwright-for-web-flows": ["2026-11-28", "2027-05-28"],
+    "web-xss-and-safe-dom": ["2026-11-28", "2027-05-28"],
+    "technical-documentation-generation": ["2026-11-28", "2027-05-28"],
+    "dependency-security-assessment": ["2026-11-28", "2027-05-28"],
+    "review-and-accept-ai-generated-changes": ["2026-11-28", "2027-02-28"],
+    "compare-parallel-and-serial-agent-work": ["2026-11-28", "2027-02-28"],
+    "bug-triage-and-pr-automation": ["2026-11-28", "2027-02-28"],
+    "coding-harness-design": ["2026-11-28", "2027-02-28"],
+    "model-and-api-lifecycle": ["2026-11-28", "2027-02-28"],
+    "focused-git-commits": ["2026-11-28", "2027-05-28"],
   };
 
 it("keeps the agreed review and revisit dates for all published topics", () => {
@@ -160,7 +206,8 @@ it("publishes practitioner-led workflow updates with dated primary evidence", ()
         (source) =>
           source.url === url &&
           source.origin === "primary" &&
-          source.checkedAt === "2026-10-20",
+          source.checkedAt >= "2026-10-20" &&
+          source.checkedAt <= topic.editorial.reviewedAt,
       )
     )
       violations.push(`${id}: geprüfter Originalbeleg fehlt`);
@@ -297,7 +344,7 @@ it("publishes current development topics with distinct concepts and sources", ()
     .toMatchObject({
       origin: "primary",
       mediaType: "text",
-      checkedAt: "2026-10-09",
+      checkedAt: "2026-11-28",
     });
   for (const [id, title, anchorTerm] of [
     [
@@ -432,8 +479,8 @@ it("publishes current development topics with distinct concepts and sources", ()
         "LangChain4j",
         "Quarkus",
         "SDK",
-        "2.0.2",
-        "2.1.0-M1",
+        "2.0.3",
+        "2.1.0",
         "angekündigt",
       ],
     ],
@@ -894,7 +941,7 @@ describe("public content topics", () => {
         url: "https://boristane.com/blog/how-i-use-claude-code/",
         origin: "primary",
         mediaType: "text",
-        checkedAt: "2026-10-21",
+        checkedAt: "2026-11-28",
       }),
     );
   });

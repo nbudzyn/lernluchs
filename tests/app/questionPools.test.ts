@@ -40,7 +40,7 @@ describe("published topics and question pools", () => {
     }
   });
 
-  it("provides 25 valid, distinct and sourced questions in every published pool", () => {
+  it("provides the reviewed number of valid, distinct and sourced questions in every published pool", () => {
     for (const topic of topicReferences.filter((item) =>
       availableLearningCheckTopicIds.includes(item.id),
     )) {
@@ -51,6 +51,7 @@ describe("published topics and question pools", () => {
         "problem-understanding-and-change-boundaries": 50,
         "spec-driven-development-openspec": 41,
         "parallel-agent-task-boundaries": 42,
+        "token-efficiency-tools": 24,
       };
       expect
         .soft(questions, `${topic.id}: pool size`)
