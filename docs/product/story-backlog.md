@@ -8,6 +8,24 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Themen aktualisieren
+Alle Themen aktualisieren:
+- Primärquellen prüfen (gibt es Aktualisierungen? - ggf. ersetzen)
+- Gibt es einzelne zusätzliche Primärquellen, die erst in letzter Zeit an Bedeutung gewonnen haben? Praktiker der Software-Entwicklung nicht vergessen
+- Immer auch die folgenden Aspekte mitbedenken:
+  - Weiterentwicklung von Altsoftware (i.d.R. nicht mit KI generiert)
+  - Migration von Altsoftware in neue Technologie
+
+Wenn es Änderungen gab, sodass die Texte der Themen veraltet sind und Wichtiges fehlt, Texte ändern!
+
+Lernfragen:
+- Keine neuen Lernfragen generieren.
+- Wenn es deutliche Änderungen gab, Lernfragen durchgehen und KLARE VERALTUNGEN / FEHLER entfernen (auch wenn die Anzahl unter Minimum sinkt)
+
+Außerdem eine neue Story ganz oben im Backlog erstellen:
+- Bei den Themen, wo sich wesentliche Dinge geändert haben, neue (zusätzliche!) Podcasts erstellen
+  - Diese Podcasts auf den *geänderten oder neuen* Primärquellen basieren
+- Priorisierte Reihenfolge! 
 
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
