@@ -1,9 +1,13 @@
 import { topics } from "../../../src/verticals/topics/topics";
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "../../shared/diagnostics";
 import { checkCases } from "./checkCases";
+
+test.use({ trace: "on", screenshot: "only-on-failure" });
 
 test("shows the curated sources of topics outside the foundation path", async ({
   page,
+  diagnose,
 }) => {
   await checkCases(
     [
@@ -49,7 +53,9 @@ test("shows the curated sources of topics outside the foundation path", async ({
     ([topic]) => topic,
     async ([topic, expectedLinks, audioTitle]) => {
       await page.goto("/");
+      await diagnose(`before opening ${topic}`);
       await page.getByRole("button", { name: topic, exact: true }).click();
+      await diagnose(`after opening ${topic}`);
       const article = page.getByRole("article", { name: topic });
       expect(
         (await article.locator("section > h3").allTextContents()).slice(-2),

@@ -8,23 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Den sporadischen mobilen Quellen-E2E-Timeout ursächlich klären
-
-Nach der letzten Ankerkorrektur bestanden 87 von 88 E2E-Tests; der bestehende
-mobile Fall `e2e/verticals/topics/topic-sources.spec.ts` wartete beim ersten Thema
-„Aufgaben mit Modell-Routing an passende Modelle verteilen“ bis zum 30-Sekunden-
-Timeout auf dessen Schaltfläche. Die restlichen Fallfehler entstanden nach dem
-Testabbruch. Ein vollständiger Lauf mit zwei Workern bestand anschließend alle
-88 Tests. Damit ist weder Überlastung noch eine andere Ursache bewiesen.
-
-Freigabe-Rückfragen für Standardprozesse (E2E-Tests, Test) wollen wir vermeiden.
-
-**Akzeptanz:**
-- Zuerst vorhandene lokale Artefakte und den Testaufbau prüfen; fehlende Belege als solche benennen. Instrumentierung erfasst bei Wiederholung Seitenzustand, Navigation und relevante Auslastung ausreichend zur Unterscheidung möglicher Ursachen.
-- Standardparallelität und zwei Worker unter vergleichbaren Bedingungen gezielt vergleichen; Dauer und Streuung lokal erfassen, keine unbeschränkten Wiederholungen.
-- Eine begründete Korrektur oder Ausführungsentscheidung mit mehreren erfolgreichen unabhängigen Durchläufen des betroffenen Falls und anschließend grüner Pflichtsuite nachweisen.
-- Kein pauschales Erhöhen des Timeouts, Ausblenden des Falls oder grünes Melden aufgrund einzelner Erfolgszeilen. Echte Fehler bleiben trotz Retry sichtbar.
-- Den [Silent-Runner und Diagnoseablauf](../quality/verification-strategy.md#lange-browserläufe-diagnostizieren) erhalten; Rohdiagnosen außerhalb von Git.
 
 ## Technische Freigaben für Projektprüfungen außerhalb der Sandbox gezielt vermeiden
 

@@ -127,25 +127,10 @@ einem neuen Betriebssystem-Temp-Verzeichnis; Fehler nennen den Pfad.
 Protokolle bleiben lokal, außerhalb von Git und externen Diensten.
 Fehlerausgabe nicht nochmals kürzen; vorhandene Protokolle lesen, Tests nicht nur zum Wiederherstellen von Details wiederholen.
 
-### Lange Browserläufe diagnostizieren
+### Bei einem Timeout
 
-Der Runner meldet erst nach Prozessende; stille Ausgabe belegt keinen Stillstand.
-Statusabfragen bündeln und mit Abstand ausführen. Bei ungewöhnlicher Dauer früh
-das Temp-Protokoll prüfen: Testanzahl und Aktualisierung zeigen Fortschritt oder hängenden Abschluss.
-
-Nur eine kompakte Zeile mit erwarteten, abgeschlossenen, fehlgeschlagenen Tests,
-letzter Aktualisierung und vorhandenem Abschlussbericht ausgeben.
-Reporter-Statusmarker zählen; „failed“ im Testtitel ist kein Fehler.
-Keine Erfolgszeilen, Vollprotokolle oder unveränderten Zwischenstände ausgeben.
-Details nur zur offenen Frage lesen; vollständige Fehlerdetails dem Runner-Abschluss
-überlassen. Fehlt er dauerhaft, nur betroffene Fehlerblöcke vollständig ausgeben,
-bereits erhaltene Details nicht wiederholen.
-
-Nach abgeschlossenen Fällen ohne Bericht Kindprozesse/Testserver prüfen.
-Festhängenden Server nur bei eindeutiger Zuordnung zum eigenen Lauf und bestätigtem
-Ende der Testfälle beenden; dann ursprünglichen Runner abschließen lassen.
-Nur sein Bericht und Exitcode belegen den Prüfstatus, keine Einzelzeilen.
-Tests nicht allein wegen hängenden Prozessabschlusses wiederholen.
+Nur wenn ein Test-Timeout auftritt, die [Timeout-Diagnose](timeout-diagnostics.md)
+lesen und den dort beschriebenen Melde- und Entscheidungsablauf anwenden.
 
 ## Änderungsnachweis
 

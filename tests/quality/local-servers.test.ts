@@ -1,4 +1,7 @@
+// @vitest-environment node
 import type * as Vite from "vite";
+import { tmpdir } from "node:os";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({
@@ -18,6 +21,7 @@ beforeEach(() => {
   vi.resetModules();
   vi.stubEnv("LERNLUCHS_DEV_PORT", undefined);
   vi.stubEnv("LERNLUCHS_E2E_PORT", undefined);
+  vi.stubEnv("LERNLUCHS_E2E_OUTPUT_DIR", undefined);
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -32,6 +36,35 @@ async function settings() {
 }
 
 describe("local servers in independent worktrees", () => {
+  it("keeps browser diagnostics outside the repository and supports the runner's per-run directory", async () => {
+    const defaults = (await settings()).playwright;
+    const output = defaults.outputDir!;
+    expect.soft(isAbsolute(output)).toBe(true);
+    expect
+      .soft(relative(resolve("."), output).startsWith(`..${sep}`))
+      .toBe(true);
+
+    const directory = resolve(tmpdir(), "lernluchs-diagnostics-fixture");
+    vi.stubEnv("LERNLUCHS_E2E_OUTPUT_DIR", directory);
+    vi.resetModules();
+    expect.soft((await settings()).playwright.outputDir).toBe(directory);
+
+    for (const unsafe of [
+      "test-results",
+      resolve("test-results"),
+      resolve("."),
+      resolve(".."),
+    ]) {
+      vi.stubEnv("LERNLUCHS_E2E_OUTPUT_DIR", unsafe);
+      vi.resetModules();
+      await expect
+        .soft(
+          settings().then(() => undefined),
+          unsafe,
+        )
+        .rejects.toThrow(/outside the repository/);
+    }
+  });
   it("keeps the existing default ports without local overrides", async () => {
     const config = await settings();
     expect.soft(config.vite.server?.port).toBe(5173);

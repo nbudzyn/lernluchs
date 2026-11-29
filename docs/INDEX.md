@@ -30,7 +30,7 @@ verbindlich; der Index steuert den Leseumfang, er erlaubt keine Regelverletzung.
 | Tests anlegst oder änderst | [Testorganisation](quality/verification-strategy.md#testorganisation) |
 | Tests, CI, Sicherheit oder Releases änderst | [Pflichtprüfungen](quality/verification-strategy.md#derzeit-ausgeführte-ci-prüfungen) |
 | Tests lokal ausführen willst | [Verbindliche Silent-Runner und Ausgabe](quality/verification-strategy.md#lokale-testaufrufe-und-ausgabe) |
-| einen ungewöhnlich langen Browserlauf untersuchst | [Lange Browserläufe diagnostizieren](quality/verification-strategy.md#lange-browserläufe-diagnostizieren) |
+| ein Test-Timeout auftritt | nur dann [Timeout-Diagnose und Entwicklerentscheidung](quality/timeout-diagnostics.md) |
 | Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten oder Prüfskripte änderst | [Produkt und Datenschutz](governance/durable-rules.md#produkt-und-datenschutz), [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) und [Pflichtprüfungen](quality/verification-strategy.md#derzeit-ausgeführte-ci-prüfungen) |
 | Dokumentation änderst | [Dokumentationstests](quality/verification-strategy.md#dokumentationstests) und [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
 | nur IDE-Einstellungen änderst | [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |

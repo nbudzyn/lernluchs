@@ -218,6 +218,7 @@ export async function runTests(options, cwd = projectRoot) {
     ...process.env,
     FORCE_COLOR: "0",
     PLAYWRIGHT_JSON_OUTPUT_FILE: reportFile,
+    LERNLUCHS_E2E_OUTPUT_DIR: join(directory, "artifacts"),
   };
   delete env.NO_COLOR;
   const started = performance.now();
