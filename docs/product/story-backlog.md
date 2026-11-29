@@ -45,6 +45,15 @@ Kein automatisches Polling; persönliche Zuordnungen und Erzeugungsdaten bleiben
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 
+## End-to-End-Tests bleiben manchmal mit Time-out hängen
+End-to-End-Tests bleiben manchmal mit Time-out hängen. Welche genau? Lässt sich das Problem lösen? Oder lassen sich die "stabilen"
+End-to-End-Tests als eigener Run starten und die "instabilen" separat, so dass Laufzeit gespart wird, falls die instabilen hängenbleiben.
+
+Die Zeit durch hängende oder doppelt ausgeführte End-to-End-Tests soll reduziert werden.
+An den generellen Testregeln soll sich nichts ändern.
+Es sollen möglichst wenige Freigaben vom Benutzer erforderlich sein (möglichst alles in Sandbox erlaubt).
+Wenn sich eine andere (stabilere) Technologie anbietet, mit dem Entwickler diskutieren!
+
 ## Modellartefakte einmal herunterladen und über Worktrees hinweg lokal wiederverwenden
 
 Die für die lokale KI-Suche benötigten Modell- und Tokenizer-Artefakte werden
