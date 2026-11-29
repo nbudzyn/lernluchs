@@ -31,6 +31,23 @@ Abnahme: beide zusätzlichen deutschen Folgen mit abgegrenztem Fokus abgesendet 
 unmittelbare Start- oder Planungsbestätigung lokal nachgewiesen. Danach auf ein
 weiteres Fortsetzungssignal zur Fertigstellungsprüfung warten.
 
+## Primär- oder Sekundarquellen manuell als "gehört" oder "gelesen" markieren
+Der Lernende kann die Primär- oder Sekundarquellen manuell als "gehört", "gesehen" oder "gelesen" markieren.
+Er kann die Markierung auch wieder zurücksetzen.
+- Die Markierung wird nicht automatisch gesetzt.
+- Gespeichert in derselben Technologie wie auch das "gerlernt"-Flag bei Themen.
+- Die Markierung ist vom "gelernt"-Flag unabhängig.
+- Idee (durchdenken!):
+  - Es gibt nur ein Flag (intern: "konsummiert"? - gibt es ein treffenderes Wort?)
+  - Der Medientyp (Podcast, YouTube-Video, sonstige Webseite) entscheidet, wie das Flag dargestellt wird: "gehört", "gesehen", "gelesen", ...
+
+Darstellung passend zur professionellen Design-Sprache der Anwendungen - gern 3 unterschiedliche Entwürfe (Subagenten!)
+- Für kleine und große Bildschirme!
+
+Sicherstellen (Test), dass eine später entfernte Quelle nicht zu einem Fehler führt, wenn sie lokal als "konsummiert" gespeichert ist.
+
+Glossar prüfen, ggf. ergänzen (konsummiert, Medientyp, ...)
+
 ## Weitere Zusatzfolgen nach Fertigstellung herunterladen und integrieren
 
 **Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal.**
