@@ -25,6 +25,22 @@ hier geht es um die verbleibende Freigabegrenze. Keine allgemeine Ausführungsfr
 - Keine Pflichtprüfung auslassen, Tests abschwächen oder Sicherheitsprüfungen deaktivieren, um Rückfragen loszuwerden.
 - Öffentlich nur die fachlichen Prüfergebnisse dokumentieren; konkrete Berechtigungsdiagnosen und vorher/nachher gezählte Rückfragen bleiben lokal. Vorhandene CI-Gates werden nicht nebenbei verändert.
 
+## Technische Freigaben für Browsersteuerung gezielt vermeiden
+
+Klären, wie wiederkehrende Rückfragen für Browserstart, Prozess-/Profilprüfung
+und autorisierte NotebookLM-Bedienung vermieden werden können: anderes Vorgehen,
+klarere Vorgaben, spezifische Ausnahme-Freigaben in der Codex-Konfiguration oder
+eng begrenzte Helper-Tools prüfen. Einzelne PowerShell-/CLI-Aufrufe mussten jeweils
+technisch freigegeben werden; ein bereits angemeldetes getrenntes Profil war vorhanden.
+Pauschale Freigaben sind ausgeschlossen.
+
+**Akzeptanz:**
+- Ist-Aufrufweg und tatsächliche Freigabegrenze ermitteln; Konfigurationsmöglichkeiten anhand aktueller offizieller Dokumentation prüfen, keine unbekannten Optionen voraussetzen.
+- Ein repräsentativer bereits fachlich autorisierter Ablauf funktioniert in zwei frischen Sessions ohne wiederholte technische Nachfrage für jeden einzelnen Steuerbefehl; verbleibende Rückfragen konkret begründen.
+- Zugriff ist auf den zugeordneten Browserablauf und das bewusst gewählte Profil begrenzt. Ein belegtes/fremdes Profil oder ein nicht freigegebener Steuerbefehl wird verweigert oder bleibt rückfragepflichtig.
+- Keine Übernahme von Zugangsdaten aus anderen Profilen. Erforderliche Anmeldung bleibt eine Nutzeraktion; vorhandene gültige Anmeldung darf weiterverwendet werden.
+- Vorher-/Nachher-Vergleich der Rückfragen lokal nachweisen. Lokale Downloads und die Zuordnung paralleler Instanzen sind separate Stories, keine verdeckte Erweiterung dieser Freigabe.
+
 ## Node 24 für Entwicklung und CI vereinheitlichen
 
 Die vorhandene Planung zur Node-24-Vereinheitlichung hier priorisiert fortführen,
@@ -129,22 +145,6 @@ oder JavaScript-Ausführung als neue Freigabeoberfläche schaffen.
 - Für dynamisch verfügbare Tools wird das aktuell angebotene Schema verwendet; veraltete oder erfundene Felder werden vor einem produktiven Aufruf abgewiesen.
 - Mindestens ein wiederkehrender NotebookLM- oder Projektprüfablauf läuft aus einer frischen Session ohne neu geschriebenen Inline-Code. Vorhandene Helfer zuerst prüfen und gezielt erweitern.
 - RED → GREEN für die tatsächlichen Fehlerklassen; öffentliche Tests verwenden synthetische Daten, private Befehlsprotokolle bleiben außerhalb von Git.
-
-## Technische Freigaben für Browsersteuerung gezielt vermeiden
-
-Klären, wie wiederkehrende Rückfragen für Browserstart, Prozess-/Profilprüfung
-und autorisierte NotebookLM-Bedienung vermieden werden können: anderes Vorgehen,
-klarere Vorgaben, spezifische Ausnahme-Freigaben in der Codex-Konfiguration oder
-eng begrenzte Helper-Tools prüfen. Einzelne PowerShell-/CLI-Aufrufe mussten jeweils
-technisch freigegeben werden; ein bereits angemeldetes getrenntes Profil war vorhanden.
-Pauschale Freigaben sind ausgeschlossen.
-
-**Akzeptanz:**
-- Ist-Aufrufweg und tatsächliche Freigabegrenze ermitteln; Konfigurationsmöglichkeiten anhand aktueller offizieller Dokumentation prüfen, keine unbekannten Optionen voraussetzen.
-- Ein repräsentativer bereits fachlich autorisierter Ablauf funktioniert in zwei frischen Sessions ohne wiederholte technische Nachfrage für jeden einzelnen Steuerbefehl; verbleibende Rückfragen konkret begründen.
-- Zugriff ist auf den zugeordneten Browserablauf und das bewusst gewählte Profil begrenzt. Ein belegtes/fremdes Profil oder ein nicht freigegebener Steuerbefehl wird verweigert oder bleibt rückfragepflichtig.
-- Keine Übernahme von Zugangsdaten aus anderen Profilen. Erforderliche Anmeldung bleibt eine Nutzeraktion; vorhandene gültige Anmeldung darf weiterverwendet werden.
-- Vorher-/Nachher-Vergleich der Rückfragen lokal nachweisen. Lokale Downloads und die Zuordnung paralleler Instanzen sind separate Stories, keine verdeckte Erweiterung dieser Freigabe.
 
 ## Technische Freigaben für lokale Podcast-Downloads und Zuordnungen gezielt vermeiden
 
