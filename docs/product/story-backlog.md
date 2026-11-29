@@ -9,22 +9,6 @@ brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese C
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
 
-## Technische Freigaben für Projektprüfungen außerhalb der Sandbox gezielt vermeiden
-
-Klären, wie die autorisierten Silent-Runner und erforderlichen Browser-/Modelltests
-ohne wiederholte technische Rückfragen ausgeführt werden können: geeigneter
-Ausführungskontext, spezifische Codex-Ausnahmen, klare Vorgaben oder ein begrenzter
-Prüfhelfer. Die Pflichtsuite erforderte nach einem SWC-Cacheproblem einen Lauf
-außerhalb der Sandbox. Die Ursachenbehebung des Caches ist eine eigene Story;
-hier geht es um die verbleibende Freigabegrenze. Keine allgemeine Ausführungsfreigabe.
-
-**Akzeptanz:**
-- Erforderliche Rechte, Kindprozesse, Caches, Loopback-Ports und Dateiziele der konkreten Projektprüfungen ermitteln; aktuellen offiziellen Konfigurationsstand prüfen.
-- Derselbe freigegebene Prüfaufruf läuft in zwei frischen Sessions ohne wiederholte technische Nachfrage; Node 24, Silent-Runner und native Exitcodes bleiben nachweislich erhalten.
-- Änderungen am Prüfcode, beliebige zusätzliche Shellbefehle und Aufrufe außerhalb des erlaubten Projekts sind nicht automatisch durch die Ausnahme gedeckt; Negativfälle sicher prüfen.
-- Keine Pflichtprüfung auslassen, Tests abschwächen oder Sicherheitsprüfungen deaktivieren, um Rückfragen loszuwerden.
-- Öffentlich nur die fachlichen Prüfergebnisse dokumentieren; konkrete Berechtigungsdiagnosen und vorher/nachher gezählte Rückfragen bleiben lokal. Vorhandene CI-Gates werden nicht nebenbei verändert.
-
 ## Technische Freigaben für Browsersteuerung gezielt vermeiden
 
 Klären, wie wiederkehrende Rückfragen für Browserstart, Prozess-/Profilprüfung
@@ -62,21 +46,6 @@ Generell wollen wir Freigabe-Rückfragen an den Benutzer für Standardprozesse (
 - Ein synthetischer konkurrierender globaler Wrapper führt nicht unbemerkt zur falschen Laufzeit; fehlende/ungeeignete Runtime wird vor Installation erkannt.
 - `npm ci`, Audit und Pflichtsuite laufen mit der festgelegten vorhandenen Node-24-Laufzeit; keine darauf zurückzuführenden Engine-Warnungen. CI und Entwicklungsdokumentation passen zu den geprüften Anforderungen.
 - Andere Projekte und die globale Node-Auswahl bleiben unverändert. Diese Story bleibt von Sicherheitspatches und der allgemeinen Freigabekonfiguration getrennt.
-
-## Nativen SWC-Cache im vorgesehenen Prüfkontext zuverlässig verwenden
-
-Die Pflichtsuite konnte in der Sandbox native SWC-Bindings wegen der
-Cache-Eigentümerprüfung nicht laden; mit der normalen Benutzeridentität lief sie
-grün. Konkrete Identitäten, Pfade und Rohdiagnosen sind private lokale Daten.
-Die Ursache reproduzierbar klären und den vorgesehenen Prüfkontext zuverlässig
-einrichten, statt Prüfungen oder die Eigentümerkontrolle abzuschalten.
-
-**Akzeptanz:**
-- Ein kleiner isolierter Reproduktionsfall unterscheidet fehlende native Nutzlast, ungeeigneten Cache und unterschiedliche Ausführungsidentitäten.
-- Kalter und warmer Start laden das benötigte native Binding im gewählten zulässigen Kontext reproduzierbar; betroffene Tooling-/Architekturtests sowie vollständige Pflichtsuite bestehen.
-- Cache mit ungeeigneten Eigentümer-/Schreibrechten bleibt abgewiesen; kein globales Aufweiten von Verzeichnisrechten und keine Manipulation von Bibliotheks-Schutzprüfungen.
-- Einrichtung ist worktree- und identitätsbewusst; keine Kopplung fremder `node_modules`. Falls sichere Sandbox-Nutzung technisch nicht unterstützt ist, den kleinsten notwendigen anderen Kontext belegen und an die separate Prüffreigabe-Story übergeben.
-- Diagnose und Wiederaufnahme sind ohne komplette Neuinstallation nachvollziehbar; persönliche Cachepfade und Fehlerprotokolle bleiben lokal.
 
 ## Parallele Codex-Instanzen ohne gemeinsame Browserbelegung arbeiten lassen
 
