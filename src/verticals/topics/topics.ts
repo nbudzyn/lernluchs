@@ -3679,7 +3679,7 @@ export const topics: Topics = {
       id: "versioned-library-docs-with-context7",
       title: "Context7 für versionsbezogene Bibliotheksdokumentation",
       everydayAnchor:
-        "Mit Context7 sucht mein Agent Dokumentation, aber die Beispiele passen nicht zu meiner Bibliotheksversion.",
+        "Mein Agent will Methoden verwenden, die es in meiner Bibliotheksversion gar nicht gibt.",
       content: {
         language: "de",
         problem:
@@ -3724,6 +3724,16 @@ export const topics: Topics = {
           language: "en",
           mediaType: "text",
           checkedAt: "2026-11-28",
+        },
+        {
+          title: "Die Context7 Versionsfalle bei Spring Boot",
+          url: "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
+          type: "audio-summary",
+          mediaType: "audio",
+          duration: "14:01",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-11-29",
         },
         {
           title: "Wie llms.txt und Context7 KI-Halluzinationen verhindern",
@@ -4169,6 +4179,16 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           checkedAt: "2026-11-28",
+        },
+        {
+          title: "Warum KI Agenten jetzt zustandslos werden",
+          url: "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
+          type: "audio-summary",
+          mediaType: "audio",
+          duration: "20:12",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-11-29",
         },
         {
           title: "Softwarearchitektur mit ACP A2A und MCP",

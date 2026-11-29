@@ -693,6 +693,10 @@ describe("public content topics", () => {
   it("places the new primary-source podcasts first and retains the earlier audio", () => {
     // Bewusste redaktionelle Abnahme der geprüften Laufzeiten und Bestandsquellen.
     const updateUrls: Record<string, string> = {
+      "agent-protocol-integration":
+        "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
+      "versioned-library-docs-with-context7":
+        "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
       "design-and-legacy-specification":
         "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
       "token-efficiency-tools":
@@ -736,9 +740,18 @@ describe("public content topics", () => {
       ],
       [
         "agent-protocol-integration",
-        "23:44",
-        "2026-10-24",
-        ["https://notebooklm.link.google/fmEZjflpZjTm"],
+        "20:12",
+        "2026-11-29",
+        [
+          "https://notebook.google.com/notebook/eaa1e619-f45e-4055-bb61-5bab8de704bf/artifact/dadbcad1-8cc5-4279-8474-199ff40295a1",
+          "https://notebooklm.link.google/fmEZjflpZjTm",
+        ],
+      ],
+      [
+        "versioned-library-docs-with-context7",
+        "14:01",
+        "2026-11-29",
+        ["https://notebooklm.link.google/8eFGLrldN073"],
       ],
       [
         "task-based-model-routing",

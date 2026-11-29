@@ -8,24 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Fehlende Zusatzfolgen zu Agentenprotokollen und Context7 beauftragen
-Die zwei verbleibenden Aktualisierungsfolgen zu `agent-protocol-integration` und
-`versioned-library-docs-with-context7` beauftragen. Fachliche Schwerpunkte und
-geprüfte Primärquellen aus der [Vorbereitung](../changes/implemented/0088-updated-topic-podcasts.md)
-übernehmen und vor Produktion erneut auf Aktualität prüfen. Bei Agentenprotokollen
-die vollständige, fachlich ausreichende ACP-Quellenauswahl und ihren Import klären.
-Vor jedem Start lokale Zuordnung und vorhandene Studio-Aufträge prüfen; keine
-Doppelaufträge, keine bereits gestarteten Folgen erneut absenden.
-
-Bestehende Notebooks bevorzugen, soweit Quellenanzahl und gezielte Auswahl es
-erlauben; bei Schwierigkeiten neue mit Datum im Namen anlegen. Für jede Folge die
-vorgesehenen Primärquellen ausdrücklich auswählen, nicht standardmäßig alle
-Notebook-Quellen. Bestehende Podcasts erhalten. Nur kostenlose Erzeugungswege nach
-dem [Podcast-Ablauf](../content/notebooklm-podcasts.md) verwenden.
-
-Abnahme: beide zusätzlichen deutschen Folgen mit abgegrenztem Fokus abgesendet und
-unmittelbare Start- oder Planungsbestätigung lokal nachgewiesen. Danach auf ein
-weiteres Fortsetzungssignal zur Fertigstellungsprüfung warten.
 
 ## Weitere Zusatzfolgen nach Fertigstellung herunterladen und integrieren
 
