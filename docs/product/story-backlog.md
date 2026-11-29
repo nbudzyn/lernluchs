@@ -33,6 +33,30 @@ Grundlage: [Podcast-Ablauf](../content/notebooklm-podcasts.md), besonders „Bei
 
 Vorher mit dem Entwickler diskutieren: Sollen Quellenimport-Fallback und Audioübernahme werden nur soweit nötig angebunden werden und nicht erneut als eigene Lösungen gebaut? Erklären, Alternativen, Vor- und Nachteile.
 
+## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
+
+Beim Abschluss der [Zusatzfolgen](../changes/implemented/0091-complete-extra-podcasts.md)
+lieferte das Kopieren zweier unterschiedlicher Audiofreigaben nochmals denselben
+Kurzlink. Erst der unangemeldete Titelvergleich erkannte die falsche Zuordnung;
+„In neuem Tab öffnen“ lieferte die passende direkte Artefaktadresse. Die Ursache des
+Zwischenablageverhaltens ist ungeklärt. Den vorhandenen Runner
+`scripts/notebooklm-podcasts.mjs` für eine verlässliche Audioübernahme erweitern,
+statt je Folge improvisierte Browserbefehle auszuführen.
+
+**Umfang:** fertiges Studio-Audio eindeutig auswählen, direkt zugehörigen Audiolink
+ermitteln, lokal herunterladen und nach dem [Podcast-Ablauf](../content/notebooklm-podcasts.md)
+zusätzlich integrieren. Vorhandene Podcasts und persönliche lokale Zuordnungen erhalten.
+
+Vorhandenen Runner anpassen. Grundlage: [Podcast-Ablauf](../content/notebooklm-podcasts.md), besonders „Bei geänderter Oberfläche“.
+
+**Akzeptanz:**
+- Zwei unterschiedliche Audios ergeben jeweils den passenden Audiolink, Titel und die tatsächliche Laufzeit; ein absichtlich vertauschter oder veralteter Link verhindert die Übernahme.
+- Die Ermittlung benötigt keine globale Zwischenablage. Kurzlinks und direkte Links werden anhand des tatsächlichen Ziels bewertet, nicht anhand einer einzigen angenommenen URL-Form.
+- Öffentlicher Zugriff wird ohne Anmeldung geprüft. Notebook-Link, Anmeldeseite und Audio eines anderen Themas gelten nicht als erfolgreicher Nachweis.
+- Download ist vor der Integration geprüft.
+- Fachlicher Mehrwert: eine weitere bisher nicht integrierte deutsche Primärquellen-Folge zu einem bestehenden Thema übernehmen. Falls dafür Erzeugung nötig ist, nur einen aktuell angebotenen kostenlosen Weg verwenden; vor Start lokalen und Studio-Bestand abgleichen. Bei laufender Erzeugung bestätigten Start und lokale Übergabe festhalten, anschließend auf Fortsetzungssignal warten. Fehlende kostenlose Wege privat nachweisen, kein Upgrade oder automatisches Warten.
+- Gezielte RED-/GREEN-Tests für falsche Zuordnung und Wiederaufnahme sowie ein echter Übernahme-/Browsernachweis; private Produktionsdaten bleiben außerhalb von Git.
+
 ## Technische Freigaben für Browsersteuerung gezielt vermeiden
 
 Klären, wie wiederkehrende Rückfragen für Browserstart, Prozess-/Profilprüfung
@@ -130,29 +154,6 @@ Pauschale Schreibfreigaben sind ausgeschlossen.
 - Downloadabschluss, Dateityp, Größe und Prüfsumme werden geprüft, bevor die lokale Zuordnung als erfolgreich gilt; Wiederaufnahme erhält vorhandene Downloads.
 - Profile, private Zuordnungen, Kontingente und Fehlerprotokolle bleiben außerhalb von Git. Ein bereits vorhandenes Audio darf für den Nachweis verwendet werden; keine Doppelproduktion nötig.
 - Tatsächlich unterstützte Konfigurations-/Helper-Variante sowie ihre verbleibenden Grenzen nachvollziehbar dokumentieren; vor-/nachher gemessene Rückfragen nur lokal speichern.
-
-## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
-
-Beim Abschluss der [Zusatzfolgen](../changes/implemented/0091-complete-extra-podcasts.md)
-lieferte das Kopieren zweier unterschiedlicher Audiofreigaben nochmals denselben
-Kurzlink. Erst der unangemeldete Titelvergleich erkannte die falsche Zuordnung;
-„In neuem Tab öffnen“ lieferte die passende direkte Artefaktadresse. Die Ursache des
-Zwischenablageverhaltens ist ungeklärt. Den vorhandenen Runner
-`scripts/notebooklm-podcasts.mjs` für eine verlässliche Audioübernahme erweitern,
-statt je Folge improvisierte Browserbefehle auszuführen.
-
-**Umfang:** fertiges Studio-Audio eindeutig auswählen, direkt zugehörigen Audiolink
-ermitteln, lokal herunterladen und nach dem [Podcast-Ablauf](../content/notebooklm-podcasts.md)
-zusätzlich integrieren. Vorhandene Podcasts und persönliche lokale Zuordnungen erhalten.
-Die folgenden Stories zu Erzeugungsdialogen und Quellenimport bleiben getrennt.
-
-**Akzeptanz:**
-- Zwei unterschiedliche Audios ergeben jeweils den passenden Audiolink, Titel und die tatsächliche Laufzeit; ein absichtlich vertauschter oder veralteter Link verhindert die Übernahme.
-- Die Ermittlung benötigt keine globale Zwischenablage. Kurzlinks und direkte Links werden anhand des tatsächlichen Ziels bewertet, nicht anhand einer einzigen angenommenen URL-Form.
-- Öffentlicher Zugriff wird ohne Anmeldung geprüft. Notebook-Link, Anmeldeseite und Audio eines anderen Themas gelten nicht als erfolgreicher Nachweis.
-- Wiederaufnahme desselben Auftrags erzeugt weder einen Doppelauftrag noch einen doppelten Quelleintrag; Download und Zuordnung sind vor der Integration geprüft.
-- Fachlicher Mehrwert: eine weitere bisher nicht integrierte deutsche Primärquellen-Folge zu einem bestehenden Thema übernehmen. Falls dafür Erzeugung nötig ist, nur einen aktuell angebotenen kostenlosen Weg verwenden; vor Start lokalen und Studio-Bestand abgleichen. Bei laufender Erzeugung bestätigten Start und lokale Übergabe festhalten, anschließend auf Fortsetzungssignal warten. Fehlende kostenlose Wege privat nachweisen, kein Upgrade oder automatisches Warten.
-- Gezielte RED-/GREEN-Tests für falsche Zuordnung und Wiederaufnahme sowie ein echter Übernahme-/Browsernachweis; private Produktionsdaten bleiben außerhalb von Git.
 
 ## Technische Freigaben für den lokalen Worktree-Schutzstatus gezielt vermeiden
 
