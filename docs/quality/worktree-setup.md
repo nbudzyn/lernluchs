@@ -44,14 +44,14 @@ LERNLUCHS_E2E_PORT=4273
 ```powershell
 npm run dev
 npm run --silent test:unit
-npm run --silent test:e2e
+npm run --silent test:e2e:local
 ```
 
 Explizite Shell-Variablen gehen Env-Dateien vor. Beispiel für nur einen Lauf:
 
 ```powershell
 $env:LERNLUCHS_E2E_PORT = '4274'
-npm run --silent test:e2e -- e2e/verticals/topics/learning-videos.spec.ts
+npm run --silent test:e2e:local -- e2e/verticals/topics/learning-videos.spec.ts
 Remove-Item Env:LERNLUCHS_E2E_PORT
 ```
 

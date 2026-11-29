@@ -1,5 +1,12 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 
 import {
   parseArguments,
@@ -173,3 +180,148 @@ void test("removes colored success progress but keeps colored failure text", () 
   );
   assert.equal(output, "Error: LAST_DETAIL");
 });
+
+void test(
+  "owns and closes the E2E server on success, failure and interruption without taking over an occupied port",
+  { timeout: 90_000 },
+  async () => {
+    const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+    const fixture = await mkdtemp(
+      join(tmpdir(), "lernluchs-runner-lifecycle-"),
+    );
+    const occupied = createServer((_request, response) =>
+      response.end("another server"),
+    );
+    await new Promise((done, reject) => {
+      occupied.once("error", reject);
+      occupied.listen(0, "127.0.0.1", done);
+    });
+    const address = occupied.address();
+    assert.equal(typeof address, "object");
+    const port = address.port;
+    const origin = `http://127.0.0.1:${port}`;
+    const playwright = pathToFileURL(
+      resolve(root, "node_modules/@playwright/test/index.mjs"),
+    ).href;
+    const config = join(fixture, "playwright.config.mjs");
+    await writeFile(
+      config,
+      `export default { testDir: ${JSON.stringify(fixture)}, testMatch: "**/*.spec.mjs", outputDir: ${JSON.stringify(join(fixture, "artifacts"))}, workers: 1, timeout: 5000, use: { baseURL: ${JSON.stringify(origin)} } };`,
+    );
+    await writeFile(
+      join(fixture, "server.spec.mjs"),
+      `import { test, expect } from ${JSON.stringify(playwright)};
+import { writeFileSync } from "node:fs";
+test("uses the runner-owned application server", async ({ request }) => {
+  const response = await request.get("/");
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain('id="root"');
+  if (process.env.LERNLUCHS_RUNNER_INTERRUPT) {
+    writeFileSync(process.env.LERNLUCHS_RUNNER_INTERRUPT, "ready");
+    await new Promise(resolve => setTimeout(resolve, 20_000));
+  }
+  expect(process.env.LERNLUCHS_RUNNER_FAILURE).not.toBe("1");
+});`,
+    );
+    const runner = resolve(root, "scripts/test-runner.mjs");
+    const signalMarker = join(fixture, "signal-ready");
+    const signalDriver = join(fixture, "signal-driver.mjs");
+    await writeFile(
+      signalDriver,
+      `import { existsSync } from "node:fs";
+import { parseArguments, runTests } from ${JSON.stringify(pathToFileURL(runner).href)};
+const timer = setInterval(() => {
+  if (existsSync(${JSON.stringify(signalMarker)})) {
+    clearInterval(timer);
+    process.emit("SIGTERM");
+  }
+}, 20);
+try { process.exitCode = await runTests(parseArguments(process.argv.slice(2))); }
+finally { clearInterval(timer); }`,
+    );
+    const invoke = async (name) => {
+      const logs = join(fixture, name);
+      let result;
+      try {
+        const output = await promisify(execFile)(
+          process.execPath,
+          [
+            name === "interrupted" ? signalDriver : runner,
+            "e2e",
+            "--config",
+            config,
+            "--log-dir",
+            logs,
+          ],
+          {
+            cwd: root,
+            env: {
+              ...process.env,
+              LERNLUCHS_DEV_PORT: port === 5173 ? "5174" : "5173",
+              LERNLUCHS_E2E_PORT: String(port),
+              LERNLUCHS_RUNNER_FAILURE: name === "failing" ? "1" : "0",
+              LERNLUCHS_RUNNER_INTERRUPT:
+                name === "interrupted" ? signalMarker : "",
+            },
+            timeout: 25_000,
+            maxBuffer: 2_000_000,
+            windowsHide: true,
+          },
+        );
+        result = { code: 0, ...output };
+      } catch (error) {
+        if (typeof error.code !== "number" || error.killed) throw error;
+        result = error;
+      }
+      return { ...result, logs };
+    };
+    try {
+      const result = await invoke("occupied");
+      assert.equal(result.code, 2, `${result.stdout}\n${result.stderr}`);
+      assert.match(
+        result.stdout + result.stderr,
+        /EADDRINUSE|Port \d+ is already in use/,
+      );
+      assert.ok((result.stdout + result.stderr).includes(String(port)));
+      const metrics = JSON.parse(
+        await readFile(join(result.logs, "metrics.json"), "utf8"),
+      );
+      assert.equal(metrics.testLaunches, 0);
+      assert.equal(await (await fetch(origin)).text(), "another server");
+    } finally {
+      await new Promise((done, reject) =>
+        occupied.close((error) => (error ? reject(error) : done())),
+      );
+    }
+    for (const [name, expected] of [
+      ["passing", 0],
+      ["failing", 1],
+    ]) {
+      const result = await invoke(name);
+      assert.equal(result.code, expected, `${result.stdout}\n${result.stderr}`);
+      if (expected === 0) {
+        assert.match(result.stdout, /^PASS E2E: 1 bestanden;[^\n]+\n$/);
+        assert.equal(result.stderr, "");
+      }
+      const metrics = JSON.parse(
+        await readFile(join(result.logs, "metrics.json"), "utf8"),
+      );
+      assert.equal(metrics.processExit, expected);
+      assert.equal(metrics.testLaunches, 1);
+      await assert.rejects(fetch(origin), /fetch failed/);
+    }
+    const interrupted = await invoke("interrupted");
+    assert.notEqual(
+      interrupted.code,
+      0,
+      `${interrupted.stdout}\n${interrupted.stderr}`,
+    );
+    const metrics = JSON.parse(
+      await readFile(join(interrupted.logs, "metrics.json"), "utf8"),
+    );
+    assert.equal(metrics.interruptedSignal, "SIGTERM");
+    assert.notEqual(metrics.processExit, 0);
+    assert.equal(metrics.testLaunches, 1);
+    await assert.rejects(fetch(origin), /fetch failed/);
+  },
+);

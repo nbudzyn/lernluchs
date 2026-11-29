@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const { e2ePort, e2eOrigin } = localServers();
+const { e2eOrigin } = localServers();
 
 function diagnosticsOutputDirectory() {
   const target =
@@ -55,9 +55,4 @@ export default defineConfig({
       use: { ...devices["Desktop Firefox"] },
     },
   ],
-  webServer: {
-    command: `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${e2ePort} --strictPort`,
-    url: e2eOrigin,
-    reuseExistingServer: false,
-  },
 });

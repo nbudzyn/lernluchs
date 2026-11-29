@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { Console } from "node:console";
 import {
   appendFileSync,
   existsSync,
@@ -9,9 +10,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { constants, tmpdir } from "node:os";
+import { createServer as createHttpServer } from "node:http";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
+import { Writable } from "node:stream";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const labels = { unit: "Unit/Komponenten", e2e: "E2E" };
@@ -184,6 +187,62 @@ function createLogDirectory(requested, cwd) {
   return directory;
 }
 
+async function createE2EServer(cwd, capture) {
+  const { createServer, createLogger } = await import("vite");
+  const { localServers } = await import("../local-servers.ts");
+  const { e2ePort } = localServers();
+  const httpServer = createHttpServer();
+  const stream = (channel) =>
+    new Writable({
+      write(chunk, _encoding, done) {
+        capture(channel, chunk.toString());
+        done();
+      },
+    });
+  const vite = await createServer({
+    root: cwd,
+    customLogger: createLogger("info", {
+      console: new Console({
+        stdout: stream("stdout"),
+        stderr: stream("stderr"),
+        colorMode: false,
+      }),
+      allowClearScreen: false,
+    }),
+    server: {
+      host: "127.0.0.1",
+      port: e2ePort,
+      strictPort: true,
+      middlewareMode: true,
+      ws: { server: httpServer },
+    },
+  });
+  httpServer.on("request", vite.middlewares);
+  return {
+    listen: () =>
+      new Promise((done, reject) => {
+        httpServer.once("error", reject);
+        httpServer.listen(e2ePort, "127.0.0.1", () => {
+          httpServer.removeListener("error", reject);
+          done();
+        });
+      }),
+    close: async () => {
+      try {
+        await vite.close();
+      } finally {
+        if (httpServer.listening) {
+          const closed = new Promise((done, reject) => {
+            httpServer.close((error) => (error ? reject(error) : done()));
+          });
+          httpServer.closeAllConnections();
+          await closed;
+        }
+      }
+    },
+  };
+}
+
 export async function runTests(options, cwd = projectRoot) {
   if (
     options.vertical &&
@@ -226,37 +285,61 @@ export async function runTests(options, cwd = projectRoot) {
   let spawnError;
   for (const name of ["stdout.log", "stderr.log", "raw.log"])
     writeFileSync(join(directory, name), "");
-  const child = spawn(process.execPath, args, {
-    cwd,
-    env,
-    stdio: ["ignore", "pipe", "pipe"],
-    windowsHide: true,
-  });
-  const forwardInterrupt = () => child.kill("SIGINT");
-  process.on("SIGINT", forwardInterrupt);
-  const outcome = await new Promise((settle) => {
-    child.stdout.setEncoding("utf8");
-    child.stderr.setEncoding("utf8");
-    child.stdout.on("data", (text) => {
-      combined += text;
-      appendFileSync(join(directory, "stdout.log"), text);
-      appendFileSync(join(directory, "raw.log"), text);
+  const capture = (channel, text) => {
+    combined += text;
+    appendFileSync(join(directory, `${channel}.log`), text);
+    appendFileSync(join(directory, "raw.log"), text);
+  };
+  let server;
+  const signalHandlers = new Map();
+  let interruptedSignal;
+  let outcome;
+  let testLaunches = 0;
+  try {
+    if (options.type === "e2e") {
+      server = await createE2EServer(cwd, capture);
+      await server.listen();
+    }
+    const child = spawn(process.execPath, args, {
+      cwd,
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+      windowsHide: true,
     });
-    child.stderr.on("data", (text) => {
-      combined += text;
-      appendFileSync(join(directory, "stderr.log"), text);
-      appendFileSync(join(directory, "raw.log"), text);
+    testLaunches++;
+    for (const signal of ["SIGINT", "SIGTERM"]) {
+      const handler = () => {
+        interruptedSignal ??= signal;
+        child.kill(signal);
+      };
+      signalHandlers.set(signal, handler);
+      process.on(signal, handler);
+    }
+    outcome = await new Promise((settle) => {
+      child.stdout.setEncoding("utf8");
+      child.stderr.setEncoding("utf8");
+      child.stdout.on("data", (text) => capture("stdout", text));
+      child.stderr.on("data", (text) => capture("stderr", text));
+      child.on("error", (error) => {
+        spawnError = error;
+      });
+      child.on("close", (code, signal) => settle({ code, signal }));
     });
-    child.on("error", (error) => {
-      spawnError = error;
-    });
-    child.on("close", (code, signal) => settle({ code, signal }));
-  });
-  process.removeListener("SIGINT", forwardInterrupt);
+  } catch (error) {
+    spawnError = error;
+    outcome = { code: 2 };
+  } finally {
+    for (const [signal, handler] of signalHandlers)
+      process.removeListener(signal, handler);
+    try {
+      await server?.close();
+    } catch (error) {
+      capture("stderr", `\n${error.stack}\n`);
+      if (outcome.code === 0) outcome = { code: 2 };
+    }
+  }
   if (spawnError) {
-    const detail = `\n${spawnError.stack}\n`;
-    combined += detail;
-    appendFileSync(join(directory, "raw.log"), detail);
+    capture("stderr", `\n${spawnError.stack}\n`);
   }
   let report = null;
   try {
@@ -264,9 +347,13 @@ export async function runTests(options, cwd = projectRoot) {
   } catch {
     /* Der vollständige Rohtext bleibt die Fehlerquelle. */
   }
-  const processExit =
+  const nativeExit =
     outcome.code ??
     (outcome.signal ? 128 + (constants.signals[outcome.signal] ?? 1) : 2);
+  const processExit =
+    interruptedSignal && nativeExit === 0
+      ? 128 + constants.signals[interruptedSignal]
+      : nativeExit;
   const result = summarizeResult(
     options.type,
     report,
@@ -292,8 +379,9 @@ export async function runTests(options, cwd = projectRoot) {
     JSON.stringify(
       {
         type: options.type,
-        testLaunches: 1,
+        testLaunches,
         processExit,
+        interruptedSignal,
         exitCode: result.exitCode,
         rawBytes: Buffer.byteLength(combined),
         outputBytes: Buffer.byteLength(output),

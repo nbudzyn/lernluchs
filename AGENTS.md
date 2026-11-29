@@ -23,6 +23,23 @@ Unter PowerShell das zugehörige `bin`-Verzeichnis dem Prozess-`PATH` voranstell
 Falls `npm`/`npx` über einen Wrapper neben der globalen Node-Version laufen, deren
 JavaScript-Einstieg mit der Node-24-Executable starten. Keine globalen Wrapper ändern.
 
+## SWC-Cache unter Windows
+
+Vor jedem Prüf- oder Build-Aufruf in einem neuen PowerShell-/Toolprozess diese
+Einstellung in derselben Shell setzen; Kindprozesse übernehmen sie automatisch:
+
+```powershell
+$swcProfile = [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile)
+if ([string]::IsNullOrWhiteSpace($swcProfile)) { throw 'Windows-Benutzerprofil für SWC nicht ermittelbar.' }
+$env:SWC_NATIVE_BINDING_CACHE = Join-Path $swcProfile '.swc-cache'
+```
+
+Den Profilpfad zur Laufzeit für die ausführende Identität ermitteln, auch in neuen
+Codex-Sessions. Geerbte Werte wie `$env:USERPROFILE`, `$env:LOCALAPPDATA` oder
+`$HOME` sind dafür kein Ersatz: Sie können auf das normale Benutzerkonto zeigen.
+Keine festen Rechnerpfade oder SIDs, keine globale Umgebungsvariable und keine
+manuelle Cache-/ACL-Einrichtung; SWC legt seinen privaten Cache selbst an.
+
 ## Vor jedem Lesen und Tool-Aufruf
 
 - Bei „erste Story“ nur bis zur nächsten gleichrangigen Backlog-Überschrift lesen.
@@ -44,7 +61,7 @@ JavaScript-Einstieg mit der Node-24-Executable starten. Keine globalen Wrapper �
   Vorschläge vor den abschließenden Prüfungen und der Nutzerfreigabe; begründete
   Ablehnungen in der aktiven Spec festhalten. Keine zweite Reviewrunde.
   Reine Dokumentations-Stories sind von dieser Reviewpflicht ausgenommen.
-- Committe nur bei vollständig grüner Pflichtsuite und ausdrücklich positiver Bestätigung des manuellen Tests durch den Nutzer. Frage vor dem Abschluss nach Commit-Freigabe; eine reine Commit-Freigabe erlaubt keinen Push. Nur auf ausdrücklichen Auftrag nach `origin/main` integrieren oder pushen, ausschließlich aus dem eigenen Worktree. Vorher Remote-Stand aktualisieren und Fast-forward prüfen; bei abweichender Historie anhalten, nie Force-Push verwenden. Der Entwickler-Worktree und sein lokales `main` bleiben auch bei einem solchen Auftrag unverändert.
+- Committe nur bei vollständig grüner lokaler Pflichtsuite gemäß [Prüfumfang und Nachweisen](docs/quality/verification-strategy.md#prüfumfang-und-nachweise) und ausdrücklich positiver Bestätigung des manuellen Tests durch den Nutzer. Frage vor dem Abschluss nach Commit-Freigabe; eine reine Commit-Freigabe erlaubt keinen Push. Nur auf ausdrücklichen Auftrag nach `origin/main` integrieren oder pushen, ausschließlich aus dem eigenen Worktree. Vorher Remote-Stand aktualisieren und Fast-forward prüfen; bei abweichender Historie anhalten, nie Force-Push verwenden. Der Entwickler-Worktree und sein lokales `main` bleiben auch bei einem solchen Auftrag unverändert.
 - Pro Commit höchstens zwei fachliche Vertikalen ändern; App und Shared zählen nicht mit.
   Bei mehr als zwei betroffenen Vertikalen immer vorab den Entwickler fragen,
   möglichst schon beim Refinement, sonst vor einer Erweiterung des Umfangs.
@@ -60,7 +77,9 @@ JavaScript-Einstieg mit der Node-24-Executable starten. Keine globalen Wrapper �
 
 - **Verbindliche Silent-Runner für jeden Unit-/Komponenten- und E2E-Einmallauf:**
   `npm run --silent test:unit -- [Dateien/Filter]` beziehungsweise
-  `npm run --silent test:e2e -- [Dateien/Filter]`.
+  lokal `npm run --silent test:e2e:local -- [Dateien/Filter]` (Desktop-/Mobil-Chromium).
+  `npm run --silent test:e2e` bleibt die vollständige Browser-Suite einschließlich
+  Firefox für CI; Firefox ist keine lokale Pflichtprüfung.
   Aufrufdetails stehen unter [Lokale Testaufrufe und Ausgabe](docs/quality/verification-strategy.md#lokale-testaufrufe-und-ausgabe).
 - Runner-Ausgaben nicht zusätzlich kürzen und Tests nicht zum Wiederherstellen von Fehlerdetails wiederholen.
   Rohprotokolle liegen außerhalb von Git.

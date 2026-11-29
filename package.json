@@ -19,6 +19,7 @@
     "test:unit": "node scripts/test-runner.mjs unit",
     "test:docs": "node scripts/test-runner.mjs unit tests/documentation",
     "test:e2e": "node scripts/test-runner.mjs e2e",
+    "test:e2e:local": "node scripts/test-runner.mjs e2e --project=desktop-chromium --project=mobile-chromium",
     "test:runner": "node --test scripts/test-runner.node.mjs",
     "validate:content": "node scripts/test-runner.mjs unit tests/verticals/topics/topics.test.ts tests/verticals/learning-checks/questionPools.test.ts tests/verticals/learning-checks/validateQuestionPools.test.ts tests/app/questionPools.test.ts",
     "check:architecture": "depcruise --config dependency-cruiser.cjs src tests e2e --output-type err && node scripts/check-static-modules.mjs && node --test scripts/check-vertical-scope.node.mjs",

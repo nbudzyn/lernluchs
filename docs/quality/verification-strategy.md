@@ -6,11 +6,12 @@ CI für Pull Requests und Pushes auf `main`: `npm ci`, unmittelbar danach
 `npm audit --audit-level=high`; bei Auditfehler endet der Job vor den weiteren Prüfungen.
 
 Die Unit-Suite enthält isolierte NotebookLM-Oberflächentests mit Playwrights
-Chromium. CI und Pages installieren Browser und Systemabhängigkeiten vor dem
-ersten Unit-/Check-Lauf mit `npx playwright install --with-deps chromium`.
+Chromium. CI installiert vor dem ersten Unit-/Check-Lauf Browser und
+Systemabhängigkeiten mit `npx playwright install --with-deps chromium firefox`;
+Pages verwendet dafür `npx playwright install --with-deps chromium`.
 Lokal muss der passende Browser bereits installiert sein; bei Bedarf
 `npx playwright install chromium` vor dem Unit-Lauf ausführen. Die KI-E2E prüfen
-zusätzlich Firefox; CI installiert dafür Chromium und Firefox. Pages baut ohne
+in CI zusätzlich Firefox. Pages baut ohne
 Browser-E2E und benötigt nur Chromium für die Unit-Suite.
 
 1. Prettier für Code, Tests und Konfiguration einschließlich YAML; Markdown ist ausgenommen.
@@ -21,7 +22,7 @@ Browser-E2E und benötigt nur Chromium für die Unit-Suite.
 6. dependency-cruiser, Prüfung statischer Modulverbindungen und Tests öffentlicher Einstiegspunkte, E2E-Ablage und Vertikalzählung.
 7. Lizenzprüfung: unbekannte, GPL-, AGPL-, SSPL- und nicht quelloffene Lizenzen scheitern; LGPL/MPL brauchen dokumentierte Einzelfallfreigabe.
 8. Produktionsbuild mit Prüfung der erzeugten Dateien.
-9. Chromium-E2E auf Desktop und Smartphone, unter anderem Fragenablauf, Ergebnis, Abbruch und Quellenlink-Ausfall.
+9. Vollständige Browser-E2E mit `npm run --silent test:e2e`: Chromium auf Desktop und Smartphone sowie die beiden KI-E2E zusätzlich unter Firefox; unter anderem Fragenablauf, Ergebnis, Abbruch und Quellenlink-Ausfall.
 10. Prüfung jedes neuen Commits: höchstens zwei fachliche Vertikalen unter `src/verticals/`, `tests/verticals/`, `e2e/verticals/`; App/Shared zählen nicht. Umbenennungen zählen alten und neuen Eigentümer.
 
 Algorithmische Suchtests verwenden feste Vektoren, Oberflächen- und Worker-Tests
@@ -40,7 +41,9 @@ Audit und Browser-E2E sind keine Voraussetzung des Pages-Deploy-Jobs.
 
 ## Prüfumfang und Nachweise
 
-- Während der Umsetzung gezielt prüfen. Vollständige Pflichtsuite nach letzter produktrelevanter Änderung und vor Commit: [CI-Umfang](#derzeit-ausgeführte-ci-prüfungen). Produktrelevant sind Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten und Prüfskripte.
+- Während der Umsetzung gezielt prüfen. Vollständige lokale Pflichtsuite nach letzter produktrelevanter Änderung und vor Commit: [CI-Umfang](#derzeit-ausgeführte-ci-prüfungen) mit der nachfolgend beschriebenen lokalen Browserauswahl. Produktrelevant sind Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten und Prüfskripte.
+- Lokal `npm run --silent test:e2e:local` ausführen: alle E2E-Testfälle in Desktop- und Mobil-Chromium, einschließlich beider KI-E2E. Firefox gehört ausschließlich zur CI-Pflichtsuite und muss lokal nicht ausgeführt werden. Die übrigen Pflichtprüfungen bleiben gleich.
+- GitHub CI führt mit `npm run --silent test:e2e` alle Browserprojekte einschließlich der Firefox-KI-Tests aus. Firefox-Fehler lassen die CI fehlschlagen. Lokales GREEN bestätigt die lokale Pflichtsuite; den zusätzlichen Firefox-Nachweis liefert der erfolgreiche CI-Lauf des betreffenden Commits.
 - Nach letztem GREEN genau ein [Subagentenreview](code-review.md); Reviewer führt keine Tests aus. Vorschläge vor abschließenden Prüfungen und Nutzerfreigabe bearbeiten; keine zweite Runde. Reine Dokumentations-Stories benötigen kein Subagentenreview.
 - Grüne Nachweise nur bei relevanter Änderung oder unklarem Stand wiederholen. Sie gelten bis zum Commit bei eindeutigem, für die Prüfung unverändertem Stand; reine Spec-Nachweise und Archivierung entwerten sie nicht.
 - Geänderte Testeingaben entwerten die betroffenen grünen Nachweise auch bei unverändertem Testcode. Dazu gehören importierte Dokumentation, Fixtures und geprüfte Konfiguration; ein Vergleich nur von Produkt- und Testdateien genügt dann nicht.
@@ -90,22 +93,27 @@ neue Tests nur für bisher nicht abgedeckte eigenständige Anforderungen.
 Testprozess über `scripts/test-runner.mjs` genau einmal; `--silent` entfernt npm-Banner.
 Auch `npm run check` nutzt den Runner; dessen Selbsttests gehören zur Pflichtsuite.
 
-| Auswahl | Unit / Komponenten | E2E |
+`test:e2e:local` wählt Desktop- und Mobil-Chromium. `test:e2e` bleibt ohne Filter
+die vollständige Suite einschließlich Firefox und wird in CI verwendet.
+Für eine abweichende Browserauswahl `test:e2e` mit ausdrücklichem `--project`
+verwenden; zusätzliche Projektfilter beim lokalen Aufruf ergänzen dessen Auswahl.
+
+| Auswahl | Unit / Komponenten | E2E lokal |
 | --- | --- | --- |
-| Alle | `npm run --silent test:unit` | `npm run --silent test:e2e` |
-| Vertikale | `npm run --silent test:unit -- --vertical topics` | `npm run --silent test:e2e -- --vertical topics` |
-| Datei | `npm run --silent test:unit -- tests/verticals/topics/topics.test.ts` | `npm run --silent test:e2e -- e2e/verticals/topics/quick-filter.spec.ts` |
+| Alle | `npm run --silent test:unit` | `npm run --silent test:e2e:local` |
+| Vertikale | `npm run --silent test:unit -- --vertical topics` | `npm run --silent test:e2e:local -- --vertical topics` |
+| Datei | `npm run --silent test:unit -- tests/verticals/topics/topics.test.ts` | `npm run --silent test:e2e:local -- e2e/verticals/topics/quick-filter.spec.ts` |
 | Testname in Datei | `npm run --silent test:unit -- tests/verticals/topics/topics.test.ts -t "provides audio sources"` | `npm run --silent test:e2e -- e2e/verticals/topics/quick-filter.spec.ts --grep "filters immediately" --project=desktop-chromium` |
 
 Gezielte Aufrufe für alle bestehenden Vertikalen:
 
 | Vertikale | Unit / Komponenten | Vorhandene E2E-Abläufe |
 | --- | --- | --- |
-| Themen | `npm run --silent test:unit -- --vertical topics` | `npm run --silent test:e2e -- --vertical topics` |
-| Hilfe | `npm run --silent test:unit -- --vertical help` | `npm run --silent test:e2e -- --vertical help` |
-| Impressum | `npm run --silent test:unit -- --vertical imprint` | `npm run --silent test:e2e -- --vertical imprint` |
-| Lernchecks | `npm run --silent test:unit -- --vertical learning-checks` | `npm run --silent test:e2e -- e2e/app/learning-check.spec.ts` |
-| Lernstand | `npm run --silent test:unit -- --vertical learning-state` | `npm run --silent test:e2e -- e2e/app/learning-state.spec.ts` |
+| Themen | `npm run --silent test:unit -- --vertical topics` | `npm run --silent test:e2e:local -- --vertical topics` |
+| Hilfe | `npm run --silent test:unit -- --vertical help` | `npm run --silent test:e2e:local -- --vertical help` |
+| Impressum | `npm run --silent test:unit -- --vertical imprint` | `npm run --silent test:e2e:local -- --vertical imprint` |
+| Lernchecks | `npm run --silent test:unit -- --vertical learning-checks` | `npm run --silent test:e2e:local -- e2e/app/learning-check.spec.ts` |
+| Lernstand | `npm run --silent test:unit -- --vertical learning-state` | `npm run --silent test:e2e:local -- e2e/app/learning-state.spec.ts` |
 
 Lerncheck- und Lernstand-E2E prüfen die App-Komposition und bleiben unter
 `e2e/app/`; dafür existieren keine eigenen E2E-Vertikalverzeichnisse.

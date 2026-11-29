@@ -134,21 +134,14 @@ describe("local servers in independent worktrees", () => {
     const config = await settings();
     expect.soft(config.vite.server?.port).toBe(5273);
     expect.soft(config.playwright.use?.baseURL).toBe("http://127.0.0.1:4273");
-    expect.soft(config.playwright.webServer).toMatchObject({
-      command: expect.stringContaining("--port 4273"),
-      url: "http://127.0.0.1:4273",
-    });
     expect.soft(config.playwright.use?.storageState).toMatchObject({
       origins: [{ origin: "http://127.0.0.1:4273" }],
     });
   });
 
-  it("owns its E2E server and refuses a silent port fallback", async () => {
+  it("leaves E2E server ownership to the silent runner without a shell process", async () => {
     const config = await settings();
     expect.soft(config.vite.server?.strictPort).toBe(true);
-    expect.soft(config.playwright.webServer).toMatchObject({
-      command: expect.stringContaining("--strictPort"),
-      reuseExistingServer: false,
-    });
+    expect.soft(config.playwright.webServer).toBeUndefined();
   });
 });
