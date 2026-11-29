@@ -9,9 +9,6 @@ brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese C
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
 ## Fehlende Zusatzfolgen zu Agentenprotokollen und Context7 beauftragen
-
-**Termin / Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal.**
-
 Die zwei verbleibenden Aktualisierungsfolgen zu `agent-protocol-integration` und
 `versioned-library-docs-with-context7` beauftragen. Fachliche Schwerpunkte und
 geprüfte Primärquellen aus der [Vorbereitung](../changes/implemented/0088-updated-topic-podcasts.md)
@@ -24,8 +21,7 @@ Bestehende Notebooks bevorzugen, soweit Quellenanzahl und gezielte Auswahl es
 erlauben; bei Schwierigkeiten neue mit Datum im Namen anlegen. Für jede Folge die
 vorgesehenen Primärquellen ausdrücklich auswählen, nicht standardmäßig alle
 Notebook-Quellen. Bestehende Podcasts erhalten. Nur kostenlose Erzeugungswege nach
-dem [Podcast-Ablauf](../content/notebooklm-podcasts.md) verwenden. Der Termin ist
-eine Wiedervorlage, keine Zusage der Verfügbarkeit und keine automatische Ausführung.
+dem [Podcast-Ablauf](../content/notebooklm-podcasts.md) verwenden.
 
 Abnahme: beide zusätzlichen deutschen Folgen mit abgegrenztem Fokus abgesendet und
 unmittelbare Start- oder Planungsbestätigung lokal nachgewiesen. Danach auf ein
