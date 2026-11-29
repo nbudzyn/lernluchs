@@ -21,6 +21,32 @@ keine Symlinks, Junctions oder Kopplung. Gemeinsam bleiben Git-Historie,
 npm-Downloadcache und versionierte Browser-Binaries im Benutzercache.
 Browserprofile und persönlicher Lernzustand werden nicht geteilt.
 
+### Vorhandene Modellartefakte ohne Download wiederverwenden
+
+Vor Prüfungen in einem neuen Worktree zuerst nach bereits vorhandenen lokalen
+Modellartefakten in einem eigenen Codex-Worktree suchen. So lassen sich erneute
+Downloads und die dafür nötigen Netzwerkfreigaben möglichst vermeiden.
+
+1. Zielverzeichnis, Dateinamen und SHA-256-Werte aus
+   `src/verticals/topics/semanticModel.json` des aktuellen Worktrees lesen.
+2. Ausschließlich die dort aufgeführten Modelldateien aus dem entsprechenden
+   `public/<directory>` eines vorhandenen eigenen Codex-Worktrees lesen. Jede
+   Quelldatei **vor dem Kopieren** gegen die erwartete SHA-256-Prüfsumme prüfen;
+   fehlende oder abweichende Dateien nicht verwenden.
+3. Die geprüften Dateien als eigenständige Kopien nach `public/<directory>` des
+   aktuellen Worktrees übernehmen. Keine Verknüpfungen und kein gemeinsames
+   `node_modules`; der Quellworktree bleibt unverändert. Den Entwickler-Checkout
+   dafür nicht verändern.
+4. Mit Node 24 `node scripts/prepare-ai-search.mjs` im aktuellen Worktree
+   ausführen. Der vorhandene Helfer prüft die Modelldateien erneut und ergänzt
+   Laufzeitdateien, Lizenzen und Suchpassagen aus der eigenen Installation.
+   Bei passenden Dateien benötigt dieser Schritt keinen Modelldownload und
+   läuft innerhalb der Sandbox.
+
+Nur wenn lokal kein vollständiger, passender Bestand vorliegt, ist ein Download
+noch nötig. Fehlende Netzwerkrechte dann offen benennen; keine Freigaben oder
+Sandbox-Grenzen umgehen. Keine globalen Node-/npm-Einstellungen ändern.
+
 `.idea/workspace.xml` bleibt lokal: weder kopieren noch versionieren.
 IntelliJ erzeugt Projekt-ID, persönliche Einstellungen und Indizes je Projekt selbst.
 Gemeinsame versionierte IDE-Einstellungen erhalten. Zeilenenden legt `.gitattributes`

@@ -40,6 +40,10 @@ beenden, ohne auf fertige Audios zu warten. Ein Sammelauftrag darf mehrere Theme
 Auch bei langer Wartezeit nutzt `check` den gespeicherten Auftrag. Überschreitet
 Quellenimport sein Zeitfenster, setzt erneutes `start` denselben Auftrag fort.
 Unklaren Erzeugungsstart nicht automatisch erneut absenden.
+`start` übernimmt keine fertigen Audios. Bereits sichtbare fertige oder geplante
+Aufträge verhindern eine neue Erzeugung; ihre Übernahme bleibt `check` vorbehalten.
+Bei vorhandenem gleichnamigem Notebook ohne lokale Zuordnung hält der Helfer vor
+einem neuen Notebook an; nach Prüfung mit `--notebook-url` eindeutig zuordnen.
 
 Nach bestätigter Beauftragung sofort informieren und grobe Fertigstellungsschätzung
 anhand sichtbarer Warteschlange/bisheriger Zeiten nennen; deutlich verschiedene
@@ -65,6 +69,11 @@ Anpassung erfordern; Kontingente nicht durch Upgrade/Zahlung erweitern.
 2. Bei einem npm-/npx-Wrapper neben der globalen Node-Version den JavaScript-Einstieg der bereits vorhandenen CLI direkt mit Node 24 starten, wie in [AGENTS.md](../../AGENTS.md#node-laufzeit) vorgegeben. Das vermeidet zusätzlich fehlerhafte Weitergabe mehrzeiliger CLI-Argumente unter Windows.
 3. Freigabedialog vollständig laden lassen. „Kopien zulassen“ kann erst nach Auswahl des Linkzugriffs erscheinen. Speichern abwarten und den gespeicherten Linkzugriff samt deaktivierter Kopieroption erneut prüfen; ein anfänglich angezeigter Standardwert ist kein Nachweis.
 4. Erzeugungsschaltflächen können „Jetzt generieren“, „Erstellen“ oder „Später generieren“ heißen. Sichtbarkeit und Aktivierung beider kostenlosen Wege prüfen. Nur ein abgesendeter und anschließend sichtbar bestätigter Start oder geplanter Auftrag zählt; bei unklarem Ergebnis denselben Auftrag prüfen, nicht erneut absenden.
+5. Der Helfer prüft die Original-URLs vor der Auswahl und vor der Konfiguration.
+   Überlagerte Quellen-Checkboxen über Fokus und Leertaste bedienen, ohne die
+   Quellenschaltfläche zu öffnen. Freigabewerte über zugängliche Namen und den
+   nach dem Speichern erneut geladenen Dialog prüfen; ein bestimmtes
+   `aria-label`-Attribut ist kein verlässlicher Zustandsnachweis.
 
 ## Wiederaufnahme und Auswahl
 

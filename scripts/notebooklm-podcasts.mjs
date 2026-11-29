@@ -14,12 +14,14 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parseSync } from "@swc/core";
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const focusLabel =
   "Worauf sollen sich die KI‑Moderatoren in dieser Folge konzentrieren?";
-const pendingAudio = /Audio-Zusammenfassung wird erstellt/;
+const pendingAudio =
+  /Audio-Zusammenfassung.*(?:wird erstellt|geplant|in der Warteschlange)/i;
+const completedAudio = /\d+:\d{2}\s*·\s*Detaillierte Analyse/;
 
 export function assertOutsideRepository(directory) {
   const path = resolve(directory);
@@ -40,7 +42,7 @@ export function assertExpectedSources(actual, expected) {
   if (
     actual.length !== expected.length ||
     new Set(urls).size !== expected.length ||
-    actual.some((source) => !source.ready) ||
+    actual.some((source) => !source.ready || source.selected === false) ||
     expected.some((url) => !urls.includes(url))
   )
     throw new Error(
@@ -56,9 +58,10 @@ export async function readImportedSources(page) {
       const url = image ? new URL(image.src).searchParams.get("domain") : null;
       return {
         url,
+        selected: Boolean(checkbox?.checked),
         ready: Boolean(
           url &&
-          checkbox?.checked &&
+          checkbox &&
           !checkbox.disabled &&
           !row.querySelector('[role="progressbar"]'),
         ),
@@ -196,21 +199,56 @@ export async function openPanel(page, name) {
   const button = page.getByRole("button", { name, exact: true });
   if (await button.isVisible()) await button.click();
   const control =
-    name === "Sources"
-      ? /^Quelle hinzufügen$/
-      : /^Audio-Zusammenfassung(?:$| wird erstellt)/;
+    name === "Sources" ? /^Quelle hinzufügen$/ : /^Audio-Zusammenfassung/;
   await page.getByRole("button", { name: control }).first().waitFor();
+}
+
+function pendingForJob(page, job) {
+  const pending = page.getByRole("button", { name: pendingAudio });
+  if (!job.notebookName) return pending;
+  const title = job.notebookName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return pending.or(
+    page.getByRole("button", {
+      name: new RegExp(`^${title}\\s+Geplant für`, "i"),
+      disabled: true,
+    }),
+  );
+}
+
+async function confirmAudioStart(page, job, save) {
+  const pending = pendingForJob(page, job).first();
+  await pending.waitFor();
+  job.startConfirmation = {
+    observedAt: new Date().toISOString(),
+    label: await pending.innerText(),
+  };
+  job.status = "generating";
+  await save();
 }
 
 export async function requestAudio(page, job, save) {
   await openPanel(page, "Studio");
-  if (await page.getByRole("button", { name: pendingAudio }).count()) {
-    job.status = "generating";
+  if (["submitting", "generating"].includes(job.status)) {
+    await pendingForJob(page, job)
+      .or(page.getByRole("button", { name: completedAudio }))
+      .first()
+      .waitFor()
+      .catch(() => {});
+  }
+  if (await pendingForJob(page, job).count()) {
+    await confirmAudioStart(page, job, save);
+    return;
+  }
+  if (await page.getByRole("button", { name: completedAudio }).count()) {
+    job.status = "ready";
     await save();
     return;
   }
   if (["submitting", "generating", "ready", "integrated"].includes(job.status))
     return;
+  await openPanel(page, "Sources");
+  assertExpectedSources(await readImportedSources(page), job.sourceUrls);
+  await openPanel(page, "Studio");
   await page
     .getByRole("button", { name: "Audio-Zusammenfassung", exact: true })
     .click();
@@ -220,13 +258,25 @@ export async function requestAudio(page, job, save) {
     await dialog.getByText("Detaillierte Analyse", { exact: true }).click();
   const standard = dialog.getByRole("radio", { name: "Standard", exact: true });
   if (!(await standard.isChecked())) await standard.press("Space");
-  const language = dialog.getByRole("combobox", {
-    name: "Sprache auswählen",
-    exact: true,
-  });
-  const languageText = await language.innerText();
-  if (!languageText.includes("Deutsch"))
-    throw new Error("Vor der Erzeugung Deutsch als Sprache auswählen.");
+  const language = dialog
+    .getByRole("combobox", {
+      name: /^(Sprache(?: auswählen)?|Ausgabesprache)(?:\s|$)/,
+    })
+    .or(dialog.getByRole("button", { name: /^Sprache auswählen(?:\s|$)/ }));
+  if ((await language.evaluate((element) => element.tagName)) === "SELECT") {
+    await language.selectOption({ label: "Deutsch" });
+    await expect(language.locator("option:checked")).toHaveText("Deutsch");
+  } else {
+    if (!(await language.innerText()).includes("Deutsch")) {
+      await language.click();
+      await page
+        .getByRole("option", { name: "Deutsch", exact: true })
+        .or(page.getByRole("menuitemradio", { name: "Deutsch", exact: true }))
+        .or(page.getByRole("menuitem", { name: "Deutsch", exact: true }))
+        .click();
+    }
+    await expect(language).toContainText("Deutsch");
+  }
   await dialog
     .getByRole("button", {
       name: new RegExp(`^${job.sourceUrls.length}\\s+Quelle[n]?$`),
@@ -235,14 +285,20 @@ export async function requestAudio(page, job, save) {
   await dialog
     .getByRole("textbox", { name: focusLabel, exact: true })
     .fill(job.prompt);
+  await expect(detailed).toBeChecked();
+  await expect(standard).toBeChecked();
+  const generate = dialog
+    .getByRole("button", {
+      name: /^(Jetzt generieren|Erstellen|Später generieren)$/,
+      disabled: false,
+    })
+    .filter({ visible: true })
+    .first();
+  await generate.waitFor();
   job.status = "submitting";
   await save();
-  await dialog
-    .getByRole("button", { name: "Jetzt generieren", exact: true })
-    .click();
-  await page.getByRole("button", { name: pendingAudio }).waitFor();
-  job.status = "generating";
-  await save();
+  await generate.click();
+  await confirmAudioStart(page, job, save);
 }
 
 async function createNotebook(page, job, save) {
@@ -270,6 +326,18 @@ async function createNotebook(page, job, save) {
     await page.goto(job.notebookUrl);
   } else {
     await page.goto("https://notebook.google.com/");
+    await page
+      .getByRole("button", { name: "Neues Notebook", exact: true })
+      .waitFor();
+    const escapedName = job.notebookName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (
+      await page
+        .getByRole("link", { name: new RegExp(`^${escapedName}(?:\\s|$)`) })
+        .count()
+    )
+      throw new Error(
+        "Vorhandenes Notebook vor neuem Auftrag eindeutig zuordnen.",
+      );
     job.status = "creating";
     await save();
     await page
@@ -303,9 +371,9 @@ async function createNotebook(page, job, save) {
 async function collectAudio(page, job, save) {
   await openPanel(page, "Studio");
   const cards = page.getByRole("button", {
-    name: /\d+:\d{2}\s*·\s*Detaillierte Analyse/,
+    name: completedAudio,
   });
-  const pending = page.getByRole("button", { name: pendingAudio });
+  const pending = pendingForJob(page, job);
   await cards
     .or(pending)
     .first()
@@ -423,9 +491,22 @@ export async function importSources(page, job, save) {
         job.sourceUrls.length + 1
       )
         throw new Error("Quellenauswahl nicht vollständig sichtbar.");
-      const checked = page.getByRole("checkbox", { checked: true });
-      if ((await checked.count()) !== job.sourceUrls.length + 1)
-        throw new Error("Nicht alle vorgesehenen Quellen sind ausgewählt.");
+      const sources = await readImportedSources(page);
+      assertExpectedSources(
+        sources.map((source) => ({ ...source, selected: true })),
+        job.sourceUrls,
+      );
+      const sourceChoices = page
+        .locator(".single-source-container")
+        .getByRole("checkbox");
+      for (const checkbox of await sourceChoices.all()) {
+        if (!(await checkbox.isChecked())) {
+          // Keyboard interaction works when a source-opening button overlays the checkbox.
+          await checkbox.focus();
+          await checkbox.press("Space");
+          await expect(checkbox).toBeChecked();
+        }
+      }
       assertExpectedSources(await readImportedSources(page), job.sourceUrls);
       job.status = "imported";
       await save();
@@ -450,16 +531,39 @@ async function openSharing(page) {
 }
 
 async function readNotebookSharing(dialog) {
+  // Initial defaults can briefly precede the persisted permissions.
+  let previous;
+  let stableSince = Date.now();
+  let result;
+  await expect
+    .poll(
+      async () => {
+        result = await notebookSharingState(dialog);
+        const state = JSON.stringify(result);
+        if (state !== previous) {
+          previous = state;
+          stableSince = Date.now();
+        }
+        return Date.now() - stableSince >= 300;
+      },
+      { timeout: 2000, intervals: [100] },
+    )
+    .toBe(true);
+  return result;
+}
+
+async function notebookSharingState(dialog) {
+  const copying = dialog.getByRole("checkbox", {
+    name: /^(check_box|Kopien zulassen|Kopieren)/,
+  });
   return {
-    linkAccess:
-      (await dialog
-        .getByRole("combobox", {
-          name: /^(Eingeschränkt|Nutzer mit einem Link)$/,
-        })
-        .getAttribute("aria-label")) === "Nutzer mit einem Link",
-    copying: await dialog
-      .getByRole("checkbox", { name: /^check_box/ })
-      .isChecked(),
+    linkAccess: await dialog
+      .getByRole("combobox", {
+        name: "Nutzer mit einem Link",
+        exact: true,
+      })
+      .isVisible(),
+    copying: (await copying.isVisible()) ? await copying.isChecked() : null,
   };
 }
 
@@ -473,6 +577,7 @@ async function closeSharing(page, dialog) {
 export async function shareNotebook(page, job, save) {
   let dialog = await openSharing(page);
   const current = await readNotebookSharing(dialog);
+  let sharingChanged = false;
   if (!current.linkAccess) {
     await dialog
       .getByRole("combobox", { name: "Eingeschränkt", exact: true })
@@ -480,22 +585,38 @@ export async function shareNotebook(page, job, save) {
     await page
       .getByRole("option", { name: "Linkzugriff", exact: true })
       .click();
+    sharingChanged = true;
   }
   const copying = dialog.getByRole("checkbox", {
-    name: /^check_box/,
+    name: /^(check_box|Kopien zulassen|Kopieren)/,
   });
-  if ((await copying.isVisible()) && (await copying.isChecked()))
+  await copying.waitFor();
+  if (await copying.isChecked()) {
     await copying.uncheck();
-  if (!current.linkAccess || current.copying) {
+    sharingChanged = true;
+  }
+  if (sharingChanged) {
     await dialog
       .getByRole("button", { name: "Speichern", exact: true })
       .click();
     await dialog.waitFor({ state: "hidden" });
-    dialog = await openSharing(page);
-  }
-  const persisted = await readNotebookSharing(dialog);
+  } else await closeSharing(page, dialog);
+  dialog = await openSharing(page);
+  const confirmed = await expect
+    .poll(
+      async () => {
+        const persisted = await readNotebookSharing(dialog);
+        return persisted.linkAccess && persisted.copying === false;
+      },
+      { timeout: 2000, intervals: [100] },
+    )
+    .toBe(true)
+    .then(
+      () => true,
+      () => false,
+    );
   await closeSharing(page, dialog);
-  if (!persisted.linkAccess || persisted.copying)
+  if (!confirmed)
     throw new Error("Gespeicherte Linkfreigabe konnte nicht bestätigt werden.");
   job.shared = true;
   await save();
@@ -655,7 +776,14 @@ async function main(argv) {
       }
       await createNotebook(page, job, () => local.save());
       await openPanel(page, "Studio");
-      const ready = await collectAudio(page, job, () => local.save());
+      const ready =
+        command === "check" &&
+        (await collectAudio(page, job, () => local.save()));
+      if (
+        command === "start" &&
+        ["submitting", "generating"].includes(job.status)
+      )
+        await requestAudio(page, job, () => local.save());
       if (
         !ready &&
         command === "start" &&

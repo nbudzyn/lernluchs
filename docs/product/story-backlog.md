@@ -8,31 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## NotebookLM-Beauftragung bei wechselnden Oberflächen zuverlässig abschließen
-
-Im Ablauf zu [Spec 0091](../changes/implemented/0091-complete-extra-podcasts.md)
-waren Quellenschaltflächen überlagert, Sprachauswahl und Erzeugungsschaltflächen
-anders benannt und Freigabedialoge nach dem Speichern zunächst veraltet.
-Wechselnde Oberflächen als erwartbaren Fall behandeln. Eine absichtliche
-Variation zur Agentenabwehr ist lediglich eine unbestätigte Vermutung.
-
-**Umfang:** vorhandenen Runner für den vertikalen Ablauf „geprüfte Quellen auswählen,
-Deutsch/Format/Länge/Fokus einstellen, kostenlos absenden, Start bestätigen“ anpassen.
-Grundlage: [Podcast-Ablauf](../content/notebooklm-podcasts.md), besonders „Bei geänderter Oberfläche“.
-
-**Akzeptanz:**
-- Repräsentative Varianten für Benennung, verzögertes Laden und überlagerte Steuerelemente sind durch isolierte UI-Tests abgedeckt; die Auswahl erfolgt semantisch und anhand fachlicher Zustände.
-- Gespeicherter Linkzugriff und deaktiviertes Kopieren werden nach abgeschlossener Speicherung erneut geprüft. Ein kurzzeitig angezeigter Standardwert zählt nicht als Erfolg.
-- Exakte Quellenmenge, Deutsch, detaillierte Analyse und Standardlänge werden vor Absenden geprüft; eine fehlende wesentliche Quelle verhindert die Produktion.
-- Sofortige und spätere kostenlose Erzeugung werden berücksichtigt. Ein unklarer Start wird überprüft und niemals automatisch erneut abgesendet; weder Upgrade noch Zahlung wird ausgelöst.
-- Fachlicher Mehrwert: eine (oder wenn zu testzwecken sinnvoll auch zwei oder mehrere) weitere noch nicht beauftragte Primärquellen-Folge zu einem bestehenden Thema kostenlos beauftragen, sofern möglich.
-    - Auswahl der Folge(n) durch Subagent
-    - unmittelbaren Start lokal belegen und ohne Fertigstellungs-Polling beenden; fertige Folge erst auf Fortsetzungssignal übernehmen.
-- Ein nachvollziehbarer Helferaufruf genügt für den freigegebenen Ablauf; keine neu zusammengestellten Einzelbefehle je Thema.
-- Grundlegende Technologie der Browser-Verwendung nicht ändern (kein Chrome-MCP o.Ä.)
-
-Vorher mit dem Entwickler diskutieren: Sollen Quellenimport-Fallback und Audioübernahme werden nur soweit nötig angebunden werden und nicht erneut als eigene Lösungen gebaut? Erklären, Alternativen, Vor- und Nachteile.
-
 ## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
 
 Beim Abschluss der [Zusatzfolgen](../changes/implemented/0091-complete-extra-podcasts.md)

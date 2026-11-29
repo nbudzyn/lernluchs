@@ -177,9 +177,10 @@ describe("responsive NotebookLM controls", () => {
     { initial: "restricted", ignoreSave: false },
     { initial: "link", ignoreSave: false },
     { initial: "restricted", ignoreSave: true },
+    { initial: "restricted", ignoreSave: false, delayed: true },
   ])(
     "rereads persisted access with stale local sharing state: %j",
-    async ({ initial, ignoreSave }) => {
+    async ({ initial, ignoreSave, delayed }) => {
       const page = await browser.newPage();
       page.setDefaultTimeout(500);
       try {
@@ -189,7 +190,7 @@ describe("responsive NotebookLM controls", () => {
         <button onclick="window.access=window.selected;window.saved=(window.saved||0)+1;document.querySelector('dialog').close()">Speichern</button><button onclick="document.querySelector('dialog').close()">Fertig</button></dialog>`);
         const job = { shared: true };
         await page.evaluate(
-          ({ initial, ignoreSave }) => {
+          ({ initial, ignoreSave, delayed }) => {
             window.access = initial;
             if (initial === "link")
               document.querySelector("input").checked = false;
@@ -197,8 +198,26 @@ describe("responsive NotebookLM controls", () => {
               document.querySelector(
                 'button[onclick*="window.access=window.selected"]',
               ).onclick = () => document.querySelector("dialog").close();
+            if (delayed) {
+              const open = document.querySelector("button");
+              open.onclick = () => {
+                const combo = document.querySelector("[role=combobox]");
+                combo.setAttribute("aria-label", "Eingeschränkt");
+                document.querySelector("dialog").showModal();
+                setTimeout(
+                  () =>
+                    combo.setAttribute(
+                      "aria-label",
+                      window.access === "link"
+                        ? "Nutzer mit einem Link"
+                        : "Eingeschränkt",
+                    ),
+                  120,
+                );
+              };
+            }
           },
-          { initial, ignoreSave },
+          { initial, ignoreSave, delayed },
         );
         if (ignoreSave)
           await expect(shareNotebook(page, job, () => {})).rejects.toThrow(
@@ -218,15 +237,117 @@ describe("responsive NotebookLM controls", () => {
     },
   );
 
-  for (const viewport of [
-    { width: 430, height: 700 },
-    { width: 800, height: 650 },
-    { width: 1600, height: 800 },
-  ]) {
-    it(`submits the configured audio once at ${viewport.width} × ${viewport.height}`, async () => {
-      const page = await browser.newPage({ viewport });
+  it("selects verified source checkboxes even when source buttons overlay their pointer area", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(500);
+    try {
+      await page.route("**/*", (route) => route.abort());
+      await page.setContent(`<button>Quelle hinzufügen</button><input type="checkbox" aria-label="Alle Quellen auswählen">
+        ${topic.sourceUrls.map((url, index) => `<div class="single-source-container" style="position:relative"><input type="checkbox" aria-label="Quelle ${index}"><img class="favicon-icon" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(url)}"><button style="position:absolute;inset:0">Quelle öffnen</button></div>`).join("")}`);
+      const job = buildPodcastJob(topic, "2026-11-29");
+      expect(await importSources(page, job, () => {})).toBe(true);
+      expect(
+        await page.locator(".single-source-container input:checked").count(),
+      ).toBe(2);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("verifies persisted link access using its accessible name rather than an aria-label attribute", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(500);
+    try {
+      await page.setContent(
+        `<button onclick="document.querySelector('dialog').showModal()">Notebook freigeben</button><dialog><button role="combobox" aria-labelledby="access"><span id="access">Nutzer mit einem Link</span></button><label><input type="checkbox">Kopien zulassen</label><button onclick="document.querySelector('dialog').close()">Schließen</button></dialog>`,
+      );
+      const job = {};
+      await shareNotebook(page, job, () => {});
+      expect(job.shared).toBe(true);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it.each([false, true])(
+    "persists a late copying change and rereads saved state (ignored save: %s)",
+    async (ignoreSave) => {
+      const page = await browser.newPage();
+      page.setDefaultTimeout(1000);
       try {
+        await page.setContent(`<button onclick="window.openSharing()">Notebook freigeben</button>
+        <dialog><button role="combobox" aria-label="Nutzer mit einem Link">Zugriff</button>
+        <label hidden><input type="checkbox">Kopien zulassen</label>
+        <button onclick="window.saves++;if(!window.ignoreSave)window.savedCopy=document.querySelector('input').checked;document.querySelector('dialog').close()">Speichern</button>
+        <button onclick="document.querySelector('dialog').close()">Schließen</button></dialog>
+        <script>window.savedCopy=true;window.saves=0;window.openSharing=()=>{document.querySelector('input').checked=window.savedCopy;document.querySelector('label').hidden=true;document.querySelector('dialog').showModal();setTimeout(()=>document.querySelector('label').hidden=false,450);};</script>`);
+        await page.evaluate((value) => {
+          window.ignoreSave = value;
+        }, ignoreSave);
+        const job = {};
+        if (ignoreSave) {
+          await expect(shareNotebook(page, job, () => {})).rejects.toThrow(
+            /Linkfreigabe/,
+          );
+          expect(job.shared).not.toBe(true);
+        } else {
+          await shareNotebook(page, job, () => {});
+          expect(await page.evaluate(() => window.savedCopy)).toBe(false);
+          expect(await page.evaluate(() => window.saves)).toBe(1);
+        }
+      } finally {
+        await page.close();
+      }
+    },
+  );
+
+  for (const variant of [
+    {
+      width: 430,
+      height: 700,
+      generate: "Jetzt generieren",
+      language: "Sprache auswählen",
+    },
+    {
+      width: 800,
+      height: 650,
+      generate: "Erstellen",
+      language: "Sprache",
+      delayed: true,
+    },
+    {
+      width: 1600,
+      height: 800,
+      generate: "Später generieren",
+      language: "Sprache auswählen",
+      scheduled: true,
+    },
+    {
+      width: 800,
+      height: 650,
+      generate: "Später generieren",
+      language: "Ausgabesprache",
+      scheduled: true,
+      instantDisabled: true,
+    },
+    {
+      width: 800,
+      height: 650,
+      generate: "Erstellen",
+      language: "Sprache auswählen",
+      languageButton: true,
+    },
+  ]) {
+    it(`submits the configured audio once with ${variant.generate}`, async () => {
+      const page = await browser.newPage({
+        viewport: { width: variant.width, height: variant.height },
+      });
+      page.setDefaultTimeout(1500);
+      try {
+        await page.route("**/*", (route) => route.abort());
         await page.setContent(`
+          <button>Quelle hinzufügen</button>
+          ${topic.sourceUrls.map((url, index) => `<div class="single-source-container"><img class="favicon-icon" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(url)}"><input type="checkbox" checked aria-label="Quelle ${index}"></div>`).join("")}
           <button id="studio" onclick="document.querySelector('section').hidden=false">Studio</button>
           <section hidden>
             <button onclick="document.querySelector('dialog').showModal()">Audio-Zusammenfassung</button>
@@ -234,19 +355,22 @@ describe("responsive NotebookLM controls", () => {
           <dialog>
             <label><input type="radio" name="format" checked>Detaillierte Analyse</label>
             <label><input type="radio" name="length" checked>Standard</label>
-            <label>Sprache auswählen<select aria-label="Sprache auswählen"><option>Deutsch</option></select></label>
+            ${variant.languageButton ? '<button id="language" onclick="document.querySelector(\'[role=menuitemradio]\').hidden=false">Sprache auswählen Englisch</button><button role="menuitemradio" hidden onclick="document.querySelector(\'#language\').textContent=\'Sprache auswählen Deutsch\';this.hidden=true">Deutsch</button>' : `<label>${variant.language}<select aria-label="${variant.language}"><option ${variant.delayed ? "" : "selected"}>Deutsch</option><option ${variant.delayed ? "selected" : ""}>Englisch</option></select></label>`}
             <button>2 Quellen</button>
             <label>Worauf sollen sich die KI‑Moderatoren in dieser Folge konzentrieren?<textarea></textarea></label>
-            <button onclick="window.submissions=(window.submissions||0)+1;window.submittedPrompt=document.querySelector('textarea').value;document.querySelector('dialog').close();document.querySelector('section').innerHTML='<button disabled>Audio-Zusammenfassung wird erstellt… Kommen Sie in ein paar Minuten wieder</button>'">Jetzt generieren</button>
+            <button disabled>Upgrade</button>
+            ${variant.instantDisabled ? "<button disabled>Jetzt generieren</button>" : ""}
+            <button ${variant.delayed ? "hidden" : ""} id="generate" onclick="window.submissions=(window.submissions||0)+1;window.submittedPrompt=document.querySelector('textarea').value;window.language=document.querySelector('select')?.value ?? document.querySelector('#language').textContent.replace('Sprache auswählen ','');document.querySelector('dialog').close();document.querySelector('section').innerHTML='<button>Audio-Zusammenfassung</button><button disabled>${variant.scheduled ? `${topic.title} - Primärquellen Geplant für nach 9pm` : "Audio-Zusammenfassung wird erstellt… Kommen Sie in ein paar Minuten wieder"}</button>'">${variant.generate}</button>
           </dialog>
           <style>@media (min-width: 1000px) {#studio {display:none}}</style>
-          <script>if(innerWidth>=1000)document.querySelector('section').hidden=false;</script>
+          <script>if(innerWidth>=1000)document.querySelector('section').hidden=false;setTimeout(()=>document.querySelector('#generate').hidden=false,120);</script>
         `);
         const job = buildPodcastJob(topic, "2026-10-21");
         const checkpoints = [];
         await requestAudio(page, job, () => checkpoints.push(job.status));
         expect(job.status).toBe("generating");
         expect(checkpoints).toContain("submitting");
+        expect(await page.evaluate(() => window.language)).toBe("Deutsch");
         expect(await page.evaluate(() => window.submittedPrompt)).toBe(
           job.prompt,
         );
@@ -257,4 +381,78 @@ describe("responsive NotebookLM controls", () => {
       }
     });
   }
+
+  it("rejects a missing original source before submitting, despite matching displayed count", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(500);
+    try {
+      await page.setContent(
+        "<button>Quelle hinzufügen</button><button>Audio-Zusammenfassung</button>",
+      );
+      const job = buildPodcastJob(topic, "2026-11-29");
+      await expect(requestAudio(page, job, () => {})).rejects.toThrow(
+        /Original-URLs/,
+      );
+      expect(job.status).not.toBe("submitting");
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("rechecks an uncertain submission without submitting again", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(500);
+    try {
+      await page.setContent("<button>Audio-Zusammenfassung</button>");
+      const job = { status: "submitting" };
+      await requestAudio(page, job, () => {});
+      expect(job.status).toBe("submitting");
+      await page.evaluate(() =>
+        setTimeout(() => {
+          const pending = document.createElement("button");
+          pending.disabled = true;
+          pending.textContent = "Audio-Zusammenfassung geplant";
+          document.body.append(pending);
+        }, 120),
+      );
+      await requestAudio(page, job, () => {});
+      expect(job.status).toBe("generating");
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("leaves an existing completed audio for an explicit check instead of submitting another", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(500);
+    try {
+      await page.setContent(
+        "<button>Audio-Zusammenfassung</button><button>Git sinnvoll aufteilen 18:24 · Detaillierte Analyse</button>",
+      );
+      const job = buildPodcastJob(topic, "2026-11-29");
+      await requestAudio(page, job, () => {});
+      expect(job.status).toBe("ready");
+      expect(job.audio).toBeUndefined();
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("does not submit when no free action is available", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(200);
+    try {
+      await page.route("**/*", (route) => route.abort());
+      await page.setContent(`<button>Quelle hinzufügen</button>
+        ${topic.sourceUrls.map((url) => `<div class="single-source-container"><img class="favicon-icon" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(url)}"><input type="checkbox" checked></div>`).join("")}
+        <button onclick="document.querySelector('dialog').showModal()">Audio-Zusammenfassung</button>
+        <dialog><label><input type="radio" checked>Detaillierte Analyse</label><label><input type="radio" checked>Standard</label><select aria-label="Sprache"><option>Deutsch</option></select><button>2 Quellen</button><label>Worauf sollen sich die KI‑Moderatoren in dieser Folge konzentrieren?<textarea></textarea></label><button disabled>Jetzt generieren</button><button onclick="window.paid=true">Upgrade</button></dialog>`);
+      const job = buildPodcastJob(topic, "2026-11-29");
+      await expect(requestAudio(page, job, () => {})).rejects.toThrow();
+      expect(job.status).not.toBe("submitting");
+      expect(await page.evaluate(() => window.paid)).toBeUndefined();
+    } finally {
+      await page.close();
+    }
+  });
 });
