@@ -49,6 +49,71 @@ function filterSummary() {
 }
 
 describe("TopicBrowser", () => {
+  it("offers explicit media-specific source marks for both origins without marking on link activation", () => {
+    const onSourceCompletedChange = vi.fn();
+    const item = topics.items[0];
+    const cases = [
+      ["text", "Gelesen"],
+      ["audio", "Gehört"],
+      ["video", "Gesehen"],
+    ] as const;
+    const sources = (["primary", "secondary"] as const).flatMap((origin) =>
+      cases.map(([mediaType]) => ({
+        ...item.sources[0],
+        title: `${origin} ${mediaType}`,
+        url: `https://example.test/${origin}/${mediaType}`,
+        mediaType,
+        origin,
+      })),
+    );
+    const props = {
+      items: [{ ...item, sources }],
+      paths: [],
+      completedSourceUrls: ["https://example.test/removed"],
+      onSourceCompletedChange,
+    };
+    const view = render(<TopicBrowser {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: item.title }));
+    expect(
+      screen.getByText("Häkchen für gelesen / gehört / gesehen"),
+    ).toBeTruthy();
+    for (const source of sources) {
+      const label = cases.find(([type]) => type === source.mediaType)![1];
+      const checkbox = screen.getByRole("checkbox", {
+        name: `${label}: ${source.title}`,
+      }) as HTMLInputElement;
+      expect(checkbox.checked).toBe(false);
+      const link = screen.getByRole("link", { name: source.title });
+      expect(checkbox.getAttribute("title")).toBe(label);
+      expect(link.closest("li")?.textContent).toBe(source.title);
+      expect(
+        checkbox.compareDocumentPosition(link) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).not.toBe(0);
+      link.addEventListener("click", (event) => event.preventDefault());
+      fireEvent.click(link);
+      expect(onSourceCompletedChange).not.toHaveBeenCalled();
+      fireEvent.click(checkbox);
+      expect(onSourceCompletedChange).toHaveBeenLastCalledWith(
+        source.url,
+        true,
+      );
+      onSourceCompletedChange.mockClear();
+    }
+    expect(screen.queryByRole("link", { name: /removed/ })).toBeNull();
+    view.rerender(
+      <TopicBrowser {...props} completedSourceUrls={[sources[0].url]} />,
+    );
+    const marked = screen.getByRole("checkbox", {
+      name: `Gelesen: ${sources[0].title}`,
+    }) as HTMLInputElement;
+    expect(marked.checked).toBe(true);
+    fireEvent.click(marked);
+    expect(onSourceCompletedChange).toHaveBeenLastCalledWith(
+      sources[0].url,
+      false,
+    );
+  });
   it("renders supplied supplementary content without owning its implementation", () => {
     render(
       <TopicBrowser

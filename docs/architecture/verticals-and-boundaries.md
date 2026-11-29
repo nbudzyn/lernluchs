@@ -15,6 +15,9 @@ Lokale Präferenzen bleiben vom Lernstand getrennt:
 (IDs, Titel, Quellen-URLs) zur Check-Verbindung und Inhaltsprüfung.
 `data.ts` bietet dieselben Referenzen ohne CSS-/React-Abhängigkeit.
 Verfügbare Check-IDs und gelernte Themen-IDs kommen über die Komponentenschnittstelle.
+Manuelle Quellenmarkierungen kommen ebenfalls über Props: abgeschlossene Quellen-URLs
+und ein Callback `(url, completed)`. Themen besitzt die medienabhängige Anzeige
+Gelesen/Gehört/Gesehen, App verbindet sie mit der Persistenz im Lernstand.
 
 Hilfe/Impressum kommen als `supplementaryViews`-JSX. Themen steuert deren Ansicht
 und Browser-Rückweg aus schmalen Themen-/Hilfe-/Impressumansichten.
@@ -56,6 +59,14 @@ an Lernstand; Speichererfolg oder -fehler wird angezeigt.
 `localStorage`-Eintrag. App erhält gelernte IDs, Speicherfunktion für Bestehen und
 Hinweise auf beschädigte Daten. Ungültige Daten nur im eigenen Eintrag zurücksetzen;
 andere lokale Daten erhalten. Fehlgeschlagene Speicherung erzeugt keinen neuen gespeicherten Bestehensstand.
+
+Quellenmarkierungen besitzt Lernstand unabhängig davon in
+`lernluchs.source-completion.v1` (`version: 1`, `completedSourceUrls`).
+`useSourceCompletion` liefert markierte URLs, eine explizite Speicheraktion und
+verständliche Fehlerhinweise. Die exakte URL identifiziert eine Quelle über
+Themen hinweg; unbekannte oder entfernte Quellen bleiben harmlose lokale Einträge.
+Öffnen einer Quelle markiert sie nicht. Beschädigte Daten werden nur im eigenen
+Eintrag zurückgesetzt, fehlgeschlagene Schreibvorgänge gelten nicht als gespeichert.
 
 ## Übergreifende Grenzen
 

@@ -27,23 +27,6 @@ Abnahme: beide zusätzlichen deutschen Folgen mit abgegrenztem Fokus abgesendet 
 unmittelbare Start- oder Planungsbestätigung lokal nachgewiesen. Danach auf ein
 weiteres Fortsetzungssignal zur Fertigstellungsprüfung warten.
 
-## Primär- oder Sekundarquellen manuell als "gehört" oder "gelesen" markieren
-Der Lernende kann die Primär- oder Sekundarquellen manuell als "gehört", "gesehen" oder "gelesen" markieren.
-Er kann die Markierung auch wieder zurücksetzen.
-- Die Markierung wird nicht automatisch gesetzt.
-- Gespeichert in derselben Technologie wie auch das "gerlernt"-Flag bei Themen.
-- Die Markierung ist vom "gelernt"-Flag unabhängig.
-- Idee (durchdenken!):
-  - Es gibt nur ein Flag (intern: "konsummiert"? - gibt es ein treffenderes Wort?)
-  - Der Medientyp (Podcast, YouTube-Video, sonstige Webseite) entscheidet, wie das Flag dargestellt wird: "gehört", "gesehen", "gelesen", ...
-
-Darstellung passend zur professionellen Design-Sprache der Anwendungen - gern 3 unterschiedliche Entwürfe (Subagenten!)
-- Für kleine und große Bildschirme!
-
-Sicherstellen (Test), dass eine später entfernte Quelle nicht zu einem Fehler führt, wenn sie lokal als "konsummiert" gespeichert ist.
-
-Glossar prüfen, ggf. ergänzen (konsummiert, Medientyp, ...)
-
 ## Weitere Zusatzfolgen nach Fertigstellung herunterladen und integrieren
 
 **Wiedervorlage: 29.11.2026 (Europe/Berlin), nach ausdrücklichem Fortsetzungssignal.**
@@ -61,6 +44,46 @@ Kein automatisches Polling; persönliche Zuordnungen und Erzeugungsdaten bleiben
 
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
+
+## Modellartefakte einmal herunterladen und über Worktrees hinweg lokal wiederverwenden
+
+Die für die lokale KI-Suche benötigten Modell- und Tokenizer-Artefakte werden
+rechnerweit für denselben Benutzer außerhalb von Git und der Worktrees gecacht,
+beispielsweise unter `%LOCALAPPDATA%\Lernluchs\model-cache`. Neue Worktrees und
+parallele Entwicklung verwenden vorhandene, geprüfte Artefakte wieder, statt sie
+erneut herunterzuladen. Fehlen sie auf einem anderen Rechner oder nach einer
+Modelländerung, lädt die Vorbereitung sie automatisch herunter.
+
+- Identität durch die gepinnten SHA-256-Prüfsummen; vorhandene Dateien vor Nutzung
+  prüfen. Versionen dürfen nebeneinander bestehen. Beschädigte oder unvollständige
+  Dateien gelten nicht als Cachetreffer.
+- Parallele Erststarts koordinieren denselben Download mit einer pro Artefakt
+  wirksamen Sperre. Wartende Prozesse verwenden danach das geprüfte Ergebnis.
+  Download in eine temporäre Datei, Prüfung und erst dann atomare Veröffentlichung;
+  Abbruch und sichere Wiederaufnahme ohne beschädigten gemeinsamen Cache abdecken.
+- Modell und Tokenizer aus dem Cache in den jeweiligen Worktree kopieren. Keine
+  gemeinsam beschreibbaren Laufzeitdateien, Symlinks oder gekoppelten `node_modules`.
+  ONNX-Runtime-Dateien stammen weiterhin aus der jeweiligen Installation.
+- Den Suchindex pro Worktree aus dessen Inhalten und Implementierungsstand erzeugen;
+  unterschiedliche Story-Stände dürfen ihre Indizes nicht gegenseitig überschreiben.
+- Bestehende geeignete lokale Artefakte nach Prüfsummenprüfung zur Erstbefüllung
+  nutzen können. Mit vollständigem Cache muss die Vorbereitung offline funktionieren.
+- Wiederkehrende manuelle Freigaben vermeiden: im Einrichtungsablauf eine enge,
+  dauerhafte Schreibberechtigung für den Cache und die nötigen Download-Berechtigungen
+  vorsehen, einschließlich tatsächlich benötigter Weiterleitungsziele. Die wirksame
+  Codex-/Windows-Sandbox-Konfiguration prüfen und dokumentieren. Keine globalen
+  Vollzugriffe; `approval_policy = "never"` allein ermöglicht keinen blockierten
+  Download. Extern erzwungene Einschränkungen verständlich melden.
+- Keine persönlichen Lernstände, Suchtexte oder Fehlermeldungen im Cache oder in Git.
+  Keine neue Abhängigkeit ohne begründete Freigabe.
+
+Abnahme: erster Start mit leerem Cache lädt jedes Artefakt einmal; weiterer Worktree
+und Offline-Start laden nichts nach. Zwei parallele Starts teilen den Download,
+behalten getrennte Indizes und liefern gültige Dateien. Beschädigung und Abbruch
+führen zu sicherer Wiederherstellung; neue Modellrevisionen verwenden die richtigen
+Prüfsummen. Einrichtung auf einem frischen Rechner und anschließende Läufe ohne
+wiederkehrende manuelle Freigaben nachweisen. RED → GREEN, genau ein fokussiertes
+Subagentenreview und grüne Pflichtsuite.
 
 ## Spracheingabe für Codex probieren
 Spracheingabe für Codex probieren

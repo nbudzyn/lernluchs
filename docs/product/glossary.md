@@ -138,6 +138,25 @@ Produkt oder Vorgehen; belegt die ursprüngliche Aussage unmittelbar.
 Fremde Zusammenfassung, Erklärung oder Bewertung; ordnet Primärquellen ein,
 ersetzt sie nicht als Beleg der ursprünglichen Aussage.
 
+## Medientyp
+
+**Englisch:** Media type
+**Code:** mediaType
+
+Form einer Quelle: Text (`text`), Audio (`audio`) oder Video (`video`). Bestimmt
+die Beschriftung der Quellenmarkierung, unabhängig von Primär- oder Sekundärquelle.
+
+## Quellenmarkierung
+
+**Englisch:** Source completion
+**Code:** useSourceCompletion, completedSourceUrls
+**GUI:** Gelesen / Gehört / Gesehen, abhängig vom Medientyp.
+**Nicht verwenden:** konsumiert als Bezeichnung der Quellenmarkierung.
+
+Manuell gesetzter, lokal gespeicherter Zustand je Quellen-URL. Die Markierung
+lässt sich zurücksetzen und gilt für dieselbe URL über Themen hinweg. Öffnen
+einer Quelle setzt sie nicht; sie ist unabhängig vom Themenstatus „Gelernt“.
+
 ## Vertikale
 
 **Englisch:** Vertical

@@ -10,6 +10,7 @@ import type { Question } from "../verticals/learning-checks";
 import {
   LearningStateNotice,
   useLearningState,
+  useSourceCompletion,
 } from "../verticals/learning-state";
 import { TopicHelp } from "../verticals/help";
 import { Imprint } from "../verticals/imprint";
@@ -17,6 +18,7 @@ import "./App.css";
 
 export function App() {
   const learningState = useLearningState();
+  const sourceCompletion = useSourceCompletion();
   const checkTrigger = useRef<HTMLElement | null>(null);
   const [activeCheck, setActiveCheck] = useState<{
     id: string;
@@ -42,9 +44,12 @@ export function App() {
           <h1>Lernluchs KI – Themen</h1>
         </header>
         <LearningStateNotice notice={learningState.notice} />
+        <LearningStateNotice notice={sourceCompletion.notice} />
         <TopicBrowser
           supplementaryViews={{ help: <TopicHelp />, imprint: <Imprint /> }}
           learnedTopicIds={learningState.learnedTopicIds}
+          completedSourceUrls={sourceCompletion.completedSourceUrls}
+          onSourceCompletedChange={sourceCompletion.setSourceCompleted}
           availableLearningCheckTopicIds={availableLearningCheckTopicIds}
           learningCheck={
             activeCheck

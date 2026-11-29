@@ -2,6 +2,8 @@ import { learningPaths } from "./learningPaths";
 import type { Topics } from "./topicContract";
 
 // Themenreihenfolge: Einträge hier verschieben. IDs bleiben stabil.
+// Quellen: Die exakte URL identifiziert lokale Gelesen/Gehört/Gesehen-Markierungen.
+// Andere Inhalte brauchen eine neue URL, sonst übernehmen sie vorhandene Markierungen.
 export const topics: Topics = {
   version: "17",
   items: [

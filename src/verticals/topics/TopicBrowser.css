@@ -578,6 +578,39 @@
   stroke-width: 1.8;
 }
 
+.topic-browser-detail article .source-completion-hint {
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+}
+
+.topic-browser-detail article .source-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.source-list > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0.3rem;
+}
+
+.source-completion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.source-completion input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
 .topic-back-button {
   display: none;
 }
