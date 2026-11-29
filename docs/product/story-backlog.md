@@ -8,6 +8,30 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## NotebookLM-Beauftragung bei wechselnden Oberflächen zuverlässig abschließen
+
+Im Ablauf zu [Spec 0091](../changes/implemented/0091-complete-extra-podcasts.md)
+waren Quellenschaltflächen überlagert, Sprachauswahl und Erzeugungsschaltflächen
+anders benannt und Freigabedialoge nach dem Speichern zunächst veraltet.
+Wechselnde Oberflächen als erwartbaren Fall behandeln. Eine absichtliche
+Variation zur Agentenabwehr ist lediglich eine unbestätigte Vermutung.
+
+**Umfang:** vorhandenen Runner für den vertikalen Ablauf „geprüfte Quellen auswählen,
+Deutsch/Format/Länge/Fokus einstellen, kostenlos absenden, Start bestätigen“ anpassen.
+Grundlage: [Podcast-Ablauf](../content/notebooklm-podcasts.md), besonders „Bei geänderter Oberfläche“.
+
+**Akzeptanz:**
+- Repräsentative Varianten für Benennung, verzögertes Laden und überlagerte Steuerelemente sind durch isolierte UI-Tests abgedeckt; die Auswahl erfolgt semantisch und anhand fachlicher Zustände.
+- Gespeicherter Linkzugriff und deaktiviertes Kopieren werden nach abgeschlossener Speicherung erneut geprüft. Ein kurzzeitig angezeigter Standardwert zählt nicht als Erfolg.
+- Exakte Quellenmenge, Deutsch, detaillierte Analyse und Standardlänge werden vor Absenden geprüft; eine fehlende wesentliche Quelle verhindert die Produktion.
+- Sofortige und spätere kostenlose Erzeugung werden berücksichtigt. Ein unklarer Start wird überprüft und niemals automatisch erneut abgesendet; weder Upgrade noch Zahlung wird ausgelöst.
+- Fachlicher Mehrwert: eine (oder wenn zu testzwecken sinnvoll auch zwei oder mehrere) weitere noch nicht beauftragte Primärquellen-Folge zu einem bestehenden Thema kostenlos beauftragen, sofern möglich.
+    - Auswahl der Folge(n) durch Subagent
+    - unmittelbaren Start lokal belegen und ohne Fertigstellungs-Polling beenden; fertige Folge erst auf Fortsetzungssignal übernehmen.
+- Ein nachvollziehbarer Helferaufruf genügt für den freigegebenen Ablauf; keine neu zusammengestellten Einzelbefehle je Thema.
+- Grundlegende Technologie der Browser-Verwendung nicht ändern (kein Chrome-MCP o.Ä.)
+
+Vorher mit dem Entwickler diskutieren: Sollen Quellenimport-Fallback und Audioübernahme werden nur soweit nötig angebunden werden und nicht erneut als eigene Lösungen gebaut? Erklären, Alternativen, Vor- und Nachteile.
 
 ## Technische Freigaben für Browsersteuerung gezielt vermeiden
 
@@ -27,8 +51,7 @@ Pauschale Freigaben sind ausgeschlossen.
 
 ## Node 24 für Entwicklung und CI vereinheitlichen
 
-Die vorhandene Planung zur Node-24-Vereinheitlichung hier priorisiert fortführen,
-nicht parallel duplizieren. Im Podcast-Ablauf genügte das Voranstellen des Node-
+Node-24-Vereinheitlichung. Im Podcast-Ablauf genügte das Voranstellen des Node-
 Verzeichnisses nicht für alle verschachtelten npm-Aufrufe: ein globaler Wrapper
 konnte seine nebenliegende Node-Executable verwenden. Ein temporärer Delegator
 stellte für die Pflichtsuite die prozessbezogene Auswahl sicher.
@@ -39,7 +62,7 @@ Engine-Anforderungen, Projektkonfiguration und CI vor Umsetzung prüfen; früher
 Versionsangaben sind kein aktueller Nachweis. Keine weitere lokale Node-Version
 installieren, keine globalen Wrapper oder zentralen Node-Einstellungen ändern.
 
-Generell wollen wir Freigabe-Rückfragen an den Benutzer für Standardprozesse (Tests...) vermeiden.
+Keine zusätzlichen Freigabe-Rückfragen an den Benutzer für Standardprozesse (Tests...)!
 
 **Akzeptanz:**
 - Ein dokumentierter Projekteinstieg meldet die tatsächlich verwendete Node-24-Version; auch verschachtelte npm-Aufrufe und Test-Kindprozesse verwenden diese Laufzeit.
@@ -75,30 +98,6 @@ als verlässlichen Startablauf nutzbar machen. Keine automatische beliebige Port
 - Ein absichtlich belegter Port führt vor dem eigentlichen Lauf zu einem klaren lokalen Hinweis; kein stiller Portwechsel, fremder Server-Übernahme oder Beenden fremder Prozesse.
 - Nutzer kann ein anderes freies Paar ausdrücklich wählen und denselben Ablauf danach erfolgreich starten. Keine persönlichen Präferenzen zwischen Origins kopieren.
 - Bestehende Portlogik zuerst wiederverwenden; neue Hilfen müssen ihren zusätzlichen Nutzen gegenüber `.env.local` und vorhandener Validierung nachweisen.
-
-## NotebookLM-Beauftragung bei wechselnden Oberflächen zuverlässig abschließen
-
-Im Ablauf zu [Spec 0091](../changes/implemented/0091-complete-extra-podcasts.md)
-waren Quellenschaltflächen überlagert, Sprachauswahl und Erzeugungsschaltflächen
-anders benannt und Freigabedialoge nach dem Speichern zunächst veraltet.
-Wechselnde Oberflächen als erwartbaren Fall behandeln. Eine absichtliche
-Variation zur Agentenabwehr ist lediglich eine unbestätigte Vermutung.
-
-**Umfang:** vorhandenen Runner für den vertikalen Ablauf „geprüfte Quellen auswählen,
-Deutsch/Format/Länge/Fokus einstellen, kostenlos absenden, Start bestätigen“ anpassen.
-Grundlage: [Podcast-Ablauf](../content/notebooklm-podcasts.md), besonders „Bei geänderter Oberfläche“.
-
-**Akzeptanz:**
-- Repräsentative Varianten für Benennung, verzögertes Laden und überlagerte Steuerelemente sind durch isolierte UI-Tests abgedeckt; die Auswahl erfolgt semantisch und anhand fachlicher Zustände.
-- Gespeicherter Linkzugriff und deaktiviertes Kopieren werden nach abgeschlossener Speicherung erneut geprüft. Ein kurzzeitig angezeigter Standardwert zählt nicht als Erfolg.
-- Exakte Quellenmenge, Deutsch, detaillierte Analyse und Standardlänge werden vor Absenden geprüft; eine fehlende wesentliche Quelle verhindert die Produktion.
-- Sofortige und spätere kostenlose Erzeugung werden berücksichtigt. Ein unklarer Start wird überprüft und niemals automatisch erneut abgesendet; weder Upgrade noch Zahlung wird ausgelöst.
-- Fachlicher Mehrwert: eine (oder wenn zu testzwecken sinnvoll auch zwei oder mehrere) weitere noch nicht beauftragte Primärquellen-Folge zu einem bestehenden Thema kostenlos beauftragen, sofern möglich.
-    - Auswahl der Folge(n) durch Subagent
-    - unmittelbaren Start lokal belegen und ohne Fertigstellungs-Polling beenden; fertige Folge erst auf Fortsetzungssignal übernehmen.
-- Ein nachvollziehbarer Helferaufruf genügt für den freigegebenen Ablauf; keine neu zusammengestellten Einzelbefehle je Thema.
-
-Vorher mit dem Entwickler diskutieren: Sollen Quellenimport-Fallback und Audioübernahme werden nur soweit nötig angebunden werden und nicht erneut als eigene Lösungen gebaut? Alternativen, vor und Nachteile.
 
 ## Schema-, Quoting- und Skriptsyntaxfehler durch geprüfte Aufrufe vermeiden
 
