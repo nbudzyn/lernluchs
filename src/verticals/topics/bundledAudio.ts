@@ -3,5 +3,6 @@ export function isBundledAudioPath(url: string): boolean {
 }
 
 export function bundledAudioUrl(path: string): string {
-  return `${import.meta.env.BASE_URL}${path}`;
+  const base = import.meta.env.BASE_URL;
+  return `${base.endsWith("/") ? base : `${base}/`}${path}`;
 }

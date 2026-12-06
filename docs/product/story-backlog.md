@@ -8,9 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Player funktioniert nicht unter Android
-Unter Android (Sambsung Browser) zeigt der Player nur: "Die Wiedergabe konnte nicht gestartet werden"
-
 ## In Podcast "Anfang November 2032" nennen
 Die Sprecher sollen in den erzeugten NotebookLM-Podcasts beiläufig das grobe aktuelle Datum nennen, z.B. "Anfang November 2032" nennen.
 
