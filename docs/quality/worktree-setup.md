@@ -87,8 +87,15 @@ vorhandenen. CLI-Optionen wie `--port` bleiben möglich, bevorzugt Env-Werte ver
 App-URL, Test-URL und Testpräferenz verwenden dieselbe konfigurierte E2E-Origin;
 der Datenschutztest erkennt daran lokale Requests. Andere App-Ports trennen
 `localStorage`; Lernstand und Präferenzen werden weder kopiert noch synchronisiert.
-E2E nutzt eigene Browserkontexte. Testläufe im selben Worktree nicht gleichzeitig starten,
-da sie Artefaktpfade teilen; bei knappen Ressourcen nacheinander testen.
+E2E nutzt eigene Browserkontexte. Der Silent-Runner startet den E2E-Server auf
+dem konfigurierten Port und legt Protokolle und Browserartefakte pro Lauf in
+einem neuen Temp-Verzeichnis ab. Ein zweiter Lauf mit demselben Port scheitert
+beim Serverstart. Auch bei unterschiedlichen Ports können Läufe im selben
+Worktree auf dieselben lokalen Dateien und Caches zugreifen.
+
+Testläufe im selben Worktree nacheinander starten. Hinweise zur
+[Koordination von E2E- und Modelltests](worktree-lock-concept.md#e2e--und-modelltests-koordinieren)
+bei Bedarf nachlesen.
 
 Quellen: [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/),
 [Vite-Ports](https://vite.dev/config/server-options#server-port),

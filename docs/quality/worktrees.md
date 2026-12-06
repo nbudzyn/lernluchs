@@ -1,5 +1,16 @@
 # Mit Worktrees arbeiten
 
+## Vor dem ersten Edit
+
+Im zugeordneten Codex-Worktree `powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review`
+ausführen. Arbeitsort, Branch, aktive Spec, Diff und Schreibbesitz prüfen.
+Den [Entwickler-Worktree](#feste-arbeitsorte) und dessen Branch-Referenz unverändert lassen.
+
+| Ergebnis | Weiter |
+| --- | --- |
+| Passende Story und eigener aktueller, nicht unterbrochener Turn | Vorhandene Änderungen erhalten und fortsetzen. |
+| Neue Story, bestehende Arbeit ohne Sperre oder unterbrochene beziehungsweise fremde Sperre | Passenden Fall unter [Start, Fortsetzung und Wiederaufnahme](#start-fortsetzung-und-wiederaufnahme) lesen. Bis zur geklärten Zuordnung und Schreibberechtigung nichts ändern. |
+
 ## Feste Arbeitsorte
 
 | Zweck | Ordner | Git-Branch |
@@ -22,14 +33,8 @@ Für Projektanlage, bewusstes Hook-Vertrauen und IDE-Einrichtung die
 
 ## Start, Fortsetzung und Wiederaufnahme
 
-Im zugeordneten Worktree beginnen:
-
-```powershell
-powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review
-```
-
-Story-Zuordnung und Diff im Ergebnis mitprüfen. Der Fingerabdruck muss für
-eine Übernahme unverändert sein. Pro Arbeitsordner schreibt höchstens ein Chat.
+Den [Einstiegscheck](#vor-dem-ersten-edit) ausführen. Der Fingerabdruck muss
+für eine Übernahme unverändert sein. Pro Arbeitsordner schreibt höchstens ein Chat.
 Sitzung und Turn aus dem aktuellen Hook-Ereignis verwenden; keine IDs erfinden.
 
 - **Neue Story:** sauber, keine aktive Spec, keine fremde oder unterbrochene Sperre. Nach `git fetch origin` das lokale `main` mit `origin/main` vergleichen. `start` verwendet das lokale `main`; ist es veraltet oder enthält es den bisherigen Stand nicht, anhalten. Weder Entwickler-Checkout noch dessen Branch-Referenz aktualisieren. Eine Umstellung auf Remote-Basis braucht eine eigene geprüfte Änderung. Besteht bereits die eigene Sperre, `-Turn` mit dem tatsächlichen Turn aus `review` übergeben; Sitzung und Turn müssen exakt passen. Ohne Sperre ist `-Turn` optional.

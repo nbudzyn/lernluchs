@@ -8,12 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Schreibsperren-Konzept prüfen
-Was bewirkt das Schreibsperrenkonzept? Welche Fehler verhindert es? Ist es nötig?
-
-Mehrere Agenten sollen parallel auf diesem Rechenr arbeiten können. End-to-End-Tests (und Modelltests) sollen sich nicht gegenseitig stören
-(getrennte Umgebungen oder aufeinander warten).
-
 ## In Podcast "Anfang November 2032" nennen
 In Podcasts "Anfang November 2032" nennen (Vorgabe für die Sprecher)
 

@@ -2,7 +2,7 @@
 
 Lies zuerst `docs/INDEX.md` und bestimme alle Pflichtlektüren für den Auftrag.
 Bei Story-Arbeit lies danach die relevante aktive Spec oder Backlog-Story.
-Hier stehen die Kernregeln; der Index verlinkt die maßgeblichen Details.
+Lies nur die verlinkten Abschnitte, die auf den Auftrag zutreffen.
 
 ## Arbeitsort
 
@@ -11,7 +11,7 @@ Der Entwickler-Worktree `C:\projects\2026\lernluchs\workspace\lernluchs` wird vo
 Standard ist der dauerhafte Codex-Worktree
 `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs`.
 Vor dem ersten Edit Arbeitsort, Branch, aktive Spec und Schreibbesitz nach dem
-[Worktree-Ablauf](docs/quality/worktrees.md) prüfen. Vorhandene Story-Arbeit
+[Einstiegscheck](docs/quality/worktrees.md#vor-dem-ersten-edit) prüfen. Vorhandene Story-Arbeit
 erhalten und fremde Änderungen weder übernehmen noch stagen.
 
 ## Node-Laufzeit

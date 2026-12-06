@@ -7,8 +7,10 @@ und Archivverweise bei Bedarf nachschlagen.
 | Wenn du … | lies zuerst |
 | --- | --- |
 | den Entwicklungsablauf klären oder eine Story vollständig umsetzen willst | [Story-Ablauf](changes/README.md#eine-backlog-story-vollständig-umsetzen) |
-| Implementierungsaufgaben beginnst oder bestehende Arbeit fortsetzt | [Worktree-Ablauf](quality/worktrees.md) |
-| Worktrees, Hook-Vertrauen oder parallele lokale Starts einrichtest | [Worktree-Ablauf](quality/worktrees.md) und [Einrichtung und Ports](quality/worktree-setup.md) |
+| eine Implementierung beginnst oder fortsetzt | [Worktree-Einstiegscheck](quality/worktrees.md#vor-dem-ersten-edit) |
+| Worktrees oder Hook-Vertrauen einrichtest | [Einrichtung und Chats](quality/worktree-setup.md#einrichtung-und-chats) |
+| Abhängigkeiten oder Modellartefakte in einem Worktree bereitstellst | [Installation und lokale Dateien](quality/worktree-setup.md#installation-und-lokale-dateien) |
+| Apps oder Tests in mehreren Worktrees startest | [Parallele App- und Teststarts](quality/worktree-setup.md#parallele-app--und-teststarts) |
 | IntelliJ-Formatierung einrichtest oder änderst | [IntelliJ-Formatierung](quality/intellij-formatting.md) |
 | den aktuellen Funktionsumfang verstehen willst | [Produktstand](product/vision-and-scope.md) |
 | den Nutzen der Lernthemen für die Weiterentwicklung von Lernluchs bewerten willst | [Meta-Auswertung und priorisierte Empfehlungen](product/meta-development-opportunities.md) |
@@ -38,6 +40,9 @@ und Archivverweise bei Bedarf nachschlagen.
 | eine fachliche oder architektonische Änderung implementierst | [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise) |
 | nach dem letzten GREEN einer Story das verpflichtende Subagentenreview durchführst | [Reviewvertrag und Übergabe](quality/code-review.md) |
 | committen willst | [Abschluss und Archivierung](changes/README.md#abschluss-und-archivierung) und [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
+
+Bei konkreten Fragen zu Schutzwirkung, Hooks oder Testisolation steht das
+[Schreibsperren-Konzept](quality/worktree-lock-concept.md) zur Verfügung.
 
 ## Geltungsreihenfolge
 
