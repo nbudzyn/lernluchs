@@ -17,6 +17,8 @@ Alle NotebookLM-Notebooks löschen, die keine weiteren Podcasts enthalten.
 
 Ich möchte wenige Freigaben haben. Ggf. Skripte schreiben, damit ich nicht jeden einzelnen Browser-Klick bestätigen muss.
 
+Notiere an zentraler Stelle, dass die Vertikalen deep modules sein sollen - passe ggf. dazu Code an.
+
 ## Stories vorschlagen
 Fachliches Ziel der Anwendung (Mehrwert für den Lernenden) ermitteln und verbalisieren.
 
@@ -38,6 +40,51 @@ Stories priorisiert:
 
 ## In Podcast "Anfang November 2032" nennen
 Die Sprecher sollen in den erzeugten NotebookLM-Podcasts beiläufig das grobe aktuelle Datum nennen, z.B. "Anfang November 2032" nennen.
+
+## Wie könnte ermittelt werden, die relevant eine KI-Technologie für einen Entwickler mit KI aktuell ist?
+Wie könnte ermittelt werden, die relevant eine KI-Technologie für einen Entwickler mit KI aktuell ist?
+
+Gib mir 10 Quellen / Ermittlungswege, priorisiert nach Aussagekraft.
+
+## Relevant von Technik durch ein Symbol darstellen
+Vor jeder Quelle steht (hinter z.B. dem Audio-Symbol) ein Symbol, das anzeigt, wie *relevant* die Technik / Technologie / Tool *aktuell* ist, die in der Quelle beschrieben ist.
+
+Schlag mir eine kleine Liste von Symbolen vor, die in der Praxis für die Lernpriorisierung für einen Entwickler, der mit KI entwickeln möchte, wichtig sein könnte, etwa:
+- zeitloses Wissen / Selbstverständlichkeiten
+- auf dem absteigenden Ast, vielleicht bald irrelevant
+- de-facto-Branchen-Standard
+- Rising Stars
+- experimentelle Technologie
+
+Achte darauf: Professionelle Design-Sprache, gut unterscheidbare Symbole, geeignet auch für Farbfehlsichtige
+
+Um die Relevanz zu ermitteln, verwende diese Anhaltspunkte:
+- (Siehe vorangegangene Story)
+
+Wenn die verschiedenen Anhaltspunkte für einen Technologie / eine Quelle deutlich abweichende Relevanz-Ergebnisse erbringen, informiere den Entwickler.
+
+## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
+20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
+
+Dann jeweils für jedes Pattern Vorschläge an den Entwikckler, wie es in Lernluchs integriert werden könnte
+
+Nach Abstimmung mit dem Entwickler konkrete Stories anlegen, priorisiert nach Erfolgsaussichten für erhöhte Leselust und erhöhten Lernerfolg
+
+## Kreativitätstechnik Bisoziation
+Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
+
+Erster Schritt:
+10 Bisoziationspartner finden (z.B. andere Anwendungstypen, andere Lernverfahren, andere Lerninstitutionen, andere Lebensbereiche)
+
+Je Partner mindestens 2 innovative Funktionen finden (Fleißbienchen für mehr, wenn sie gut sind), um die Leselust / den Lernerfolg / die Motivation zu steigern.
+
+Funktionen dem Entwickler vorstellen, priorisiert, nummeriert.
+
+Entwickler wählt aus, neue User Stories.
+
+## Link kann nicht geladen werden. Wurde die Datei gelöscht?
+Link kann nicht geladen werden. Wurde die Datei gelöscht?
+Wie stellt man aktuell lokale KI zur Verfügung? Inference Server, Vllm, Llamacpp, Audit trails,  Q3,  FTS5, BionicGPT, Everything-is-Context - https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1
 
 ## Automatische Diagonse nach fehlgeschlagenen CI-Läufen
 Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
@@ -69,6 +116,12 @@ Vorhandenen Runner anpassen. Grundlage: [Podcast-Ablauf](../content/notebooklm-p
 - Download ist vor der Integration geprüft.
 - Fachlicher Mehrwert: eine weitere bisher nicht integrierte deutsche Primärquellen-Folge zu einem bestehenden Thema übernehmen. Falls dafür Erzeugung nötig ist, nur einen aktuell angebotenen kostenlosen Weg verwenden; vor Start lokalen und Studio-Bestand abgleichen. Bei laufender Erzeugung bestätigten Start und lokale Übergabe festhalten, anschließend auf Fortsetzungssignal warten. Fehlende kostenlose Wege privat nachweisen, kein Upgrade oder automatisches Warten.
 - Gezielte RED-/GREEN-Tests für falsche Zuordnung und Wiederaufnahme sowie ein echter Übernahme-/Browsernachweis; private Produktionsdaten bleiben außerhalb von Git.
+
+## SAST / Semgrep
+Lernluchs hat bereits Linting, Typprüfung und Architekturtests. Was fehlt, ist eine gezielte statische Sicherheitsanalyse (SAST) für den eigenen TypeScript- und React-Code. Für die statische App würde ich mit Regeln für XSS, unsichere HTML-Ausgabe und ungeprüfte URLs anfangen. Semgrep kann dafür mit lokalen Regeln, deaktivierter Telemetrie und ohne Upload der Befunde laufen.
+
+## Secret-Scan mit Gitleaks
+Ein separater Secret-Scan mit Gitleaks, würde zusätzlich versehentlich eingecheckte Schlüssel oder Tokens finden.
 
 ## Kann man Inhalte auch als pre-commiit Hook o.Ä. verlässlich algorithmisch prüfen? Und Mds auslichten
 Kann man Inhalte auch als pre-commiit Hook o.Ä. verlässlich algorithmisch prüfen? Und Mds auslichten?
