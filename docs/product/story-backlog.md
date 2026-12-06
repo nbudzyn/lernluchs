@@ -69,6 +69,26 @@ Bei Texten eine realistische Lesezeit, die auch ein Verstehen miteinschließt.
 
 Bei Medien die Laufzeit.
 
+## Praxisziele
+Bei jedem Thema soll es Praxisziele geben.
+- Die Praxisziele werden in einem separaten Abschnitte unter den Quellen genannt, über den redaktionellen Metadaten.
+- Praxisziele sind kurze Phrasen in der Art "AGENTS.md in einem Projekt verwendet", "Projektregeln gezielt aus AGENTS.md ausgelagert", "Datenstrukturen, Pseudocode und Gegenbeispiele skizziert" etc.
+  - Text vielleicht ebenso in kursiv wie die Anker-Beschreibungen? 
+- 1 bis 4 Praxisziele je Thema
+  - Nicht künstlich erhöhen. Praxisziele nicht trennen, wenn man sie ohnehin gemeinsam erreichen würde.
+  - Gibt es mehrere alternative Technologien oder Ansätze (die man nicht zugleich durchführen würde), sind auch mehr Praxisziele zugelassen, z.B. "Spec Kit im Projekt eingesetzt", "Kiro im Projekt eingesetzt" etc.
+  - Effektiv soll das gesamte Kernkonzept nahtlos durch die Praxisziele abgedeckt sein. ("Anwendung in der Java- und Webentwicklung" braucht nicht abgedeckt zu sein.) 
+  - Die Praxisziel-Beschreibung soll technologieneutral sein (außer das Ziel IST GERADE die Verwendung von Context7 o.Ä.).
+  - Praxisziele sind keine BEISPIELE - sondern eher Teilthemen.
+- Die Praxisziele lassen sich genauso manuell abkreuzen (und wieder "entkreuzen") wie die Quellen. Sie werden genauso gespeichert.
+- Themenliste: Sobald mindestens eine Praxisziel angekreuzt (erreicht) ist, zeigt die Themenliste rechts vom Haken (vor dem Lerntest-Symbol) ein Symbol, das anzeigt, wie groß der Anteil der der erreichten Praxisiele ist (keine Zahlen, nur Symbol). Das Symbol zeigt z.B. dass man die Hälfte der Praxisziele erreicht hat. Ganz klar und befriedigend ist die Anzeige für vollständig erledigte Praxisziele.
+  - Schlag dafür 3 GUI-Alternativen vor. Eine Kreis-Sektordarstellung und zwei weitere (Subagenten).
+- Ergänze das Glossar
+
+Mit den Praxiszielen kann der Lernende festhalten, welche Themen / Teilthemen er bereits in der Praxis (in eigenen PRogrammen / Projekten) verwendet hat - und welche eben noch nicht. Das erhöht die Verknüpfung mit eigenen Erfahrungen und bestenfalls den Lernerfolg.
+
+WENN DIR ETWAS VERKNÜPFTES AUS EINFÄLLT (GAMIFICATION), DAS MAN HIER MIT ENTWICKELN KÖNNTE, MACH EINEN VORSCHLAG!
+
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
 
