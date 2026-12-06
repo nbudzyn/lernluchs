@@ -26,6 +26,7 @@ und Archivverweise bei Bedarf nachschlagen.
 | redaktionelle Metadaten bearbeitest | [Pflichtmetadaten](content/editorial-policy.md#pflichtmetadaten) |
 | fachliche Aussagen oder Quellen prüfst oder änderst | [Fachliche Qualitätsprüfung](content/editorial-policy.md#fachliche-qualitätsprüfung) und [Quellenregeln](content/source-selection.md) |
 | neue Entwicklungen recherchierst | [Rechercheablauf](product/latest-developments.md) und [Quellenregeln](content/source-selection.md) |
+| die aktuelle Relevanz einer KI-Technologie für eine Entwicklungsaufgabe bewertest | [Zehn Ermittlungswege](product/ai-technology-relevance.md) |
 | ein neues Thema anlegst | die vollständige [redaktionelle Richtlinie](content/editorial-policy.md) und [Quellenregeln](content/source-selection.md) |
 | Fragen erstellst, änderst oder prüfst | [Regeln für Fragen](content/question-authoring.md) |
 | Tests anlegst oder änderst | [Testorganisation](quality/verification-strategy.md#testorganisation) |

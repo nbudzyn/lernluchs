@@ -12,27 +12,52 @@ Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden E
 ## In Podcast "Anfang November 2032" nennen
 Die Sprecher sollen in den erzeugten NotebookLM-Podcasts beiläufig das grobe aktuelle Datum nennen, z.B. "Anfang November 2032" nennen.
 
-## Wie könnte ermittelt werden, die relevant eine KI-Technologie für einen Entwickler mit KI aktuell ist?
-Wie könnte ermittelt werden, die relevant eine KI-Technologie für einen Entwickler mit KI aktuell ist?
+## Relevanz einer Technik durch ein Symbol darstellen
 
-Gib mir 10 Quellen / Ermittlungswege, priorisiert nach Aussagekraft.
+Vor jeder Primär- und Sekundärquelle erscheint in der späteren Umsetzung
+ein Relevanzsymbol, gegebenenfalls hinter dem Mediensymbol. Es zeigt, wie die
+beschriebene Technik, Technologie oder das Werkzeug aktuell für die
+KI-unterstützte Java- oder Webentwicklung einzuordnen ist. Die Bewertung gilt
+zentral pro Technik und Einsatzkontext für alle Lernenden. Quellen zur selben
+Technik im selben Einsatzkontext zeigen das gleiche Symbol. Das Alter und der
+Primär-/Sekundärstatus einer Quelle verändern die Anzeige nicht.
 
-## Relevant von Technik durch ein Symbol darstellen
-Vor jeder Quelle steht (hinter z.B. dem Audio-Symbol) ein Symbol, das anzeigt, wie *relevant* die Technik / Technologie / Tool *aktuell* ist, die in der Quelle beschrieben ist.
+| Kategorie | Wann sie gilt | Symbolentwurf |
+| --- | --- | --- |
+| Grundlagenwissen | Die Methode bleibt über Werkzeuge und Modellgenerationen hinweg nützlich. | Offenes Buch |
+| Bewährt | Mehrere unabhängige Praxiseinsätze belegen den Nutzen für die konkrete Aufgabe. „De-facto-Branchenstandard“ erfordert zusätzlich belegte breite Nutzung im betreffenden Ökosystem. | Schild mit Haken |
+| Im Aufwind | Praxiseinsatz und Verbreitung nehmen erkennbar zu. Erste belastbare Belege zeigen Nutzen. | Steigender Trendpfeil mit Knick |
+| Experimentell | Prototypen oder Pilotversuche zeigen Potenzial. Für den verlässlichen Alltagseinsatz fehlt noch Erfahrung. | Laborkolben |
+| Verliert an Bedeutung | Eine Ablösung, Abkündigung oder anhaltend rückläufige Nutzung ist belegt. | Drei absteigende Balken auf einer Grundlinie |
+| Noch offen | Die Belege fehlen, widersprechen sich oder betreffen eine andere Version oder Aufgabe. | Fragezeichen im Kreis |
 
-Schlag mir eine kleine Liste von Symbolen vor, die in der Praxis für die Lernpriorisierung für einen Entwickler, der mit KI entwickeln möchte, wichtig sein könnte, etwa:
-- zeitloses Wissen / Selbstverständlichkeiten
-- auf dem absteigenden Ast, vielleicht bald irrelevant
-- de-facto-Branchen-Standard
-- Rising Stars
-- experimentelle Technologie
+### Bewertungsregel
 
-Achte darauf: Professionelle Design-Sprache, gut unterscheidbare Symbole, geeignet auch für Farbfehlsichtige
+1. Technik und Einsatzkontext benennen, einschließlich Aufgabe und
+   relevanter Umgebung. Eine Version gesondert bewerten, wenn sich ihre
+   Einsatzmöglichkeiten wesentlich unterscheiden.
+2. Belege passend zur Aussage auswählen. Vergleichsversuche und unabhängige
+   Praxisberichte stützen den Nutzen. Reale Integrationen und ihre Entwicklung
+   stützen Verbreitung und Trend. Release Notes und Wartungszusagen stützen
+   Reife und Support. Suchinteresse allein reicht für „Im Aufwind“ nicht aus.
+   [Zehn Ermittlungswege nach Aussagekraft](ai-technology-relevance.md)
+3. Redaktionell eine Kategorie auswählen und zentral mit Kurzbegründung,
+   Belegen und Prüftag festhalten. Treffen mehrere Kategorien zu, entscheidet
+   die für die Lernpriorisierung wichtigste Information. Eine Abkündigung kann
+   beispielsweise trotz breiter Nutzung für „Verliert an Bedeutung“ sprechen.
+   Bei deutlich widersprüchlichen Befunden den Entwickler informieren und
+   „Noch offen“ wählen, solange der Widerspruch ungeklärt bleibt. Neue
+   belastbare Befunde lösen eine erneute Prüfung aus.
 
-Um die Relevanz zu ermitteln, verwende diese Anhaltspunkte:
-- (Siehe vorangegangene Story)
+### Anforderungen an die spätere Anzeige
 
-Wenn die verschiedenen Anhaltspunkte für einen Technologie / eine Quelle deutlich abweichende Relevanz-Ergebnisse erbringen, informiere den Entwickler.
+Die [abgenommenen Symbolentwürfe](assets/relevance-symbols.svg) liegen als
+SVG-Vorlage mit Ansichten in 48 und 16 Pixeln vor. Die Anzeige wird in einer
+separaten Sitzung umgesetzt.
+
+Die Symbole verwenden eine einheitliche Strichstärke und unterscheiden sich
+in ihrer Form auch bei kleiner Darstellung und ohne Farbe. Die Kategorie ist
+als zugänglicher Text verfügbar, auch für Tastatur- und Touch-Nutzung.
 
 Notiere an zentraler Stelle, dass alle Vertikalen deep modules sein sollen - passe ggf. dazu Code an oder lege wenige Stories dazu an.
 
