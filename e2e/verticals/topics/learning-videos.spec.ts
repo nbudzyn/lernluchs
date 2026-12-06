@@ -39,7 +39,7 @@ test("shows learning videos without external loading and opens one on request", 
     name: germanVideoTitle + " [DE]",
     exact: true,
   });
-  await expect(german.locator("..")).toHaveText(
+  await expect(german.locator("..")).toContainText(
     `${germanVideoTitle} [DE] 19:43`,
   );
   await expect(german).toHaveAttribute("target", "_blank");

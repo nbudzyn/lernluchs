@@ -67,7 +67,9 @@ test("manually marks all media, persists and resets without changing learned top
     await expect(box).toHaveAttribute("title", label);
     const row = box.locator("xpath=ancestor::li");
     const sourceBounds = await row
-      .locator("button.source-play, a:not([download])")
+      .locator(
+        ".source-description > button.source-play, .source-description > a:not([download])",
+      )
       .boundingBox();
     const boxBounds = await box.boundingBox();
     expect(sourceBounds).not.toBeNull();

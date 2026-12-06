@@ -124,6 +124,93 @@ kann mehreren Lernpfaden angehören, auf der Landkarte und im Kompetenzprofil er
 
 Empfohlene Themenfolge zur Orientierung; sperrt keine anderen Themen.
 
+## Technik
+
+**Englisch:** Technique
+**Code:** technique in RelevanceAssessment
+
+Gegenstand einer Relevanzbewertung: eine Methode, Technologie oder ein Werkzeug
+für die KI-unterstützte Java- oder Webentwicklung. Ein konkretes Werkzeug kann
+anders bewertet sein als die übergeordnete Methode.
+
+## Einsatzkontext
+
+**Englisch:** Usage context
+**Code:** context in RelevanceAssessment
+
+Aufgabe und relevante Umgebung, für die eine Technik bewertet wird. Eine
+Version gehört dazu, wenn sie die Einsatzmöglichkeiten wesentlich verändert.
+Dieselbe Technik kann in verschiedenen Einsatzkontexten anders eingeordnet sein.
+
+## Relevanzbewertung
+
+**Englisch:** Relevance assessment
+**Code:** RelevanceAssessment, relevanceAssessments; Quellenreferenz relevanceId
+
+Zentrale redaktionelle Einordnung einer Technik in einem Einsatzkontext mit
+Kategorie, Kurzbegründung, Belegen und Prüftag. Alle Quellen mit derselben
+Referenz zeigen dieselbe Bewertung, unabhängig von Medium, Quellenalter und
+Primär-/Sekundärstatus. Sie gilt für alle Lernenden gleich und beschreibt
+den Lernnutzen der Technik im angegebenen Kontext.
+
+## Relevanzkategorie
+
+**Englisch:** Relevance category
+**Code:** RelevanceCategory, relevanceCategories
+
+Eine von sechs Einordnungen innerhalb einer Relevanzbewertung:
+
+| GUI | Code | Bedeutung |
+| --- | --- | --- |
+| Grundlagenwissen | foundation | Über Werkzeuge und Modellgenerationen hinweg nützlich. |
+| Bewährt | established | Mehrere unabhängige Praxiseinsätze belegen den Nutzen für die Aufgabe. |
+| Im Aufwind | rising | Praxiseinsatz und Verbreitung nehmen zu; erste belastbare Nutzenbelege liegen vor. |
+| Experimentell | experimental | Prototypen oder Pilotversuche zeigen Potenzial; Erfahrung im verlässlichen Alltagseinsatz fehlt noch. |
+| Verliert an Bedeutung | declining | Ablösung, Abkündigung oder anhaltend rückläufige Nutzung ist belegt. |
+| Noch offen | open | Belege fehlen, widersprechen sich oder passen nicht zu Version und Aufgabe. |
+
+Die Kategorien verbinden Lernnutzen und Beleglage; sie bilden keine
+durchgehende Rangskala. „Noch offen“ bezeichnet eine Erkenntnisgrenze.
+
+## Relevanzsymbol
+
+**Englisch:** Relevance indicator
+**Code:** RelevanceIndicator
+
+Aufklappbares Symbol an einer Quelle, das die Relevanzkategorie ihrer Technik
+anzeigt. Die Form und der zugängliche Kategoriename vermitteln die Einordnung.
+Öffnen zeigt Technik, Einsatzkontext, Begründung, Prüftag und vorhandene Belege.
+
+## Lernempfehlung
+
+**Englisch:** Learning recommendation
+
+Redaktioneller Hinweis, wann sich das Studium einer Technik lohnt, etwa
+„zuerst lernen“, „bei dieser Aufgabe lernen“ oder „begrenzt erproben“.
+Er steht in der Kurzbegründung der Relevanzbewertung. Die dabei beschriebene
+Lernpriorität richtet sich nach Aufgabe, übertragbarem Nutzen und Beleglage.
+Es gibt dafür kein eigenes Datenfeld und keine Berechnung aus dem persönlichen
+Lernstand. Konkrete Themenfolgen werden als Lernpfad bezeichnet.
+
+## Beleg
+
+**Englisch:** Evidence
+**Code:** evidence in RelevanceAssessment
+
+Verlinkte Veröffentlichung, Studie, dokumentierter Praxiseinsatz oder
+Originaldokumentation, die eine Aussage der Relevanzbewertung stützt oder
+deren Unsicherheit erklärt. Sie kann zugleich Lernquelle sein. Eine Lernquelle
+allein belegt noch keine Verbreitung und keinen Trend.
+
+## Prüftag
+
+**Englisch:** Review date
+**Code:** checkedAt
+
+Datum der letzten fachlichen Prüfung eines Inhalts, einer Quelle oder einer
+Relevanzbewertung. Bei einer Relevanzbewertung bezeichnet es den Stand der
+geprüften Belege; es ist vom Veröffentlichungsdatum einer Quelle zu unterscheiden.
+
 ## Primärquelle
 
 **Englisch:** Primary source

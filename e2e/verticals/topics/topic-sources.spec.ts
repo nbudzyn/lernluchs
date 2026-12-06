@@ -96,10 +96,9 @@ test("shows the curated sources of topics outside the foundation path", async ({
           }),
         ).toBeVisible();
         await expect(audioRow).toContainText("23:50");
-        await expect(audioRow.locator("time")).toHaveAttribute(
-          "datetime",
-          /^\d{4}-\d{2}-\d{2}$/,
-        );
+        await expect(
+          audioRow.locator(".source-description > time"),
+        ).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
         await expect(audioRow.locator("a[download]")).toHaveAttribute(
           "href",
           /\/podcasts\/[a-z0-9-]+\.m4a$/,

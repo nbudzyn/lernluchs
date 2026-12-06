@@ -26,6 +26,8 @@ import "./TopicBrowser.css";
 import { AiSearchPicker } from "./AiSearchPicker";
 import { useSemanticFilter } from "./useSemanticFilter";
 import { bundledAudioUrl, isBundledAudioPath } from "./bundledAudio";
+import { relevanceAssessments } from "./relevance";
+import { RelevanceIndicator, RelevanceLegend } from "./RelevanceIndicator";
 
 type PlayPodcast = (title: string, url: string) => void;
 
@@ -157,6 +159,9 @@ function SourceRow({
             <path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" />
           </svg>
         )}
+        <RelevanceIndicator
+          assessment={relevanceAssessments[source.relevanceId]}
+        />
         {bundled ? (
           onPlayPodcast ? (
             <button
@@ -964,6 +969,7 @@ export function TopicBrowser({
 
             <section>
               <h3>Quellen</h3>
+              <RelevanceLegend />
               {onSourceCompletedChange && (
                 <p className="source-completion-hint">
                   Häkchen für gelesen / gehört / gesehen

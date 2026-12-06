@@ -1,5 +1,6 @@
 import type { Topics, TopicSource, TopicValidation } from "./topicContract";
 import { isBundledAudioPath } from "./bundledAudio";
+import { relevanceAssessments } from "./relevance";
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const durationPattern = /^(?:\d+:)?\d{1,2}:[0-5]\d$/;
@@ -137,6 +138,7 @@ export function validateTopics(candidate: Topics): TopicValidation {
       seenSources.add(identity);
       if (
         !hasText(source.title) ||
+        !Object.hasOwn(relevanceAssessments, source.relevanceId) ||
         !validSourceLocation(source) ||
         !sourceTypes.has(source.type) ||
         !validMedia(source) ||

@@ -10,6 +10,7 @@ export type SourceType =
   | "learning-video";
 
 export type TopicSource = {
+  relevanceId: string;
   title: string;
   url: string;
   type: SourceType;

@@ -612,6 +612,8 @@
 }
 
 .source-play {
+  max-width: calc(100% - 2rem);
+  vertical-align: top;
   border: 0;
   padding: 0;
   color: var(--accent);

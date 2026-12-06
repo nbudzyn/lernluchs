@@ -6,6 +6,22 @@ import type {
 } from "../../../src/verticals/topics/topicContract";
 import { validateTopics } from "../../../src/verticals/topics/validateTopics";
 
+it("rejects sources without an existing central relevance assessment", () => {
+  for (const relevanceId of [undefined, "", "unknown-assessment"]) {
+    const topic = completeTopic("relevance");
+    topic.sources = [{ ...topic.sources[0], relevanceId } as TopicSource];
+    expect
+      .soft(
+        validateTopics({ version: "1", items: [topic] }),
+        String(relevanceId),
+      )
+      .toEqual({
+        valid: false,
+        errors: ["Invalid source for item: relevance"],
+      });
+  }
+});
+
 it("requires parseable HTTPS source URLs", () => {
   for (const [url, valid] of [
     ["https://example.test/source?query=1#section", true],
@@ -62,6 +78,7 @@ function completeTopic(id: string): Topic {
     },
     sources: [
       {
+        relevanceId: "human-ai-responsibility",
         title: "Quelle",
         url: "https://example.test/source",
         type: "official-guide",

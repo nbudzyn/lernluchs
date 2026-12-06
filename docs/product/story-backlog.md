@@ -8,55 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Relevanz einer Technik durch ein Symbol darstellen
-
-Vor jeder Primär- und Sekundärquelle erscheint in der späteren Umsetzung
-ein Relevanzsymbol, gegebenenfalls hinter dem Mediensymbol. Es zeigt, wie die
-beschriebene Technik, Technologie oder das Werkzeug aktuell für die
-KI-unterstützte Java- oder Webentwicklung einzuordnen ist. Die Bewertung gilt
-zentral pro Technik und Einsatzkontext für alle Lernenden. Quellen zur selben
-Technik im selben Einsatzkontext zeigen das gleiche Symbol. Das Alter und der
-Primär-/Sekundärstatus einer Quelle verändern die Anzeige nicht.
-
-| Kategorie | Wann sie gilt | Symbolentwurf |
-| --- | --- | --- |
-| Grundlagenwissen | Die Methode bleibt über Werkzeuge und Modellgenerationen hinweg nützlich. | Offenes Buch |
-| Bewährt | Mehrere unabhängige Praxiseinsätze belegen den Nutzen für die konkrete Aufgabe. „De-facto-Branchenstandard“ erfordert zusätzlich belegte breite Nutzung im betreffenden Ökosystem. | Schild mit Haken |
-| Im Aufwind | Praxiseinsatz und Verbreitung nehmen erkennbar zu. Erste belastbare Belege zeigen Nutzen. | Steigender Trendpfeil mit Knick |
-| Experimentell | Prototypen oder Pilotversuche zeigen Potenzial. Für den verlässlichen Alltagseinsatz fehlt noch Erfahrung. | Laborkolben |
-| Verliert an Bedeutung | Eine Ablösung, Abkündigung oder anhaltend rückläufige Nutzung ist belegt. | Drei absteigende Balken auf einer Grundlinie |
-| Noch offen | Die Belege fehlen, widersprechen sich oder betreffen eine andere Version oder Aufgabe. | Fragezeichen im Kreis |
-
-### Bewertungsregel
-
-1. Technik und Einsatzkontext benennen, einschließlich Aufgabe und
-   relevanter Umgebung. Eine Version gesondert bewerten, wenn sich ihre
-   Einsatzmöglichkeiten wesentlich unterscheiden.
-2. Belege passend zur Aussage auswählen. Vergleichsversuche und unabhängige
-   Praxisberichte stützen den Nutzen. Reale Integrationen und ihre Entwicklung
-   stützen Verbreitung und Trend. Release Notes und Wartungszusagen stützen
-   Reife und Support. Suchinteresse allein reicht für „Im Aufwind“ nicht aus.
-   [Zehn Ermittlungswege nach Aussagekraft](ai-technology-relevance.md)
-3. Redaktionell eine Kategorie auswählen und zentral mit Kurzbegründung,
-   Belegen und Prüftag festhalten. Treffen mehrere Kategorien zu, entscheidet
-   die für die Lernpriorisierung wichtigste Information. Eine Abkündigung kann
-   beispielsweise trotz breiter Nutzung für „Verliert an Bedeutung“ sprechen.
-   Bei deutlich widersprüchlichen Befunden den Entwickler informieren und
-   „Noch offen“ wählen, solange der Widerspruch ungeklärt bleibt. Neue
-   belastbare Befunde lösen eine erneute Prüfung aus.
-
-### Anforderungen an die spätere Anzeige
-
-Die [abgenommenen Symbolentwürfe](assets/relevance-symbols.svg) liegen als
-SVG-Vorlage mit Ansichten in 48 und 16 Pixeln vor. Die Anzeige wird in einer
-separaten Sitzung umgesetzt.
-
-Die Symbole verwenden eine einheitliche Strichstärke und unterscheiden sich
-in ihrer Form auch bei kleiner Darstellung und ohne Farbe. Die Kategorie ist
-als zugänglicher Text verfügbar, auch für Tastatur- und Touch-Nutzung.
-
-Notiere an zentraler Stelle, dass alle Vertikalen deep modules sein sollen - passe ggf. dazu Code an oder lege wenige Stories dazu an.
-
 ## Lesezeit / Laufzeit / ...
 Jede Quelle soll eine Zeit anzeigen - analog zu den Podcast-Laufzeiten.
 

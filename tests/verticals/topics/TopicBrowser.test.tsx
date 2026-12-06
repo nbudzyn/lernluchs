@@ -48,7 +48,42 @@ function filterSummary() {
     .join(", ")}`;
 }
 
+function sourceText(element: Element | null) {
+  const copy = element?.cloneNode(true) as Element | undefined;
+  copy?.querySelectorAll(".source-relevance").forEach((node) => node.remove());
+  return copy?.textContent;
+}
+
 describe("TopicBrowser", () => {
+  it("shows source relevance independently of medium, origin and source age", () => {
+    const item = topics.items[0];
+    const original = item.sources;
+    item.sources = (["primary", "secondary"] as const).flatMap((origin) =>
+      (["text", "audio", "video"] as const).map((mediaType) => ({
+        ...original[0],
+        title: `${origin} ${mediaType}`,
+        url: `https://example.test/${origin}/${mediaType}`,
+        relevanceId: "tdd-for-domain-behavior",
+        checkedAt: origin === "primary" ? "2020-01-01" : "2026-12-06",
+        origin,
+        mediaType,
+      })),
+    );
+    try {
+      render(<TopicBrowser />);
+      fireEvent.click(screen.getByRole("button", { name: item.title }));
+      expect(
+        screen.getAllByLabelText(
+          "Relevanz: Grundlagenwissen – Test-Driven Development",
+        ),
+      ).toHaveLength(6);
+      expect(
+        screen.getByText("Was bedeuten die Relevanzsymbole?"),
+      ).toBeTruthy();
+    } finally {
+      item.sources = original;
+    }
+  });
   it("offers explicit media-specific source marks for both origins without marking on link activation", () => {
     const onSourceCompletedChange = vi.fn();
     const item = topics.items[0];
@@ -85,7 +120,7 @@ describe("TopicBrowser", () => {
       expect(checkbox.checked).toBe(false);
       const link = screen.getByRole("link", { name: source.title });
       expect(checkbox.getAttribute("title")).toBe(label);
-      expect(link.closest("li")?.textContent).toBe(source.title);
+      expect(sourceText(link.closest("li"))).toBe(source.title);
       expect(
         checkbox.compareDocumentPosition(link) &
           Node.DOCUMENT_POSITION_FOLLOWING,
@@ -253,6 +288,7 @@ describe("TopicBrowser", () => {
       sources: [
         topics.items[0].sources[0],
         {
+          relevanceId: "human-ai-responsibility",
           title: "Langer Lernvortrag",
           url: "https://www.youtube.com/watch?v=example1234&t=600s",
           type: "learning-video" as const,
@@ -271,7 +307,7 @@ describe("TopicBrowser", () => {
     const link = screen.getByRole("link", { name: "Langer Lernvortrag [DE]" });
     expect(link.getAttribute("target")).toBe("_blank");
     expect(link.getAttribute("rel")).toContain("noreferrer");
-    expect(link.parentElement?.textContent).toBe(
+    expect(sourceText(link.parentElement)).toBe(
       "Langer Lernvortrag [DE] 96:14 · Lernabschnitt: 10:00–52:36",
     );
     expect(link.parentElement?.textContent).toContain(
@@ -809,7 +845,9 @@ describe("TopicBrowser", () => {
       Array.from(
         screen
           .getByRole("article")
-          .querySelectorAll("li a:not([download]), li button"),
+          .querySelectorAll(
+            ".source-description > a:not([download]), .source-description > button",
+          ),
         (control) => control.textContent,
       ).slice(0, 3),
     ).toEqual([
@@ -893,13 +931,13 @@ describe("TopicBrowser", () => {
     const textSource = screen.getByRole("link", {
       name: sourceTitle("human-ai-responsibility", 0),
     });
-    expect(textSource.parentElement?.textContent).toBe(
+    expect(sourceText(textSource.parentElement)).toBe(
       sourceTitle("human-ai-responsibility", 0),
     );
     const timedSource = screen.getByRole("link", {
       name: "Podcast mit Laufzeit [DE]",
     });
-    expect(timedSource.parentElement?.textContent).toBe(
+    expect(sourceText(timedSource.parentElement)).toBe(
       "Podcast mit Laufzeit [DE] 1:37:13",
     );
     expect(
@@ -908,7 +946,7 @@ describe("TopicBrowser", () => {
     const untimedSource = screen.getByRole("link", {
       name: "Podcast ohne Laufzeit",
     });
-    expect(untimedSource.parentElement?.textContent).toBe(
+    expect(sourceText(untimedSource.parentElement)).toBe(
       "Podcast ohne Laufzeit",
     );
     expect(

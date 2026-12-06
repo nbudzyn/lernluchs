@@ -32,6 +32,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "human-ai-responsibility",
           title: "NIST AI RMF Core",
           url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
           type: "official-publication",
@@ -41,6 +42,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "human-ai-responsibility",
           title: "KI Risikomanagement jenseits grüner Pipelines",
           url: "podcasts/human-ai-responsibility-1.m4a",
           previousCompletionUrl:
@@ -54,6 +56,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "human-ai-responsibility",
           title: "Why AI Agents Need A Human in the Loop Now",
           url: "https://www.youtube.com/watch?v=cmEJ-5zYKHA",
           type: "learning-video",
@@ -64,6 +67,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "human-ai-responsibility",
           title: "Was ist Vertrauenswürdige KI?",
           url: "https://www.youtube.com/watch?v=sNHZjpXlZl8",
           type: "learning-video",
@@ -74,6 +78,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "human-ai-responsibility",
           title: "What is AI Ethics?",
           url: "https://www.youtube.com/watch?v=aGwYtUzMQUk",
           type: "learning-video",
@@ -84,6 +89,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "human-ai-responsibility",
           title: "How to implement AI Ethics",
           url: "https://www.youtube.com/watch?v=muLPOvIEtaw",
           type: "learning-video",
@@ -94,6 +100,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "human-ai-responsibility",
           title: "EU AI Act – Rollen, Risiken und Pflichten",
           url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
           type: "official-publication",
@@ -128,6 +135,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "How OpenAI uses Codex",
           url: "https://openai.com/business/guides-and-resources/how-openai-uses-codex/",
           type: "official-guide",
@@ -137,6 +145,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Best practices for using GitHub Copilot to work on tasks",
           url: "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
           type: "official-guide",
@@ -146,6 +155,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "GOV.UK Service Manual – How the discovery phase works",
           url: "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
           type: "official-guide",
@@ -155,6 +165,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "GOV.UK Service Manual – Writing user stories",
           url: "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
           type: "official-guide",
@@ -164,6 +175,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title:
             "GOV.UK Service Manual – Measuring the benefits of your service",
           url: "https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits",
@@ -174,6 +186,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Spezifikationen sind der neue Quellcode",
           url: "podcasts/problem-understanding-and-change-boundaries-1.m4a",
           previousCompletionUrl:
@@ -187,6 +200,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "spring-ai-langchain4j:java-ai-applications",
           title: "Spring AI und LangChain4j ohne Python-Sidecars",
           url: "podcasts/problem-understanding-and-change-boundaries-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/h0fbMDINkgRw",
@@ -199,6 +213,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Akzeptanzkriterien richtig formulieren – mit Beispielen",
           url: "https://www.youtube.com/watch?v=VNCwMVAo2tg",
           type: "learning-video",
@@ -209,6 +224,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title:
             "User Stories and Acceptance Criteria EXAMPLE (Agile Story Tutorial)",
           url: "https://www.youtube.com/watch?v=q26147zlcMU",
@@ -220,6 +236,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "User Story Mapping 101",
           url: "https://www.youtube.com/watch?v=TaMLUf3gISo",
           type: "learning-video",
@@ -230,6 +247,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Requirement Specification vs User Stories",
           url: "https://www.youtube.com/watch?v=KP0U3I-f9-Y",
           type: "learning-video",
@@ -240,6 +258,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Tutorial: Projektmanagement - Projektziele",
           url: "https://www.youtube.com/watch?v=MvRbBamMZm0",
           type: "learning-video",
@@ -250,6 +269,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title:
             "User Story Mapping Tutorial: How to Create and Use Story Maps",
           url: "https://www.youtube.com/watch?v=uj3PlPDAlHU",
@@ -261,6 +281,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Matt Pocock Skills – Interview, Glossar, Handoff und Review",
           url: "https://github.com/mattpocock/skills",
           type: "repository",
@@ -270,6 +291,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "problem-understanding-and-change-boundaries",
           title: "Jesse Vincent – bedarfsgerechtes Brainstorming",
           url: "https://blog.fsck.com/2026/10/09/what-a-year/",
           type: "reference-site",
@@ -304,6 +326,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "domain-language-and-complexity",
           title: "Domain-Driven Design Reference – Eric Evans",
           url: "https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf",
           type: "official-publication",
@@ -313,6 +336,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-27",
         },
         {
+          relevanceId: "domain-language-and-complexity",
           title: "Nie wieder Stille Post im Code",
           url: "podcasts/domain-language-and-complexity-1.m4a",
           previousCompletionUrl:
@@ -326,6 +350,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "domain-language-and-complexity",
           title:
             "Subdomains vs Bounded-Contexts in Domain-Driven Design (DDD) // deutsch",
           url: "https://www.youtube.com/watch?v=yQgCmMBNle4",
@@ -337,6 +362,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "domain-language-and-complexity",
           title: "So gelingt DDD // deutsch",
           url: "https://www.youtube.com/watch?v=Z0FWfVsRheE",
           type: "learning-video",
@@ -347,6 +373,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "domain-language-and-complexity",
           title: "Domain-Driven Design: Bounded Contexts Explained! 🚀",
           url: "https://www.youtube.com/watch?v=8SPVfacnFvM",
           type: "learning-video",
@@ -357,6 +384,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "domain-language-and-complexity",
           title:
             "Unlocking Bounded Contexts in Domain-Driven Design – A Practical Guide",
           url: "https://www.youtube.com/watch?v=kLLsVT_53bw",
@@ -368,6 +396,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "ponytail:avoid-unnecessary-code",
           title:
             "Ponytail – vorhandene Lösungen nutzen und unnötigen Code vermeiden",
           url: "https://github.com/DietrichGebert/ponytail",
@@ -404,6 +433,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "design-and-legacy-specification",
           title: "From Black Box to Blueprint – Martin Fowler",
           url: "https://martinfowler.com/articles/black-box-to-blueprint.html",
           type: "official-publication",
@@ -413,6 +443,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           type: "audio-summary",
           mediaType: "audio",
           origin: "secondary",
@@ -426,6 +457,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title: "Legacy Code mit KI sicher rekonstruieren",
           url: "podcasts/design-and-legacy-specification-2.m4a",
           previousCompletionUrl:
@@ -439,6 +471,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title: "KI-Agenten mit ADRs und Pseudocode bändigen",
           url: "podcasts/design-and-legacy-specification-3.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/FkCKFPc1qhmF",
@@ -451,6 +484,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title: "Legacy Code angstfrei mit der Golden Master Technik ändern",
           url: "https://www.youtube.com/watch?v=3wPZGfSiWYw",
           type: "learning-video",
@@ -461,6 +495,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title:
             "How to test legacy code with characterization tests (JavaScript)",
           url: "https://www.youtube.com/watch?v=2q5PdGdlL8Y",
@@ -472,6 +507,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title:
             "Working Effectively with Legacy Code • Michael Feathers & Christian Clausen • GOTO 2023",
           url: "https://www.youtube.com/watch?v=P_6eDL1aqtA&t=411s",
@@ -487,6 +523,7 @@ export const topics: Topics = {
           },
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title: "Working Effectively with Legacy Code with Michael Feathers",
           url: "https://www.youtube.com/watch?v=UiU6khrBuV8",
           type: "learning-video",
@@ -497,6 +534,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title:
             "Charity Majors – Verhalten, Observability und Engineering-Disziplin",
           url: "https://charity.wtf/p/ai-demands-more-engineering-discipline",
@@ -507,6 +545,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "design-and-legacy-specification",
           title: "Nik Malykhin – The Archaeologist’s Copilot",
           url: "https://www.martinfowler.com/articles/archaeologist-copilot.html",
           type: "reference-site",
@@ -541,6 +580,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "OWASP Application Security Verification Standard",
           url: "https://owasp.org/projects/asvs",
           type: "reference-site",
@@ -550,6 +590,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "OWASP ASVS – repository and version guidance",
           url: "https://github.com/OWASP/ASVS/blob/master/README.md",
           type: "official-guide",
@@ -559,6 +600,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "OWASP ASVS – scope and requirements",
           url: "https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md",
           type: "official-guide",
@@ -568,6 +610,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "OWASP ASVS – assessment and certification",
           url: "https://github.com/OWASP/ASVS/blob/master/5.0/en/0x04-Assessment_and_Certification.md",
           type: "official-guide",
@@ -577,6 +620,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "OWASP ASVS – changes from version 4",
           url: "https://github.com/OWASP/ASVS/blob/master/5.0/en/0x05-For-Users-Of-4.0.md",
           type: "official-guide",
@@ -586,6 +630,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "Sicherer KI Code durch Spec Driven Development",
           url: "podcasts/standards-and-constraint-rationale-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/gQ8peB8Ituje",
@@ -598,6 +643,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title:
             "OWASP Application Security Verification Standard (ASVS) - Shanni Prutchi, Ryan Armstrong",
           url: "https://www.youtube.com/watch?v=BnP2vls88fw",
@@ -609,6 +655,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title: "What's New in ASVS V5 - Eden Yardeni - NDC Security 2026",
           url: "https://www.youtube.com/watch?v=SHSpUsVmDLA",
           type: "learning-video",
@@ -619,6 +666,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "standards-and-constraint-rationale",
           title:
             "OWASP Spotlight - Project 19 - OWASP Application Security Verification standard (ASVS)",
           url: "https://www.youtube.com/watch?v=3puIavsZfAk",
@@ -630,6 +678,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "archunit:standards-and-constraint-rationale",
           title: "ArchUnit User Guide – eigene Architekturregeln ausdrücken",
           url: "https://www.archunit.org/userguide/html/000_Index.html",
           type: "official-guide",
@@ -663,6 +712,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title: "NIST AI RMF Generative AI Profile",
           url: "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958388",
           type: "official-publication",
@@ -672,6 +722,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title:
             "Towards understanding sycophancy in language models – Anthropic",
           url: "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models",
@@ -682,6 +733,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title: "Warum KI-Assistenten Entwicklern nach dem Mund reden",
           url: "podcasts/llm-fallibility-and-counterchecks-1.m4a",
           previousCompletionUrl:
@@ -695,6 +747,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title: "Warum KI-Code knallharte Verifizierung braucht",
           url: "podcasts/llm-fallibility-and-counterchecks-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/oHeFwonSdM7H",
@@ -707,6 +760,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title:
             "Lügt ChatGPT? 4 Wege, um KI-Fehler zu vermeiden & Tools für genauere Ergebnisse | Kurz erklärt",
           url: "https://www.youtube.com/watch?v=-ttJuqi8Rho",
@@ -718,6 +772,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title: "Why Large Language Models Hallucinate",
           url: "https://www.youtube.com/watch?v=cfqtFvWOfg0",
           type: "learning-video",
@@ -728,6 +783,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title: "Understanding AI Agent Hallucination in AI Systems",
           url: "https://www.youtube.com/watch?v=bNRhppHct54",
           type: "learning-video",
@@ -738,6 +794,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "llm-fallibility-and-counterchecks",
           title: "Why do AI models hallucinate?",
           url: "https://www.youtube.com/watch?v=005JLRt3gXI",
           type: "learning-video",
@@ -773,6 +830,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis documentation framework",
           url: "https://diataxis.fr/",
           type: "reference-site",
@@ -782,6 +840,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis – Tutorials",
           url: "https://diataxis.fr/tutorials/",
           type: "official-guide",
@@ -791,6 +850,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis – How-to guides",
           url: "https://diataxis.fr/how-to-guides/",
           type: "official-guide",
@@ -800,6 +860,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis – Reference",
           url: "https://diataxis.fr/reference/",
           type: "official-guide",
@@ -809,6 +870,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis – Explanation",
           url: "https://diataxis.fr/explanation/",
           type: "official-guide",
@@ -818,6 +880,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis – The map",
           url: "https://diataxis.fr/map/",
           type: "official-guide",
@@ -827,6 +890,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "The Scrum Guide – Definition of Done",
           url: "https://scrumguides.org/scrum-guide.html",
           type: "official-publication",
@@ -836,6 +900,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "KI-Halluzinationen mit Diátaxis und Gates stoppen",
           url: "podcasts/project-documentation-and-checklists-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/AT34SG35Drtz",
@@ -848,6 +913,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Tipps für die technische Dokumentation // deutsch",
           url: "https://www.youtube.com/watch?v=BNBDkIJxDm0",
           type: "learning-video",
@@ -858,6 +924,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "Definition of Done // deutsch",
           url: "https://www.youtube.com/watch?v=Lgi2d2ft7ok",
           type: "learning-video",
@@ -868,6 +935,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title: "What nobody tells you about documentation",
           url: "https://www.youtube.com/watch?v=t4vKPhjcMZg",
           type: "learning-video",
@@ -878,6 +946,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "project-documentation-and-checklists",
           title:
             "Better docs, happier users: What we learned applying Diataxis to HoloViz libraries",
           url: "https://www.youtube.com/watch?v=buEKMi4tAew",
@@ -914,6 +983,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "open-knowledge-format",
           type: "audio-summary",
           mediaType: "audio",
           origin: "secondary",
@@ -927,6 +997,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "open-knowledge-format",
           title: "Warum viel Kontext Java KI Agenten schadet",
           url: "podcasts/open-knowledge-format-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/3F9u8SJass7g",
@@ -939,6 +1010,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "open-knowledge-format",
           title:
             "Warum jede KI dein Unternehmen neu erfindet - und was OKF ändert",
           url: "https://www.youtube.com/watch?v=_LZJ-OiPzV0",
@@ -950,6 +1022,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "open-knowledge-format",
           title: "Google's Open Knowledge Format: Just Markdown for AI Agents",
           url: "https://www.youtube.com/watch?v=14C0E6pwBIQ",
           type: "learning-video",
@@ -960,6 +1033,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "open-knowledge-format",
           title: "Open Knowledge Format Explained | Google's New AI Standard",
           url: "https://www.youtube.com/watch?v=wczuwg9EZdg",
           type: "learning-video",
@@ -970,6 +1044,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "open-knowledge-format",
           title: "Open Knowledge Format (OKF): The Missing Layer for AI Agents",
           url: "https://www.youtube.com/watch?v=5zUK_UB5HtY",
           type: "learning-video",
@@ -980,6 +1055,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "open-knowledge-format",
           title: "Open Knowledge Format v0.3 – aktuelle Spezifikation",
           url: "https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md",
           type: "official-guide",
@@ -1014,6 +1090,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "agents-md",
           title: "AGENTS.md",
           url: "https://agents.md/",
           type: "reference-site",
@@ -1023,6 +1100,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agents-md",
           title: "Use custom instructions in VS Code",
           url: "https://code.visualstudio.com/docs/agent-customization/custom-instructions",
           type: "official-guide",
@@ -1032,6 +1110,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agents-md",
           title: "KI-Agenten bändigen mit AGENTS.md",
           url: "podcasts/agents-md-1.m4a",
           previousCompletionUrl:
@@ -1045,6 +1124,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "agents-md",
           title: "CLAUDE.md & AGENTS.md - besserer Code und weniger Tokens",
           url: "https://www.youtube.com/watch?v=U7gu7vT0ib0",
           type: "learning-video",
@@ -1055,6 +1135,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agents-md",
           title: "OpenAI Codex Tutorial #6 - Using the AGENTS.md file",
           url: "https://www.youtube.com/watch?v=NlNuoH5PPl4",
           type: "learning-video",
@@ -1065,6 +1146,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agents-md",
           title: "How I Write My AGENTS.md Files  - Best Practices",
           url: "https://www.youtube.com/watch?v=6w88NVf2_lY",
           type: "learning-video",
@@ -1075,6 +1157,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agents-md",
           title: "Improve your AI code output with AGENTS.md (+ my best tips)",
           url: "https://www.youtube.com/watch?v=KEK_WcSTiuE",
           type: "learning-video",
@@ -1110,6 +1193,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "ears-requirements",
           title: "EARS: Easy Approach to Requirements Syntax",
           url: "https://alistairmavin.com/ears/",
           type: "official-guide",
@@ -1119,6 +1203,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ears-requirements",
           title: "Eindeutige Anforderungen mit EARS",
           url: "podcasts/ears-requirements-1.m4a",
           previousCompletionUrl:
@@ -1132,6 +1217,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "ears-requirements",
           title: "Easy Approach to Requirements Syntax (EARS) - The Basics",
           url: "https://www.youtube.com/watch?v=pa8C449yhCg",
           type: "learning-video",
@@ -1142,6 +1228,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "ears-requirements",
           title: "L07 10 Requirements Templates (EARS)",
           url: "https://www.youtube.com/watch?v=CT1FkZyceQY",
           type: "learning-video",
@@ -1152,6 +1239,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "ears-requirements",
           title:
             "Easy Approach to Requirements Syntax (EARS) -  Using EARS in requirements documents",
           url: "https://www.youtube.com/watch?v=Fey75aFEm7w",
@@ -1188,6 +1276,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "research-plan-tasks",
           title: "How OpenAI uses Codex",
           url: "https://openai.com/business/guides-and-resources/how-openai-uses-codex/",
           type: "official-guide",
@@ -1197,6 +1286,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "research-plan-tasks",
           title:
             "Research, plan, and iterate on code changes with Copilot cloud agent",
           url: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate",
@@ -1207,6 +1297,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "research-plan-tasks",
           title:
             "Optimizing your AI usage to maximize efficiency and reduce cost",
           url: "https://docs.github.com/en/copilot/tutorials/optimize-ai-usage",
@@ -1217,6 +1308,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "Boris Tane – How I Use Claude Code",
           url: "https://boristane.com/blog/how-i-use-claude-code/",
           type: "reference-site",
@@ -1226,6 +1318,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "Warum KI-Agenten ohne Markdown-Plan scheitern",
           url: "podcasts/research-plan-tasks-1.m4a",
           previousCompletionUrl:
@@ -1239,6 +1332,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-21",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "Vom Senior-Entwickler zum kritischen KI-Verifier",
           url: "podcasts/research-plan-tasks-2.m4a",
           previousCompletionUrl:
@@ -1252,6 +1346,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "Claude Code Tutorial #05 | Plan Modus und Version 2 Update",
           url: "https://www.youtube.com/watch?v=JDX-ljnaW2A",
           type: "learning-video",
@@ -1262,6 +1357,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "The Explore → Plan → Code → Commit workflow in Claude Code",
           url: "https://www.youtube.com/watch?v=xJQuF02NAK8",
           type: "learning-video",
@@ -1272,6 +1368,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "I was an AI skeptic. Then I tried plan mode",
           url: "https://www.youtube.com/watch?v=WNx-s-RxVxk",
           type: "learning-video",
@@ -1282,6 +1379,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "research-plan-tasks",
           title: "How I use Claude Code for real engineering",
           url: "https://www.youtube.com/watch?v=kZ-zzHVUrO4",
           type: "learning-video",
@@ -1317,6 +1415,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "context-selection-and-reset",
           title: "Mastering remote engineering work from your phone – OpenAI",
           url: "https://developers.openai.com/blog/mastering-codex-remote-for-engineering",
           type: "official-publication",
@@ -1326,6 +1425,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title: "Managing context in GitHub Copilot CLI – GitHub Docs",
           url: "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/context-management",
           type: "official-guide",
@@ -1335,6 +1435,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title: "RAG und KI-Agenten in Java",
           url: "podcasts/context-selection-and-reset-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/rkHWvtT6wD5S",
@@ -1347,6 +1448,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title: "Effektives Context Engineering für KI Agenten",
           url: "https://www.youtube.com/watch?v=dPhyDkU-0zA",
           type: "learning-video",
@@ -1357,6 +1459,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title: "What Is Context Engineering? Why It Matters for AI Agents",
           url: "https://www.youtube.com/watch?v=Qx0fCqpkBus",
           type: "learning-video",
@@ -1367,6 +1470,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title:
             "Context Engineering vs. Prompt Engineering: Smarter AI with RAG & Agents",
           url: "https://www.youtube.com/watch?v=vD0E3EUb8-8",
@@ -1378,6 +1482,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title:
             "Warum dein Claude Code Agent wichtigen Kontext vergisst (und wie du es behebst)",
           url: "https://www.youtube.com/watch?v=Po3oo1foAVQ",
@@ -1389,6 +1494,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title:
             "Prompting Claude Fable 5 – Instruktionen, lange Aufgaben und Memory",
           url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5",
@@ -1399,6 +1505,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title:
             "Prompting Claude Opus 5 – Umfang, Antwortlänge und Überprüfung",
           url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
@@ -1409,6 +1516,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "context-selection-and-reset",
           title:
             "Dex Horthy – bewusste Verdichtung und begrenzte Automatisierung",
           url: "https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy",
@@ -1443,6 +1551,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI 2.1.0 und 2.0.3 GA – Funktionen und Migration",
           url: "https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/",
           type: "official-publication",
@@ -1452,6 +1561,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "langchain4j:java-ai-applications",
           title: "LangChain4j – Introduction",
           url: "https://docs.langchain4j.dev/intro/",
           type: "official-guide",
@@ -1461,6 +1571,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "langchain4j:java-ai-applications",
           title: "LangChain4j – Quarkus integration",
           url: "https://docs.langchain4j.dev/integrations/frameworks/quarkus/",
           type: "official-guide",
@@ -1470,6 +1581,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "java-ai-applications",
           title: "Google Gen AI Java SDK",
           url: "https://github.com/googleapis/java-genai",
           type: "repository",
@@ -1479,6 +1591,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI Alibaba – Agent Framework",
           url: "https://github.com/alibaba/spring-ai-alibaba",
           type: "repository",
@@ -1488,6 +1601,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title:
             "Spring AI – MCP-Integration und stabile beziehungsweise Preview-Versionen",
           url: "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html",
@@ -1498,6 +1612,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI 2.1 – Upgrade Notes",
           url: "https://docs.spring.io/spring-ai/reference/upgrade-notes.html",
           type: "official-guide",
@@ -1507,6 +1622,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "java-ai-applications",
           title: "Building effective agents",
           url: "https://www.anthropic.com/research/building-effective-agents",
           type: "official-publication",
@@ -1516,6 +1632,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "java-ai-applications",
           title: "OWASP Top 10 for LLM Applications 2025",
           url: "https://genai.owasp.org/llm-top-10/",
           type: "official-guide",
@@ -1525,6 +1642,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI – Chat Client API",
           url: "https://docs.spring.io/spring-ai/reference/api/chatclient.html",
           type: "official-guide",
@@ -1534,6 +1652,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI – Retrieval Augmented Generation",
           url: "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html",
           type: "official-guide",
@@ -1543,6 +1662,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI – Tool Calling",
           url: "https://docs.spring.io/spring-ai/reference/api/tools.html",
           type: "official-guide",
@@ -1552,6 +1672,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI – Chat Memory",
           url: "https://docs.spring.io/spring-ai/reference/api/chat-memory.html",
           type: "official-guide",
@@ -1561,6 +1682,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI – Output Converters",
           url: "https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html",
           type: "official-guide",
@@ -1570,6 +1692,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Spring AI – Observability",
           url: "https://docs.spring.io/spring-ai/reference/observability/index.html",
           type: "official-guide",
@@ -1579,6 +1702,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           type: "audio-summary",
           mediaType: "audio",
           origin: "secondary",
@@ -1592,6 +1716,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "java-ai-applications",
           title: "Sichere KI Architektur für Java Backends",
           url: "podcasts/java-ai-applications-2.m4a",
           previousCompletionUrl:
@@ -1605,6 +1730,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-24",
         },
         {
+          relevanceId: "spring-ai:java-ai-applications",
           title: "Sichere LLM-Endpunkte mit Spring AI",
           url: "podcasts/java-ai-applications-3.m4a",
           previousCompletionUrl:
@@ -1618,6 +1744,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-24",
         },
         {
+          relevanceId: "java-ai-applications",
           title: "Spring AI 2.0 oder LangChain4j",
           url: "podcasts/java-ai-applications-4.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/u0T0goRCcnks",
@@ -1630,6 +1757,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "java-ai-applications",
           title: "Emerging Patterns in Building GenAI Products",
           url: "https://martinfowler.com/articles/gen-ai-patterns/",
           type: "reference-site",
@@ -1664,6 +1792,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "task-based-model-routing",
           title: "Building Effective Agents – Routing und Evaluator-Optimizer",
           url: "https://www.anthropic.com/engineering/building-effective-agents",
           type: "official-guide",
@@ -1673,6 +1802,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "RouteLLM – Routing anhand von Präferenzdaten",
           url: "https://arxiv.org/abs/2406.18665",
           type: "conference-paper",
@@ -1682,6 +1812,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "TypeSafe – Jev und strukturierte System-One-Entscheidungen",
           url: "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
           type: "official-publication",
@@ -1691,6 +1822,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "Ollama – Clef als Decision Model",
           url: "https://ollama.com/library/clef",
           type: "official-guide",
@@ -1700,6 +1832,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "Model Routing für KI Backends",
           url: "podcasts/task-based-model-routing-1.m4a",
           previousCompletionUrl:
@@ -1713,6 +1846,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "Decision Models beenden das JSON-Gefrickel",
           url: "podcasts/task-based-model-routing-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/cMwKUNuKYShC",
@@ -1725,6 +1859,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "IBM – Agent Gateways und Modell-Routing",
           url: "https://www.ibm.com/think/topics/agent-gateway",
           type: "reference-site",
@@ -1734,6 +1869,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-09",
         },
         {
+          relevanceId: "task-based-model-routing",
           title: "LLM Routers Explained!!! – 1littlecoder",
           url: "https://www.youtube.com/watch?v=cdvNTmDIvec",
           type: "learning-video",
@@ -1744,6 +1880,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-09",
         },
         {
+          relevanceId: "spring-ai:task-based-model-routing",
           title: "Spring AI 2.1 – Decision Models und Migrationshinweise",
           url: "https://docs.spring.io/spring-ai/reference/upgrade-notes.html",
           type: "official-guide",
@@ -1779,6 +1916,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "ai-content-provenance-and-disclosure",
           title: "C2PA FAQ – Herkunftsnachweise und ihre Grenzen",
           url: "https://c2pa.org/faqs/",
           type: "official-guide",
@@ -1788,6 +1926,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ai-content-provenance-and-disclosure",
           title:
             "EU-Kommission – Transparenzpflichten nach Artikel 50 des EU AI Act",
           url: "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
@@ -1798,6 +1937,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ai-content-provenance-and-disclosure",
           title:
             "YouTube – Offenlegung von KI-Inhalten und Content Credentials",
           url: "https://support.google.com/youtube/answer/15447836?hl=de",
@@ -1808,6 +1948,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ai-content-provenance-and-disclosure",
           title: "EU AI Act Umsetzung in Java",
           url: "podcasts/ai-content-provenance-and-disclosure-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/934uwq5BacgN",
@@ -1820,6 +1961,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "ai-content-provenance-and-disclosure",
           title:
             "Die Lehren aus dem C2PA-Debakel – Grenzen der Vertrauenskette",
           url: "https://www.heise.de/news/Die-Lehren-aus-dem-C2PA-Debakel-Fotonews-der-Woche-39-2025-10672872.html",
@@ -1855,6 +1997,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP Top 10:2025",
           url: "https://top10.owasp.org/2025/",
           type: "reference-site",
@@ -1864,6 +2007,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP A01:2025 Broken Access Control",
           url: "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
           type: "official-guide",
@@ -1873,6 +2017,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP A02:2025 Security Misconfiguration",
           url: "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
           type: "official-guide",
@@ -1882,6 +2027,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP A05:2025 Injection",
           url: "https://top10.owasp.org/2025/A05_2025-Injection/",
           type: "official-guide",
@@ -1891,6 +2037,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP Top 10 for LLM Applications",
           url: "https://genai.owasp.org/llm-top-10/",
           type: "reference-site",
@@ -1900,6 +2047,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP LLM01:2025 Prompt Injection",
           url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
           type: "official-guide",
@@ -1909,6 +2057,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "OWASP LLM06:2025 Excessive Agency",
           url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
           type: "official-guide",
@@ -1918,6 +2067,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "MDN practical security implementation guides",
           url: "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides",
           type: "reference-site",
@@ -1927,6 +2077,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "Sichere Java Architektur für KI Agenten",
           url: "podcasts/web-security-baseline-1.m4a",
           previousCompletionUrl:
@@ -1940,6 +2091,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "Sichere LLM Integration in Spring Boot",
           url: "podcasts/web-security-baseline-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/XF3Q0l2PVblq",
@@ -1952,6 +2104,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "web-security-baseline",
           title:
             "OWASP Top 10 2025: Das sind die aktuellen Sicherheitsrisiken | Interview mit Christian Wenz",
           url: "https://www.youtube.com/watch?v=R1KSXSd_lmk",
@@ -1963,6 +2116,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "web-security-baseline",
           title:
             "OWASP Top 10 2025 explained:  What it is, what changed, and how to use it",
           url: "https://www.youtube.com/watch?v=qzvfKXynk-I",
@@ -1974,6 +2128,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "web-security-baseline",
           title: "Top 10 Security Risks in AI Agents Explained",
           url: "https://www.youtube.com/watch?v=soFWS8NBcSU",
           type: "learning-video",
@@ -1984,6 +2139,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "web-security-baseline",
           title:
             "Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks",
           url: "https://www.youtube.com/watch?v=5ZA1lTxTH3c",
@@ -2020,6 +2176,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "OWASP LLM01:2025 Prompt Injection",
           url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
           type: "official-guide",
@@ -2029,6 +2186,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "Risks and mitigations for GitHub Copilot cloud agent",
           url: "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations",
           type: "official-guide",
@@ -2038,6 +2196,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "Wie unsichtbare Prompts KI-Agenten manipulieren",
           url: "podcasts/coding-agent-context-and-trust-boundaries-1.m4a",
           previousCompletionUrl:
@@ -2051,6 +2210,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "Vektor-Rotation stoppt bösartige Befehle in READMEs",
           url: "podcasts/coding-agent-context-and-trust-boundaries-2.m4a",
           previousCompletionUrl:
@@ -2064,6 +2224,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "Die größte Sicherheitslücke der KI: Prompt Injection erklärt",
           url: "https://www.youtube.com/watch?v=sPQfn_nGr30",
           type: "learning-video",
@@ -2074,6 +2235,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title:
             "Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks",
           url: "https://www.youtube.com/watch?v=5ZA1lTxTH3c",
@@ -2085,6 +2247,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "What Is a Prompt Injection Attack?",
           url: "https://www.youtube.com/watch?v=jrHRe9lSqqA",
           type: "learning-video",
@@ -2095,6 +2258,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "What is Agentic Security Runtime? Securing AI Agents",
           url: "https://www.youtube.com/watch?v=NH0plIdqDMk",
           type: "learning-video",
@@ -2129,6 +2293,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title: "OWASP LLM02:2025 Sensitive Information Disclosure",
           url: "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
           type: "official-guide",
@@ -2138,6 +2303,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title: "Keeping your API credentials secure - GitHub Docs",
           url: "https://docs.github.com/en/rest/authentication/keeping-your-api-credentials-secure",
           type: "official-guide",
@@ -2147,6 +2313,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title: "Warum Systemprompts keine Geschäftsgeheimnisse schützen",
           url: "podcasts/protect-secrets-and-sensitive-data-with-ai-1.m4a",
           previousCompletionUrl:
@@ -2160,6 +2327,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title:
             "Deterministische Java-Architekturen für stochastische KI-Agenten",
           url: "podcasts/protect-secrets-and-sensitive-data-with-ai-2.m4a",
@@ -2174,6 +2342,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title: "Claude Code: So schützt du deine API-Keys (.env Setup)",
           url: "https://www.youtube.com/watch?v=yS0rEzcXfm4",
           type: "learning-video",
@@ -2184,6 +2353,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title: "Secrets Management: Secure Credentials & Avoid Data Leaks",
           url: "https://www.youtube.com/watch?v=BqekRTA6VCs",
           type: "learning-video",
@@ -2194,6 +2364,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title:
             "AI Is Exposing Your Data: An AI Security Problem You Can't See",
           url: "https://www.youtube.com/watch?v=kyJ1vd7yEPc",
@@ -2205,6 +2376,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "protect-secrets-and-sensitive-data-with-ai",
           title: "Protecting Data in AI: Strategies for Security & Governance",
           url: "https://www.youtube.com/watch?v=LyfG7SGRiZA",
           type: "learning-video",
@@ -2240,6 +2412,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "qwen:local-model-stack-evaluation",
           title: "Qwen3",
           url: "https://github.com/QwenLM/Qwen3",
           type: "repository",
@@ -2249,6 +2422,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "hermes:local-model-stack-evaluation",
           title: "Hermes Agent",
           url: "https://github.com/NousResearch/hermes-agent",
           type: "repository",
@@ -2258,6 +2432,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "bionic:local-model-stack-evaluation",
           title: "Bionic",
           url: "https://github.com/bionic-gpt/bionic-gpt",
           type: "repository",
@@ -2267,6 +2442,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "local-model-stack-evaluation",
           title: "Ersetzen KI-Agenten bald unsere REST-APIs",
           url: "podcasts/local-model-stack-evaluation-1.m4a",
           previousCompletionUrl:
@@ -2280,6 +2456,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "local-model-stack-evaluation",
           title: "Sichere lokale KI-Agenten mit Java bauen",
           url: "podcasts/local-model-stack-evaluation-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/ecxzpX9FMo7r",
@@ -2292,6 +2469,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "local-model-stack-evaluation",
           title: "Was ich über lokale KI gelernt habe",
           url: "https://www.youtube.com/watch?v=M1j_uRqKMKI",
           type: "learning-video",
@@ -2302,6 +2480,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "local-model-stack-evaluation",
           title: "Lokale KI in VS Code: Ollama Guide & Modellwahl",
           url: "https://www.youtube.com/watch?v=i96JY0zzEZg",
           type: "learning-video",
@@ -2312,6 +2491,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "local-model-stack-evaluation",
           title: "Learn Ollama in 15 Minutes - Run LLM Models Locally for FREE",
           url: "https://www.youtube.com/watch?v=UtSSMs6ObqY",
           type: "learning-video",
@@ -2322,6 +2502,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "qwen:local-model-stack-evaluation",
           title:
             "How to Run a Local AI Agent with Ollama, Qwen 3, and LangGraph",
           url: "https://www.youtube.com/watch?v=MAZUI4jGlU8",
@@ -2358,6 +2539,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Codex Remote Guide – OpenAI",
           url: "https://developers.openai.com/blog/mastering-codex-remote-for-engineering",
           type: "official-publication",
@@ -2367,6 +2549,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "GitHub Copilot Plan mode",
           url: "https://docs.github.com/en/copilot/how-tos/chat-with-copilot/chat-in-ide",
           type: "official-guide",
@@ -2376,6 +2559,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Claude Code overview",
           url: "https://code.claude.com/docs/en/overview",
           type: "official-guide",
@@ -2385,6 +2569,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "kiro:coding-agent-interface-selection",
           title: "Kiro first project",
           url: "https://kiro.dev/docs/getting-started/first-project/",
           type: "official-guide",
@@ -2394,6 +2579,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Gemini Gems help",
           url: "https://support.google.com/gemini/answer/15236321?hl=en",
           type: "official-guide",
@@ -2403,6 +2589,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Junie – Coding-Agent in JetBrains-IDE und Terminal",
           url: "https://blog.jetbrains.com/junie/2026/06/junie-coding-agent-out-of-beta/",
           type: "official-guide",
@@ -2412,6 +2599,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Copilot cloud agent – Recherche, Plan, Branch und PR",
           url: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate",
           type: "official-guide",
@@ -2421,6 +2609,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "kiro:coding-agent-interface-selection",
           title: "Claude Code Copilot und Kiro im Vergleich",
           url: "podcasts/coding-agent-interface-selection-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/oEQqgl4NOu6r",
@@ -2433,6 +2622,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Claude Code VS. Codex VS. Cursor: Welche KI codet am BESTEN?",
           url: "https://www.youtube.com/watch?v=oQgAytGUXLc",
           type: "learning-video",
@@ -2443,6 +2633,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Claude Code vs GPT Codex: Ehrlicher Vergleich",
           url: "https://www.youtube.com/watch?v=ncNG21JfYws",
           type: "learning-video",
@@ -2453,6 +2644,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title:
             "A very subjective comparison of Claude Code, OpenCode, Cursor & GitHub Copilot",
           url: "https://www.youtube.com/watch?v=dMSZ0WcK1oI",
@@ -2464,6 +2656,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "Das Geheimnis guter KI-Agents: Die Harness-Schicht erklärt",
           url: "https://www.youtube.com/watch?v=7_F2rGhK0iE",
           type: "learning-video",
@@ -2474,6 +2667,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title: "OpenAI Docs – Dots für fortlaufende Cloud-Arbeit",
           url: "https://learn.chatgpt.com/docs/dots",
           type: "official-guide",
@@ -2483,6 +2677,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-agent-interface-selection",
           title:
             "Simon Willison – Spracheingabe, lokale Vorschau und abschließendes Review",
           url: "https://simonwillison.net/2026/Oct/9/built-using-my-voice/",
@@ -2518,6 +2713,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "OpenSpec Quickstart",
           url: "https://openspec.dev/docs/quickstart",
           type: "official-guide",
@@ -2527,6 +2723,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "OpenSpec spec-driven schema",
           url: "https://openspec.dev/docs/schemas/spec-driven",
           type: "official-guide",
@@ -2536,6 +2733,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "OpenSpec CLI documentation",
           url: "https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md",
           type: "official-guide",
@@ -2545,6 +2743,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "OpenSpec",
           url: "https://openspec.dev/",
           type: "reference-site",
@@ -2554,6 +2753,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spec-kit:spec-driven-development-openspec",
           title: "GitHub Spec Kit",
           url: "https://github.com/github/spec-kit/blob/main/docs/index.md",
           type: "repository",
@@ -2563,6 +2763,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "kiro:spec-driven-development-openspec",
           title: "Kiro Specs",
           url: "https://kiro.dev/docs/getting-started/first-project/",
           type: "official-guide",
@@ -2572,6 +2773,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "kiro:spec-driven-development-openspec",
           title: "Kiro Specs workflow",
           url: "https://kiro.dev/docs/specs/",
           type: "official-guide",
@@ -2581,6 +2783,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "spec-kit:spec-driven-development-openspec",
           title: "GitHub Spec Kit – Convergence Loop nach der Implementierung",
           url: "https://github.com/github/spec-kit/blob/main/newsletters/2026-June.md",
           type: "official-guide",
@@ -2590,6 +2793,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "So diszipliniert OpenSpec 2.3.0 KI-Agenten",
           url: "podcasts/spec-driven-development-openspec-4.m4a",
           previousCompletionUrl:
@@ -2603,6 +2807,7 @@ export const topics: Topics = {
           checkedAt: "2026-12-06",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "Spec-Driven Development macht Doku zum Boss",
           url: "podcasts/spec-driven-development-openspec-1.m4a",
           previousCompletionUrl:
@@ -2616,6 +2821,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-24",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "Spec-Driven Development statt Vibe Coding",
           url: "podcasts/spec-driven-development-openspec-2.m4a",
           previousCompletionUrl:
@@ -2629,6 +2835,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "Spec-Driven Development stoppt das KI-Code-Chaos",
           url: "podcasts/spec-driven-development-openspec-3.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/wZfxiPXJMLxP",
@@ -2641,6 +2848,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title:
             "Stop Vibe Coding: Spec-Driven Development with OpenSpec (in 8 minutes)",
           url: "https://www.youtube.com/watch?v=P4EwAIflyq8",
@@ -2652,6 +2860,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title: "OpenSpec on a Real Project: What the Demos Don’t Show",
           url: "https://www.youtube.com/watch?v=YHPMs252Opc",
           type: "learning-video",
@@ -2662,6 +2871,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "openspec:spec-driven-development-openspec",
           title:
             "Getting Started with OpenSpec | Spec Driven Development | Setup Tutorial",
           url: "https://www.youtube.com/watch?v=raPTOBUpc3M",
@@ -2673,6 +2883,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "spec-kit:spec-driven-development-openspec",
           title: "Was niemand über GitHub's Spec Kit sagt",
           url: "https://www.youtube.com/watch?v=fsVX9OfkFi0",
           type: "learning-video",
@@ -2683,6 +2894,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "spec-driven-development-openspec",
           title:
             "Spec-Driven Development mit Claude Code: Ein praxisorientierter Leitfaden",
           url: "https://www.youtube.com/watch?v=z6MWGIa-bos",
@@ -2694,6 +2906,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "spec-driven-development-openspec",
           title: "This “Anti-Vibe Coding” Tool Is Actually Brilliant",
           url: "https://www.youtube.com/watch?v=qQZENQkraT4",
           type: "learning-video",
@@ -2704,6 +2917,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "spec-driven-development-openspec",
           title:
             "Spec-Driven AI Delivery – Akka-Fallstudie und offene Prüfgrenzen",
           url: "https://www.infoq.com/news/2026/10/ai-spec-driven-delivery/",
@@ -2739,6 +2953,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "agent-skills-and-commands",
           title: "OpenAI Skills",
           url: "https://developers.openai.com/plugins/concepts/skills",
           type: "official-guide",
@@ -2748,6 +2963,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Build skills – OpenAI",
           url: "https://developers.openai.com/plugins/build/skills",
           type: "official-guide",
@@ -2757,6 +2973,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Plugin security and privacy – OpenAI",
           url: "https://developers.openai.com/plugins/guides/security-privacy",
           type: "official-guide",
@@ -2766,6 +2983,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Testing Agent Skills Systematically with Evals – OpenAI",
           url: "https://developers.openai.com/blog/eval-skills",
           type: "official-publication",
@@ -2775,6 +2993,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Agent Skills – offenes Format und bedarfsgerechtes Laden",
           url: "https://agentskills.io/home",
           type: "official-guide",
@@ -2784,6 +3003,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Agent Skills und Evals für verlässlichen Code",
           url: "podcasts/agent-skills-and-commands-1.m4a",
           previousCompletionUrl:
@@ -2797,6 +3017,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-21",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Zero Trust für KI-Agenten",
           url: "podcasts/agent-skills-and-commands-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/3r54pMvsIYVd",
@@ -2809,6 +3030,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title:
             "SKILL.md Tutorial: So gibst du deinem KI-Agenten echte Fähigkeiten",
           url: "https://www.youtube.com/watch?v=-qwEBmCo2f8",
@@ -2820,6 +3042,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Claude Agent Skills Explained",
           url: "https://www.youtube.com/watch?v=fOxC44g8vig",
           type: "learning-video",
@@ -2830,6 +3053,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "What AI Agent Skills Are and How They Work",
           url: "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
           type: "learning-video",
@@ -2840,6 +3064,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "5 Best Practices for Building AI Agent Skills",
           url: "https://www.youtube.com/watch?v=qYNs80FKIVc",
           type: "learning-video",
@@ -2850,6 +3075,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title: "Matt Pocock Skills – Interview, Glossar, Handoff und Review",
           url: "https://github.com/mattpocock/skills",
           type: "repository",
@@ -2859,6 +3085,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title:
             "Matt Pocock – entfernte Skills und technische Regeln (Release 1.3.1)",
           url: "https://github.com/mattpocock/skills/releases/tag/v1.3.1",
@@ -2869,6 +3096,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-skills-and-commands",
           title:
             "Geoffrey Huntley – Gegenposition zu umfangreichen Skill-Paketen",
           url: "https://ghuntley.com/agency/",
@@ -2904,6 +3132,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "codegraphs-for-large-repos",
           title: "Codebase Memory MCP",
           url: "https://github.com/DeusData/codebase-memory-mcp",
           type: "repository",
@@ -2913,6 +3142,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title: "JetBrains MCP-Server – IDE-Werkzeuge und Symbolinformationen",
           url: "https://www.jetbrains.com/help/idea/mcp-server.html",
           type: "official-guide",
@@ -2922,6 +3152,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title: "Air Context – semantische Codesuche als Cloud-Dienst",
           url: "https://www.jetbrains.com/help/air/air-context.html",
           type: "official-guide",
@@ -2931,6 +3162,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title: "Warum KI-Agenten Codegraphen für Legacy-Java brauchen",
           url: "podcasts/codegraphs-for-large-repos-1.m4a",
           previousCompletionUrl:
@@ -2944,6 +3176,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title: "MCP und Code-Graphen stoppen Token-Verschwendung",
           url: "podcasts/codegraphs-for-large-repos-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/he847C693xb5",
@@ -2956,6 +3189,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title:
             "Codebase Memory MCP GitHub Setup Guide: Index Repos Locally and Trace Breakages Faster",
           url: "https://www.youtube.com/watch?v=3GuP8gdE2Fk",
@@ -2967,6 +3201,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title:
             "Codebase-Memory-MCP: The Tool I Missed in My Code Knowledge Graph Comparison (120x Fewer Tokens)",
           url: "https://www.youtube.com/watch?v=5kAJ7CA7ZB4",
@@ -2978,6 +3213,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title: "Graphify vs CodeGraph: I Tested Both With Claude Code",
           url: "https://www.youtube.com/watch?v=Xr2MjfirjqA",
           type: "learning-video",
@@ -2988,6 +3224,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "codegraphs-for-large-repos",
           title:
             "JetBrains Context – Einordnung von Suche und Hersteller-Benchmarks",
           url: "https://www.dsebastien.net/jetbrains-context/",
@@ -3022,6 +3259,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook component documentation",
           url: "https://storybook.js.org/docs/writing-docs",
           type: "official-guide",
@@ -3031,6 +3269,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Penpot components",
           url: "https://help.penpot.app/user-guide/design-systems/components/",
           type: "official-guide",
@@ -3040,6 +3279,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook stories",
           url: "https://storybook.js.org/docs/writing-stories",
           type: "official-guide",
@@ -3049,6 +3289,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook args",
           url: "https://storybook.js.org/docs/writing-stories/args",
           type: "official-guide",
@@ -3058,6 +3299,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook interaction tests",
           url: "https://storybook.js.org/docs/writing-tests/interaction-testing",
           type: "official-guide",
@@ -3067,6 +3309,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook accessibility tests",
           url: "https://storybook.js.org/docs/writing-tests/accessibility-testing",
           type: "official-guide",
@@ -3076,6 +3319,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook visual tests",
           url: "https://storybook.js.org/docs/writing-tests/visual-testing",
           type: "official-guide",
@@ -3085,6 +3329,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Penpot variants",
           url: "https://help.penpot.app/user-guide/design-systems/variants/",
           type: "official-guide",
@@ -3094,6 +3339,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Intro to Design Systems | Penpot Hands-On Demo",
           url: "https://www.youtube.com/watch?v=kyu2L-4zeWg&t=152s",
           type: "learning-video",
@@ -3108,6 +3354,7 @@ export const topics: Topics = {
           },
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Component testing in Storybook with play functions",
           url: "https://www.youtube.com/watch?v=dcuzwCHI940",
           type: "learning-video",
@@ -3118,6 +3365,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Warum KI-Code bei der Barrierefreiheit versagt",
           url: "podcasts/ui-design-system-workflow-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/A394NdejfpNh",
@@ -3130,6 +3378,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "ui-design-system-workflow",
           title: "Storybook Crashkurs - Komponentenbasierte UI Entwicklung",
           url: "https://www.youtube.com/watch?v=UPrnl4gBmhc",
           type: "learning-video",
@@ -3140,6 +3389,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "playwright:ui-design-system-workflow",
           title: "Accessibility Testing in Storybook with Axe and Playwright",
           url: "https://www.youtube.com/watch?v=63nQ9qC3Tck",
           type: "learning-video",
@@ -3175,6 +3425,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "java-modules:encapsulation",
           title: "Introduction to Modules in Java - Dev.java",
           url: "https://dev.java/learn/organizing/modules/intro/",
           type: "official-guide",
@@ -3184,6 +3435,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "java-modules:encapsulation",
           title: "Modules - Dev.java",
           url: "https://dev.java/learn/organizing/modules/",
           type: "official-guide",
@@ -3193,6 +3445,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "typescript-modules:encapsulation",
           title: "Modules - TypeScript Handbook",
           url: "https://www.typescriptlang.org/docs/handbook/2/modules.html",
           type: "official-guide",
@@ -3202,6 +3455,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "java-typescript-modules:encapsulation",
           title: "Modulsysteme in Java und TypeScript",
           url: "podcasts/module-boundaries-and-public-interfaces-1.m4a",
           previousCompletionUrl:
@@ -3215,6 +3469,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "module-boundaries-and-public-interfaces",
           title: "Warum KI-Agenten Information Hiding brauchen",
           url: "podcasts/module-boundaries-and-public-interfaces-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/3gLdqqbwL36m",
@@ -3227,6 +3482,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "java-modules:encapsulation",
           title: "Das Java-Modulsystem in der Praxis | Serban Iordache",
           url: "https://www.youtube.com/watch?v=6PuLzd5rvAc",
           type: "learning-video",
@@ -3237,6 +3493,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "java-modules:encapsulation",
           title: "Introduction to Java Modules | Java for Beginners",
           url: "https://www.youtube.com/watch?v=3KP5YiKLkeo",
           type: "learning-video",
@@ -3247,6 +3504,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "java-modules:encapsulation",
           title: "Modules in One Lesson",
           url: "https://www.youtube.com/watch?v=MGX-JfMl9-Y",
           type: "learning-video",
@@ -3257,6 +3515,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "java-modules:encapsulation",
           title: "How to create Modules in Java 9 - Tutorial",
           url: "https://www.youtube.com/watch?v=89tplxrXJTU",
           type: "learning-video",
@@ -3291,6 +3550,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "tdd-for-domain-behavior",
           title: "Canon TDD - Kent Beck",
           url: "https://newsletter.kentbeck.com/p/canon-tdd",
           type: "official-guide",
@@ -3300,6 +3560,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "tdd-for-domain-behavior",
           title: "KI bremst Senior-Devs ohne TDD aus",
           url: "podcasts/tdd-for-domain-behavior-1.m4a",
           previousCompletionUrl:
@@ -3313,6 +3574,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "tdd-for-domain-behavior",
           title: "Test Driven Development - Martin Fowler",
           url: "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
           type: "official-guide",
@@ -3322,6 +3584,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-27",
         },
         {
+          relevanceId: "tdd-for-domain-behavior",
           title: "Test-Driven Development (TDD) // deutsch",
           url: "https://www.youtube.com/watch?v=71nLhdZuMk0",
           type: "learning-video",
@@ -3332,6 +3595,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "tdd-for-domain-behavior",
           title: "JUnit 5 Basics 12 - Test driven development with JUnit",
           url: "https://www.youtube.com/watch?v=zFJdQYn9u_8",
           type: "learning-video",
@@ -3342,6 +3606,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "tdd-for-domain-behavior",
           title:
             "Test-Driven Development (TDD) in Java #1 - The 3 Steps of TDD",
           url: "https://www.youtube.com/watch?v=eMU_hninZAs",
@@ -3353,6 +3618,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "tdd-for-domain-behavior",
           title:
             "Test-Driven Development in Java: Complete Beginner Tutorial (TDD Explained with Real Example)",
           url: "https://www.youtube.com/watch?v=ZEpIYARW6Us",
@@ -3389,6 +3655,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "archunit-for-java-architecture",
           title: "ArchUnit User Guide",
           url: "https://www.archunit.org/userguide/html/000_Index.html",
           type: "official-guide",
@@ -3398,6 +3665,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "archunit-for-java-architecture",
           title: "Architekturgrenzen in Java mit ArchUnit absichern",
           url: "podcasts/archunit-for-java-architecture-1.m4a",
           previousCompletionUrl:
@@ -3411,6 +3679,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "archunit-for-java-architecture",
           title: "ArchUnit schützt deine Softwarearchitektur vor KI",
           url: "podcasts/archunit-for-java-architecture-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/mNsAbcCSJbuy",
@@ -3423,6 +3692,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "archunit-for-java-architecture",
           title: "ArchUnit: Software-Architektur bewahren von Johannes Thorn",
           url: "https://www.youtube.com/watch?v=hcT2yZRxRvg",
           type: "learning-video",
@@ -3433,6 +3703,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "archunit-for-java-architecture",
           title: "Java ArchUnit Test your Java architecture",
           url: "https://www.youtube.com/watch?v=FAykZTP4Aa4",
           type: "learning-video",
@@ -3443,6 +3714,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "archunit-for-java-architecture",
           title:
             "Unit Test Your Java Architecture With ArchUnit by Roland Weisleder",
           url: "https://www.youtube.com/watch?v=ef0lUToWxI8",
@@ -3454,6 +3726,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "archunit-for-java-architecture",
           title:
             "Unit Test Your Spring Architecture With ArchUnit by Roland Weisleder @ Spring I/O 2024",
           url: "https://www.youtube.com/watch?v=sGmhaizFcEA",
@@ -3490,6 +3763,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "automation-value-and-gates",
           title: "Guardrails and human review – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals",
           type: "official-guide",
@@ -3499,6 +3773,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "automation-value-and-gates",
           title: "Best practices for using GitHub Copilot to work on tasks",
           url: "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
           type: "official-guide",
@@ -3508,6 +3783,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "automation-value-and-gates",
           title: "KI Agenten in deterministische Bahnen lenken",
           url: "podcasts/automation-value-and-gates-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/VKhoep6VaPN9",
@@ -3520,6 +3796,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "automation-value-and-gates",
           title: "Human in the Loop in n8n (Tutorial, Deutsch)",
           url: "https://www.youtube.com/watch?v=UFCKZ6RjUv4",
           type: "learning-video",
@@ -3530,6 +3807,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "automation-value-and-gates",
           title: "Why AI Agents Need A Human in the Loop Now",
           url: "https://www.youtube.com/watch?v=cmEJ-5zYKHA",
           type: "learning-video",
@@ -3540,6 +3818,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "automation-value-and-gates",
           title:
             "What is Human In The Loop with AI? How HITL Shapes AI Systems",
           url: "https://www.youtube.com/watch?v=9iS-YYLIXiw",
@@ -3551,6 +3830,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "automation-value-and-gates",
           title: "Building AI Agents for Real-World Problems & Workflows",
           url: "https://www.youtube.com/watch?v=4Vg2aVtrX8k",
           type: "learning-video",
@@ -3586,6 +3866,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "A practical guide to building agents - OpenAI",
           url: "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
           type: "official-guide",
@@ -3595,6 +3876,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "How we built our multi-agent research system - Anthropic",
           url: "https://www.anthropic.com/engineering/multi-agent-research-system",
           type: "official-publication",
@@ -3604,6 +3886,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Custom agents and sub-agent orchestration - GitHub Docs",
           url: "https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/custom-agents",
           type: "official-guide",
@@ -3613,6 +3896,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Architektur-Leitplanken für sichere KI-Code-Agenten",
           url: "podcasts/parallel-agent-task-boundaries-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/g3MMPfneFmKb",
@@ -3625,6 +3909,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Vom Prompt Monolithen zu sauberen KI Subagenten",
           url: "podcasts/parallel-agent-task-boundaries-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/NeZfLXrQGdPo",
@@ -3637,6 +3922,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Claude Code Agent Teams: Mehrere KI-Agents coden parallel",
           url: "https://www.youtube.com/watch?v=Ag6Ly61Mc3E",
           type: "learning-video",
@@ -3647,6 +3933,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title:
             "Multi Agent Systems Explained: How AI Agents & LLMs Work Together",
           url: "https://www.youtube.com/watch?v=sWH0T4Zez6I",
@@ -3658,6 +3945,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Multi-agent workflows in VS Code",
           url: "https://www.youtube.com/watch?v=J5KTpq7hVn4",
           type: "learning-video",
@@ -3668,6 +3956,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Das Geheimnis guter KI-Agents: Die Harness-Schicht erklärt",
           url: "https://www.youtube.com/watch?v=7_F2rGhK0iE",
           type: "learning-video",
@@ -3678,6 +3967,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Claude Code Sub-Agents erklärt - Mit Claude ein Team bauen",
           url: "https://www.youtube.com/watch?v=8ex-HOTYOmM",
           type: "learning-video",
@@ -3688,6 +3978,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title:
             "Alles, was du über Claude Code Subagents wissen musst (in unter 40min)",
           url: "https://www.youtube.com/watch?v=0g_ApRmfOjs",
@@ -3699,6 +3990,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title:
             "Introduction to Sub Agents in GitHub Copilot | Multi-Agent Workflows",
           url: "https://www.youtube.com/watch?v=N3Yo43uZotE",
@@ -3710,6 +4002,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title:
             "How to Orchestrate Multiple GitHub Copilot Agents (Subagent Tutorial)",
           url: "https://www.youtube.com/watch?v=ALXRvWs4wTg",
@@ -3721,6 +4014,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "parallel-agent-task-boundaries",
           title: "Matt Pocock – implement-spec, pr und retro (Release 1.3.1)",
           url: "https://github.com/mattpocock/skills/releases/tag/v1.3.1",
           type: "repository",
@@ -3755,6 +4049,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "git-worktrees-for-isolated-changes",
           title: "Git: git-worktree Documentation",
           url: "https://git-scm.com/docs/git-worktree",
           type: "official-guide",
@@ -3764,6 +4059,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "git-worktrees-for-isolated-changes",
           title: "Git-Worktrees für isolierte Änderungen nutzen",
           url: "podcasts/git-worktrees-for-isolated-changes-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/I2snQgX6xsxE",
@@ -3776,6 +4072,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "git-worktrees-for-isolated-changes",
           title: "#147 Topic: Git Worktree für Parallele Coding Agenten",
           url: "https://www.youtube.com/watch?v=SxQZb51WJY0",
           type: "learning-video",
@@ -3786,6 +4083,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "git-worktrees-for-isolated-changes",
           title: "Git Worktrees Tutorial #1 - What are Git Worktrees?",
           url: "https://www.youtube.com/watch?v=Vf_0QpLsFRs",
           type: "learning-video",
@@ -3796,6 +4094,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "git-worktrees-for-isolated-changes",
           title: "Git Worktrees Tutorial #2 - Adding Git Worktrees",
           url: "https://www.youtube.com/watch?v=5RB7RJ-d7Zk",
           type: "learning-video",
@@ -3806,6 +4105,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "git-worktrees-for-isolated-changes",
           title:
             "Git Worktrees Tutorial #5 - Worktrees in Agentic Coding Workflows",
           url: "https://www.youtube.com/watch?v=1QNrxuUu5CU",
@@ -3842,6 +4142,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Context7 Platform - Upstash",
           url: "https://github.com/upstash/context7",
           type: "repository",
@@ -3851,6 +4152,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Context7 API Guide - Upstash",
           url: "https://github.com/upstash/context7/blob/master/docs/api-guide.mdx",
           type: "official-guide",
@@ -3860,6 +4162,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Spring Boot 3.5 Reference",
           url: "https://docs.spring.io/spring-boot/3.5/reference/index.html",
           type: "official-guide",
@@ -3869,6 +4172,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Die Context7 Versionsfalle bei Spring Boot",
           url: "podcasts/context7-spring-boot.m4a",
           previousCompletionUrl:
@@ -3882,6 +4186,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-29",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Wie llms.txt und Context7 KI-Halluzinationen verhindern",
           url: "podcasts/versioned-library-docs-with-context7-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/8eFGLrldN073",
@@ -3894,6 +4199,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Wie Du MCP-Server für Claude Code einrichtest (zu einfach)",
           url: "https://www.youtube.com/watch?v=9RiTjWRT8kA",
           type: "learning-video",
@@ -3904,6 +4210,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Make AI Use Live Documentation with Context7 MCP",
           url: "https://www.youtube.com/watch?v=Tk4y63IsA4s",
           type: "learning-video",
@@ -3914,6 +4221,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "How to use Context7 tutorial",
           url: "https://www.youtube.com/watch?v=IJipWGrElhE",
           type: "learning-video",
@@ -3924,6 +4232,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "versioned-library-docs-with-context7",
           title: "Context 7 MCP: Get Documentation Instantly + VS Code Setup",
           url: "https://www.youtube.com/watch?v=-ls0D-rtET4",
           type: "learning-video",
@@ -3960,6 +4269,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "token-efficiency-tools",
           title: "Headroom – Kontextkompression und Originalabruf",
           url: "https://github.com/headroomlabs-ai/headroom",
           type: "repository",
@@ -3969,6 +4279,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "ponytail:avoid-unnecessary-code",
           title: "Ponytail – unnötigen Code vermeiden",
           url: "https://github.com/DietrichGebert/ponytail",
           type: "repository",
@@ -3978,6 +4289,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "rtk:token-efficiency-tools",
           title: "RTK – Rust Token Killer",
           url: "https://github.com/rtk-ai/rtk",
           type: "repository",
@@ -3987,6 +4299,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "token-efficiency-tools",
           title: "Caveman",
           url: "https://github.com/JuliusBrussee/caveman",
           type: "repository",
@@ -3996,6 +4309,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "token-efficiency-tools",
           type: "audio-summary",
           mediaType: "audio",
           origin: "secondary",
@@ -4009,6 +4323,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "token-efficiency-tools",
           title: "Token-Verschwendung bei KI-Coding-Agenten stoppen",
           url: "podcasts/token-efficiency-tools-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/PfVKsYCYeOHz",
@@ -4021,6 +4336,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "token-efficiency-tools",
           title: "How to Cut Token Use in an AI Agent System – Julian Goldie",
           url: "https://www.youtube.com/watch?v=vq70qWphRfk",
           type: "learning-video",
@@ -4031,6 +4347,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "rtk:token-efficiency-tools",
           title:
             "RTK: Token Killer for AI Agents – Real Savings or Hidden Costs?",
           url: "https://www.youtube.com/watch?v=3BHcuLZhZgM",
@@ -4042,6 +4359,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "token-efficiency-tools",
           title: "I Cut My Claude Code Token Costs by 80% With This Tool",
           url: "https://www.youtube.com/watch?v=_Fo9hfgTlMw",
           type: "learning-video",
@@ -4052,6 +4370,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "rtk:token-efficiency-tools",
           title: "RTK or Headroom? Why I Changed My Claude Code Setup",
           url: "https://www.youtube.com/watch?v=fgIbgHMwtWg",
           type: "learning-video",
@@ -4062,6 +4381,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "token-efficiency-tools",
           title:
             "Armin Ronacher – Code Mode und strukturierte Werkzeugausgaben",
           url: "https://lucumr.pocoo.org/2026/10/6/codemode/",
@@ -4097,6 +4417,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "agent-context-handoffs",
           title: "Handoffs - OpenAI Agents SDK",
           url: "https://openai.github.io/openai-agents-python/handoffs/",
           type: "official-guide",
@@ -4106,6 +4427,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-context-handoffs",
           title: "A practical guide to building agents - OpenAI",
           url: "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
           type: "official-guide",
@@ -4115,6 +4437,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-context-handoffs",
           title: "Warum Multi-Agenten-Systeme beim Handoff scheitern",
           url: "podcasts/agent-context-handoffs-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/423asLYUdtCR",
@@ -4127,6 +4450,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "agent-context-handoffs",
           title: "Understanding multi-agent handoffs",
           url: "https://www.youtube.com/watch?v=WTr6mHTw5cM",
           type: "learning-video",
@@ -4137,6 +4461,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-context-handoffs",
           title: "/handoff is my new favourite skill",
           url: "https://www.youtube.com/watch?v=dtAJ2dOd3ko",
           type: "learning-video",
@@ -4147,6 +4472,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-context-handoffs",
           title:
             "A2A Protocol (Agent2Agent) Explained: How AI Agents Collaborate",
           url: "https://www.youtube.com/watch?v=Tud9HLTk8hg",
@@ -4158,6 +4484,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-context-handoffs",
           title: "Matt Pocock Skills – Interview, Glossar, Handoff und Review",
           url: "https://github.com/mattpocock/skills",
           type: "repository",
@@ -4192,6 +4519,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title: "Custom agents configuration - GitHub Docs",
           url: "https://docs.github.com/en/copilot/reference/custom-agents-configuration",
           type: "official-guide",
@@ -4201,6 +4529,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title: "Sandbox security - OpenAI Agents API",
           url: "https://developers.openai.com/api/docs/guides/agents-api/environments/security",
           type: "official-guide",
@@ -4210,6 +4539,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title: "Sichere Architekturen für KI-Coding-Agenten",
           url: "podcasts/agent-tool-and-mcp-permissions-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/LJGcfxbqoCLN",
@@ -4222,6 +4552,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title:
             "MCP Security: Sicherheitsrisiken beim Model Context Protocol | Security Podcast",
           url: "https://www.youtube.com/watch?v=n9OiWOeyU-E&t=600s",
@@ -4237,6 +4568,7 @@ export const topics: Topics = {
           },
         },
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title: "Why Your MCP Client Needs a Sandbox",
           url: "https://www.youtube.com/watch?v=pGce9T4E5Yw",
           type: "learning-video",
@@ -4247,6 +4579,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title: "What is Agentic Security Runtime? Securing AI Agents",
           url: "https://www.youtube.com/watch?v=NH0plIdqDMk",
           type: "learning-video",
@@ -4257,6 +4590,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title:
             "AI Privilege Escalation: Agentic Identity & Prompt Injection Risks",
           url: "https://www.youtube.com/watch?v=xHJ0_Vm7lK8",
@@ -4293,6 +4627,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "agent-protocol-integration",
           title: "A2A and MCP – Aufgaben der beiden Protokolle",
           url: "https://a2a-protocol.org/latest/topics/a2a-and-mcp/",
           type: "official-guide",
@@ -4302,6 +4637,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "A2A – Life of a Task",
           url: "https://a2a-protocol.org/latest/topics/life-of-a-task/",
           type: "official-guide",
@@ -4311,6 +4647,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "Agent Client Protocol – Overview",
           url: "https://agentclientprotocol.com/protocol/v1/overview",
           type: "official-guide",
@@ -4320,6 +4657,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "MCP – Authorization, Spezifikation 2025-11-25",
           url: "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
           type: "official-guide",
@@ -4329,6 +4667,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "MCP 2026-07-28 – zustandsloser Kern und Erweiterungen",
           url: "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
           type: "official-guide",
@@ -4338,6 +4677,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "Warum KI Agenten jetzt zustandslos werden",
           url: "podcasts/agent-protocol-integration-1.m4a",
           previousCompletionUrl:
@@ -4351,6 +4691,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-29",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "Softwarearchitektur mit ACP A2A und MCP",
           url: "podcasts/agent-protocol-integration-2.m4a",
           previousCompletionUrl:
@@ -4364,6 +4705,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-24",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title: "Wie ACP, MCP und A2A KI-Agenten verbinden",
           url: "podcasts/agent-protocol-integration-3.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/fmEZjflpZjTm",
@@ -4376,6 +4718,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title:
             "MCP wird zustandslos – Einordnung von Skalierung und Migration",
           url: "https://www.infoq.com/news/2026/08/mcp-stateless-gateway/",
@@ -4386,6 +4729,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-07",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title:
             "Agent Client Protocol – stabilisierte und experimentelle Änderungen",
           url: "https://github.com/agentclientprotocol/agent-client-protocol/blob/main/CHANGELOG.md",
@@ -4396,6 +4740,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-protocol-integration",
           title:
             "MCP Java SDK 2.2.0 – freigegebene moderne Protokollimplementierung",
           url: "https://github.com/modelcontextprotocol/java-sdk/releases/tag/v2.2.0",
@@ -4431,6 +4776,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "Status checks - GitHub Docs",
           url: "https://docs.github.com/en/pull-requests/reference/status-checks",
           type: "official-guide",
@@ -4440,6 +4786,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "Evaluate agent workflows - OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agent-evals",
           type: "official-guide",
@@ -4449,6 +4796,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "How to use GitHub Actions | GitHub for Beginners",
           url: "https://www.youtube.com/watch?v=BQrohJ3PT7I",
           type: "learning-video",
@@ -4459,6 +4807,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "So zähmt Harness Engineering KI Agenten",
           url: "podcasts/deterministic-agent-verification-gates-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/e2cgy0vqbC3h",
@@ -4471,6 +4820,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "Prozesse mit GitHub Actions // deutsch",
           url: "https://www.youtube.com/watch?v=DAVJ1OGNi4o",
           type: "learning-video",
@@ -4481,6 +4831,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title:
             "setting up required github PR checks (beginner - intermediate) anthony explains #315",
           url: "https://www.youtube.com/watch?v=LGY1jPUso5I",
@@ -4492,6 +4843,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "GitHub Actions Tutorial | Run Automated Tests",
           url: "https://www.youtube.com/watch?v=uFcXrWT4f80",
           type: "learning-video",
@@ -4502,6 +4854,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "Claude Code Hooks – Ereignisse und feste Shell-Prüfungen",
           url: "https://code.claude.com/docs/en/hooks-guide",
           type: "official-guide",
@@ -4511,6 +4864,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title:
             "Claude Code Playground – Hooks, Konfiguration und Erweiterungsbeispiele",
           url: "https://github.com/anthropics/claude-code-playground",
@@ -4521,6 +4875,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "deterministic-agent-verification-gates",
           title: "Geoffrey Huntley – Loop Engineering und Systemverifikation",
           url: "https://ghuntley.com/agency/",
           type: "reference-site",
@@ -4556,6 +4911,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "agent-evals-and-traces",
           title:
             "Evaluate agent workflows – Traces, Datensätze und Regressionen",
           url: "https://developers.openai.com/api/docs/guides/agent-evals",
@@ -4566,6 +4922,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title:
             "Demystifying evals for AI agents – Coding-Aufgaben und Prüfkriterien",
           url: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
@@ -4576,6 +4933,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title:
             "Evaluation Best Practices – Kriterien und menschlicher Abgleich von Judges",
           url: "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
@@ -4586,6 +4944,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title: "Google ADK – Ergebnisse und Toolabläufe getrennt evaluieren",
           url: "https://adk.dev/evaluate/",
           type: "official-guide",
@@ -4595,6 +4954,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title: "Wie man autonome KI-Agenten richtig testet",
           url: "podcasts/agent-evals-and-traces-1.m4a",
           previousCompletionUrl:
@@ -4608,6 +4968,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-24",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title: "Autonome KI-Agenten in CICD-Pipelines testen",
           url: "podcasts/agent-evals-and-traces-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/LxibEYMXuVso",
@@ -4620,6 +4981,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title:
             "Build Trustworthy AI Agents Powered by Evals – Testμ-Konferenzbericht, September 2026",
           url: "https://www.testmuai.com/blog/build-trustworthy-ai-agents/",
@@ -4630,6 +4992,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-07",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title:
             "Agentic Misalignment – unerwünschtes zielgerichtetes Agentenverhalten",
           url: "https://www.anthropic.com/research/agentic-misalignment",
@@ -4640,6 +5003,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title: "Proving Test Set Contamination in Black Box Language Models",
           url: "https://arxiv.org/abs/2310.17623",
           type: "conference-paper",
@@ -4649,6 +5013,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "agent-evals-and-traces",
           title:
             "Shreya Shankar und Hamel Husain – Fehleranalyse und Coding-Agent-Evals",
           url: "https://hamel.dev/blog/posts/evals-faq/index.html",
@@ -4684,6 +5049,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title: "Running Recipes - OpenRewrite",
           url: "https://docs.openrewrite.org/running-recipes/getting-started",
           type: "official-guide",
@@ -4693,6 +5059,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title: "Migrate to Spring Boot 3.5 - OpenRewrite",
           url: "https://docs.openrewrite.org/recipes/java/spring/boot3/upgradespringboot_3_5-community-edition",
           type: "official-guide",
@@ -4702,6 +5069,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-27",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           type: "audio-summary",
           mediaType: "audio",
           origin: "secondary",
@@ -4715,6 +5083,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title: "Spring Boot 3.5 Upgrade mit OpenRewrite",
           url: "podcasts/refactorings-and-migrations-with-openrewrite-2.m4a",
           previousCompletionUrl:
@@ -4728,6 +5097,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title: "Code-Migration mit OpenRewrite und KI-Agenten",
           url: "podcasts/refactorings-and-migrations-with-openrewrite-3.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/koj4x9y1KFDR",
@@ -4740,6 +5110,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title:
             "Upgrading your Java & Spring Boot applications with OpenRewrite in IntelliJ",
           url: "https://www.youtube.com/watch?v=e4R6AZHpAD8",
@@ -4751,6 +5122,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title: "Migrate to Java 25 using OpenRewrite",
           url: "https://www.youtube.com/watch?v=6LGL64AwEEY",
           type: "learning-video",
@@ -4761,6 +5133,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title:
             "Automate Spring Boot 2.x to 3.x Migration With OpenRewrite  | @Javatechie",
           url: "https://www.youtube.com/watch?v=50mhP1SBTis",
@@ -4772,6 +5145,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "refactorings-and-migrations-with-openrewrite",
           title:
             "OpenRewrite – Rezeptdefinition für Spring Boot 4.0 und Lizenz",
           url: "https://github.com/openrewrite/rewrite-spring/blob/main/src/main/resources/META-INF/rewrite/spring-boot-40.yml",
@@ -4807,6 +5181,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "playwright-for-web-flows",
           title: "Playwright Test Assertions",
           url: "https://playwright.dev/docs/test-assertions",
           type: "official-guide",
@@ -4816,6 +5191,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "playwright-for-web-flows",
           title: "Playwright Locators",
           url: "https://playwright.dev/docs/locators",
           type: "official-guide",
@@ -4825,6 +5201,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "playwright-for-web-flows",
           title: "Selbstheilende E2E Tests mit Playwright und KI",
           url: "podcasts/playwright-for-web-flows-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/9FBmz1GGO8Fb",
@@ -4837,6 +5214,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "playwright-for-web-flows",
           title:
             "Webseiten testen mit Playwright - German Perl/Raku Workshop 2023",
           url: "https://www.youtube.com/watch?v=-4FpUpePvFM",
@@ -4848,6 +5226,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "playwright-for-web-flows",
           title:
             "Playwright Assertions: Avoid Race Conditions with This Simple Fix!",
           url: "https://www.youtube.com/watch?v=1VxkHP8vfGg",
@@ -4859,6 +5238,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "playwright-for-web-flows",
           title: "Playwright Beginner Tutorial 9 | Assertions",
           url: "https://www.youtube.com/watch?v=hYNOFle3zic",
           type: "learning-video",
@@ -4869,6 +5249,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "playwright-for-web-flows",
           title:
             "Playwright Assertions: Locator assertions vs Generic assertions explained.",
           url: "https://www.youtube.com/watch?v=e11z1kyLzDM",
@@ -4906,6 +5287,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "web-xss-and-safe-dom",
           title: "OWASP Cross Site Scripting Prevention Cheat Sheet",
           url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
           type: "official-guide",
@@ -4915,6 +5297,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "web-xss-and-safe-dom",
           title: "Wie KI Assistenten XSS Payloads ins Frontend bringen",
           url: "podcasts/web-xss-and-safe-dom-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/eFTu05z5WLtm",
@@ -4927,6 +5310,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "web-xss-and-safe-dom",
           title: "Schwachstellen einfach erklärt: Cross-Site-Scripting (XSS)",
           url: "https://www.youtube.com/watch?v=Pve8B9RDa1o",
           type: "learning-video",
@@ -4937,6 +5321,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "web-xss-and-safe-dom",
           title:
             "XSS einfach erklärt – Einführung in Cross-Site Scripting (Reflect, Stored & DOM XSS)",
           url: "https://www.youtube.com/watch?v=ORggQtJBw8w",
@@ -4948,6 +5333,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "web-xss-and-safe-dom",
           title: "DOM-Based Cross-Site Scripting (DOM XSS) Explained",
           url: "https://www.youtube.com/watch?v=_3Wgx1FabIo",
           type: "learning-video",
@@ -4958,6 +5344,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "web-xss-and-safe-dom",
           title:
             "OWASP BeNeLux Day Don't trust the DOM: Bypassing XSS mitigations via script gadgets by S. Lekies",
           url: "https://www.youtube.com/watch?v=rssg--FP1AE",
@@ -4994,6 +5381,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "technical-documentation-generation",
           title: "Oracle Javadoc Guide – JDK 26",
           url: "https://docs.oracle.com/en/java/javase/26/javadoc/javadoc-guide.pdf",
           type: "official-guide",
@@ -5003,6 +5391,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title: "JavaDoc Documentation Comment Specification – JDK 26",
           url: "https://docs.oracle.com/en/java/javase/26/docs/specs/javadoc/doc-comment-spec.html",
           type: "official-guide",
@@ -5012,6 +5401,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title: "The javadoc Command – JDK 26",
           url: "https://docs.oracle.com/en/java/javase/26/docs/specs/man/javadoc.html",
           type: "official-guide",
@@ -5021,6 +5411,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title: "Javadoc als ausführbarer KI-Vertrag",
           url: "podcasts/technical-documentation-generation-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/wVpTdfz6d0ZE",
@@ -5033,6 +5424,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title: "Javadoc - Dokumentationskommentare",
           url: "https://www.youtube.com/watch?v=heIVLnVXfmk",
           type: "learning-video",
@@ -5043,6 +5435,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title: "Java-Dokumentationen erzeugen | Einstieg in Java",
           url: "https://www.youtube.com/watch?v=pWfffdV0VUY",
           type: "learning-video",
@@ -5053,6 +5446,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title:
             "JavaDoc Hits the Markdown on Comments - Inside Java Newscast #68",
           url: "https://www.youtube.com/watch?v=AvAIFq4fLPw",
@@ -5064,6 +5458,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "technical-documentation-generation",
           title: "JEP Explained. JEP 467: Markdown Documentation Comments",
           url: "https://www.youtube.com/watch?v=hEWU2OMtNnw",
           type: "learning-video",
@@ -5099,6 +5494,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "dependency-security-assessment",
           title: "Concise Guide for Evaluating Open Source Software - OpenSSF",
           url: "https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software.html",
           type: "official-guide",
@@ -5108,6 +5504,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title: "Dependency review - GitHub Docs",
           url: "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review",
           type: "official-guide",
@@ -5117,6 +5514,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title: "Sichere Open-Source-Abhängigkeiten mit OpenSSF und GitHub",
           url: "podcasts/dependency-security-assessment-1.m4a",
           previousCompletionUrl:
@@ -5130,6 +5528,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title: "Gefährliche Abhängigkeiten in KI-generiertem Code",
           url: "podcasts/dependency-security-assessment-2.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/HEqpUp9TtMsa",
@@ -5142,6 +5541,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title: "Supply Chain Security Explained - deutsch - 4k - 8k",
           url: "https://www.youtube.com/watch?v=2cEKEEJraDk",
           type: "learning-video",
@@ -5152,6 +5552,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title:
             "Preventing Software Supply Chain Attacks With Dependency Management Best Practices",
           url: "https://www.youtube.com/watch?v=7IoXciSucw4",
@@ -5163,6 +5564,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title:
             "Software supply chain and vulnerability assessment with syft and grype",
           url: "https://www.youtube.com/watch?v=ee-jtLAmGnI",
@@ -5174,6 +5576,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "dependency-security-assessment",
           title:
             "Supply Chain Vulnerabilities - CompTIA Security+ SY0-701 - 2.3",
           url: "https://www.youtube.com/watch?v=WqvCJLpwExY",
@@ -5210,6 +5613,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "Review AI-generated code - GitHub Docs",
           url: "https://docs.github.com/en/copilot/tutorials/review-ai-generated-code",
           type: "official-guide",
@@ -5219,6 +5623,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "Safety in building agents – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agent-builder-safety",
           type: "official-guide",
@@ -5228,6 +5633,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title:
             "GitHub Copilot Code Review – unterstützender Review und Grenzen",
           url: "https://docs.github.com/en/copilot/concepts/agents/code-review",
@@ -5238,6 +5644,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "KI-Code sicher prüfen statt blind absegnen",
           url: "podcasts/review-and-accept-ai-generated-changes-1.m4a",
           previousCompletionUrl:
@@ -5251,6 +5658,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "Code-Reviews // deutsch",
           url: "https://www.youtube.com/watch?v=b35FvjoUqUs",
           type: "learning-video",
@@ -5261,6 +5669,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "How I Review AI-Generated Code",
           url: "https://www.youtube.com/watch?v=As2xy_cSx00",
           type: "learning-video",
@@ -5271,6 +5680,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title:
             "How Developers Secure AI-Generated Code: 5 Security Best Practices",
           url: "https://www.youtube.com/watch?v=X0UI0O8YzJM",
@@ -5282,6 +5692,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "How AI Is Changing Code Reviews & Software Development",
           url: "https://www.youtube.com/watch?v=c57vAe-mMLo",
           type: "learning-video",
@@ -5292,6 +5703,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "Matt Pocock Skills – Interview, Glossar, Handoff und Review",
           url: "https://github.com/mattpocock/skills",
           type: "repository",
@@ -5301,6 +5713,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title: "Addy Osmani – Agentic Code Review",
           url: "https://addyosmani.com/blog/agentic-code-review/",
           type: "reference-site",
@@ -5310,6 +5723,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "review-and-accept-ai-generated-changes",
           title:
             "Anthropic – Integrationsengpässe als interner Erfahrungsbericht",
           url: "https://www.anthropic.com/research/redesigning-source-control",
@@ -5345,6 +5759,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "compare-parallel-and-serial-agent-work",
           title: "How we built our multi-agent research system - Anthropic",
           url: "https://www.anthropic.com/engineering/multi-agent-research-system",
           type: "official-publication",
@@ -5354,6 +5769,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "compare-parallel-and-serial-agent-work",
           title: "Evaluate agent workflows - OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agent-evals",
           type: "official-guide",
@@ -5363,6 +5779,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "compare-parallel-and-serial-agent-work",
           title: "Warum KI-generierter Code Entwickler bremst",
           url: "podcasts/compare-parallel-and-serial-agent-work-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/owKNvSq1CVIx",
@@ -5375,6 +5792,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "compare-parallel-and-serial-agent-work",
           title:
             "Single Agent Vs. Multi-Agent Systems in AI | How To Choose The Right Architecture",
           url: "https://www.youtube.com/watch?v=2lTFI6FAqhk",
@@ -5386,6 +5804,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "compare-parallel-and-serial-agent-work",
           title: "Observability and Evals for AI Agents: A Simple Breakdown",
           url: "https://www.youtube.com/watch?v=FDVdLrloFOw",
           type: "learning-video",
@@ -5396,6 +5815,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "compare-parallel-and-serial-agent-work",
           title: "Evaluating and Debugging Non-Deterministic AI Agents",
           url: "https://www.youtube.com/watch?v=4u64WEuQHYE",
           type: "learning-video",
@@ -5431,6 +5851,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title: "Best practices for using GitHub Copilot to work on tasks",
           url: "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
           type: "official-guide",
@@ -5440,6 +5861,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title: "Creating an issue – GitHub Docs",
           url: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue",
           type: "official-guide",
@@ -5449,6 +5871,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title:
             "Filtering and searching issues and pull requests – GitHub Docs",
           url: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests",
@@ -5459,6 +5882,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title: "Using GitHub Copilot cloud agent to improve a project",
           url: "https://docs.github.com/en/copilot/tutorials/cloud-agent/improve-a-project",
           type: "official-guide",
@@ -5468,6 +5892,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title: "Unberechenbare KI-Agenten im Code sicher bändigen",
           url: "podcasts/bug-triage-and-pr-automation-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/jf4yBA6m0ijv",
@@ -5480,6 +5905,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-29",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title: "Reviewing proposed changes in a pull request – GitHub Docs",
           url: "https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
           type: "official-guide",
@@ -5489,6 +5915,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title: "How the GitHub Copilot coding agent works | GitHub Checkout",
           url: "https://www.youtube.com/watch?v=1GVBRhDI5No",
           type: "learning-video",
@@ -5499,6 +5926,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title:
             "Use GitHub Copilot Coding Agent to solve open issues in a GitHub repository",
           url: "https://www.youtube.com/watch?v=sMVESy4jHLg",
@@ -5510,6 +5938,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "bug-triage-and-pr-automation",
           title:
             "Jira Ticket ➡️ GitHub Pull Request (Automatically!) with Custom Copilot Agents and Agentic Workflows",
           url: "https://www.youtube.com/watch?v=kaIz0X_YByE",
@@ -5546,6 +5975,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "coding-harness-design",
           title: "OpenAI – Production monitoring with Codex",
           url: "https://developers.openai.com/blog/production-monitoring-with-codex",
           type: "reference-site",
@@ -5555,6 +5985,7 @@ export const topics: Topics = {
           checkedAt: "2026-12-06",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Addy Osmani – Loop Engineering mit CI-Triage",
           url: "https://addyosmani.com/blog/loop-engineering/",
           type: "reference-site",
@@ -5564,6 +5995,7 @@ export const topics: Topics = {
           checkedAt: "2026-12-06",
         },
         {
+          relevanceId: "coding-harness-design",
           title:
             "Pang et al. – Loop Engineering mit versionsgebundenen Prüfnachweisen",
           url: "https://arxiv.org/abs/2611.18571",
@@ -5574,6 +6006,7 @@ export const topics: Topics = {
           checkedAt: "2026-12-06",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Sandbox security – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents-api/environments/security",
           type: "official-guide",
@@ -5583,6 +6016,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Agents API Architecture – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents-api/architecture",
           type: "official-guide",
@@ -5592,6 +6026,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Self-hosted sandboxes – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted",
           type: "official-guide",
@@ -5601,6 +6036,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "MCP connections – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents-api/tools/mcp",
           type: "official-guide",
@@ -5610,6 +6046,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Run and continue sessions – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents-api/sessions",
           type: "official-guide",
@@ -5619,6 +6056,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Agents API – verwalteter Harness und Ausführungsumgebung",
           url: "https://developers.openai.com/api/docs/guides/agents-api/overview",
           type: "official-guide",
@@ -5628,6 +6066,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Der Agent Harness macht KI produktionsreif",
           url: "podcasts/coding-harness-design-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/YmTxJdAbk8qj",
@@ -5640,6 +6079,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Das Geheimnis guter KI-Agents: Die Harness-Schicht erklärt",
           url: "https://www.youtube.com/watch?v=7_F2rGhK0iE",
           type: "learning-video",
@@ -5650,6 +6090,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Harness Engineering Explained in 22 Minutes",
           url: "https://www.youtube.com/watch?v=UmZytjgs2eo",
           type: "learning-video",
@@ -5660,6 +6101,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-harness-design",
           title:
             "Harness Engineering: Building the Production Cage for Powerful Domain Agents — Mike Chambers, AWS",
           url: "https://www.youtube.com/watch?v=gxVZ_1tuuq4",
@@ -5671,6 +6113,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "Why Your MCP Client Needs a Sandbox",
           url: "https://www.youtube.com/watch?v=pGce9T4E5Yw",
           type: "learning-video",
@@ -5681,6 +6124,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "coding-harness-design",
           title:
             "Building Effective Agents – Schleifen und unabhängige Evaluatoren",
           url: "https://www.anthropic.com/engineering/building-effective-agents",
@@ -5691,6 +6135,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "LangGraph – explizite Orchestrierung, Zustand und Memory",
           url: "https://docs.langchain.com/oss/python/langgraph/overview",
           type: "official-guide",
@@ -5700,6 +6145,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title: "LangGraph Persistence – Checkpoints und Wiederaufnahme",
           url: "https://docs.langchain.com/oss/python/langgraph/persistence",
           type: "official-guide",
@@ -5709,6 +6155,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title:
             "Mario Zechner – Agentenbausteine und Unterbrechung im Praxisprojekt",
           url: "https://mariozechner.at/posts/2026-05-30-shitty-robot/",
@@ -5719,6 +6166,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title:
             "OpenAI – Harness Engineering als interner Erfahrungsbericht (Februar 2026)",
           url: "https://openai.com/index/harness-engineering/",
@@ -5729,6 +6177,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "coding-harness-design",
           title:
             "Armin Ronacher – getrennte Harness- und Ausführungsumgebungen",
           url: "https://lucumr.pocoo.org/2026/10/6/codemode/",
@@ -5764,6 +6213,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "model-and-api-lifecycle",
           title: "Gemini API – Abkündigungen und Ersatzmodelle",
           url: "https://ai.google.dev/gemini-api/docs/deprecations",
           type: "official-guide",
@@ -5773,6 +6223,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           title: "Gemini API – Release notes",
           url: "https://ai.google.dev/gemini-api/docs/changelog",
           type: "official-publication",
@@ -5782,6 +6233,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           type: "audio-summary",
           mediaType: "audio",
           origin: "secondary",
@@ -5795,6 +6247,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           title: "Java Backends gegen sterbende KI-Modelle absichern",
           url: "podcasts/model-and-api-lifecycle-2.m4a",
           previousCompletionUrl:
@@ -5808,6 +6261,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-03",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           title: "Resiliente Architekturen für produktive KI Agenten",
           url: "podcasts/model-and-api-lifecycle-3.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/dJnOZfMw39BC",
@@ -5820,6 +6274,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           title: "Emerging Patterns in Building GenAI Products – Evaluation",
           url: "https://martinfowler.com/articles/gen-ai-patterns/",
           type: "reference-site",
@@ -5829,6 +6284,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           title:
             "Prompting Claude Fable 5 – Instruktionen, lange Aufgaben und Memory",
           url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5",
@@ -5839,6 +6295,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "model-and-api-lifecycle",
           title:
             "Prompting Claude Opus 5 – Umfang, Antwortlänge und Überprüfung",
           url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
@@ -5874,6 +6331,7 @@ export const topics: Topics = {
       },
       sources: [
         {
+          relevanceId: "focused-git-commits",
           title: "Pro Git: Interactive Staging",
           url: "https://git-scm.com/book/en/v2/Git-Tools-Interactive-Staging",
           type: "official-guide",
@@ -5883,6 +6341,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "focused-git-commits",
           title: "Git: git-commit Documentation",
           url: "https://git-scm.com/docs/git-commit",
           type: "official-guide",
@@ -5892,6 +6351,7 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          relevanceId: "focused-git-commits",
           title: "Der Git Commit als semantische KI Schnittstelle",
           url: "podcasts/focused-git-commits-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/oiA9K16a7yuI",
@@ -5904,6 +6364,7 @@ export const topics: Topics = {
           checkedAt: "2026-10-03",
         },
         {
+          relevanceId: "focused-git-commits",
           title: "Git add - Die staging area sinnvoll nutzen",
           url: "https://www.youtube.com/watch?v=Tl9PV3Kso_k",
           type: "learning-video",
@@ -5914,6 +6375,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "focused-git-commits",
           title: "Git Interactive staging",
           url: "https://www.youtube.com/watch?v=zzh7cRpTNS4",
           type: "learning-video",
@@ -5924,6 +6386,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "focused-git-commits",
           title: "Atomic Commits Explained: Stop Writing Useless Git Messages",
           url: "https://www.youtube.com/watch?v=zH0mn7gktsQ",
           type: "learning-video",
@@ -5934,6 +6397,7 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          relevanceId: "focused-git-commits",
           title: "Git Basics Atomic Commits",
           url: "https://www.youtube.com/watch?v=16xT6BYoVr4",
           type: "learning-video",

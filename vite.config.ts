@@ -88,10 +88,14 @@ export default defineConfig(({ mode }) => {
         output: {
           codeSplitting: {
             groups: [
-              // Themen und Fragenpools separat ausliefern; die 500-kB-Warngrenze bleibt aktiv.
+              // Inhaltsdaten separat ausliefern; die 500-kB-Warngrenze bleibt aktiv.
               {
                 name: "topics",
                 test: /[\\/]verticals[\\/]topics[\\/]topics\.ts$/,
+              },
+              {
+                name: "relevance",
+                test: /[\\/]verticals[\\/]topics[\\/]relevance\.ts$/,
               },
               {
                 name: "questions",
