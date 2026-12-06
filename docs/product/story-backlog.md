@@ -57,6 +57,18 @@ als zugänglicher Text verfügbar, auch für Tastatur- und Touch-Nutzung.
 
 Notiere an zentraler Stelle, dass alle Vertikalen deep modules sein sollen - passe ggf. dazu Code an oder lege wenige Stories dazu an.
 
+## Lesezeit / Laufzeit / ...
+Jede Quelle soll eine Zeit anzeigen - analog zu den Podcast-Laufzeiten.
+
+Ziel ist, dass der Lernende bei jeder Quelle den zu erwartenden zeitlichen Aufwand einschätzen kann, um die Quelle zu verstehen.
+Dann kann er gut wählen, womit er sich als nächtes beschäftigt.
+
+Bei Texten eine realistische Lesezeit, die auch ein Verstehen miteinschließt.
+- Rechne für englische Quellen einen realistischen Aufschlag für Nichtmuttersprachler ein.
+- Zur Verständniszeit: Geh von einem Leser aus, der Senior Entwickler ist und die vorangegangenen Themen schon beherrscht.
+
+Bei Medien die Laufzeit.
+
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
 
