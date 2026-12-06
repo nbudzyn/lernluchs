@@ -40,6 +40,44 @@ Mit den Praxiszielen kann der Lernende festhalten, welche Themen / Teilthemen er
 
 WENN DIR ETWAS VERKNÜPFTES AUS EINFÄLLT (GAMIFICATION), DAS MAN HIER MIT ENTWICKELN KÖNNTE, MACH EINEN VORSCHLAG!
 
+## Architekturdesign einer Anwendung vom einfachen zum Komplexen als "Choose a your own-adventure"
+Die Anwendung bietet eine fortlaufende Geschichte an. In der Geschichte wird eine Anwendung entwickelt - von Anfang an mit KI.
+Die Geschichte beginnt elementar bei "Level 0" (keine Anwendung oder einmaliger naiver Prompt).
+Jeder Schritt endet mit einem Folgeschritt oder - bevorzugt - einer Entscheidung zwischen zwei oder wenigen Möglichkeiten. Die Entscheidung betrifft jeweils ein Folgethema oder
+Folge-Teilthema (im Sinne der Praxisziele) - entweder Möglichkeiten, die einander ausschließen, der Möglichkeiten, die nur in sehr komplexen Anwendungen kombiniert auftreten.
+
+(Choose a your own-adventure)
+
+Der Lernende trifft die Entscheidung und kann damit die Geschichte weiterlesen. 
+Eine Entscheidung wird immer angezeigt, kann aber blockiert sein.
+- Entscheidung blockiert, wenn weder das Thema gelernt ist (Haken) noch das Praxisziel abgehakt.
+- Naviation von den Optionen zum Thema möglich.
+
+Der Baum ist so sortiert, wie ein inkrementell und nach YAGNI geführtes Projekt sich entwickeln würde: Erst einfache, triviale Lösungen, die schon eine funktionierende Anwendung ergeben, später Ergänzung weitere Technologie oder Tools um weitere Funktionen oder Qualitätsattribute hinzuzufügen.
+- Priorisierung kann sich an Grundlagenwissen / bewährt / ... orientieren
+- Tools auf einem Zweig dürfen sich nicht wiedersprechen (nicht C#, aber ein Java-Tool etc.).
+
+Irgendwann ist die Geschichte beendet (Blatt).
+
+Der Stand wird gespeichert - der Lernende kann jederzeit eine neue Geschichte starten, es gibt beliebig viele Geschichten gleichzeitig. Jede Geschichte basiert auf demselben Baum.
+
+Der Lernende kann die Geschichten umbenennen und löschen.
+
+Drei alternative GUI-Vorschläge (Subagenten)
+
+Neue Vertikale.
+
+Klären: Einmalige kreativ-fantasievolle Geschichte? Oder eher in "du"-Form und abstrakt, so dass sich der Lernende unter "die Software" sein eigenes / nächstes Projekt vorstellen könnte?
+
+Glossar ergänzen
+
+## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
+20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
+
+Dann jeweils für jedes Pattern Vorschläge an den Entwikckler, wie es in Lernluchs integriert werden könnte
+
+Nach Abstimmung mit dem Entwickler konkrete Stories anlegen, priorisiert nach Erfolgsaussichten für erhöhte Leselust und erhöhten Lernerfolg
+
 ## Kreativitätstechnik Bisoziation
 Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
 
@@ -953,11 +991,3 @@ bereitgestellten KI-Beispielausgaben ohne externes Konto durchführbar.
 
 **Architektur.** Themen besitzt den statischen Fall und stabile
 Themenreferenzen. Die Arbeit am Fall bleibt bei den Lernenden.
-
-## Eine passende Gamification-Idee umsetzen
-
-Aus den [20 Patterns und Lernluchs-Vorschlägen](gamification-patterns.md) später
-eine kleine, passende Idee auswählen und als abgeschlossenen Nutzerablauf
-umsetzen, um Leselust oder Lernerfolg zu unterstützen. Beim Refinement Umfang,
-Vertikalen und überprüfbare Abnahme festlegen; vorhandene Stories wiederverwenden
-und persönlichen Zustand lokal halten.
