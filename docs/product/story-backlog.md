@@ -17,8 +17,34 @@ Alle NotebookLM-Notebooks löschen, die keine weiteren Podcasts enthalten.
 
 Ich möchte wenige Freigaben haben. Ggf. Skripte schreiben, damit ich nicht jeden einzelnen Browser-Klick bestätigen muss.
 
+## Stories vorschlagen
+Fachliches Ziel der Anwendung (Mehrwert für den Lernenden) ermitteln und verbalisieren.
+
+Dann konkret auf der Basis des Ziels / der Ziele 20 bis 30 neue Stories für das Backlog schreiben
+- Denke auch an Lernende, die lieber hören als lesen oder die nur begrenzt Zeit haben und trotzdem aktuell bleiben möchten
+
+Keine unnatürlichen Trennungen - Splitting können wir später machen
+
+Formulierung:
+- Knapp, klar, praxisnah, vom Ergebnis her gedacht
+- Anfangssatz nennt den wesentlichen Inhalt der Story und den Gewinn für den Lernenden
+- Separat notwendige Randbedingungen nennen, wenn sie über die bisherige Anwendung hinausgehen
+- Separat Qualitätsanforderungen für eine gute ARchitektur nennen
+
+Stories priorisiert:
+- nach zwingend-sachlogischer Umsetzungsreihenfolge
+- dann diejenigen zuerst, die wenige Anforderungen haben, die über die bisherige Anwendung hinausgehen
+- dann nach Gewinn für den Lernenden
+
 ## In Podcast "Anfang November 2032" nennen
 In Podcasts "Anfang November 2032" nennen (Vorgabe für die Sprecher)
+
+## Automatische Diagonse nach fehlgeschlagenen CI-Läufen
+Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
+
+## Podcast Lokale KI einbinden
+Den fertigen Podcast für lokale KI als Sekundärquelle einbinden:
+https://notebooklm.link.google/MeSnZ81GDllW
 
 ## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
 
@@ -46,6 +72,12 @@ Vorhandenen Runner anpassen. Grundlage: [Podcast-Ablauf](../content/notebooklm-p
 
 ## Kann man Inhalte auch als pre-commiit Hook o.Ä. verlässlich algorithmisch prüfen? Und Mds auslichten
 Kann man Inhalte auch als pre-commiit Hook o.Ä. verlässlich algorithmisch prüfen? Und Mds auslichten?
+
+## Welches ist die code-mäßig größte Vertikale
+Welches ist die code-mäßig größte Vertikale? Kann man den Code in zwei oder drei Vertikalen (deep modules) aufteilen, ohne dass die Wartbarkeit sinkt und der Code weniger intuitiv wird?
+
+Ziel:
+- Änderungen am Rest (nach der Ausgliederung) ist einfacher, schneller und risikoloser
 
 ## Technische Freigaben für Browsersteuerung gezielt vermeiden
 
