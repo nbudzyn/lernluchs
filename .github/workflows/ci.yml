@@ -9,18 +9,81 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  dependency-security:
     runs-on: ubuntu-24.04
     steps:
+      - name: Set OSV database date
+        id: osv-day
+        shell: bash
+        run: echo "date=$(TZ=Europe/Berlin date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore today's public npm advisory database
+        id: osv-db
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/osv-db/osv-scalibr/npm/all.zip
+          key: osv-public-npm-v1-${{ steps.osv-day.outputs.date }}
+      - name: Download public npm advisory database
+        if: steps.osv-db.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          npm_db="$RUNNER_TEMP/osv-db/osv-scalibr/npm"
+          mkdir -p "$npm_db"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 3 --connect-timeout 15 --max-time 120 \
+            --output "$npm_db/all.zip" \
+            https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip
+          unzip -tq "$npm_db/all.zip"
+      - name: Cache public npm advisory database
+        if: steps.osv-db.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/osv-db/osv-scalibr/npm/all.zip
+          key: ${{ steps.osv-db.outputs.cache-primary-key }}
+      - name: Fetch and verify OSV Scanner
+        shell: bash
+        run: |
+          scanner="$RUNNER_TEMP/osv-scanner"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 3 --connect-timeout 15 --max-time 120 \
+            --output "$scanner" \
+            https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          printf '%s  %s\n' fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8 "$scanner" | sha256sum --check
+          chmod +x "$scanner"
+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Scan npm lockfile offline
+        shell: bash
+        run: |
+          export OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY="$RUNNER_TEMP/osv-db"
+          if "$RUNNER_TEMP/osv-scanner" scan source --offline -L package-lock.json \
+            > "$RUNNER_TEMP/osv-scan.log" 2>&1; then
+            echo "Offline OSV scan passed."
+          else
+            status=$?
+            echo "::error::Offline OSV scan failed (exit $status). Run the offline scan locally for details."
+            exit "$status"
+          fi
+
+  verify:
+    if: always()
+    needs: dependency-security
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require successful offline OSV scan
+        if: needs.dependency-security.result != 'success'
+        run: |
+          echo "::error::The dependency-security job did not pass."
+          exit 1
       - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v5.0.0
         with:
           fetch-depth: 0
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24.15.0
-          cache: npm
-      - run: npm ci
-      - run: npm audit --audit-level=high
+          package-manager-cache: false
+      - run: node scripts/verify-ci.mjs
+      - run: npm ci --no-audit
       - run: npm run --silent prepare:ai
       - run: npm run check:vertical-scope -- "$BASE_SHA" "$HEAD_SHA"
         env:

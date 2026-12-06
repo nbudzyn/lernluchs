@@ -5519,19 +5519,47 @@ export const topics: Topics = {
         problem:
           "Ein Agent arbeitet eine Stunde an einer Migration. Dann reißt die Verbindung ab: Welche Änderungen sind gespeichert, welche Tests liefen, und darf er beim nächsten Versuch dieselbe Aktion noch einmal ausführen? Ein guter Prompt beantwortet diese Betriebsfragen nicht.",
         coreConcept:
-          "Ein Harness verbindet Modell, Tools, Kontext, Zustände, Sandbox, Netzwerkregeln und deterministische Prüfungen. Für lange Läufe kommen gespeicherte Sitzungen, Wiederaufnahme, Abbruch und ein Budget für Zeit, Kosten und Versuche hinzu. Die Agents API ist ein Beispiel für verwaltete Sitzungen und Ausführung; in einem eigenen Harness muss das Team die Zuständigkeiten selbst gestalten. Loop Engineering gestaltet den wiederholten Zyklus aus Auftrag, Aktion, Ergebnis und nächstem Schritt. Ein separater Evaluator liefert Rückmeldung; Erfolg, fehlender Fortschritt und Budgetende beenden die Schleife. Graph Engineering macht Schritte, Verzweigungen und Übergänge explizit. Zustand hält den aktuellen Ablauf fest, Memory bewahrt relevantes Wissen über Sitzungen hinweg, Orchestrierung bestimmt, welcher Schritt oder Agent folgt.",
+          "Ein Harness verbindet Modell, Tools, Kontext, Zustände, Sandbox, Netzwerkregeln und deterministische Prüfungen. Für lange Läufe kommen gespeicherte Sitzungen, Wiederaufnahme, Abbruch und ein Budget für Zeit, Kosten und Versuche hinzu. Die Agents API ist ein Beispiel für verwaltete Sitzungen und Ausführung. Die interne Werkzeugschleife lässt den Agenten ein Tool aufrufen, das Ergebnis auswerten und den nächsten Schritt wählen. Beim Loop Engineering legt das Team den Ablauf darum herum fest. Ein Ereignis oder Zeitplan startet einen begrenzten Auftrag. Ein vorab festgelegter Nachweis entscheidet über Erfolg, ein Zeit- oder Versuchslimit begrenzt die Arbeit, und bei fehlendem Fortschritt übernimmt ein Mensch. Zustand hält den aktuellen Ablauf fest, Memory bewahrt relevantes Wissen über Sitzungen hinweg. Graph Engineering macht die Schritte, Verzweigungen und Übergänge sichtbar.",
         javaWebUse:
-          "Eine Java-Migration läuft in einem isolierten Checkout mit begrenzten Rechten. Der Harness hält Task-Kennung und prüfbare Zwischenstände fest. Nach einer Unterbrechung liest der Agent den gespeicherten Stand und kontrolliert den tatsächlichen Diff sowie Tests, bevor er weiterarbeitet. Das Budget begrenzt Wiederholungen; externe Schreibaktionen benötigen eine passende Freigabe und einen Umgang mit doppelten Aufrufen. Bei einer Migration führen getrennte Schritte Analyse, Änderung und unabhängige Ergebnisbewertung aus. Checkpoints erlauben Wiederaufnahme; ausbleibender Fortschritt führt zur Eskalation. Ein Zielauftrag arbeitet bis zum festgelegten Ergebnis, eine zeitgesteuerte Schleife startet wiederholt einen Auftrag. Zechner trennt in seinem Praxisprojekt Oberfläche, Server und Werkzeuge. Für eine Java-/Web-Anwendung lässt sich daraus ableiten: Bei einer Unterbrechung auch laufende Tools behandeln und nachhalten, was bereits ausgeführt wurde. Ronacher unterscheidet zusätzlich die Sandbox für Tool-Orchestrierung von der Umgebung, in der Shellbefehle laufen; deren Rechte sind separat zu begrenzen. OpenAI beschreibt im Februar 2026 eine startbare App und lokale Diagnosen je Worktree als Arbeitsgrundlage für Agenten. Das ist eine ältere Selbstauskunft, keine neue Entwicklung des aktuellen Halbjahres und kein unabhängiger Nachweis für die beworbene Zeitersparnis.",
+          "Ein fehlgeschlagener Spring-CI-Lauf startet eine Diagnose in einem isolierten Checkout. Der Agent hält Commit-ID und fehlgeschlagenen Test fest. Lässt sich der Fehler noch nicht reproduzieren, nutzt er die letzte Testausgabe, um die nächste Prüfung einzugrenzen. Der Lauf endet mit einem belegten Befund oder übergibt nach dem Zeitlimit die bisherigen Ergebnisse zur manuellen Prüfung. Ein neuer Commit erfordert einen neuen Prüfnachweis. Nach einer Unterbrechung prüft der Agent bei einer Java-Migration den gespeicherten Zwischenstand, den aktuellen Diff, die Tests und noch laufende Tools. In Zechners Praxisprojekt sind Oberfläche, Server und Werkzeuge getrennt. Schreibaktionen in externen Systemen brauchen eine passende Freigabe und müssen wiederholte Aufrufe berücksichtigen. Ronacher trennt die Sandbox für Tool-Orchestrierung von der Umgebung für Shellbefehle. OpenAI beschreibt im Februar 2026 eine startbare App und lokale Diagnosen je Worktree als eigene Betriebserfahrung.",
         boundary:
-          "Abbruch bedeutet nicht, dass bereits ausgeführte Aktionen rückgängig werden. Eine gespeicherte Agentensitzung ist auch keine Garantie, dass ihre Sandbox noch existiert. Identität und Zugangsdaten bleiben möglichst außerhalb der nicht vertrauenswürdigen Ausführungsumgebung. Ein eigener Harness kostet Wartung und Sicherheitsarbeit; MCP-Zugriff auf OpenRewrite bietet Zugang zu bestehenden Rezepten, keine grundsätzlich neuen Migrationsmöglichkeiten.",
+          "Für eine klar abgegrenzte Einzelaufgabe reichen oft der eingebaute Agentenablauf und vorhandene Tests. Eine zusätzliche Schleife lohnt sich, wenn sie wiederkehrende Arbeit mit überprüfbarem Ergebnis übernimmt. Bei einem Betriebsalarm liest der Agent zunächst Logs und Metriken. Ein Mensch gibt den Eingriff frei. Nach dem Eingriff prüfen beide an den zuvor vereinbarten Messwerten, ob der Dienst wieder stabil läuft. Ein Abbruch lässt bereits ausgeführte Aktionen bestehen. Bei der Wiederaufnahme prüft der Harness, ob die bisherige Sandbox noch verfügbar ist. Identität und Zugangsdaten bleiben möglichst außerhalb der nicht vertrauenswürdigen Ausführungsumgebung. Eigene Harnesses und Schleifen brauchen Wartung.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
+        reviewedAt: "2026-12-06",
         reviewDueAt: "2027-02-28",
         status: "active",
       },
       sources: [
+        {
+          title: "OpenAI – Production monitoring with Codex",
+          url: "https://developers.openai.com/blog/production-monitoring-with-codex",
+          type: "reference-site",
+          mediaType: "text",
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-06",
+        },
+        {
+          title: "Addy Osmani – Loop Engineering mit CI-Triage",
+          url: "https://addyosmani.com/blog/loop-engineering/",
+          type: "reference-site",
+          mediaType: "text",
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-06",
+        },
+        {
+          title:
+            "Pang et al. – Loop Engineering mit versionsgebundenen Prüfnachweisen",
+          url: "https://arxiv.org/abs/2611.18571",
+          type: "reference-site",
+          mediaType: "text",
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-06",
+        },
         {
           title: "Sandbox security – OpenAI",
           url: "https://developers.openai.com/api/docs/guides/agents-api/environments/security",

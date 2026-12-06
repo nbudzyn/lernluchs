@@ -102,7 +102,7 @@ const expectedEditorialDatesByTopic: Record<string, readonly [string, string]> =
     "review-and-accept-ai-generated-changes": ["2026-11-28", "2027-02-28"],
     "compare-parallel-and-serial-agent-work": ["2026-11-28", "2027-02-28"],
     "bug-triage-and-pr-automation": ["2026-11-28", "2027-02-28"],
-    "coding-harness-design": ["2026-11-28", "2027-02-28"],
+    "coding-harness-design": ["2026-12-06", "2027-02-28"],
     "model-and-api-lifecycle": ["2026-11-28", "2027-02-28"],
     "focused-git-commits": ["2026-11-28", "2027-05-28"],
   };
@@ -155,6 +155,17 @@ const practitionerUpdates = [
     "coding-harness-design",
     "je Worktree",
     "https://openai.com/index/harness-engineering/",
+  ],
+  [
+    "coding-harness-design",
+    "interne Werkzeugschleife",
+    "https://addyosmani.com/blog/loop-engineering/",
+  ],
+  ["coding-harness-design", "Commit-ID", "https://arxiv.org/abs/2611.18571"],
+  [
+    "coding-harness-design",
+    "vereinbarten Messwerten",
+    "https://developers.openai.com/blog/production-monitoring-with-codex",
   ],
   [
     "review-and-accept-ai-generated-changes",
