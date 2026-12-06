@@ -37,7 +37,7 @@ Stories priorisiert:
 - dann nach Gewinn für den Lernenden
 
 ## In Podcast "Anfang November 2032" nennen
-In Podcasts "Anfang November 2032" nennen (Vorgabe für die Sprecher)
+Die Sprecher sollen in den erzeugten NotebookLM-Podcasts beiläufig das grobe aktuelle Datum nennen, z.B. "Anfang November 2032" nennen.
 
 ## Automatische Diagonse nach fehlgeschlagenen CI-Läufen
 Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
