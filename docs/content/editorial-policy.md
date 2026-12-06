@@ -11,7 +11,7 @@ der gemeinsamen Liste: erste abweichende Position entscheidet; bei gleichem
 Anfang der kürzere Pfad, bei identischer Folge die Definitionsreihenfolge.
 Pro unverändertem Bestand einmal berechnen; neue/geänderte Pfade automatisch einordnen.
 
-IDs bei Textänderungen erhalten. Quellenprüfdaten nur für tatsächlich geprüfte Quellen ändern.
+IDs bei Textänderungen erhalten.
 Fragen gehören zu Lernchecks. Bewusste Testbindungen an redaktionelle Texte an deren Definition kommentieren.
 App und Inhalte sind deutsch; etablierte englische Fachbegriffe bleiben unübersetzt.
 Vor Integration die [fachliche Qualitätsprüfung](#fachliche-qualitätsprüfung) anwenden.
@@ -41,13 +41,6 @@ Fachliche Inhaltsversionen erst mit der dafür vorgesehenen Story einführen.
 
 ## Fachliche Qualitätsprüfung
 
-Vor Integration Aussagen gegen aktuelle, möglichst primäre Quellen prüfen;
-Konkurrenztechnologien berücksichtigen, soweit sie die Einordnung verändern.
-Quelle, Datum, Unsicherheit und bewusste Auslassungen dokumentieren.
-
-Für jedes Thema gelten die [Quellenregeln](source-selection.md):
-[Quellentypen](source-selection.md#welche-quellen-helfen),
-[Recherchewege](source-selection.md#wie-findet-man-die-personen) und
-[gezielte Aktualisierung](source-selection.md#themen-gezielt-aktualisieren).
-Persönliche Empfehlungen, belegte Änderungen und Popularitätssignale auseinanderhalten.
-Fragen nach den [Fragenregeln](question-authoring.md) erstellen, ändern und prüfen.
+Vor Integration Aussagen anhand der [Quellenregeln](source-selection.md)
+prüfen. Konkurrenztechnologien berücksichtigen, soweit sie die Einordnung
+verändern.

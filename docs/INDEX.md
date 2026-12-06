@@ -1,13 +1,12 @@
 # Dokumentationsindex
 
-Die Kernregeln in [AGENTS.md](../AGENTS.md) gelten durchgehend. Alle passenden
-Tabellenzeilen bestimmen gemeinsam die Pflichtlektüre; nur benötigte Abschnitte
-lesen, unverändert Gelesenes wiederverwenden. Die dauerhaften Projektregeln bleiben
-verbindlich; der Index steuert den Leseumfang, er erlaubt keine Regelverletzung.
+Alle passenden Tabellenzeilen gelten gemeinsam. Folge ausdrücklichen
+Arbeitsanweisungen in den verlinkten Abschnitten. Quellennachweise, Beispiele
+und Archivverweise bei Bedarf nachschlagen.
 
 | Wenn du … | lies zuerst |
 | --- | --- |
-| zu Beginn einer Session den Entwicklungsablauf klären willst | [Entwicklungsablauf im Überblick](changes/development-flow.md) |
+| den Entwicklungsablauf klären oder eine Story vollständig umsetzen willst | [Story-Ablauf](changes/README.md#eine-backlog-story-vollständig-umsetzen) |
 | Implementierungsaufgaben beginnst oder bestehende Arbeit fortsetzt | [Worktree-Ablauf](quality/worktrees.md) |
 | Worktrees, Hook-Vertrauen oder parallele lokale Starts einrichtest | [Worktree-Ablauf](quality/worktrees.md) und [Einrichtung und Ports](quality/worktree-setup.md) |
 | IntelliJ-Formatierung einrichtest oder änderst | [IntelliJ-Formatierung](quality/intellij-formatting.md) |
@@ -17,7 +16,7 @@ verbindlich; der Index steuert den Leseumfang, er erlaubt keine Regelverletzung.
 | einen Begriff nachschlagen willst | [Glossar](product/glossary.md) |
 | die Reihenfolge geplanter Stories brauchst | [Story-Backlog](product/story-backlog.md) |
 | Code oder Laufzeitverhalten änderst | [Architekturregeln](governance/durable-rules.md#architektur-und-änderungen) |
-| in einer Vertikalen implementierst | die passende Änderungs-Spec, [übergreifende Grenzen](architecture/verticals-and-boundaries.md#übergreifende-grenzen) und die Abschnitte der betroffenen Vertikalen |
+| in einer Vertikalen implementierst | [öffentliche Verträge](architecture/verticals-and-boundaries.md#übergreifende-grenzen) und die Abschnitte der betroffenen Vertikalen |
 | Themen, Quellen, Lernpfade oder Fragen bearbeitest oder prüfst | [Gemeinsame Inhaltsregeln](content/editorial-policy.md#gemeinsame-inhaltsregeln) |
 | Suchtexte für die lokale KI erzeugst oder vergleichst | [Erzeugungsprompts und Trennung von Testfragen](content/semantic-search-prompts.md) sowie die aktive Such-Spec |
 | NotebookLM-Podcasts aus Primärquellen beauftragst, prüfst oder übernimmst | [Podcast-Ablauf](content/notebooklm-podcasts.md) |
@@ -36,14 +35,13 @@ verbindlich; der Index steuert den Leseumfang, er erlaubt keine Regelverletzung.
 | nur IDE-Einstellungen änderst | [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
 | Abhängigkeiten änderst | [Abhängigkeiten und Sicherheit](governance/durable-rules.md#abhängigkeiten-und-sicherheit) |
 | die erste Story verfeinerst oder aktivierst | [Erste Backlog-Story vorbereiten](changes/README.md#erste-backlog-story-vorbereiten) |
-| eine Story vollständig umsetzen willst | [Eine Backlog-Story vollständig umsetzen](changes/README.md#eine-backlog-story-vollständig-umsetzen) |
-| eine fachliche oder architektonische Änderung implementierst | die aktive Spec und [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise) |
+| eine fachliche oder architektonische Änderung implementierst | [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise) |
 | nach dem letzten GREEN einer Story das verpflichtende Subagentenreview durchführst | [Reviewvertrag und Übergabe](quality/code-review.md) |
 | committen willst | [Abschluss und Archivierung](changes/README.md#abschluss-und-archivierung) und [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
 
 ## Geltungsreihenfolge
 
-Die Handlungsschranken in AGENTS.md gelten unabhängig von dieser Rangfolge:
+Die Handlungsschranken in [AGENTS.md](../AGENTS.md) gelten unabhängig von dieser Rangfolge:
 
 1. Die konkrete, aktive Änderungs-Spec in `docs/changes/active/`.
 2. Die dauerhaften Vorgaben in `docs/governance/`.

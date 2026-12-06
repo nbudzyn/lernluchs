@@ -8,20 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Spec-Duplikate in den Lesepfaden aggressiv entfernen, um den Kontext vor allem für Entwicklungsaufgaben knapp und eindeutig und gute Ergebnisse nicht zu blockieren
-Spec-Duplikate in den Agent-Lesepfaden aggressiv entfernen
-
-- Erst den Baum aller Lesepfade ermitteln, beginnend bei der AGENTS.md. Für beliebige Aufgaben
-- Dann für jeden Pfad von der Wurzel zu einem Blatt alle inhaltichen Duplikate finden und aus den untergeordneten Knoten (Dokumenten, Abschnitten) entfernen
-
-Ziele:
-- Kontext (vor allem für Entwicklungsaufgaben) knapp und eindeutig halten
-- Gute Ergebnisse nicht zu blockieren
-- Kontext sparen
-- Unnötige Schritte durch unklare Anweisungen verhindern
-
-Nach wie vor: Wir wollen Benutzer-Freigaben vermeiden.
-
 ## In Podcast "Anfang November 2032" nennen
 In Podcasts "Anfang November 2032" nennen (Vorgabe für die Sprecher)
 

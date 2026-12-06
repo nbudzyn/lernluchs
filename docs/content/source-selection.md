@@ -18,7 +18,7 @@ Mehrere Perspektiven zur agentengetriebenen Softwareentwicklung verbinden:
 - **Praktiker:** eigene Werkzeuge, Verfahren, Projekte und nachvollziehbare Experimente. Blogs, Release Notes, Community-Beiträge oder Vorträge können Primärquellen sein; Bekanntheit allein genügt nicht.
 - **Originalprojekte/Standards:** Spezifikationen, Changelogs, Migration Guides, Repositorys und Experimente für tatsächliche Änderungen, entfernte Funktionen und Vorschläge.
 - **Forschung/Evaluation:** Versuchsaufbau, Aufgaben, Vergleich und Grenzen prüfen; Benchmarks nicht ungeprüft auf andere Aufgaben oder Produktbetrieb übertragen.
-- **Herstellerberichte:** konkrete Verfahren, Engpässe und Fehlschläge herausarbeiten. Interessengeleitete Selbstauskünfte, Werbeversprechen, Mergezahlen und Zeitgewinne nicht als unabhängige Qualitäts-/Produktivitätsnachweise darstellen. Produktspezifische Bedienung/Modellneuheiten nur bei thematischem Bedarf.
+- **Herstellerberichte:** konkrete Verfahren, Engpässe und Fehlschläge herausarbeiten. Interessengeleitete Selbstauskünfte, Werbeversprechen, Mergezahlen und Zeitgewinne nicht als unabhängige Qualitäts-/Produktivitätsnachweise darstellen. Allgemeine Produktivitätssteigerungen brauchen belastbare Belege. Produktspezifische Bedienung/Modellneuheiten nur bei thematischem Bedarf.
 - **Betrieb/Gegenpositionen:** Wartung, Sicherheit, Systemverständnis und gescheiterte Ansätze; Widersprüche samt Problemkontext erhalten.
 
 ## Wie findet man die Personen?
@@ -40,9 +40,9 @@ Originalquellen und reale Änderungen nachprüfen; bei fehlenden/unauswertbaren 
 
 ## Themen gezielt aktualisieren
 
-1. **Frage/Zeitraum:** betroffene Aspekte und konkrete Zeitgrenzen festlegen. Veröffentlichung, inhaltliche Änderung und Prüftag unterscheiden; ein alter neu entdeckter Ansatz ist keine neue Entwicklung.
+1. **Frage/Zeitraum:** betroffene Aspekte, Stichtag und konkrete Datumsgrenzen festlegen. Veröffentlichung, inhaltliche Änderung und Prüftag unterscheiden; ein alter neu entdeckter Ansatz ist keine neue Entwicklung.
 2. **Änderung belegen:** bisheriger → aktueller Ansatz, Originalquelle/Datum, betroffenes Verfahren/Tool/Standard, Anwendungsfall und Unsicherheit. Ohne belastbaren Vorher-Beleg nur den aktuellen Vorschlag beschreiben.
 3. **Status:** Entfernung, formale Abkündigung, persönliche Abkehr und polemische Veraltungsbehauptung unterscheiden; Revision, stable/experimentell und tatsächliche SDK-Unterstützung angeben. Kein „Default-Standard“ ohne Verbreitungsbeleg.
 4. **Gegenprüfung:** eigene Erfahrung, Studien, Herstellerangaben und redaktionelle Übertragung trennen; Gegenbeispiele prüfen, Empfehlungen eingrenzen. Ein Fund muss keine Themenänderung auslösen.
 5. **Lerninhalt:** Java-/Web-Nutzen, Kernkonzept und Grenze erklären statt Namenlisten/Toolwerbung. Passend zuordnen; kryptische/ähnliche Themen auf Überschneidung prüfen. Zusammenführung erst bei geklärtem Umfang und bewusster Behandlung von IDs, Pfaden, Fragenbezügen und lokalem Lernstand.
-6. **Nachweise/Metadaten:** Auswahl, gestützte Aussagen, Auslassungen, Konflikte und Grenzen in der aktiven Spec festhalten. Nur geprüfte Quellen neu datieren; Themenprüfdatum/Wiedervorlage nach Umfang und Risiko. Quellenbindungen der Fragen sowie Implementierungs-, Prüf- und Freigaberegeln beachten.
+6. **Nachweise/Metadaten:** Auswahl und Konflikte in der aktiven Spec festhalten. Nur geprüfte Quellen neu datieren. Themenprüfdatum und Wiedervorlage nach Umfang und Risiko setzen. Quellenbindungen der Fragen prüfen.

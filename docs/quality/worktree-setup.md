@@ -7,8 +7,8 @@ Schreibbesitz und sichere Übergänge regelt der [Worktree-Ablauf](worktrees.md)
 1. Dauerhaften Codex-Ordner als eigenes **lokales Projekt** hinzufügen, etwa „Lernluchs – Codex Primary“. Entwickler-Projekt erhalten.
 2. `.codex/hooks.json`, `scripts/worktree-guard.ps1` und `scripts/worktree-guard.mjs` bewusst prüfen und Hooks über die Vertrauensprüfung freigeben; CLI: `/hooks`. Änderungen erneut prüfen. Ohne aktive vertraute Hooks gilt nur der Agentenablauf, keine automatische Schreibsperre. Tatsächliche Hook-Ausführung in einem neuen Chat manuell abnehmen.
 3. Dauerhaften Codex-Ordner in IntelliJ als **zweites Projekt in neuem Fenster** öffnen.
-4. Reguläre Chats auf **Dieser Computer**, **New worktree AUS** starten; Arbeitsort, Branch, Spec und Schreibbesitz prüfen.
-5. Parallele unabhängige Arbeit: **New worktree EIN**, bewusst gewählter Ausgangsbranch, eigene Installation, eigener Branch und freies Portpaar. Keine zwei schreibenden Chats auf demselben Ordner.
+4. Reguläre Chats im dauerhaften Projekt auf **Dieser Computer**, **New worktree AUS** starten.
+5. Für parallele unabhängige Arbeit **New worktree EIN** und den Ausgangsbranch bewusst wählen.
 
 Projektanlage und Hook-Vertrauen nimmt der Entwickler bewusst in der App vor;
 Dateisystemeinrichtung erledigt diese Schritte nicht.
@@ -34,9 +34,7 @@ Downloads und die dafür nötigen Netzwerkfreigaben möglichst vermeiden.
    Quelldatei **vor dem Kopieren** gegen die erwartete SHA-256-Prüfsumme prüfen;
    fehlende oder abweichende Dateien nicht verwenden.
 3. Die geprüften Dateien als eigenständige Kopien nach `public/<directory>` des
-   aktuellen Worktrees übernehmen. Keine Verknüpfungen und kein gemeinsames
-   `node_modules`; der Quellworktree bleibt unverändert. Den Entwickler-Checkout
-   dafür nicht verändern.
+   aktuellen Worktrees übernehmen.
 4. Mit Node 24 `node scripts/prepare-ai-search.mjs` im aktuellen Worktree
    ausführen. Der vorhandene Helfer prüft die Modelldateien erneut und ergänzt
    Laufzeitdateien, Lizenzen und Suchpassagen aus der eigenen Installation.
@@ -44,8 +42,8 @@ Downloads und die dafür nötigen Netzwerkfreigaben möglichst vermeiden.
    läuft innerhalb der Sandbox.
 
 Nur wenn lokal kein vollständiger, passender Bestand vorliegt, ist ein Download
-noch nötig. Fehlende Netzwerkrechte dann offen benennen; keine Freigaben oder
-Sandbox-Grenzen umgehen. Keine globalen Node-/npm-Einstellungen ändern.
+noch nötig. Fehlende Netzwerkrechte dann offen benennen. Globale
+npm-Einstellungen bleiben unverändert.
 
 `.idea/workspace.xml` bleibt lokal: weder kopieren noch versionieren.
 IntelliJ erzeugt Projekt-ID, persönliche Einstellungen und Indizes je Projekt selbst.

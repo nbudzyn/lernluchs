@@ -8,7 +8,7 @@ Handlungsschranken: [AGENTS.md](../../AGENTS.md); Pflichtlektüre je Aufgabe: [I
 
 - Öffentliche, statische App auf GitHub Pages; kein Login und keine serverseitige Benutzerverwaltung.
 - Persönlicher Zustand bleibt bis zu einer eigens spezifizierten, nutzergesteuerten Synchronisation auf dem jeweiligen Gerät, außerhalb von Git.
-- Konto-, Tarif-, Budget-, Kontingent- und Rücksetzangaben externer Dienste, Anmeldedaten, Browserprofile, private Zuordnungen und Fehlermeldungen bleiben lokal außerhalb von Git. Öffentliche Arbeitsnachweise enthalten nur fachliche Ergebnisse und offene Aufgaben, keine Rückschlüsse auf diese Angaben.
+- Konto-, Nutzungs-, Tarif-, Budget-, Kontingent- und Rücksetzangaben externer Dienste, Warteschlangendaten und Abbruchnachweise, Anmeldedaten, Browserprofile, private Zuordnungen und Fehlermeldungen bleiben lokal außerhalb von Git. Öffentliche Arbeitsnachweise enthalten nur fachliche Ergebnisse und offene Aufgaben, keine Rückschlüsse auf diese Angaben.
 - Keine Analytics, Tracker, Analyse-/Marketing-Cookies, Telemetrie, externen Fonts oder extern nachgeladenen Laufzeit-Skripte.
 - Externe Quellen und Videos öffnen sich nur nach bewusster Nutzeraktion.
 - Öffentliche Inhalte und persönlicher Zustand bleiben getrennt. Themen sind nur lesbar; Benutzereingaben ändern sie nicht.
@@ -33,9 +33,7 @@ Handlungsschranken: [AGENTS.md](../../AGENTS.md); Pflichtlektüre je Aufgabe: [I
 
 ## TDD und Spec-Driven Development
 
-Maßgeblich: [TDD und Spec-Nachweise](../changes/README.md#tdd-und-spec-nachweise),
-[Prüfumfang](../quality/verification-strategy.md#prüfumfang-und-nachweise) und
-[Testorganisation](../quality/verification-strategy.md#testorganisation).
+Siehe [TDD und Spec-Nachweise](../changes/README.md#tdd-und-spec-nachweise).
 
 ## Abhängigkeiten und Sicherheit
 

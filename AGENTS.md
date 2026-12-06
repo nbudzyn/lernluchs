@@ -8,7 +8,11 @@ Hier stehen die Kernregeln; der Index verlinkt die maßgeblichen Details.
 
 Der Entwickler-Worktree `C:\projects\2026\lernluchs\workspace\lernluchs` wird von Codex nicht verändert, auch nicht bei einem Auftrag zum Merge oder Push nach `origin/main`.
 
-Implementierungsaufgaben standardmäßig im dauerhaften Codex-Worktree `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs` bearbeiten. Vor dem ersten Edit den [Worktree-Ablauf](docs/quality/worktrees.md) lesen, tatsächlichen Arbeitsort, Branch, aktive Spec und Schreibbesitzer prüfen. Bestehende Story-Arbeit darf uncommittet fortgesetzt werden; niemals wegen einer neuen Sitzung verwerfen. Neue Story nur im sauberen Worktree ohne aktive Spec und ohne fremde oder unterbrochene Schreibsperre starten; eine eigene Sperre muss exakt zur aktuellen Sitzung und zum aktuellen Turn passen. Schutzstatus und Sicherungen bleiben lokal außerhalb von Git. Hooks erst nach bewusster Vertrauensprüfung verwenden. Fremde Änderungen nicht übernehmen oder stagen. Push durch Codex nur auf ausdrücklichen Auftrag und aus dem eigenen Worktree. Den dauerhaften Worktree nach einer Story oder Chat-Archivierung behalten. Temporäre Worktrees über Codex beziehungsweise `git worktree remove` entfernen, nie durch Löschen des Ordners.
+Standard ist der dauerhafte Codex-Worktree
+`C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs`.
+Vor dem ersten Edit Arbeitsort, Branch, aktive Spec und Schreibbesitz nach dem
+[Worktree-Ablauf](docs/quality/worktrees.md) prüfen. Vorhandene Story-Arbeit
+erhalten und fremde Änderungen weder übernehmen noch stagen.
 
 ## Node-Laufzeit
 
@@ -54,11 +58,8 @@ manuelle Cache-/ACL-Einrichtung; SWC legt seinen privaten Cache selbst an.
 ## Nicht verhandelbar
 
 - Teil-Features nur mit aktiver Spec in der Reihenfolge RED → GREEN implementieren.
-- Nach dem letzten GREEN jeder Story ein fokussiertes Subagentenreview nach
-  [Reviewvertrag und Übergabe](docs/quality/code-review.md) durchführen. Der Hauptagent bearbeitet die
-  Vorschläge vor den abschließenden Prüfungen und der Nutzerfreigabe; begründete
-  Ablehnungen in der aktiven Spec festhalten. Keine zweite Reviewrunde.
-  Reine Dokumentations-Stories sind von dieser Reviewpflicht ausgenommen.
+- Nach dem letzten GREEN genau ein fokussiertes [Subagentenreview](docs/quality/code-review.md)
+  durchführen. Reine Dokumentations-Stories sind ausgenommen.
 - Committe nur bei vollständig grüner lokaler Pflichtsuite gemäß [Prüfumfang und Nachweisen](docs/quality/verification-strategy.md#prüfumfang-und-nachweise) und positiver Bestätigung des manuellen Tests durch den Nutzer. Frage vor dem Abschluss nach Commit-Freigabe; eine reine Commit-Freigabe erlaubt keinen Push. Nur auf ausdrücklichen Auftrag nach `origin/main` integrieren oder pushen, ausschließlich aus dem eigenen Worktree. Vorher Remote-Stand aktualisieren und Fast-forward prüfen; bei abweichender Historie anhalten, nie Force-Push verwenden.
 - Pro Commit höchstens zwei fachliche Vertikalen ändern; App und Shared zählen nicht mit.
   Bei mehr als zwei betroffenen Vertikalen immer vorab den Entwickler fragen,
@@ -73,12 +74,8 @@ manuelle Cache-/ACL-Einrichtung; SWC legt seinen privaten Cache selbst an.
 
 ## Prüfaufwand begrenzen
 
-- **Verbindliche Silent-Runner für jeden Unit-/Komponenten- und E2E-Einmallauf:**
-  `npm run --silent test:unit -- [Dateien/Filter]` beziehungsweise
-  lokal `npm run --silent test:e2e:local -- [Dateien/Filter]` (Desktop-/Mobil-Chromium).
-  `npm run --silent test:e2e` bleibt die vollständige Browser-Suite einschließlich
-  Firefox für CI; Firefox ist keine lokale Pflichtprüfung.
-  Aufrufdetails stehen unter [Lokale Testaufrufe und Ausgabe](docs/quality/verification-strategy.md#lokale-testaufrufe-und-ausgabe).
+- Für alle Unit-/Komponenten- und E2E-Einmalläufe die
+  [verbindlichen Silent-Runner](docs/quality/verification-strategy.md#lokale-testaufrufe-und-ausgabe) verwenden.
 - Runner-Ausgaben nicht zusätzlich kürzen und Tests nicht zum Wiederherstellen von Fehlerdetails wiederholen.
   Rohprotokolle liegen außerhalb von Git.
 - Lies vor dem Anlegen oder Ändern von Tests die [Testorganisation](docs/quality/verification-strategy.md#testorganisation).

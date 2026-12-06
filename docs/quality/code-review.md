@@ -2,21 +2,12 @@
 
 ## Zeitpunkt und Verantwortung
 
-Nach dem letzten GREEN jeder Story beauftragt der Hauptagent einen eigenen
-Subagenten mit einem fokussierten Review. Reine Dokumentations-Stories sind
-ausgenommen. Danach bearbeitet der
-Hauptagent die Vorschläge, führt die abschließenden Prüfungen gemäß
-[Qualitätsstrategie](verification-strategy.md#prüfumfang-und-nachweise) durch und
-holt die ausdrückliche Nutzerfreigabe ein. Eine zweite Reviewrunde entfällt auch
-nach Korrekturen. Commit- und Vertikalgrenzen aus [AGENTS.md](../../AGENTS.md) gelten.
-
-Der Subagent macht Vorschläge, der Hauptagent entscheidet und editiert. Sinnvolle
+Der Subagent macht Vorschläge, der Hauptagent entscheidet vor den
+[abschließenden Prüfungen](verification-strategy.md#prüfumfang-und-nachweise)
+und editiert. Sinnvolle
 Verbesserungen umsetzen; einen Vorschlag nur mit konkretem Grund ablehnen, etwa
 wegen Projektvorgaben, nachweislich falscher Annahme oder unverhältnismäßiger
-Komplexität. Umsetzung und begründete Ablehnungen knapp in der aktiven Spec
-festhalten. Keine persönlichen Protokolle oder Rohfehlermeldungen übernehmen.
-Refactorings erhalten die Funktionalität. Neue fachliche Anforderungen benötigen
-weiterhin RED → GREEN und gehören nicht nebenbei in die Reviewkorrekturen.
+Komplexität. Neue fachliche Anforderungen gehören nicht in die Reviewkorrekturen.
 
 ## Umfang und Qualitätsmaßstab
 
@@ -122,18 +113,13 @@ erzwungene Read-only-Sandbox. Subagenten erben die Sandbox des Hauptagenten; sie
 
 ## Übergabevorlage des Hauptagenten
 
-Die gemeinsamen Regeln stehen ausschließlich in diesem Dokument. Der konkrete
-Auftrag verweist darauf und ergänzt nur die storyspezifischen Angaben. Alle
-Platzhalter vor dem Start ersetzen; keine private Gesprächshistorie oder lokalen
-Fehlerprotokolle übergeben.
+Alle Platzhalter vor dem Start ersetzen.
 
 ```text
 Auftrag vom Hauptagenten an den Review-Subagenten:
 Führe genau ein fokussiertes Review gemäß docs/quality/code-review.md durch.
 Lies zuerst diesen Reviewvertrag, danach die angegebenen Projektvorgaben.
-Verbindlich: ausschließlich lesen; keine Änderungen, Tests, npm-Befehle,
-Builds, Installationen, Server, Netzaufrufe oder weiteren Subagenten.
-Erlaubt sind ausschließlich lesende Werkzeuge für Diff, Suche und Dateizugriff.
+Die dortigen Lesegrenzen sind verbindlich.
 
 Arbeitsort: <absoluter zugeordneter Worktree>
 Branch und geprüfter Basisstand: <Branch und Commit>
@@ -145,12 +131,7 @@ Zusätzlich neue relevante Dateien: <Pfade, oder keine>
 Erwartetes Ergebnis der Story: <knappe, überprüfbare Abnahme>
 Bereits geklärte Fakten: <nur relevante Fakten mit Beleg, oder keine>
 
-Prüfe ausgehend vom Diff gezielt Zusammenhänge in den genannten Bereichen.
-Lege den Schwerpunkt auf die 24 Fowler-Smells aus dem Reviewvertrag; belege
-Probleme, bündle Überschneidungen und nenne konkrete Refactorings samt Risiken.
-Kein projektweites Bestandsreview. Gib konkrete, priorisierte Verbesserungen
-gemäß Rückgabeformat des Reviewvertrags an den Hauptagenten zurück.
-Konkrete Verständnisfragen sind erlaubt; keine separate Akzeptiert-Nachricht.
+Prüfe nach dem Maßstab und Rückgabeformat des Reviewvertrags.
 ```
 
 ## Rückgabe und Nachweis

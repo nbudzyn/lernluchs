@@ -8,9 +8,8 @@
 | Dauerhafter Codex-Arbeitsplatz | `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs` | wechselnd `codex/<story>` |
 | Parallele Entwicklung | eigener temporärer Codex-Worktree; tatsächlichen Pfad nennen | eigener `codex/<story>`-Branch |
 
-Der dauerhafte Codex-Worktree bleibt auch nach Story oder Chat-Archivierung bestehen.
-Er ist manuell angelegt und mit `git worktree lock` gegen Entfernen/Pruning geschützt;
-das ist unabhängig von der Schreibsperre je Chat. Temporäre verwaltete Worktrees können bereinigt werden.
+Der dauerhafte Codex-Worktree ist mit `git worktree lock` gegen Entfernen und
+Pruning geschützt. Diese Sperre ist unabhängig von der Schreibsperre je Chat.
 
 Entwickler-Worktree und dessen ausgecheckte Branch-Referenz bleiben unverändert,
 auch bei Integrationsaufträgen. Kein `--force` zum Umgehen der Branch-Belegung.
@@ -20,9 +19,6 @@ Worktrees ersetzen keine Sandbox; Zugriffsrechte nicht global aufweiten.
 
 Für Projektanlage, bewusstes Hook-Vertrauen und IDE-Einrichtung die
 [Einrichtungsanleitung](worktree-setup.md#einrichtung-und-chats) lesen.
-Reguläre Chats im dauerhaften Projekt mit **New worktree AUS**, parallele
-unabhängige Entwicklung in eigenem temporären Worktree mit eigenem Branch.
-Kein zweiter schreibender Chat auf demselben Arbeitsordner.
 
 ## Start, Fortsetzung und Wiederaufnahme
 
@@ -32,8 +28,8 @@ Im zugeordneten Worktree beginnen:
 powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review
 ```
 
-Pfad, Branch, aktive Spec, Diff, Story-Zuordnung und Schreibsperre prüfen.
-Der Fingerabdruck muss für eine Übernahme unverändert sein.
+Story-Zuordnung und Diff im Ergebnis mitprüfen. Der Fingerabdruck muss für
+eine Übernahme unverändert sein. Pro Arbeitsordner schreibt höchstens ein Chat.
 Sitzung und Turn aus dem aktuellen Hook-Ereignis verwenden; keine IDs erfinden.
 
 - **Neue Story:** sauber, keine aktive Spec, keine fremde oder unterbrochene Sperre. Nach `git fetch origin` das lokale `main` mit `origin/main` vergleichen. `start` verwendet das lokale `main`; ist es veraltet oder enthält es den bisherigen Stand nicht, anhalten. Weder Entwickler-Checkout noch dessen Branch-Referenz aktualisieren. Eine Umstellung auf Remote-Basis braucht eine eigene geprüfte Änderung. Besteht bereits die eigene Sperre, `-Turn` mit dem tatsächlichen Turn aus `review` übergeben; Sitzung und Turn müssen exakt passen. Ohne Sperre ist `-Turn` optional.
@@ -78,10 +74,8 @@ des Repositorys, ohne den Arbeitsbaum zu ändern. Gestagt/ungestagt bleibt nicht
 Ignorierte Dateien wie `.env.local`, IDE-Daten und lokale Zustände separat sichern;
 kein automatisches Bereinigen oder Übernehmen der Sicherung nach Git.
 
-Nach grüner Pflichtsuite und positiver manueller Abnahme Commit-Freigabe einholen;
-sie erlaubt keinen Push. Nur auf ausdrücklichen Integrations-/Push-Auftrag aus dem
-eigenen fertigen Story-Branch unmittelbar vorher sauberen Arbeitsbaum, Branch und
-Historie prüfen:
+Bei beauftragter Integration unmittelbar vorher sauberen Arbeitsbaum und
+fertigen Story-Branch prüfen. Die erforderliche Historienprüfung läuft so:
 
 ```powershell
 git fetch origin
@@ -90,23 +84,16 @@ git merge-base --is-ancestor origin/main HEAD
 git push origin HEAD:refs/heads/main
 ```
 
-Bei abweichender Historie oder abgelehntem Push anhalten, kein Force-Push.
-Kein Checkout/Schreiben im Entwickler-Worktree, kein `branch -f main`,
-`update-ref refs/heads/main` oder Umgehen der Worktree-Sperre.
-Der Entwickler aktualisiert seinen Checkout selbst. Dauerhaften Codex-Ordner behalten;
-nächste Story im neuen lokalen Chat mit **New worktree AUS** über den Startablauf.
-Kein Hintergrundprozess zum Story-Start, kein Handoff in den Entwickler-Checkout.
+Bei abgelehntem Push anhalten. Die Entwickler-Branch-Referenz darf auch nicht
+über `branch -f main` oder `update-ref refs/heads/main` verändert werden.
+Der Entwickler aktualisiert seinen Checkout selbst. Für die nächste Story einen
+neuen lokalen Chat verwenden. Kein Hintergrundprozess zum Story-Start.
 
 ## Parallele App- und Teststarts
 
 Vor Installation oder parallelen Starts die
 [Port-, Installations- und Speicherregeln](worktree-setup.md#parallele-app--und-teststarts) lesen.
 Alle Edits und Tests bleiben im zugeordneten Worktree.
-
-## Speicherplatz und Aufwand
-
-Installationen, Caches, Build- und Testartefakte sind je Worktree getrennt.
-Keine Symlinks, Junctions oder Kopplung von `node_modules`; Details in der [Einrichtung](worktree-setup.md#installation-und-lokale-dateien).
 
 ## Worktrees sicher entfernen
 

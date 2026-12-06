@@ -66,10 +66,9 @@ Anpassung erfordern; Kontingente nicht durch Upgrade/Zahlung erweitern.
 ### Bei geänderter Oberfläche
 
 1. Nach dem ersten Oberflächenfehler lokale Diagnose und aktuellen UI-Zustand prüfen. Den unverändert fehlschlagenden Skriptweg nicht für jedes weitere Thema wiederholen; vorhandene lokale Helfer im Statusverzeichnis prüfen und einen verifizierten Ablauf wiederverwenden.
-2. Bei einem npm-/npx-Wrapper neben der globalen Node-Version den JavaScript-Einstieg der bereits vorhandenen CLI direkt mit Node 24 starten, wie in [AGENTS.md](../../AGENTS.md#node-laufzeit) vorgegeben. Das vermeidet zusätzlich fehlerhafte Weitergabe mehrzeiliger CLI-Argumente unter Windows.
-3. Freigabedialog vollständig laden lassen. „Kopien zulassen“ kann erst nach Auswahl des Linkzugriffs erscheinen. Speichern abwarten und den gespeicherten Linkzugriff samt deaktivierter Kopieroption erneut prüfen; ein anfänglich angezeigter Standardwert ist kein Nachweis.
-4. Erzeugungsschaltflächen können „Jetzt generieren“, „Erstellen“ oder „Später generieren“ heißen. Sichtbarkeit und Aktivierung beider kostenlosen Wege prüfen. Nur ein abgesendeter und anschließend sichtbar bestätigter Start oder geplanter Auftrag zählt; bei unklarem Ergebnis denselben Auftrag prüfen, nicht erneut absenden.
-5. Der Helfer prüft die Original-URLs vor der Auswahl und vor der Konfiguration.
+2. Freigabedialog vollständig laden lassen. „Kopien zulassen“ kann erst nach Auswahl des Linkzugriffs erscheinen. Nach dem Speichern die deaktivierte Kopieroption erneut prüfen.
+3. Erzeugungsschaltflächen können „Jetzt generieren“, „Erstellen“ oder „Später generieren“ heißen. Bei unklarem Ergebnis denselben Auftrag prüfen und auf erneutes Absenden verzichten.
+4. Der Helfer prüft die Original-URLs vor der Auswahl und vor der Konfiguration.
    Überlagerte Quellen-Checkboxen über Fokus und Leertaste bedienen, ohne die
    Quellenschaltfläche zu öffnen. Freigabewerte über zugängliche Namen und den
    nach dem Speichern erneut geladenen Dialog prüfen; ein bestimmtes
@@ -77,15 +76,14 @@ Anpassung erfordern; Kontingente nicht durch Upgrade/Zahlung erweitern.
 
 ## Wiederaufnahme und Auswahl
 
-1. Arbeitsort, Branch, Spec und Schreibbesitz nach [Worktree-Ablauf](../quality/worktrees.md) prüfen. Produktänderungen benötigen aktive Spec und RED → GREEN.
-2. Lokalen Status und passende vorhandene Notebooks gemeinsam prüfen; Monatswechsel oder eine fehlende lokale Zuordnung rechtfertigen allein keinen Doppelauftrag. Wenn Übernahme zum Auftrag gehört, zuerst fertige, nicht integrierte Podcasts übernehmen, dann laufende prüfen, erst danach neue beauftragen. Bei „nur beauftragen“ gilt die Ausnahme oben.
-3. Themen nach Nutzerauftrag auswählen, nicht nach persönlichem Lernstand öffentlich priorisieren. Priorisierung, Notebook-Zuordnung, Profile, Kontingente und Fehler bleiben lokal außerhalb von Git.
-4. Nur `primary`-Quellen mit `mediaType: "text"` aus `src/verticals/topics/topics.ts` verwenden, keine Podcasts, Sekundärquellen oder Lernluchs-Zusammenfassungen. Nach [Quellenregeln](source-selection.md) prüfen; wesentliche Lücken/einseitige Abdeckung gezielt ergänzen.
+1. Lokalen Status und passende vorhandene Notebooks gemeinsam prüfen. Bei Übernahme zuerst fertige, nicht integrierte Podcasts übernehmen, dann laufende prüfen und erst danach neue beauftragen.
+2. Themen nach Nutzerauftrag auswählen. Priorisierung bleibt lokal.
+3. Nur `primary`-Quellen mit `mediaType: "text"` aus `src/verticals/topics/topics.ts` verwenden. Nach [Quellenregeln](source-selection.md) prüfen.
 
 ## Notebook vorbereiten
 
 - Pro Thema/Podcast neues Notebook: exakt `<aktueller Thementitel> - Primärquellen`. Gleicher Name allein rechtfertigt keinen neuen Auftrag; Quellen, Studio-Aufträge und lokale Zuordnung prüfen.
-- Google-Anmeldung macht der Nutzer selbst sichtbar. Keine Zugangsdaten aus anderen Profilen übernehmen oder Authentifizierungsdaten ins Repository schreiben.
+- Google-Anmeldung nimmt der Nutzer selbst im vorgesehenen Profil vor. Keine Zugangsdaten aus anderen Profilen übernehmen.
 - „Quelle hinzufügen“ → „Websites“: URLs gemeinsam zeilenweise einfügen, getrennt importieren. Auf jeden erfolgreichen Import warten; Original-URLs, Anzahl und Auswahl prüfen. Das Skript prüft URLs aus gerenderten Quellenzeilen und hält bei fehlendem/abweichendem Nachweis an. Wesentliche nicht importierbare Quelle: Thema zurückstellen.
 - „Notebook freigeben“ → „Nutzer mit einem Link“ → **Speichern**; gespeicherten Status prüfen. Nicht mit „Öffentlicher Zugriff“ verwechseln. Keine Personen einladen/benachrichtigen. Kopieren/Duplizieren nicht erlauben, wenn dafür ungeklärte Rechte an Fremdinhalten nötig sind.
 
@@ -114,8 +112,7 @@ Themenschwerpunkte ergänzen; Prompt ist Erzeugungsanweisung, keine Notebook-Que
 
 Kostenlose Wege nach dem [Stoppkriterium](#auftrag-und-stoppkriterium) nutzen.
 Nach dem Absenden die unmittelbare Start- oder Planungsbestätigung prüfen und lokal
-festhalten; das ist keine Fertigstellungsabfrage. Konto-, Nutzungs-, Limit-, Rücksetz-
-und Warteschlangendaten einschließlich der Abbruchnachweise bleiben außerhalb von Git.
+festhalten. Für Auftragsdaten gilt die [Datenschutzregel](../governance/durable-rules.md#produkt-und-datenschutz).
 
 ## Fertiges Audio übernehmen
 
@@ -124,9 +121,6 @@ und Warteschlangendaten einschließlich der Abbruchnachweise bleiben außerhalb 
 3. Beim Thema `type: "audio-summary"`, `mediaType: "audio"`, `origin: "secondary"`, `language: "de"`, tatsächliche Laufzeit/Prüftag eintragen. Auch aus Primärquellen erzeugtes Audio bleibt Sekundärquelle.
 4. Vor bisherigen Sekundärquellen anordnen, bestehende Podcasts erhalten. HTTPS, Eindeutigkeit, Quellenobergrenze und Datumsregeln beachten. Keine vorgeschaltete Nutzer-Hörprobe erforderlich.
 5. Nach [Prüfumfang](../quality/verification-strategy.md#prüfumfang-und-nachweise) prüfen. Reihenfolge, Sprache, Laufzeit und Link im lokalen App-Browser nachweisen; Auftrag lokal als integriert markieren.
-
-Manueller Nutzertest und Commit-Freigabe nach [AGENTS.md](../../AGENTS.md) bleiben
-erforderlich. Push nur ausdrücklich aus eigenem Worktree; Entwickler-Checkout und dessen `main` nicht ändern.
 
 ## Grundlagen
 

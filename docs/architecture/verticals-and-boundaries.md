@@ -1,7 +1,7 @@
 # Vertikalen und Grenzen
 
-Fachliche Verantwortung bleibt beim Besitzer; dependency-cruiser meldet
-Importregelverletzungen als Buildfehler.
+Für die folgenden Verträge gelten die
+[Architekturregeln](../governance/durable-rules.md#architektur-und-änderungen).
 
 ## Bestehende Vertikale: Themen
 
@@ -32,7 +32,7 @@ Verlaufseinträge, Browser-Vorwärts bleibt nativ.
 Hilfe besitzt die Einführung zu Symbolen, Alltagsankern, Listenumschaltung,
 Schnellfilter und Pfadfilter. Öffentlich: präsentierendes `TopicHelp` ohne
 Themen-Daten/Rückrufvertrag. App importiert über `index.ts` und übergibt JSX an Themen;
-Themen steuert Ansicht/Rückweg, ohne Hilfe zu importieren.
+Ansicht und Rückweg liegen bei Themen.
 Tests: `tests/verticals/help/`, `e2e/verticals/help/`.
 
 ## Bestehende Vertikale: Impressum
@@ -70,10 +70,6 @@ Eintrag zurückgesetzt, fehlgeschlagene Schreibvorgänge gelten nicht als gespei
 
 ## Übergreifende Grenzen
 
-[Architekturregeln](../governance/durable-rules.md#architektur-und-änderungen)
-bestimmen öffentliche Verträge und gemeinsamen Code. Architekturtest und
-dependency-cruiser verhindern App-Importe aus Vertikal-Interna.
-Öffentlich: `index.ts` für UI, optional `data.ts` für UI-freie Daten/Validierung.
 App gibt verfügbare Check-IDs an die Liste, fragt beim Start Fragen nach gewählter
 ID ab und hält den aktuellen Check, ohne Fragenlogik zu übernehmen.
 Weitere Vertikalen werden im [Backlog](../product/story-backlog.md) geplant.

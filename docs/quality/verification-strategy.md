@@ -19,7 +19,7 @@ Browser-E2E und benötigt nur Chromium für die Unit-Suite.
 3. TypeScript-Typprüfung.
 4. Unit-/Komponententests mit Vitest und Runner-Selbsttests.
 5. Themenvalidierung: eindeutige IDs, vollständige Inhalte/Metadaten und HTTPS-Quellen. Vorhandene Fragenpools: mindestens 25 Fragen, genau eine richtige Antwort, Erklärungen und Bindung an Themenquellen. Ausnahme nach Quellenprüfung: `token-efficiency-tools` hat nach Entfernung der veralteten TK21 ohne Ersatz 24 Fragen; nur für diesen Pool gilt das Minimum 24.
-6. dependency-cruiser, Prüfung statischer Modulverbindungen und Tests öffentlicher Einstiegspunkte, E2E-Ablage und Vertikalzählung.
+6. dependency-cruiser für Importgrenzen und Zyklen einschließlich Typimporten, SWC-Syntaxprüfung statischer Modulverbindungen und Tests öffentlicher Einstiegspunkte, E2E-Ablage und Vertikalzählung.
 7. Lizenzprüfung: unbekannte, GPL-, AGPL-, SSPL- und nicht quelloffene Lizenzen scheitern; LGPL/MPL brauchen dokumentierte Einzelfallfreigabe.
 8. Produktionsbuild mit Prüfung der erzeugten Dateien.
 9. Vollständige Browser-E2E mit `npm run --silent test:e2e`: Chromium auf Desktop und Smartphone sowie die beiden KI-E2E zusätzlich unter Firefox; unter anderem Fragenablauf, Ergebnis, Abbruch und Quellenlink-Ausfall.
@@ -42,22 +42,18 @@ Audit und Browser-E2E sind keine Voraussetzung des Pages-Deploy-Jobs.
 ## Prüfumfang und Nachweise
 
 - Während der Umsetzung gezielt prüfen. Vollständige lokale Pflichtsuite nach letzter produktrelevanter Änderung und vor Commit: [CI-Umfang](#derzeit-ausgeführte-ci-prüfungen) mit der nachfolgend beschriebenen lokalen Browserauswahl. Produktrelevant sind Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten und Prüfskripte.
-- Lokal `npm run --silent test:e2e:local` ausführen: alle E2E-Testfälle in Desktop- und Mobil-Chromium, einschließlich beider KI-E2E. Firefox gehört ausschließlich zur CI-Pflichtsuite und muss lokal nicht ausgeführt werden. Die übrigen Pflichtprüfungen bleiben gleich.
-- GitHub CI führt mit `npm run --silent test:e2e` alle Browserprojekte einschließlich der Firefox-KI-Tests aus. Firefox-Fehler lassen die CI fehlschlagen. Lokales GREEN bestätigt die lokale Pflichtsuite; den zusätzlichen Firefox-Nachweis liefert der erfolgreiche CI-Lauf des betreffenden Commits.
-- Nach letztem GREEN genau ein [Subagentenreview](code-review.md); Reviewer führt keine Tests aus. Vorschläge vor abschließenden Prüfungen und Nutzerfreigabe bearbeiten; keine zweite Runde. Reine Dokumentations-Stories benötigen kein Subagentenreview.
+- Browserauswahl und Befehle stehen unter [lokalen Testaufrufen](#lokale-testaufrufe-und-ausgabe).
+  Den zusätzlichen Firefox-Nachweis liefert der erfolgreiche CI-Lauf des betreffenden Commits.
 - Grüne Nachweise nur bei relevanter Änderung oder unklarem Stand wiederholen. Sie gelten bis zum Commit bei eindeutigem, für die Prüfung unverändertem Stand; reine Spec-Nachweise und Archivierung entwerten sie nicht.
 - Geänderte Testeingaben entwerten die betroffenen grünen Nachweise auch bei unverändertem Testcode. Dazu gehören importierte Dokumentation, Fixtures und geprüfte Konfiguration; ein Vergleich nur von Produkt- und Testdateien genügt dann nicht.
 - Reine Dokumentations-/IDE-Änderungen inhaltlich passend prüfen, ohne App-E2E. Reine Dokumentationsänderungen benötigen keine Browserprüfung; der Nutzer bestätigt stattdessen die manuelle Dokumentenabnahme.
 - Produktrelevante Änderungen spätestens unmittelbar vor Commit lokal im Browser prüfen. Aussagekräftigen Storyablauf vorher festlegen; Desktop-/Mobiltests decken die übrige Breite ab. Browser, Ablauf und Ergebnis in der Spec festhalten. Keine zusätzliche Dokumentenabnahme als Regelschritt für Produktstories.
-- Positive manuelle Nutzerabnahme und ausdrückliche Commit-Freigabe gemäß [AGENTS.md](../../AGENTS.md#nicht-verhandelbar) bleiben erforderlich; automatisierte Prüfungen ersetzen sie nicht.
 
 ## Dokumentationstests
 
-Bei Dokumentationsänderungen `npm run --silent test:docs` ausführen; weitere
-inhaltliche Prüfungen richten sich nach den betroffenen Dokumenten.
-Für die Gültigkeit bereits erbrachter Nachweise gilt
-[Prüfumfang und Nachweise](#prüfumfang-und-nachweise).
-Der Aufruf nutzt den vorhandenen Silent-Runner und wählt `tests/documentation/`.
+Bei Dokumentationsänderungen `npm run --silent test:docs` ausführen und die
+geänderten Dokumente inhaltlich prüfen.
+Der Silent-Runner wählt `tests/documentation/`.
 Diese Tests bleiben auch im vollständigen Unit-Lauf und damit in CI enthalten.
 
 Hier liegen ausschließlich Tests mit Repository-Dokumentation als Prüfgegenstand,
@@ -73,11 +69,12 @@ Vertikaltests importieren eigene Interna, Shared und gemeinsame Testhilfen,
 keine andere Vertikale oder App. Fachliche Integrationstests gehören nach
 `tests/app` bzw. `e2e/app` und nutzen nur öffentliche Einstiegspunkte
 (`index.ts`, für UI-freie Daten/Validierung `data.ts`).
-Typabhängigkeiten verwenden statische `import type`-Deklarationen, keine Inline-Typimporte.
+Für Typabhängigkeiten gelten die [Architekturregeln](../governance/durable-rules.md#architektur-und-änderungen).
 
 `tests/architecture` prüft Strukturregeln und Negativbeispiele; fachliche
 Datenregressionen bleiben beim Besitzer. Gemeinsame Testhilfen importieren keine
-Vertikalen. Glob-Dateisuche ist für Architekturprüfungen erlaubt.
+Vertikalen. Gemeinsame E2E-Hilfen liegen unter `e2e/shared/`.
+Glob-Dateisuche ist für Architekturprüfungen erlaubt.
 
 Dieselbe Anforderung über alle betreffenden Datensätze in einem Test prüfen;
 verschiedene Anforderungen behalten eigene Tests. Fehler nennen Datenkennung und
@@ -88,13 +85,12 @@ neue Tests nur für bisher nicht abgedeckte eigenständige Anforderungen.
 
 ## Lokale Testaufrufe und Ausgabe
 
-**Jeder Unit-/Komponenten- und E2E-Einmallauf verwendet die Silent-Runner aus
-[AGENTS.md](../../AGENTS.md#prüfaufwand-begrenzen).** Sie starten den installierten
-Testprozess über `scripts/test-runner.mjs` genau einmal; `--silent` entfernt npm-Banner.
+Die Silent-Runner starten den installierten Testprozess über
+`scripts/test-runner.mjs` genau einmal. `--silent` entfernt npm-Banner.
 Auch `npm run check` nutzt den Runner; dessen Selbsttests gehören zur Pflichtsuite.
 
-`test:e2e:local` wählt Desktop- und Mobil-Chromium. `test:e2e` bleibt ohne Filter
-die vollständige Suite einschließlich Firefox und wird in CI verwendet.
+`test:e2e:local` wählt alle Desktop- und Mobil-Chromium-Fälle einschließlich
+beider KI-E2E. Firefox läuft in der vollständigen CI-Suite mit `test:e2e`.
 Für eine abweichende Browserauswahl `test:e2e` mit ausdrücklichem `--project`
 verwenden; zusätzliche Projektfilter beim lokalen Aufruf ergänzen dessen Auswahl.
 
@@ -118,7 +114,6 @@ Gezielte Aufrufe für alle bestehenden Vertikalen:
 Lerncheck- und Lernstand-E2E prüfen die App-Komposition und bleiben unter
 `e2e/app/`; dafür existieren keine eigenen E2E-Vertikalverzeichnisse.
 Weitere übergreifende App-Abläufe bei entsprechendem Änderungsumfang ergänzen.
-Für Dokumentation separat `npm run --silent test:docs` verwenden.
 
 Native Filter werden weitergereicht: Dateifilter wählen Dateinamen, Namensfilter
 sind reguläre Ausdrücke. Reporter und Einmallauf nicht überschreiben.
@@ -133,7 +128,7 @@ Jeder Lauf speichert Rohtext, stdout/stderr, JSON-Bericht und Größenmessung in
 einem neuen Betriebssystem-Temp-Verzeichnis; Fehler nennen den Pfad.
 `--log-dir ABSOLUTER_PFAD` erlaubt ein neues Messverzeichnis außerhalb des Repositorys.
 Protokolle bleiben lokal, außerhalb von Git und externen Diensten.
-Fehlerausgabe nicht nochmals kürzen; vorhandene Protokolle lesen, Tests nicht nur zum Wiederherstellen von Details wiederholen.
+Vorhandene Protokolle bei Bedarf gezielt lesen.
 
 ### Bei einem Timeout
 
