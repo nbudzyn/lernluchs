@@ -662,7 +662,7 @@ describe("public content topics", () => {
         .filter((source) => source.mediaType === "text").length,
     ).toBeGreaterThan(0);
   });
-  it("provides audio sources with titles and HTTPS links for their topics", () => {
+  it("provides audio sources with titles and valid delivery URLs", () => {
     const audioSources = topics.items.flatMap((item) =>
       item.sources
         .filter((source) => source.mediaType === "audio")
@@ -684,10 +684,13 @@ describe("public content topics", () => {
         .not.toBe("");
       expect
         .soft(
-          URL.canParse(source.url) ? new URL(source.url).protocol : null,
-          topicId + ": " + source.url + ": HTTPS-Quelle",
+          source.url,
+          topicId +
+            ": " +
+            source.url +
+            ": HTTPS- oder mitgelieferte Audioquelle",
         )
-        .toBe("https:");
+        .toMatch(/^(?:https:\/\/|podcasts\/[a-z0-9-]+\.m4a$)/);
     }
   });
   it("places the new primary-source podcasts first and retains the earlier audio", () => {
@@ -696,7 +699,7 @@ describe("public content topics", () => {
       "agent-protocol-integration":
         "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
       "versioned-library-docs-with-context7":
-        "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
+        "podcasts/context7-spring-boot.m4a",
       "design-and-legacy-specification":
         "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
       "token-efficiency-tools":

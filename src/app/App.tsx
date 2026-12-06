@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
 import { TopicBrowser } from "../verticals/topics";
+import { useAudioPlayer } from "../verticals/audio-player";
 import {
   availableLearningCheckTopicIds,
   LearningCheck,
@@ -19,6 +20,7 @@ import "./App.css";
 export function App() {
   const learningState = useLearningState();
   const sourceCompletion = useSourceCompletion();
+  const audioPlayer = useAudioPlayer();
   const checkTrigger = useRef<HTMLElement | null>(null);
   const [activeCheck, setActiveCheck] = useState<{
     id: string;
@@ -50,6 +52,7 @@ export function App() {
           learnedTopicIds={learningState.learnedTopicIds}
           completedSourceUrls={sourceCompletion.completedSourceUrls}
           onSourceCompletedChange={sourceCompletion.setSourceCompleted}
+          onPlayPodcast={audioPlayer.play}
           availableLearningCheckTopicIds={availableLearningCheckTopicIds}
           learningCheck={
             activeCheck
@@ -79,6 +82,7 @@ export function App() {
           />
         </div>
       )}
+      <div className="app-bottom-panel">{audioPlayer.panel}</div>
     </main>
   );
 }

@@ -18,6 +18,10 @@ Verfügbare Check-IDs und gelernte Themen-IDs kommen über die Komponentenschnit
 Manuelle Quellenmarkierungen kommen ebenfalls über Props: abgeschlossene Quellen-URLs
 und ein Callback `(url, completed)`. Themen besitzt die medienabhängige Anzeige
 Gelesen/Gehört/Gesehen, App verbindet sie mit der Persistenz im Lernstand.
+Mitgelieferte Audio-Zusammenfassungen nutzen einen relativen Audiopfad im
+statischen Build, ein eigenes Veröffentlichungsdatum und einen optionalen
+bisherigen Markierungsschlüssel. Themen zeigt Download und Wiedergabeaktion
+und übergibt Titel und URL über seinen Callback an App.
 
 Hilfe/Impressum kommen als `supplementaryViews`-JSX. Themen steuert deren Ansicht
 und Browser-Rückweg aus schmalen Themen-/Hilfe-/Impressumansichten.
@@ -67,6 +71,17 @@ verständliche Fehlerhinweise. Die exakte URL identifiziert eine Quelle über
 Themen hinweg; unbekannte oder entfernte Quellen bleiben harmlose lokale Einträge.
 Öffnen einer Quelle markiert sie nicht. Beschädigte Daten werden nur im eigenen
 Eintrag zurückgesetzt, fehlgeschlagene Schreibvorgänge gelten nicht als gespeichert.
+
+## Bestehende Vertikale: Audioplayer
+
+`audio-player` kapselt den nativen Audioplayer, die ausgewählte Folge und
+Medienfehler. Der öffentliche Einstieg `useAudioPlayer` stellt nur
+`play(title, url)` und die Playeransicht bereit. App verbindet den Startaufruf
+mit der Themenansicht und hält die Playeransicht im unteren App-Layout über
+Ansichtswechsel hinweg eingehängt. Der untere Layoutbereich reserviert Platz,
+sobald das Wurzelelement der Ansicht sichtbar ist. Die Playeransicht setzt
+`hidden` am Wurzelelement, solange keine Folge ausgewählt ist. Das App-Layout
+stellt verschachtelten Scrollbereichen die verfügbare Inhaltshöhe bereit.
 
 ## Übergreifende Grenzen
 

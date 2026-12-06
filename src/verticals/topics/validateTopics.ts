@@ -1,4 +1,5 @@
 import type { Topics, TopicSource, TopicValidation } from "./topicContract";
+import { isBundledAudioPath } from "./bundledAudio";
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const durationPattern = /^(?:\d+:)?\d{1,2}:[0-5]\d$/;
@@ -72,6 +73,24 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
+function validSourceLocation(source: TopicSource): boolean {
+  if (!isBundledAudioPath(source.url))
+    return isHttpsUrl(source.url) && source.previousCompletionUrl === undefined;
+  return (
+    source.type === "audio-summary" &&
+    source.mediaType === "audio" &&
+    source.publishedAt !== undefined &&
+    (source.previousCompletionUrl === undefined ||
+      isHttpsUrl(source.previousCompletionUrl))
+  );
+}
+
+function isCalendarDate(value: string): boolean {
+  if (!datePattern.test(value)) return false;
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
 export function validateTopics(candidate: Topics): TopicValidation {
   const seenIds = new Set<string>();
   const errors: string[] = [];
@@ -118,12 +137,14 @@ export function validateTopics(candidate: Topics): TopicValidation {
       seenSources.add(identity);
       if (
         !hasText(source.title) ||
-        !isHttpsUrl(source.url) ||
+        !validSourceLocation(source) ||
         !sourceTypes.has(source.type) ||
         !validMedia(source) ||
         !["primary", "secondary"].includes(source.origin) ||
         !["de", "en"].includes(source.language) ||
-        !datePattern.test(source.checkedAt)
+        !datePattern.test(source.checkedAt) ||
+        (source.publishedAt !== undefined &&
+          !isCalendarDate(source.publishedAt))
       ) {
         errors.push(`Invalid source for item: ${item.id}`);
       }

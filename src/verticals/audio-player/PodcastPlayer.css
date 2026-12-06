@@ -1,0 +1,36 @@
+.podcast-player {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0.375rem 1rem;
+}
+
+.podcast-player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.podcast-player-header strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podcast-player-header button {
+  border: 0;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.podcast-player audio {
+  display: block;
+  width: 100%;
+}
+
+.podcast-player p {
+  margin: 0;
+  color: var(--error);
+}

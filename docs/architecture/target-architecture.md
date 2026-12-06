@@ -5,7 +5,8 @@
 Clientseitiges React/TypeScript; Vite erzeugt statische Dateien für GitHub Pages.
 `topics` besitzt öffentliche Themen, Quellen, Metadaten und die Themenansicht,
 `learning-checks` Fragenpools/Validierung und flüchtige Check-Antworten,
-`learning-state` den lokalen Lernstand. `help` und `imprint` besitzen ihre Inhalte.
+`learning-state` den lokalen Lernstand und `audio-player` die appweite
+Audiowiedergabe. `help` und `imprint` besitzen ihre Inhalte.
 
 Die [Vertikalverträge](verticals-and-boundaries.md) beschreiben die Verbindungen
 im Detail. Die [Qualitätsstrategie](../quality/verification-strategy.md)

@@ -19,6 +19,8 @@ export type TopicSource = {
   origin: "primary" | "secondary";
   language: "de" | "en";
   checkedAt: string;
+  publishedAt?: string;
+  previousCompletionUrl?: string;
 };
 
 export type TopicContent = {

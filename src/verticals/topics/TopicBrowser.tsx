@@ -25,6 +25,15 @@ import type {
 import "./TopicBrowser.css";
 import { AiSearchPicker } from "./AiSearchPicker";
 import { useSemanticFilter } from "./useSemanticFilter";
+import { bundledAudioUrl, isBundledAudioPath } from "./bundledAudio";
+
+type PlayPodcast = (title: string, url: string) => void;
+
+const sourceDateFormat = new Intl.DateTimeFormat("de-DE", {
+  month: "short",
+  year: "2-digit",
+  timeZone: "UTC",
+});
 
 const editorialStatusLabels: Record<EditorialStatus, string> = {
   active: "Aktiv",
@@ -59,11 +68,13 @@ function SourceGroup({
   sources,
   completedSourceUrls,
   onSourceCompletedChange,
+  onPlayPodcast,
 }: {
   title: string;
   sources: TopicSource[];
   completedSourceUrls: readonly string[];
   onSourceCompletedChange?: (url: string, completed: boolean) => void;
+  onPlayPodcast?: PlayPodcast;
 }) {
   if (sources.length === 0) return null;
 
@@ -75,66 +86,127 @@ function SourceGroup({
         role="list"
       >
         {sources.map((source) => (
-          <li key={source.url}>
-            {onSourceCompletedChange && (
-              <label className="source-completion">
-                <input
-                  type="checkbox"
-                  title={sourceCompletionLabels[source.mediaType]}
-                  checked={completedSourceUrls.includes(source.url)}
-                  aria-label={`${sourceCompletionLabels[source.mediaType]}: ${source.title}`}
-                  onChange={(event) =>
-                    onSourceCompletedChange(
-                      source.url,
-                      event.currentTarget.checked,
-                    )
-                  }
-                />
-              </label>
-            )}
-            <div className="source-description">
-              {source.mediaType === "audio" && (
-                <svg
-                  aria-label="Audio"
-                  className="source-audio-icon"
-                  role="img"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z" />
-                </svg>
-              )}
-              {source.mediaType === "video" && (
-                <svg
-                  aria-label="Video"
-                  className="source-video-icon"
-                  role="img"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect x="3" y="4" width="18" height="16" rx="1" />
-                  <path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" />
-                </svg>
-              )}
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.title}
-                {source.language === "de" ? " [DE]" : ""}
-              </a>
-              {source.mediaType !== "text" && source.duration && (
-                <> {source.duration}</>
-              )}
-              {source.mediaType === "video" && source.learningSegment && (
-                <>
-                  {" "}
-                  · Lernabschnitt: {source.learningSegment.start}–
-                  {source.learningSegment.end}
-                </>
-              )}
-            </div>
-          </li>
+          <SourceRow
+            key={source.url}
+            source={source}
+            completedSourceUrls={completedSourceUrls}
+            onSourceCompletedChange={onSourceCompletedChange}
+            onPlayPodcast={onPlayPodcast}
+          />
         ))}
       </ul>
     </section>
+  );
+}
+
+function SourceRow({
+  source,
+  completedSourceUrls,
+  onSourceCompletedChange,
+  onPlayPodcast,
+}: {
+  source: TopicSource;
+  completedSourceUrls: readonly string[];
+  onSourceCompletedChange?: (url: string, completed: boolean) => void;
+  onPlayPodcast?: PlayPodcast;
+}) {
+  const completionUrl = source.previousCompletionUrl ?? source.url;
+  const title = source.title + (source.language === "de" ? " [DE]" : "");
+  const bundled = isBundledAudioPath(source.url);
+  const href = bundled ? bundledAudioUrl(source.url) : source.url;
+  return (
+    <li>
+      {onSourceCompletedChange && (
+        <label className="source-completion">
+          <input
+            type="checkbox"
+            title={sourceCompletionLabels[source.mediaType]}
+            checked={completedSourceUrls.includes(completionUrl)}
+            aria-label={`${sourceCompletionLabels[source.mediaType]}: ${source.title}`}
+            onChange={(event) =>
+              onSourceCompletedChange(
+                completionUrl,
+                event.currentTarget.checked,
+              )
+            }
+          />
+        </label>
+      )}
+      <div className="source-description">
+        {source.mediaType === "audio" && (
+          <svg
+            aria-label="Audio"
+            className="source-audio-icon"
+            role="img"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z" />
+          </svg>
+        )}
+        {source.mediaType === "video" && (
+          <svg
+            aria-label="Video"
+            className="source-video-icon"
+            role="img"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="1" />
+            <path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" />
+          </svg>
+        )}
+        {bundled ? (
+          onPlayPodcast ? (
+            <button
+              className="source-play"
+              type="button"
+              onClick={() => onPlayPodcast(title, href)}
+            >
+              {title} abspielen
+            </button>
+          ) : (
+            title
+          )
+        ) : (
+          <a href={href} rel="noreferrer" target="_blank">
+            {title}
+          </a>
+        )}
+        {source.mediaType !== "text" && source.duration && (
+          <> {source.duration}</>
+        )}
+        {source.mediaType === "video" && source.learningSegment && (
+          <>
+            {" "}
+            · Lernabschnitt: {source.learningSegment.start}–
+            {source.learningSegment.end}
+          </>
+        )}
+        {source.publishedAt && (
+          <>
+            {" · "}
+            <time dateTime={source.publishedAt}>
+              {sourceDateFormat
+                .format(new Date(source.publishedAt))
+                .replaceAll(".", "")}
+            </time>
+          </>
+        )}
+        {bundled && (
+          <>
+            {" · "}
+            <a
+              href={href}
+              download={source.url.slice("podcasts/".length)}
+              aria-label={`Download: ${title}`}
+            >
+              Download
+            </a>
+          </>
+        )}
+      </div>
+    </li>
   );
 }
 
@@ -150,6 +222,7 @@ export function TopicBrowser({
   learnedTopicIds = [],
   completedSourceUrls = [],
   onSourceCompletedChange,
+  onPlayPodcast,
   availableLearningCheckTopicIds = [],
   supplementaryViews,
   onStartLearningCheck,
@@ -161,6 +234,7 @@ export function TopicBrowser({
   learnedTopicIds?: string[];
   completedSourceUrls?: readonly string[];
   onSourceCompletedChange?: (url: string, completed: boolean) => void;
+  onPlayPodcast?: PlayPodcast;
   availableLearningCheckTopicIds?: readonly string[];
   onStartLearningCheck?: (id: string, title: string) => void;
   learningCheck?: { status: "closed" } | { status: "open"; onExit: () => void };
@@ -896,6 +970,7 @@ export function TopicBrowser({
                 title="Primärquellen"
                 completedSourceUrls={completedSourceUrls}
                 onSourceCompletedChange={onSourceCompletedChange}
+                onPlayPodcast={onPlayPodcast}
                 sources={selectedItem.sources.filter(
                   (source) => source.origin === "primary",
                 )}
@@ -904,6 +979,7 @@ export function TopicBrowser({
                 title="Sekundärquellen"
                 completedSourceUrls={completedSourceUrls}
                 onSourceCompletedChange={onSourceCompletedChange}
+                onPlayPodcast={onPlayPodcast}
                 sources={selectedItem.sources.filter(
                   (source) => source.origin === "secondary",
                 )}

@@ -8,19 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Mitgelieferte Podcasts ermöglichen mit paralleler Abspielfunktion
-Ziel:
-- Die Anwendung ermöglicht als Quellen nicht nur Links auf Podcasts, sondern auch Podcasts, die im Repo liegen.
-- Bei der Anzeige bei den Quellen soll das Veröffentlichungsdatum angezeigt werden, damit der Lernende die Aktualität der Informationen einschätzen kann. Anzeige nach dem (de) in der Form "Dez 26"
-- Der Lernende soll die Podcasts abspielen können - ohne Download und auch während er in der Anwendung weiter navigiert.
-  - Player-Funktionalität mit Pause und zeitlicher Navigation.  
-  - Download sollte alternativ möglich sein.
-  - Technologie soll für Windows und Android geeignet sein (kein Android zum Test installieren!)
-  - Wenn das mit Standard-Browsermitteln allein nicht geht, dann lass drei Subagenten drei GUI-Entwürfe machen. Professionelle Design-Sprache, einheitlich über die Vertikalen. Solltest du dazu eine eigene Seite implementieren, dann mach dazu eine neue Vertikale
-- Als Beispiel lade einen der bereits integrierten NotebookLM-Podcasts herunter und integriere ihn als "mitgelieferten" Podcast in die App. Entferne den Web-Link aus der App. Wenn dieses NotebookLM-Notebook nur diesen Podcast hat dann lösche dieses Notebook.
-
-Ich möchte wenige Freigaben haben. Ggf. Skripte schreiben, damit ich nicht jeden einzelnen Browser-Klick bestätigen muss.
-
 ## Alle integrierten Notebook-Podcasts downloaden und ins Repo integrieren als "mitgelieferte Podcasts"
 Alle integrierten Notebook-Podcasts downloaden und ins Repo integrieren als "mitgelieferte Podcasts".
 

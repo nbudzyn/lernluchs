@@ -3727,7 +3727,10 @@ export const topics: Topics = {
         },
         {
           title: "Die Context7 Versionsfalle bei Spring Boot",
-          url: "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
+          url: "podcasts/context7-spring-boot.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
+          publishedAt: "2026-11-29",
           type: "audio-summary",
           mediaType: "audio",
           duration: "14:01",

@@ -26,6 +26,7 @@ describe("public vertical entrypoints", () => {
     expect
       .soft(entrypoints)
       .toEqual([
+        "audio-player",
         "help",
         "imprint",
         "learning-checks",

@@ -481,7 +481,7 @@
 .topic-browser-detail {
   position: sticky;
   top: 0;
-  max-height: 100vh;
+  max-height: var(--app-content-height, 100vh);
   overflow: auto;
   overflow-wrap: anywhere;
 }
@@ -608,6 +608,16 @@
   height: 1.1rem;
   margin: 0;
   accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.source-play {
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  text-align: left;
+  text-decoration: underline;
   cursor: pointer;
 }
 
