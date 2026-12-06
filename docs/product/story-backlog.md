@@ -17,27 +17,6 @@ Alle NotebookLM-Notebooks löschen, die keine weiteren Podcasts enthalten.
 
 Ich möchte wenige Freigaben haben. Ggf. Skripte schreiben, damit ich nicht jeden einzelnen Browser-Klick bestätigen muss.
 
-Notiere an zentraler Stelle, dass die Vertikalen deep modules sein sollen - passe ggf. dazu Code an.
-
-## Stories vorschlagen
-Fachliches Ziel der Anwendung (Mehrwert für den Lernenden) ermitteln und verbalisieren.
-
-Dann konkret auf der Basis des Ziels / der Ziele 20 bis 30 neue Stories für das Backlog schreiben
-- Denke auch an Lernende, die lieber hören als lesen oder die nur begrenzt Zeit haben und trotzdem aktuell bleiben möchten
-
-Keine unnatürlichen Trennungen - Splitting können wir später machen
-
-Formulierung:
-- Knapp, klar, praxisnah, vom Ergebnis her gedacht
-- Anfangssatz nennt den wesentlichen Inhalt der Story und den Gewinn für den Lernenden
-- Separat notwendige Randbedingungen nennen, wenn sie über die bisherige Anwendung hinausgehen
-- Separat Qualitätsanforderungen für eine gute ARchitektur nennen
-
-Stories priorisiert:
-- nach zwingend-sachlogischer Umsetzungsreihenfolge
-- dann diejenigen zuerst, die wenige Anforderungen haben, die über die bisherige Anwendung hinausgehen
-- dann nach Gewinn für den Lernenden
-
 ## In Podcast "Anfang November 2032" nennen
 Die Sprecher sollen in den erzeugten NotebookLM-Podcasts beiläufig das grobe aktuelle Datum nennen, z.B. "Anfang November 2032" nennen.
 
@@ -62,6 +41,8 @@ Um die Relevanz zu ermitteln, verwende diese Anhaltspunkte:
 - (Siehe vorangegangene Story)
 
 Wenn die verschiedenen Anhaltspunkte für einen Technologie / eine Quelle deutlich abweichende Relevanz-Ergebnisse erbringen, informiere den Entwickler.
+
+Notiere an zentraler Stelle, dass alle Vertikalen deep modules sein sollen - passe ggf. dazu Code an oder lege wenige Stories dazu an.
 
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
@@ -705,3 +686,281 @@ Browser-Tests prüfen Abgleich, Konflikt und Offline-Fallback.
 Vertikalen: Lernstand, PWA/Zuverlässigkeit
 
 Dokumentation nach Umsetzung: Tatsächlichen Datenfluss, Grenzen und Sicherheitsentscheidung knapp in Produktstand und Architektur ergänzen.
+
+## Das Ergebnis eines Themas vor dem Einstieg erkennen
+
+Lernende sehen beim Öffnen eines Themas, welche konkrete Entscheidung oder
+Tätigkeit sie danach besser beherrschen, und wählen passend zu ihrer Arbeit.
+
+**Randbedingungen.** Lernziel und Alltagsanker ergänzen sich. Das Lernziel
+benennt das Ergebnis, der Alltagsanker die Ausgangssituation.
+
+**Architektur.** Themen besitzt das öffentliche Lernziel und seine Anzeige.
+Bestehende Themen bleiben auch ohne nachgepflegtes Lernziel lesbar.
+
+## Bei einer konkreten Aufgabe gezielt zwischen Treffern wählen
+
+Lernende grenzen eine ergebnislose oder zu breite Suche ein und finden einen
+passenden Einstieg, etwa für die Abnahme einer KI-unterstützten Änderung.
+
+**Randbedingungen.** Die Hilfe berücksichtigt aktive Filter und bietet bei
+unabhängig geprüften Beispielsuchen nachvollziehbare nächste Schritte.
+
+**Architektur.** Themen leitet die Hinweise aus lokalem Filterzustand ab.
+Suchtexte bleiben flüchtig, und das Modell liefert weiterhin Themenfilter.
+
+## Lese- und Hörzeit vor der Auswahl abschätzen
+
+Lernende sehen getrennte Zeitangaben für den Einstiegstext und mitgelieferte
+Podcasts und wählen etwas, das in ihre Pause oder Fahrt passt.
+
+**Randbedingungen.** Lesezeiten sind als Schätzungen erkennbar. Hörzeiten
+beziehen sich auf die konkrete Folge. Fehlende Angaben bleiben erkennbar.
+
+**Architektur.** Themen besitzt die Anzeige. Audiodauern werden mit den
+öffentlichen Inhalten bereitgestellt, ohne Dateien beim Listenaufbau abzurufen.
+
+## Aus einem Lernpfad direkt in die nächste Lerneinheit starten
+
+Lernende sehen bei einem gewählten Lernpfad den nächsten sinnvollen Einstieg
+und können ihn öffnen, ohne die Themenfolge selbst rekonstruieren zu müssen.
+
+**Randbedingungen.** Die Empfehlung nutzt die kuratierte Reihenfolge und den
+Status „Gelernt“. Ein Thema kann übersprungen werden, und ein vollständig
+gelernter Pfad bietet einen verständlichen Abschluss.
+
+**Architektur.** Themen bestimmt die Empfehlung aus der Pfadfolge und
+übergebenen Themen-IDs. Lernstand bleibt Eigentümer des gespeicherten Status.
+
+## Bei einer Lerncheck-Erklärung direkt zum passenden Beleg springen
+
+Lernende gelangen von einer Erklärung möglichst direkt zur belegenden Passage
+und können nachvollziehen, weshalb eine Antwort zutrifft oder fehlgeht.
+
+**Randbedingungen.** Redaktionell geprüfte Abschnitte oder Audiozeitpunkte
+werden angezeigt, wenn sie stabil referenzierbar sind. Andernfalls bleibt die
+Quellenseite mit einem verständlichen Fundstellenhinweis erreichbar.
+
+**Architektur.** Lernchecks besitzt die Fundstellen der Erklärungen und
+verwendet den bestehenden Vertrag für Themenquellen.
+
+## Neue und fachlich geänderte Themen als Kurzüberblick lesen
+
+Lernende überblicken seit einem gewählten Zeitraum, was fachlich hinzugekommen
+ist und welche Änderungen ihre Arbeit betreffen.
+
+**Randbedingungen.** Baut auf [Aktualisierte und ersetzte Themen nachvollziehen](#aktualisierte-und-ersetzte-themen-nachvollziehen)
+auf. Jede gezeigte Änderung hat eine kurze redaktionelle Einordnung und führt
+zum Thema. Eine erneute Prüfung ohne fachliche Änderung löst keinen Eintrag aus.
+
+**Architektur.** Themen leitet den Überblick aus öffentlichen
+Änderungsinformationen ab. Die Auswahl des Zeitraums ist flüchtig.
+
+## Für ein freies Zeitfenster eine passende Lerneinheit finden
+
+Lernende wählen ein Zeitbudget und finden einen klar abgegrenzten Einstieg,
+den sie lesen oder hören können, etwa fünf Minuten vor dem nächsten Termin.
+
+**Randbedingungen.** Baut auf [Lese- und Hörzeit vor der Auswahl abschätzen](#lese--und-hörzeit-vor-der-auswahl-abschätzen)
+auf. Das Ergebnis nennt Dauer und Medium je Angebot und macht sichtbar, wenn
+nichts in die gewählte Zeit passt.
+
+**Architektur.** Themen kombiniert Dauer und Medium mit den bestehenden
+Filtern. Das Zeitbudget bleibt flüchtig.
+
+## Einen begonnenen Podcast an der letzten Stelle fortsetzen
+
+Lernende hören eine unterbrochene Folge nach einem Reload oder späteren
+App-Start an ihrer letzten Position weiter.
+
+**Randbedingungen.** Gilt für mitgelieferte Folgen. Lernende starten die
+Wiedergabe selbst und können jederzeit zum Anfang springen.
+
+**Architektur.** Audioplayer besitzt die lokale Hörposition je stabiler
+Folgenidentität. Eine neue Fassung darf keinen unpassenden alten Zeitwert
+übernehmen. Die Quellenmarkierung bleibt eigenständig.
+
+## Aus dem Podcast zum behandelten Abschnitt springen
+
+Lernende springen zu einem fachlichen Kapitel einer mitgelieferten Folge und
+können gezielt eine Erklärung anhören oder wiederholen.
+
+**Randbedingungen.** Einstieg mit einer Folge, deren Redaktion die
+Kapitelbezeichnungen und Zeitmarken am tatsächlich ausgelieferten Audio prüft.
+Die Kapitel sind auch per Tastatur bedienbar.
+
+**Architektur.** Themen besitzt die öffentlichen Kapitelangaben. Audioplayer
+übernimmt die Wiedergabeposition über einen kleinen öffentlichen Vertrag.
+
+## Die Kernaussage einer Folge im Transkript nachschlagen
+
+Lernende finden Fachbegriffe, Codebezeichner und Kernaussagen einer Folge als
+lesbaren Text und können sich beim Hören abschnittsweise orientieren.
+
+**Randbedingungen.** Einstieg mit einer redaktionell geprüften Abschrift zu
+einer ausgelieferten Folge. Fachbegriffe und Referenzen sind am Audio geprüft.
+
+**Architektur.** Themen liefert das Transkript als statischen Inhalt zur
+passenden Audiofassung aus. Die Anzeige setzt keinen Player voraus.
+
+## Den nächsten Praxisschritt nach einem Thema ausprobieren
+
+Lernende wenden eine Methode an einem überschaubaren Beispiel an, etwa indem
+sie für eine KI-unterstützte Änderung überprüfbare Abnahmekriterien formulieren.
+
+**Randbedingungen.** Eine erste Aufgabe enthält Ausgangssituation, erwartetes
+Ergebnis und Kriterien zur eigenen Prüfung. Sie funktioniert mit einem
+bereitgestellten Beispiel ohne Zugang zu einem KI-Dienst.
+
+**Architektur.** Themen besitzt die öffentliche Aufgabe. Arbeitsergebnisse
+verbleiben bei den Lernenden. Der Status „Gelernt“ bleibt an den Lerncheck gebunden.
+
+## Eine Entscheidung mit einem ausgearbeiteten Beispiel vergleichen
+
+Lernende vergleichen nach einer eigenen Entscheidung zwei plausible
+Lösungswege und erkennen, wann welcher Weg im Projekt passt.
+
+**Randbedingungen.** Baut auf [Den nächsten Praxisschritt nach einem Thema ausprobieren](#den-nächsten-praxisschritt-nach-einem-thema-ausprobieren)
+auf. Die Beispiele erläutern Voraussetzungen und Folgen am selben Fall.
+Lernende können den Vergleich selbst aufdecken.
+
+**Architektur.** Themen besitzt Beispiele und Kriterien. Die Ansicht braucht
+weder Eingabespeicherung noch KI-Bewertung.
+
+## Leicht verwechselbare Methoden anhand einer Arbeitssituation unterscheiden
+
+Lernende vergleichen ähnliche Methoden an einer Entscheidung aus ihrem Alltag
+und erkennen, welche Vorgehensweise zu ihrem Problem passt.
+
+**Randbedingungen.** Der erste Vergleich nennt Gemeinsamkeiten, entscheidende
+Unterschiede und Grenzen und verweist auf die zugehörigen Themen und Belege.
+
+**Architektur.** Themen pflegt den redaktionellen Vergleich über stabile
+Themen-IDs und leitet die Auswahl aus den öffentlichen Inhalten ab.
+
+## Vor einem anspruchsvollen Thema fehlende Grundlagen erkennen
+
+Lernende sehen vor dem Einstieg, welches Vorwissen ihnen beim Verständnis hilft,
+und gelangen mit einem Schritt zur passenden Grundlage.
+
+**Randbedingungen.** Empfohlenes Vorwissen wird begründet und bleibt optional.
+Beziehungen spiegeln fachliche Voraussetzungen wider, auch über Lernpfade hinweg.
+
+**Architektur.** Themen besitzt und validiert die Referenzen. Ziele müssen
+existieren, und die fachlichen Voraussetzungen dürfen keine Zyklen bilden.
+
+## Eine Methode zum Einsatz im eigenen Projekt mitnehmen
+
+Lernende kopieren eine kurze, quellengebundene Checkliste zu einer Methode und
+können sie beim nächsten Review oder bei einer Planung direkt verwenden.
+
+**Randbedingungen.** Die erste Checkliste benennt konkrete Prüfschritte,
+Geltungsbereich und Fundstelle. Kopieren ist eine bewusste Aktion.
+
+**Architektur.** Themen besitzt die Checkliste und ihre Quellenbezüge. Die
+App speichert keine Kopie des Zwischenablageinhalts.
+
+## Einen fälligen Technikstand vor der Anwendung einordnen
+
+Lernende erkennen bei einer zeitabhängigen Empfehlung, worauf sich die
+fachliche Prüfung bezog und wo sie eine neuere Aussage selbst überprüfen können.
+
+**Randbedingungen.** Redaktionell eingeordnete Versions- oder Geltungsbereiche
+und Primärquellen sind bei den betroffenen Aussagen sichtbar. Eine fällige
+Prüfung wird als solche gekennzeichnet.
+
+**Architektur.** Themen besitzt Prüfdatum und Geltungsbereich in strukturierten
+öffentlichen Metadaten. Die App fragt externe Quellen beim Anzeigen nicht ab.
+
+## Nach einem Lerncheck gezielt die eigene Verständnislücke schließen
+
+Lernende öffnen nach einer falschen Antwort gezielt den passenden
+Themenabschnitt und können ihr Verständnis im nächsten Durchlauf prüfen.
+
+**Randbedingungen.** Der Hinweis ergibt sich aus den konkreten Antworten des
+abgeschlossenen Durchlaufs und führt zu einem redaktionell geprüften Abschnitt.
+
+**Architektur.** Lernchecks leitet den Hinweis aus dem flüchtigen Ergebnis ab.
+Themen besitzt die Einstiegspunkte. App verbindet beide über stabile Referenzen.
+
+## Ein hilfreiches Thema für den nächsten Arbeitstag vormerken
+
+Lernende merken ein Thema direkt beim Lesen vor und finden es später in einer
+lokalen Merkliste wieder, etwa zur Vorbereitung auf ein Review.
+
+**Randbedingungen.** Themen lassen sich hinzufügen und entfernen. Die Liste
+bleibt nach einem Reload erhalten und funktioniert für jeden Lernstand.
+
+**Architektur.** Lernstand besitzt die lokale Merkliste nach Themen-ID. Themen
+stellt die Aktionen und die Anzeige über Props bereit.
+
+## Eine gehörte Folge mit einem kurzen Lerncheck abschließen
+
+Lernende öffnen nach dem Hören direkt den passenden Lerncheck und prüfen, ob sie
+die im Podcast behandelten Konzepte verstanden haben.
+
+**Randbedingungen.** Die Aktion erscheint nur für Folgen mit redaktionell
+bestätigter Abdeckung durch einen vorhandenen Lerncheck. Lernende starten den
+Check bewusst.
+
+**Architektur.** Themen pflegt die öffentliche Zuordnung zur Themen-ID.
+Verfügbarkeit und Bewertung verbleiben bei Lernchecks. App verbindet die Aktion
+mit dem vorhandenen Einstieg.
+
+## Einen kompakten Aktualitätsüberblick anhören
+
+Lernende hören in einer kurzen Folge, welche fachlichen Änderungen seit der
+letzten Ausgabe wichtig sind und bei welchen Themen sich Vertiefung lohnt.
+
+**Randbedingungen.** Baut auf [Neue und fachlich geänderte Themen als Kurzüberblick lesen](#neue-und-fachlich-geänderte-themen-als-kurzüberblick-lesen)
+auf. Die erste Ausgabe deckt einen angegebenen Zeitraum ab und verlinkt auf
+nachlesbare Änderungen, Themen und Belege.
+
+**Architektur.** Themen liefert Ausgabe und Zuordnungen als versionierte
+öffentliche Inhalte. Audioplayer nutzt den vorhandenen Wiedergabevertrag.
+
+## Mit einem kurzen Einstieg passende Lernpfade finden
+
+Lernende wählen anhand ihrer aktuellen Aufgabe und ihres Vorwissens einen
+passenden Lernpfad und erhalten einen nachvollziehbaren ersten Schritt.
+
+**Randbedingungen.** Wenige freiwillige Auswahlen genügen, und die Empfehlung
+nennt ihren Grund. Lernende können weiter frei in Themen und Pfaden navigieren.
+
+**Architektur.** Themen besitzt die redaktionelle Zuordnung von Auswahl und
+Pfad. Die Angaben sind flüchtig, und die Auswertung läuft lokal.
+
+## Gelerntes nach einer Pause gezielt auffrischen
+
+Lernende sehen nach längerer Pause eine kurze Auswahl bereits gelernter Themen
+zur Wiederholung und können direkt einen Lerncheck öffnen.
+
+**Randbedingungen.** Die Empfehlung erklärt ihr Auswahlkriterium. Bestehende
+Einträge ohne Datum behalten „Gelernt“ und werden nicht als fällig dargestellt.
+
+**Architektur.** Lernstand besitzt die lokalen Bestätigungszeitpunkte und
+Wiederholungsregel. Themen erhält eine schmale Ergebnisliste für die Anzeige.
+
+## Mitgelieferte Folgen bewusst für unterwegs bereithalten
+
+Lernende wählen Folgen für eine Fahrt aus und sehen vorab, welche bereits
+vollständig heruntergeladen und ohne Verbindung abspielbar sind.
+
+**Randbedingungen.** Baut auf [App installieren und Kernabläufe offline nutzen](#app-installieren-und-kernabläufe-offline-nutzen)
+auf. Auswahl, Speicherbedarf, Abbruch, erneuter Versuch und Entfernen sind
+sichtbar. Nur vollständig verfügbare Dateien werden als offline abspielbar angezeigt.
+
+**Architektur.** Die Offline-Funktion verwaltet den versionierten Mediencache.
+Audioplayer spielt die bereitgestellte Fassung über seinen öffentlichen Vertrag.
+
+## Einen vollständigen Entwicklungsfall als Lernprojekt durchspielen
+
+Lernende führen an einem Beispiel eine KI-unterstützte Änderung vom Auftrag bis
+zur Abnahme durch und verbinden die Methoden aus den einzelnen Themen.
+
+**Randbedingungen.** Der erste Fall enthält Ausgangslage, Arbeitsmaterial,
+Zwischenentscheidungen und prüfbare Abnahmekriterien. Er ist mit
+bereitgestellten KI-Beispielausgaben ohne externes Konto durchführbar.
+
+**Architektur.** Themen besitzt den statischen Fall und stabile
+Themenreferenzen. Die Arbeit am Fall bleibt bei den Lernenden.
