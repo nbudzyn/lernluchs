@@ -86,12 +86,13 @@ describe("central topic editing", () => {
       if (!topic) continue;
       const actual = topic.sources
         .map((source) => {
-          if (!URL.canParse(source.url)) return source.url;
-          const url = new URL(source.url);
+          const identity = source.previousCompletionUrl ?? source.url;
+          if (!URL.canParse(identity)) return identity;
+          const url = new URL(identity);
           return source.mediaType === "video" &&
             url.hostname === "www.youtube.com"
             ? "youtube:" + url.searchParams.get("v")
-            : source.url;
+            : identity;
         })
         .sort();
       expect

@@ -90,12 +90,25 @@ test("shows the curated sources of topics outside the foundation path", async ({
       ).toEqual([...expectedLinks]);
       if (audioTitle) {
         const audioRow = article.locator("li").filter({ hasText: audioTitle });
-        await expect(audioRow).toContainText(`${audioTitle} [DE] 23:50`);
+        await expect(
+          audioRow.getByRole("button", {
+            name: `${audioTitle} [DE] abspielen`,
+          }),
+        ).toBeVisible();
+        await expect(audioRow).toContainText("23:50");
+        await expect(audioRow.locator("time")).toHaveAttribute(
+          "datetime",
+          /^\d{4}-\d{2}-\d{2}$/,
+        );
+        await expect(audioRow.locator("a[download]")).toHaveAttribute(
+          "href",
+          /\/podcasts\/[a-z0-9-]+\.m4a$/,
+        );
         await expect(audioRow.locator("svg[aria-label='Audio']")).toHaveCount(
           1,
         );
       }
-      for (const link of await article.getByRole("link").all()) {
+      for (const link of await article.locator("a:not([download])").all()) {
         await expect(link).toHaveAttribute("target", "_blank");
         await expect(link).toHaveAttribute("href", /^https:\/\//);
       }
@@ -113,5 +126,7 @@ function sourceTitle(id: string, index: number) {
 function sourceByUrl(id: string, url: string) {
   return topics.items
     .find((item) => item.id === id)!
-    .sources.find((source) => source.url === url)!;
+    .sources.find(
+      (source) => (source.previousCompletionUrl ?? source.url) === url,
+    )!;
 }

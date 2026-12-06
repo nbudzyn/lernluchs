@@ -42,7 +42,10 @@ export const topics: Topics = {
         },
         {
           title: "KI Risikomanagement jenseits grüner Pipelines",
-          url: "https://notebook.google.com/notebook/6470b468-6d6c-4ea0-9821-72a65333ca1e/artifact/c491b8f8-3908-4f43-b7ac-2a70dd286b2e",
+          url: "podcasts/human-ai-responsibility-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/6470b468-6d6c-4ea0-9821-72a65333ca1e/artifact/c491b8f8-3908-4f43-b7ac-2a70dd286b2e",
+          publishedAt: "2026-09-21",
           type: "audio-summary",
           mediaType: "audio",
           duration: "25:00",
@@ -172,7 +175,10 @@ export const topics: Topics = {
         },
         {
           title: "Spezifikationen sind der neue Quellcode",
-          url: "https://notebook.google.com/notebook/6e538076-e980-4471-a351-01d34903567f/artifact/0a86fe92-0c28-46d5-b30e-10349a67802a",
+          url: "podcasts/problem-understanding-and-change-boundaries-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/6e538076-e980-4471-a351-01d34903567f/artifact/0a86fe92-0c28-46d5-b30e-10349a67802a",
+          publishedAt: "2026-09-23",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:05",
@@ -182,7 +188,9 @@ export const topics: Topics = {
         },
         {
           title: "Spring AI und LangChain4j ohne Python-Sidecars",
-          url: "https://notebooklm.link.google/h0fbMDINkgRw",
+          url: "podcasts/problem-understanding-and-change-boundaries-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/h0fbMDINkgRw",
+          publishedAt: "2026-09-30",
           type: "audio-summary",
           mediaType: "audio",
           duration: "28:22",
@@ -306,7 +314,10 @@ export const topics: Topics = {
         },
         {
           title: "Nie wieder Stille Post im Code",
-          url: "https://notebook.google.com/notebook/554500c6-8784-4fe6-80bd-815b5693330c/artifact/f3673123-fc05-4a90-bc8c-fd368f7415d1",
+          url: "podcasts/domain-language-and-complexity-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/554500c6-8784-4fe6-80bd-815b5693330c/artifact/f3673123-fc05-4a90-bc8c-fd368f7415d1",
+          publishedAt: "2026-09-27",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:57",
@@ -406,14 +417,20 @@ export const topics: Topics = {
           mediaType: "audio",
           origin: "secondary",
           title: "Wie der Archäologie-Prompt Legacy-Code rettet",
-          url: "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
+          url: "podcasts/design-and-legacy-specification-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
+          publishedAt: "2026-11-28",
           language: "de",
           duration: "12:58",
           checkedAt: "2026-11-28",
         },
         {
           title: "Legacy Code mit KI sicher rekonstruieren",
-          url: "https://notebook.google.com/notebook/e3146540-4862-4f85-a548-e13ceb9b0ad6/artifact/10bf36a3-b005-438a-ae65-35c950f738eb",
+          url: "podcasts/design-and-legacy-specification-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/e3146540-4862-4f85-a548-e13ceb9b0ad6/artifact/10bf36a3-b005-438a-ae65-35c950f738eb",
+          publishedAt: "2026-11-01",
           duration: "18:01",
           type: "audio-summary",
           mediaType: "audio",
@@ -423,7 +440,9 @@ export const topics: Topics = {
         },
         {
           title: "KI-Agenten mit ADRs und Pseudocode bändigen",
-          url: "https://notebooklm.link.google/FkCKFPc1qhmF",
+          url: "podcasts/design-and-legacy-specification-3.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/FkCKFPc1qhmF",
+          publishedAt: "2026-09-30",
           type: "audio-summary",
           mediaType: "audio",
           duration: "26:32",
@@ -568,7 +587,9 @@ export const topics: Topics = {
         },
         {
           title: "Sicherer KI Code durch Spec Driven Development",
-          url: "https://notebooklm.link.google/gQ8peB8Ituje",
+          url: "podcasts/standards-and-constraint-rationale-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/gQ8peB8Ituje",
+          publishedAt: "2026-10-03",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:15",
@@ -662,7 +683,10 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-Assistenten Entwicklern nach dem Mund reden",
-          url: "https://notebook.google.com/notebook/6e4945e5-4da3-451f-a55f-567d0752d498/artifact/d1d3e847-c26d-4e7a-94c3-869278079ad9",
+          url: "podcasts/llm-fallibility-and-counterchecks-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/6e4945e5-4da3-451f-a55f-567d0752d498/artifact/d1d3e847-c26d-4e7a-94c3-869278079ad9",
+          publishedAt: "2026-11-03",
           duration: "22:09",
           type: "audio-summary",
           mediaType: "audio",
@@ -672,7 +696,9 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-Code knallharte Verifizierung braucht",
-          url: "https://notebooklm.link.google/oHeFwonSdM7H",
+          url: "podcasts/llm-fallibility-and-counterchecks-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/oHeFwonSdM7H",
+          publishedAt: "2026-10-03",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:11",
@@ -811,7 +837,9 @@ export const topics: Topics = {
         },
         {
           title: "KI-Halluzinationen mit Diátaxis und Gates stoppen",
-          url: "https://notebooklm.link.google/AT34SG35Drtz",
+          url: "podcasts/project-documentation-and-checklists-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/AT34SG35Drtz",
+          publishedAt: "2026-09-29",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:12",
@@ -890,14 +918,19 @@ export const topics: Topics = {
           mediaType: "audio",
           origin: "secondary",
           title: "Vertrauen in KI-Dokumentation mit OKF v0.3",
-          url: "https://notebook.google.com/notebook/f4fdeb4c-1bf6-4afb-a262-575ee3d26afe/artifact/88fad341-ba98-4457-8af3-b5bbf3c5e42f",
+          url: "podcasts/open-knowledge-format-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/f4fdeb4c-1bf6-4afb-a262-575ee3d26afe/artifact/88fad341-ba98-4457-8af3-b5bbf3c5e42f",
+          publishedAt: "2026-11-28",
           language: "de",
           duration: "28:26",
           checkedAt: "2026-11-28",
         },
         {
           title: "Warum viel Kontext Java KI Agenten schadet",
-          url: "https://notebooklm.link.google/3F9u8SJass7g",
+          url: "podcasts/open-knowledge-format-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/3F9u8SJass7g",
+          publishedAt: "2026-09-29",
           type: "audio-summary",
           mediaType: "audio",
           duration: "21:35",
@@ -1000,7 +1033,10 @@ export const topics: Topics = {
         },
         {
           title: "KI-Agenten bändigen mit AGENTS.md",
-          url: "https://notebook.google.com/notebook/6db9ba12-5e83-4a5a-a3a7-a99aa94671e1/artifact/9597ecbc-e414-42fd-9d83-03c1e27aeca8",
+          url: "podcasts/agents-md-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/6db9ba12-5e83-4a5a-a3a7-a99aa94671e1/artifact/9597ecbc-e414-42fd-9d83-03c1e27aeca8",
+          publishedAt: "2026-09-23",
           type: "audio-summary",
           mediaType: "audio",
           duration: "24:49",
@@ -1084,7 +1120,10 @@ export const topics: Topics = {
         },
         {
           title: "Eindeutige Anforderungen mit EARS",
-          url: "https://notebook.google.com/notebook/804b6663-97d7-4be6-824b-24b54eff63b1/artifact/7336accd-68bd-41de-845d-690f4f1ff314",
+          url: "podcasts/ears-requirements-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/804b6663-97d7-4be6-824b-24b54eff63b1/artifact/7336accd-68bd-41de-845d-690f4f1ff314",
+          publishedAt: "2026-09-26",
           type: "audio-summary",
           mediaType: "audio",
           duration: "18:48",
@@ -1188,7 +1227,10 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-Agenten ohne Markdown-Plan scheitern",
-          url: "https://notebook.google.com/notebook/4d11bf4c-c3b3-4f0e-a69e-8dc0be511835/artifact/13a375b4-f5fd-4e99-aa84-9c0565a3b164",
+          url: "podcasts/research-plan-tasks-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/4d11bf4c-c3b3-4f0e-a69e-8dc0be511835/artifact/13a375b4-f5fd-4e99-aa84-9c0565a3b164",
+          publishedAt: "2026-10-21",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:03",
@@ -1198,7 +1240,10 @@ export const topics: Topics = {
         },
         {
           title: "Vom Senior-Entwickler zum kritischen KI-Verifier",
-          url: "https://notebook.google.com/notebook/e8f2213d-6d4e-4a47-a523-fd9163a6a96e/artifact/afab811e-4bd2-4fb2-96fc-59406ac984be",
+          url: "podcasts/research-plan-tasks-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/e8f2213d-6d4e-4a47-a523-fd9163a6a96e/artifact/afab811e-4bd2-4fb2-96fc-59406ac984be",
+          publishedAt: "2026-09-27",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:37",
@@ -1291,7 +1336,9 @@ export const topics: Topics = {
         },
         {
           title: "RAG und KI-Agenten in Java",
-          url: "https://notebooklm.link.google/rkHWvtT6wD5S",
+          url: "podcasts/context-selection-and-reset-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/rkHWvtT6wD5S",
+          publishedAt: "2026-10-03",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:22",
@@ -1536,14 +1583,20 @@ export const topics: Topics = {
           mediaType: "audio",
           origin: "secondary",
           title: "Spring AI 2.1 Upgrade und Breaking Changes",
-          url: "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
+          url: "podcasts/java-ai-applications-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
+          publishedAt: "2026-11-28",
           language: "de",
           duration: "25:12",
           checkedAt: "2026-11-28",
         },
         {
           title: "Sichere KI Architektur für Java Backends",
-          url: "https://notebook.google.com/notebook/8368ac08-ebf1-4e4f-bb7d-2063f7e10c92/artifact/b17a5156-1692-4b44-9a6c-b8e0fca7283b",
+          url: "podcasts/java-ai-applications-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/8368ac08-ebf1-4e4f-bb7d-2063f7e10c92/artifact/b17a5156-1692-4b44-9a6c-b8e0fca7283b",
+          publishedAt: "2026-10-24",
           duration: "25:50",
           type: "audio-summary",
           mediaType: "audio",
@@ -1553,7 +1606,10 @@ export const topics: Topics = {
         },
         {
           title: "Sichere LLM-Endpunkte mit Spring AI",
-          url: "https://notebook.google.com/notebook/8b4f2ac5-db68-4076-a9a4-b70c3cc7e1b8/artifact/b9b8a784-e8a6-4fd3-9e5c-d34260c529f9",
+          url: "podcasts/java-ai-applications-3.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/8b4f2ac5-db68-4076-a9a4-b70c3cc7e1b8/artifact/b9b8a784-e8a6-4fd3-9e5c-d34260c529f9",
+          publishedAt: "2026-10-24",
           duration: "27:31",
           type: "audio-summary",
           mediaType: "audio",
@@ -1563,7 +1619,9 @@ export const topics: Topics = {
         },
         {
           title: "Spring AI 2.0 oder LangChain4j",
-          url: "https://notebooklm.link.google/u0T0goRCcnks",
+          url: "podcasts/java-ai-applications-4.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/u0T0goRCcnks",
+          publishedAt: "2026-10-07",
           type: "audio-summary",
           mediaType: "audio",
           duration: "24:16",
@@ -1643,7 +1701,10 @@ export const topics: Topics = {
         },
         {
           title: "Model Routing für KI Backends",
-          url: "https://notebook.google.com/notebook/e0ee0994-81f4-4a2b-88a3-832438ac23a9/artifact/a1c6561d-bed3-42e2-870f-f6540e111095",
+          url: "podcasts/task-based-model-routing-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/e0ee0994-81f4-4a2b-88a3-832438ac23a9/artifact/a1c6561d-bed3-42e2-870f-f6540e111095",
+          publishedAt: "2026-10-24",
           duration: "23:30",
           type: "audio-summary",
           mediaType: "audio",
@@ -1653,7 +1714,9 @@ export const topics: Topics = {
         },
         {
           title: "Decision Models beenden das JSON-Gefrickel",
-          url: "https://notebooklm.link.google/cMwKUNuKYShC",
+          url: "podcasts/task-based-model-routing-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/cMwKUNuKYShC",
+          publishedAt: "2026-10-10",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:11",
@@ -1746,7 +1809,9 @@ export const topics: Topics = {
         },
         {
           title: "EU AI Act Umsetzung in Java",
-          url: "https://notebooklm.link.google/934uwq5BacgN",
+          url: "podcasts/ai-content-provenance-and-disclosure-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/934uwq5BacgN",
+          publishedAt: "2026-10-10",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:21",
@@ -1863,7 +1928,10 @@ export const topics: Topics = {
         },
         {
           title: "Sichere Java Architektur für KI Agenten",
-          url: "https://notebook.google.com/notebook/02ced92f-9fe2-4d16-a43e-a138710f57a8/artifact/12778ed9-d818-4571-87cb-84b49cbd328e",
+          url: "podcasts/web-security-baseline-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/02ced92f-9fe2-4d16-a43e-a138710f57a8/artifact/12778ed9-d818-4571-87cb-84b49cbd328e",
+          publishedAt: "2026-11-03",
           duration: "18:44",
           type: "audio-summary",
           mediaType: "audio",
@@ -1873,7 +1941,9 @@ export const topics: Topics = {
         },
         {
           title: "Sichere LLM Integration in Spring Boot",
-          url: "https://notebooklm.link.google/XF3Q0l2PVblq",
+          url: "podcasts/web-security-baseline-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/XF3Q0l2PVblq",
+          publishedAt: "2026-10-07",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:51",
@@ -1969,7 +2039,10 @@ export const topics: Topics = {
         },
         {
           title: "Wie unsichtbare Prompts KI-Agenten manipulieren",
-          url: "https://notebook.google.com/notebook/abd9c365-49cd-42c2-b847-0e628eaf9f3d/artifact/374d1ad8-f7a8-4fa0-af3c-87f76e92ad4d",
+          url: "podcasts/coding-agent-context-and-trust-boundaries-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/abd9c365-49cd-42c2-b847-0e628eaf9f3d/artifact/374d1ad8-f7a8-4fa0-af3c-87f76e92ad4d",
+          publishedAt: "2026-11-01",
           duration: "23:45",
           type: "audio-summary",
           mediaType: "audio",
@@ -1979,7 +2052,10 @@ export const topics: Topics = {
         },
         {
           title: "Vektor-Rotation stoppt bösartige Befehle in READMEs",
-          url: "https://notebook.google.com/notebook/b48701c3-1b7f-47f7-9725-242e0a8f22e8/artifact/eb2c1bae-2423-483a-b5ad-2289bd1afca4",
+          url: "podcasts/coding-agent-context-and-trust-boundaries-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/b48701c3-1b7f-47f7-9725-242e0a8f22e8/artifact/eb2c1bae-2423-483a-b5ad-2289bd1afca4",
+          publishedAt: "2026-09-27",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:50",
@@ -2072,7 +2148,10 @@ export const topics: Topics = {
         },
         {
           title: "Warum Systemprompts keine Geschäftsgeheimnisse schützen",
-          url: "https://notebook.google.com/notebook/96789260-2d66-465c-b6ad-5beb35a81cb1/artifact/bd596799-dc7a-40f1-9dc2-665bc89f2116",
+          url: "podcasts/protect-secrets-and-sensitive-data-with-ai-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/96789260-2d66-465c-b6ad-5beb35a81cb1/artifact/bd596799-dc7a-40f1-9dc2-665bc89f2116",
+          publishedAt: "2026-11-03",
           duration: "15:07",
           type: "audio-summary",
           mediaType: "audio",
@@ -2083,7 +2162,10 @@ export const topics: Topics = {
         {
           title:
             "Deterministische Java-Architekturen für stochastische KI-Agenten",
-          url: "https://notebook.google.com/notebook/ffcf3f8a-7112-4ece-a5d0-7ca0440b8eda/artifact/eb19995d-ec09-4d27-8736-7f5266fd741d",
+          url: "podcasts/protect-secrets-and-sensitive-data-with-ai-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/ffcf3f8a-7112-4ece-a5d0-7ca0440b8eda/artifact/eb19995d-ec09-4d27-8736-7f5266fd741d",
+          publishedAt: "2026-09-28",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:40",
@@ -2186,7 +2268,10 @@ export const topics: Topics = {
         },
         {
           title: "Ersetzen KI-Agenten bald unsere REST-APIs",
-          url: "https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1502e464",
+          url: "podcasts/local-model-stack-evaluation-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1502e464",
+          publishedAt: "2026-11-03",
           duration: "19:06",
           type: "audio-summary",
           mediaType: "audio",
@@ -2196,7 +2281,9 @@ export const topics: Topics = {
         },
         {
           title: "Sichere lokale KI-Agenten mit Java bauen",
-          url: "https://notebooklm.link.google/ecxzpX9FMo7r",
+          url: "podcasts/local-model-stack-evaluation-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/ecxzpX9FMo7r",
+          publishedAt: "2026-10-07",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:12",
@@ -2335,7 +2422,9 @@ export const topics: Topics = {
         },
         {
           title: "Claude Code Copilot und Kiro im Vergleich",
-          url: "https://notebooklm.link.google/oEQqgl4NOu6r",
+          url: "podcasts/coding-agent-interface-selection-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/oEQqgl4NOu6r",
+          publishedAt: "2026-10-03",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:55",
@@ -2502,7 +2591,10 @@ export const topics: Topics = {
         },
         {
           title: "Spec-Driven Development macht Doku zum Boss",
-          url: "https://notebook.google.com/notebook/e3f5dc74-c796-45e0-bd67-c188051843ab/artifact/a1c155d2-5eab-487b-bf11-f5cdbd5c260d",
+          url: "podcasts/spec-driven-development-openspec-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/e3f5dc74-c796-45e0-bd67-c188051843ab/artifact/a1c155d2-5eab-487b-bf11-f5cdbd5c260d",
+          publishedAt: "2026-10-24",
           type: "audio-summary",
           mediaType: "audio",
           duration: "25:28",
@@ -2512,7 +2604,10 @@ export const topics: Topics = {
         },
         {
           title: "Spec-Driven Development statt Vibe Coding",
-          url: "https://notebook.google.com/notebook/b660f74e-9aa5-422a-bfca-f4b5935c11c0/artifact/fe6aa068-4945-4013-a02f-52cc1db8b771",
+          url: "podcasts/spec-driven-development-openspec-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/b660f74e-9aa5-422a-bfca-f4b5935c11c0/artifact/fe6aa068-4945-4013-a02f-52cc1db8b771",
+          publishedAt: "2026-09-27",
           type: "audio-summary",
           mediaType: "audio",
           duration: "19:28",
@@ -2522,7 +2617,9 @@ export const topics: Topics = {
         },
         {
           title: "Spec-Driven Development stoppt das KI-Code-Chaos",
-          url: "https://notebooklm.link.google/wZfxiPXJMLxP",
+          url: "podcasts/spec-driven-development-openspec-3.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/wZfxiPXJMLxP",
+          publishedAt: "2026-10-04",
           type: "audio-summary",
           mediaType: "audio",
           duration: "13:30",
@@ -2675,7 +2772,10 @@ export const topics: Topics = {
         },
         {
           title: "Agent Skills und Evals für verlässlichen Code",
-          url: "https://notebook.google.com/notebook/ae71e380-e0d3-4e72-b918-7d0640e22297/artifact/e2cbd97e-5cb1-4bff-9573-bd9a94f36f8c",
+          url: "podcasts/agent-skills-and-commands-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/ae71e380-e0d3-4e72-b918-7d0640e22297/artifact/e2cbd97e-5cb1-4bff-9573-bd9a94f36f8c",
+          publishedAt: "2026-10-21",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:33",
@@ -2685,7 +2785,9 @@ export const topics: Topics = {
         },
         {
           title: "Zero Trust für KI-Agenten",
-          url: "https://notebooklm.link.google/3r54pMvsIYVd",
+          url: "podcasts/agent-skills-and-commands-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/3r54pMvsIYVd",
+          publishedAt: "2026-10-04",
           type: "audio-summary",
           mediaType: "audio",
           duration: "24:24",
@@ -2817,7 +2919,10 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-Agenten Codegraphen für Legacy-Java brauchen",
-          url: "https://notebook.google.com/notebook/f2fc9664-9a43-4b1a-8410-ec877e1c9bba/artifact/443597d6-9964-492d-9f73-8f7de5d9ec22",
+          url: "podcasts/codegraphs-for-large-repos-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/f2fc9664-9a43-4b1a-8410-ec877e1c9bba/artifact/443597d6-9964-492d-9f73-8f7de5d9ec22",
+          publishedAt: "2026-11-01",
           duration: "13:32",
           type: "audio-summary",
           mediaType: "audio",
@@ -2827,7 +2932,9 @@ export const topics: Topics = {
         },
         {
           title: "MCP und Code-Graphen stoppen Token-Verschwendung",
-          url: "https://notebooklm.link.google/he847C693xb5",
+          url: "podcasts/codegraphs-for-large-repos-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/he847C693xb5",
+          publishedAt: "2026-10-03",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:40",
@@ -2999,7 +3106,9 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-Code bei der Barrierefreiheit versagt",
-          url: "https://notebooklm.link.google/A394NdejfpNh",
+          url: "podcasts/ui-design-system-workflow-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/A394NdejfpNh",
+          publishedAt: "2026-10-07",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:37",
@@ -3081,7 +3190,10 @@ export const topics: Topics = {
         },
         {
           title: "Modulsysteme in Java und TypeScript",
-          url: "https://notebook.google.com/notebook/98fbbd83-2a48-45f4-94b0-9bd075155d3c/artifact/c9fe67f9-c3f3-4e84-9435-8064fc4c77d6",
+          url: "podcasts/module-boundaries-and-public-interfaces-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/98fbbd83-2a48-45f4-94b0-9bd075155d3c/artifact/c9fe67f9-c3f3-4e84-9435-8064fc4c77d6",
+          publishedAt: "2026-11-01",
           duration: "25:06",
           type: "audio-summary",
           mediaType: "audio",
@@ -3091,7 +3203,9 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-Agenten Information Hiding brauchen",
-          url: "https://notebooklm.link.google/3gLdqqbwL36m",
+          url: "podcasts/module-boundaries-and-public-interfaces-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/3gLdqqbwL36m",
+          publishedAt: "2026-10-06",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:33",
@@ -3174,7 +3288,10 @@ export const topics: Topics = {
         },
         {
           title: "KI bremst Senior-Devs ohne TDD aus",
-          url: "https://notebook.google.com/notebook/86d98751-a331-480c-9e9e-41a66f3b0d0a/artifact/76d53329-bc1e-4184-8e4c-e52e581703ce",
+          url: "podcasts/tdd-for-domain-behavior-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/86d98751-a331-480c-9e9e-41a66f3b0d0a/artifact/76d53329-bc1e-4184-8e4c-e52e581703ce",
+          publishedAt: "2026-09-28",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:15",
@@ -3269,7 +3386,10 @@ export const topics: Topics = {
         },
         {
           title: "Architekturgrenzen in Java mit ArchUnit absichern",
-          url: "https://notebook.google.com/notebook/39e76abf-63e1-41df-a746-72e302f6fca7/artifact/226c754e-e40c-4794-99c5-071552ed5e6e",
+          url: "podcasts/archunit-for-java-architecture-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/39e76abf-63e1-41df-a746-72e302f6fca7/artifact/226c754e-e40c-4794-99c5-071552ed5e6e",
+          publishedAt: "2026-11-01",
           duration: "27:55",
           type: "audio-summary",
           mediaType: "audio",
@@ -3279,7 +3399,9 @@ export const topics: Topics = {
         },
         {
           title: "ArchUnit schützt deine Softwarearchitektur vor KI",
-          url: "https://notebooklm.link.google/mNsAbcCSJbuy",
+          url: "podcasts/archunit-for-java-architecture-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/mNsAbcCSJbuy",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "26:02",
@@ -3374,7 +3496,9 @@ export const topics: Topics = {
         },
         {
           title: "KI Agenten in deterministische Bahnen lenken",
-          url: "https://notebooklm.link.google/VKhoep6VaPN9",
+          url: "podcasts/automation-value-and-gates-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/VKhoep6VaPN9",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "21:41",
@@ -3477,7 +3601,9 @@ export const topics: Topics = {
         },
         {
           title: "Architektur-Leitplanken für sichere KI-Code-Agenten",
-          url: "https://notebooklm.link.google/g3MMPfneFmKb",
+          url: "podcasts/parallel-agent-task-boundaries-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/g3MMPfneFmKb",
+          publishedAt: "2026-10-04",
           type: "audio-summary",
           mediaType: "audio",
           duration: "24:12",
@@ -3487,7 +3613,9 @@ export const topics: Topics = {
         },
         {
           title: "Vom Prompt Monolithen zu sauberen KI Subagenten",
-          url: "https://notebooklm.link.google/NeZfLXrQGdPo",
+          url: "podcasts/parallel-agent-task-boundaries-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/NeZfLXrQGdPo",
+          publishedAt: "2026-10-06",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:02",
@@ -3624,7 +3752,9 @@ export const topics: Topics = {
         },
         {
           title: "Git-Worktrees für isolierte Änderungen nutzen",
-          url: "https://notebooklm.link.google/I2snQgX6xsxE",
+          url: "podcasts/git-worktrees-for-isolated-changes-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/I2snQgX6xsxE",
+          publishedAt: "2026-10-04",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:01",
@@ -3740,7 +3870,9 @@ export const topics: Topics = {
         },
         {
           title: "Wie llms.txt und Context7 KI-Halluzinationen verhindern",
-          url: "https://notebooklm.link.google/8eFGLrldN073",
+          url: "podcasts/versioned-library-docs-with-context7-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/8eFGLrldN073",
+          publishedAt: "2026-10-06",
           type: "audio-summary",
           mediaType: "audio",
           duration: "21:19",
@@ -3855,14 +3987,19 @@ export const topics: Topics = {
           mediaType: "audio",
           origin: "secondary",
           title: "Token-Explosion bei KI-Coding-Agenten stoppen",
-          url: "https://notebook.google.com/notebook/2bd3ad40-6db7-4ef5-8dac-350448099a89/artifact/d6ff40b6-78ec-47f6-bf4c-1d58bd14af6d",
+          url: "podcasts/token-efficiency-tools-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/2bd3ad40-6db7-4ef5-8dac-350448099a89/artifact/d6ff40b6-78ec-47f6-bf4c-1d58bd14af6d",
+          publishedAt: "2026-11-28",
           language: "de",
           duration: "23:22",
           checkedAt: "2026-11-28",
         },
         {
           title: "Token-Verschwendung bei KI-Coding-Agenten stoppen",
-          url: "https://notebooklm.link.google/PfVKsYCYeOHz",
+          url: "podcasts/token-efficiency-tools-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/PfVKsYCYeOHz",
+          publishedAt: "2026-10-03",
           type: "audio-summary",
           mediaType: "audio",
           duration: "17:54",
@@ -3966,7 +4103,9 @@ export const topics: Topics = {
         },
         {
           title: "Warum Multi-Agenten-Systeme beim Handoff scheitern",
-          url: "https://notebooklm.link.google/423asLYUdtCR",
+          url: "podcasts/agent-context-handoffs-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/423asLYUdtCR",
+          publishedAt: "2026-10-06",
           type: "audio-summary",
           mediaType: "audio",
           duration: "14:19",
@@ -4059,7 +4198,9 @@ export const topics: Topics = {
         },
         {
           title: "Sichere Architekturen für KI-Coding-Agenten",
-          url: "https://notebooklm.link.google/LJGcfxbqoCLN",
+          url: "podcasts/agent-tool-and-mcp-permissions-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/LJGcfxbqoCLN",
+          publishedAt: "2026-10-07",
           type: "audio-summary",
           mediaType: "audio",
           duration: "25:31",
@@ -4185,7 +4326,10 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI Agenten jetzt zustandslos werden",
-          url: "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
+          url: "podcasts/agent-protocol-integration-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
+          publishedAt: "2026-11-29",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:12",
@@ -4195,7 +4339,10 @@ export const topics: Topics = {
         },
         {
           title: "Softwarearchitektur mit ACP A2A und MCP",
-          url: "https://notebook.google.com/notebook/eaa1e619-f45e-4055-bb61-5bab8de704bf/artifact/dadbcad1-8cc5-4279-8474-199ff40295a1",
+          url: "podcasts/agent-protocol-integration-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/eaa1e619-f45e-4055-bb61-5bab8de704bf/artifact/dadbcad1-8cc5-4279-8474-199ff40295a1",
+          publishedAt: "2026-10-24",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:44",
@@ -4205,7 +4352,9 @@ export const topics: Topics = {
         },
         {
           title: "Wie ACP, MCP und A2A KI-Agenten verbinden",
-          url: "https://notebooklm.link.google/fmEZjflpZjTm",
+          url: "podcasts/agent-protocol-integration-3.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/fmEZjflpZjTm",
+          publishedAt: "2026-10-06",
           type: "audio-summary",
           mediaType: "audio",
           duration: "25:45",
@@ -4298,7 +4447,9 @@ export const topics: Topics = {
         },
         {
           title: "So zähmt Harness Engineering KI Agenten",
-          url: "https://notebooklm.link.google/e2cgy0vqbC3h",
+          url: "podcasts/deterministic-agent-verification-gates-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/e2cgy0vqbC3h",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "14:07",
@@ -4432,7 +4583,10 @@ export const topics: Topics = {
         },
         {
           title: "Wie man autonome KI-Agenten richtig testet",
-          url: "https://notebook.google.com/notebook/e5136ac5-e0b6-4e20-95b4-4bbc839ddc35/artifact/06446223-ae06-41f8-ad1e-74530716cb61",
+          url: "podcasts/agent-evals-and-traces-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/e5136ac5-e0b6-4e20-95b4-4bbc839ddc35/artifact/06446223-ae06-41f8-ad1e-74530716cb61",
+          publishedAt: "2026-10-24",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:00",
@@ -4442,7 +4596,9 @@ export const topics: Topics = {
         },
         {
           title: "Autonome KI-Agenten in CICD-Pipelines testen",
-          url: "https://notebooklm.link.google/LxibEYMXuVso",
+          url: "podcasts/agent-evals-and-traces-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/LxibEYMXuVso",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:57",
@@ -4537,14 +4693,20 @@ export const topics: Topics = {
           mediaType: "audio",
           origin: "secondary",
           title: "Spring Boot 4 Migration mit OpenRewrite",
-          url: "https://notebook.google.com/notebook/36d5b562-aed2-4927-85ea-eccb53409037/artifact/7a6fd3f0-fcc1-4fa3-9c16-e7e91655a9d3",
+          url: "podcasts/refactorings-and-migrations-with-openrewrite-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/36d5b562-aed2-4927-85ea-eccb53409037/artifact/7a6fd3f0-fcc1-4fa3-9c16-e7e91655a9d3",
+          publishedAt: "2026-11-28",
           language: "de",
           duration: "18:12",
           checkedAt: "2026-11-28",
         },
         {
           title: "Spring Boot 3.5 Upgrade mit OpenRewrite",
-          url: "https://notebook.google.com/notebook/4a21743d-3270-4920-a694-4c25f4e531e3/artifact/d63f9455-4c09-4a79-97d9-fe08f6f6dccc",
+          url: "podcasts/refactorings-and-migrations-with-openrewrite-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/4a21743d-3270-4920-a694-4c25f4e531e3/artifact/d63f9455-4c09-4a79-97d9-fe08f6f6dccc",
+          publishedAt: "2026-11-01",
           duration: "23:39",
           type: "audio-summary",
           mediaType: "audio",
@@ -4554,7 +4716,9 @@ export const topics: Topics = {
         },
         {
           title: "Code-Migration mit OpenRewrite und KI-Agenten",
-          url: "https://notebooklm.link.google/koj4x9y1KFDR",
+          url: "podcasts/refactorings-and-migrations-with-openrewrite-3.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/koj4x9y1KFDR",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "14:44",
@@ -4649,7 +4813,9 @@ export const topics: Topics = {
         },
         {
           title: "Selbstheilende E2E Tests mit Playwright und KI",
-          url: "https://notebooklm.link.google/9FBmz1GGO8Fb",
+          url: "podcasts/playwright-for-web-flows-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/9FBmz1GGO8Fb",
+          publishedAt: "2026-10-09",
           type: "audio-summary",
           mediaType: "audio",
           duration: "27:11",
@@ -4737,7 +4903,9 @@ export const topics: Topics = {
         },
         {
           title: "Wie KI Assistenten XSS Payloads ins Frontend bringen",
-          url: "https://notebooklm.link.google/eFTu05z5WLtm",
+          url: "podcasts/web-xss-and-safe-dom-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/eFTu05z5WLtm",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "20:00",
@@ -4841,7 +5009,9 @@ export const topics: Topics = {
         },
         {
           title: "Javadoc als ausführbarer KI-Vertrag",
-          url: "https://notebooklm.link.google/wVpTdfz6d0ZE",
+          url: "podcasts/technical-documentation-generation-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/wVpTdfz6d0ZE",
+          publishedAt: "2026-10-08",
           type: "audio-summary",
           mediaType: "audio",
           duration: "22:00",
@@ -4935,7 +5105,10 @@ export const topics: Topics = {
         },
         {
           title: "Sichere Open-Source-Abhängigkeiten mit OpenSSF und GitHub",
-          url: "https://notebook.google.com/notebook/57153066-87f3-4699-b975-8c4e0f307656/artifact/06d1d220-3c64-4a3d-82ae-1cf47587f972",
+          url: "podcasts/dependency-security-assessment-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/57153066-87f3-4699-b975-8c4e0f307656/artifact/06d1d220-3c64-4a3d-82ae-1cf47587f972",
+          publishedAt: "2026-11-03",
           duration: "19:17",
           type: "audio-summary",
           mediaType: "audio",
@@ -4945,7 +5118,9 @@ export const topics: Topics = {
         },
         {
           title: "Gefährliche Abhängigkeiten in KI-generiertem Code",
-          url: "https://notebooklm.link.google/HEqpUp9TtMsa",
+          url: "podcasts/dependency-security-assessment-2.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/HEqpUp9TtMsa",
+          publishedAt: "2026-10-10",
           type: "audio-summary",
           mediaType: "audio",
           duration: "16:44",
@@ -5051,7 +5226,10 @@ export const topics: Topics = {
         },
         {
           title: "KI-Code sicher prüfen statt blind absegnen",
-          url: "https://notebook.google.com/notebook/2200aa61-91d2-4de3-9aab-8b25c22404af/artifact/706621fe-3e55-41b7-9329-2c35c63d6068",
+          url: "podcasts/review-and-accept-ai-generated-changes-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/2200aa61-91d2-4de3-9aab-8b25c22404af/artifact/706621fe-3e55-41b7-9329-2c35c63d6068",
+          publishedAt: "2026-09-28",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:01",
@@ -5173,7 +5351,9 @@ export const topics: Topics = {
         },
         {
           title: "Warum KI-generierter Code Entwickler bremst",
-          url: "https://notebooklm.link.google/owKNvSq1CVIx",
+          url: "podcasts/compare-parallel-and-serial-agent-work-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/owKNvSq1CVIx",
+          publishedAt: "2026-10-10",
           type: "audio-summary",
           mediaType: "audio",
           duration: "19:50",
@@ -5276,7 +5456,9 @@ export const topics: Topics = {
         },
         {
           title: "Unberechenbare KI-Agenten im Code sicher bändigen",
-          url: "https://notebooklm.link.google/jf4yBA6m0ijv",
+          url: "podcasts/bug-triage-and-pr-automation-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/jf4yBA6m0ijv",
+          publishedAt: "2026-10-10",
           type: "audio-summary",
           mediaType: "audio",
           duration: "25:23",
@@ -5406,7 +5588,9 @@ export const topics: Topics = {
         },
         {
           title: "Der Agent Harness macht KI produktionsreif",
-          url: "https://notebooklm.link.google/YmTxJdAbk8qj",
+          url: "podcasts/coding-harness-design-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/YmTxJdAbk8qj",
+          publishedAt: "2026-10-10",
           type: "audio-summary",
           mediaType: "audio",
           duration: "19:31",
@@ -5561,14 +5745,20 @@ export const topics: Topics = {
           mediaType: "audio",
           origin: "secondary",
           title: "Die Illusion statischer Modell-IDs in KI-APIs",
-          url: "https://notebook.google.com/notebook/5baa409a-dcbf-4afb-858c-7508f2411dba/artifact/221e6e34-b7f9-48c6-b429-515667650442",
+          url: "podcasts/model-and-api-lifecycle-1.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/5baa409a-dcbf-4afb-858c-7508f2411dba/artifact/221e6e34-b7f9-48c6-b429-515667650442",
+          publishedAt: "2026-11-28",
           language: "de",
           duration: "21:11",
           checkedAt: "2026-11-28",
         },
         {
           title: "Java Backends gegen sterbende KI-Modelle absichern",
-          url: "https://notebook.google.com/notebook/4db1470e-29f0-46d0-a10f-79c2d6a5d232/artifact/0efb3e6f-d82e-4913-b717-1eb581ebb103",
+          url: "podcasts/model-and-api-lifecycle-2.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/4db1470e-29f0-46d0-a10f-79c2d6a5d232/artifact/0efb3e6f-d82e-4913-b717-1eb581ebb103",
+          publishedAt: "2026-10-24",
           duration: "14:37",
           type: "audio-summary",
           mediaType: "audio",
@@ -5578,7 +5768,9 @@ export const topics: Topics = {
         },
         {
           title: "Resiliente Architekturen für produktive KI Agenten",
-          url: "https://notebooklm.link.google/dJnOZfMw39BC",
+          url: "podcasts/model-and-api-lifecycle-3.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/dJnOZfMw39BC",
+          publishedAt: "2026-10-04",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:10",
@@ -5660,7 +5852,9 @@ export const topics: Topics = {
         },
         {
           title: "Der Git Commit als semantische KI Schnittstelle",
-          url: "https://notebooklm.link.google/oiA9K16a7yuI",
+          url: "podcasts/focused-git-commits-1.m4a",
+          previousCompletionUrl: "https://notebooklm.link.google/oiA9K16a7yuI",
+          publishedAt: "2026-09-29",
           type: "audio-summary",
           mediaType: "audio",
           duration: "23:33",

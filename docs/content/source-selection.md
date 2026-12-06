@@ -10,7 +10,7 @@ Gilt für jedes Thema, auch bei Einzelthemen-Stories.
 - Deutsch/Englisch zulässig; Herkunftsgruppe und Sprache erfassen. Anzeige: Primär- vor Sekundärquellen, Gruppe und verlinkter Titel, Deutsch mit ` [DE]`.
 - Deutsche Videos müssen original deutschsprachig sein; keine KI-Synchronisation als deutsche Lernquelle. Originalsprache neuer Videos prüfen; englische Originale bleiben möglich.
 - Videos: `learning-video`, `mediaType: "video"`, Gesamtlänge. Optionalen Lernabschnitt getrennt und innerhalb der Gesamtlänge angeben. Zugängliches Videosymbol und Laufzeit am Link, keine eingebetteten Player/Vorschaubilder.
-- Mitgelieferte Podcasts: `audio-summary`, `mediaType: "audio"`, gleichursprüngliche M4A-Datei unter `public/podcasts/` und belegtes Veröffentlichungsdatum in `publishedAt`. Bei anderen Quellen das Veröffentlichungsdatum angeben, sofern belegt. `checkedAt` gibt weiterhin den Prüftag an.
+- Mitgelieferte Podcasts: `audio-summary`, `mediaType: "audio"` und gleichursprüngliche M4A-Datei unter `public/podcasts/`. Für NotebookLM-Folgen steht das belegte Erzeugungsdatum in `publishedAt`, bei anderen Quellen das belegte Veröffentlichungsdatum. `checkedAt` gibt den Prüftag an. Beim Wechsel von einer externen URL zum mitgelieferten Audio behält `previousCompletionUrl` den Schlüssel bisheriger Gehört-Markierungen.
 
 ## Welche Quellen helfen?
 

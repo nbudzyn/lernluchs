@@ -8,15 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Alle integrierten Notebook-Podcasts downloaden und ins Repo integrieren als "mitgelieferte Podcasts"
-Alle integrierten Notebook-Podcasts downloaden und ins Repo integrieren als "mitgelieferte Podcasts".
-
-Generierungsdatum ermitteln und einfügen ("Dez 26").
-
-Alle NotebookLM-Notebooks löschen, die keine weiteren Podcasts enthalten.
-
-Ich möchte wenige Freigaben haben. Ggf. Skripte schreiben, damit ich nicht jeden einzelnen Browser-Klick bestätigen muss.
-
 ## Stories vorschlagen
 Fachliches Ziel der Anwendung (Mehrwert für den Lernenden) ermitteln und verbalisieren.
 

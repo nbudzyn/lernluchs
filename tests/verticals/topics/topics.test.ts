@@ -1,3 +1,5 @@
+import { statSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { topics } from "../../../src/verticals/topics/topics";
 
@@ -693,13 +695,50 @@ describe("public content topics", () => {
         .toMatch(/^(?:https:\/\/|podcasts\/[a-z0-9-]+\.m4a$)/);
     }
   });
+  it("ships every NotebookLM podcast and preserves its completion key", () => {
+    const notebookUrl =
+      /^https:\/\/(?:notebook\.google\.com|notebooklm\.link\.google|notebooklm\.google\.com)\//;
+    const notebookSources = topics.items.flatMap((topic) =>
+      topic.sources.filter(
+        (source) =>
+          source.type === "audio-summary" &&
+          notebookUrl.test(source.previousCompletionUrl ?? source.url),
+      ),
+    );
+    // Bewusst festgehaltener Katalogbestand zum Zeitpunkt der Migration.
+    expect(notebookSources).toHaveLength(79);
+    expect(new Set(notebookSources.map((source) => source.url)).size).toBe(
+      notebookSources.length,
+    );
+    expect(
+      notebookSources.filter((source) => notebookUrl.test(source.url)).length,
+      "NotebookLM-Folgen, die noch über den externen Link abgespielt werden",
+    ).toBe(0);
+    for (const source of notebookSources.filter(
+      (entry) => !notebookUrl.test(entry.url),
+    )) {
+      expect
+        .soft(source.previousCompletionUrl, source.title)
+        .toMatch(notebookUrl);
+      expect
+        .soft(source.url, source.title)
+        .toMatch(/^podcasts\/[a-z0-9-]+\.m4a$/);
+      expect
+        .soft(source.publishedAt, source.title)
+        .toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const file = statSync(resolve("public", source.url), {
+        throwIfNoEntry: false,
+      });
+      expect.soft(file?.isFile() && file.size > 0, source.title).toBe(true);
+    }
+  });
   it("places the new primary-source podcasts first and retains the earlier audio", () => {
     // Bewusste redaktionelle Abnahme der geprüften Laufzeiten und Bestandsquellen.
     const updateUrls: Record<string, string> = {
       "agent-protocol-integration":
         "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
       "versioned-library-docs-with-context7":
-        "podcasts/context7-spring-boot.m4a",
+        "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
       "design-and-legacy-specification":
         "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
       "token-efficiency-tools":
@@ -933,14 +972,18 @@ describe("public content topics", () => {
         language: "de",
         checkedAt,
         duration,
-        ...(updateUrls[id] ? { url: updateUrls[id] } : {}),
       });
+      if (updateUrls[id]) {
+        expect
+          .soft(newest?.previousCompletionUrl ?? newest?.url, id)
+          .toBe(updateUrls[id]);
+      }
       expect
         .soft(newest?.duration, id + ": Laufzeit")
         .toMatch(/^(?:\d+:)?\d{1,2}:[0-5]\d$/);
       expect
         .soft(
-          earlier.map((source) => source.url),
+          earlier.map((source) => source.previousCompletionUrl ?? source.url),
           id + ": bisherige Podcasts",
         )
         .toEqual(expect.arrayContaining([...oldUrls]));
@@ -955,18 +998,22 @@ describe("public content topics", () => {
     const audio = secondary.filter((source) => source.mediaType === "audio");
     expect.soft(audio).toHaveLength(4);
     expect
-      .soft(secondary[3]?.url)
+      .soft(secondary[3]?.previousCompletionUrl ?? secondary[3]?.url)
       .toBe("https://notebooklm.link.google/u0T0goRCcnks");
     expect.soft(secondary[0]).toMatchObject({
       type: "audio-summary",
       mediaType: "audio",
       origin: "secondary",
       title: "Spring AI 2.1 Upgrade und Breaking Changes",
-      url: "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
       language: "de",
       duration: "25:12",
       checkedAt: "2026-11-28",
     });
+    expect
+      .soft(secondary[0]?.previousCompletionUrl ?? secondary[0]?.url)
+      .toBe(
+        "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
+      );
     // Redaktionelle Abnahme der früheren Zweiteilung; die inhaltliche Abgrenzung wird
     // zusätzlich am erzeugten Audio/Transkript geprüft, nicht durch Netzaufrufe.
     for (const [index, title] of [

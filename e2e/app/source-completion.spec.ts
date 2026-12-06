@@ -66,12 +66,16 @@ test("manually marks all media, persists and resets without changing learned top
     await expect(box).not.toBeChecked();
     await expect(box).toHaveAttribute("title", label);
     const row = box.locator("xpath=ancestor::li");
-    const linkBounds = await row.getByRole("link").boundingBox();
+    const sourceBounds = await row
+      .locator("button.source-play, a:not([download])")
+      .boundingBox();
     const boxBounds = await box.boundingBox();
-    expect(linkBounds).not.toBeNull();
+    expect(sourceBounds).not.toBeNull();
     expect(boxBounds).not.toBeNull();
-    expect(boxBounds!.x + boxBounds!.width).toBeLessThanOrEqual(linkBounds!.x);
-    expect(Math.abs(boxBounds!.y - linkBounds!.y)).toBeLessThan(8);
+    expect(boxBounds!.x + boxBounds!.width).toBeLessThanOrEqual(
+      sourceBounds!.x,
+    );
+    expect(Math.abs(boxBounds!.y - sourceBounds!.y)).toBeLessThan(8);
     expect(
       await row.evaluate((element) => getComputedStyle(element).listStyleType),
     ).toBe("none");

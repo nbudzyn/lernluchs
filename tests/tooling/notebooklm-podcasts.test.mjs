@@ -62,6 +62,7 @@ it("selects only separate textual primary sources without executing the catalog"
       { url: "https://example.org/skills", origin: "primary", mediaType: "text" },
       { url: "https://example.org/video", origin: "primary", mediaType: "video" },
       { url: "https://example.org/audio", origin: "secondary", mediaType: "audio" },
+      { url: "podcasts/skills.m4a", previousCompletionUrl: "https://example.org/original-audio", origin: "secondary", mediaType: "audio" },
       { url: "https://example.org/evals", origin: "primary", mediaType: "text" }
     ] }], paths: unused };`;
   expect(readTopicPlans(source)).toEqual([topic]);
@@ -69,6 +70,8 @@ it("selects only separate textual primary sources without executing the catalog"
     "https://example.org/skills",
     "https://example.org/video",
     "https://example.org/audio",
+    "podcasts/skills.m4a",
+    "https://example.org/original-audio",
     "https://example.org/evals",
   ]);
 });

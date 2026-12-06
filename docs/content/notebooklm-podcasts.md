@@ -55,7 +55,8 @@ vorbereitet und abgesendet werden; bei einem Sammelauftrag gilt das Stoppkriteri
 Unabhängige Storyarbeit darf weitergehen; Aufträge erhalten.
 
 `check` prüft Audio-Links auch unangemeldet. `ready-podcasts.json` enthält nur
-öffentliche Übernahmemetadaten; bereits beim Thema vorhandene URLs gelten als integriert.
+öffentliche Übernahmemetadaten. Beim Thema vorhandene URLs und bewahrte
+Markierungsschlüssel mitgelieferter Folgen gelten als integriert.
 Das Skript ändert keine App-Dateien und ersetzt weder Spec/TDD noch Review/Freigabe.
 
 Gleicher Monat, Themen-ID und Menge der Primärquellen-URLs bedeutet denselben

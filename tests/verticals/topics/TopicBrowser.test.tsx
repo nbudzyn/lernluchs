@@ -795,7 +795,7 @@ describe("TopicBrowser", () => {
   });
 
   it("shows primary sources first and hides an empty secondary group", () => {
-    render(<TopicBrowser />);
+    render(<TopicBrowser onPlayPodcast={vi.fn()} />);
     fireEvent.click(
       screen.getByRole("button", {
         name: topicTitle("tdd-for-domain-behavior"),
@@ -806,13 +806,15 @@ describe("TopicBrowser", () => {
       screen.getByRole("heading", { name: "Sekundärquellen" }),
     ).toBeTruthy();
     expect(
-      screen
-        .getAllByRole("link")
-        .map((link) => link.textContent)
-        .slice(0, 3),
+      Array.from(
+        screen
+          .getByRole("article")
+          .querySelectorAll("li a:not([download]), li button"),
+        (control) => control.textContent,
+      ).slice(0, 3),
     ).toEqual([
       sourceTitle("tdd-for-domain-behavior", 0),
-      sourceTitle("tdd-for-domain-behavior", 1) + " [DE]",
+      sourceTitle("tdd-for-domain-behavior", 1) + " [DE] abspielen",
       sourceTitle("tdd-for-domain-behavior", 2),
     ]);
     cleanup();

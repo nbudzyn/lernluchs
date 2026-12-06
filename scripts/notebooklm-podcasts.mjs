@@ -139,7 +139,12 @@ export function readTopicPlans(source, { allSources = false } = {}) {
                 (field(item, "origin")?.value === "primary" &&
                   field(item, "mediaType")?.value === "text"),
             )
-            .map((item) => field(item, "url")?.value),
+            .flatMap((item) => {
+              const url = field(item, "url")?.value;
+              const previousUrl =
+                allSources && field(item, "previousCompletionUrl")?.value;
+              return previousUrl ? [url, previousUrl] : [url];
+            }),
         ),
       ],
     };

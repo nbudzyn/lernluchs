@@ -114,6 +114,17 @@ function SourceRow({
   const title = source.title + (source.language === "de" ? " [DE]" : "");
   const bundled = isBundledAudioPath(source.url);
   const href = bundled ? bundledAudioUrl(source.url) : source.url;
+  const audioIcon = source.mediaType === "audio" && (
+    <svg
+      aria-label="Audio"
+      className="source-audio-icon"
+      role="img"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z" />
+    </svg>
+  );
   return (
     <li>
       {onSourceCompletedChange && (
@@ -133,17 +144,7 @@ function SourceRow({
         </label>
       )}
       <div className="source-description">
-        {source.mediaType === "audio" && (
-          <svg
-            aria-label="Audio"
-            className="source-audio-icon"
-            role="img"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z" />
-          </svg>
-        )}
+        {!(bundled && onPlayPodcast) && audioIcon}
         {source.mediaType === "video" && (
           <svg
             aria-label="Video"
@@ -161,8 +162,10 @@ function SourceRow({
             <button
               className="source-play"
               type="button"
+              aria-label={`${title} abspielen`}
               onClick={() => onPlayPodcast(title, href)}
             >
+              {audioIcon}
               {title} abspielen
             </button>
           ) : (
