@@ -22,6 +22,11 @@ const focusLabel =
 const pendingAudio =
   /Audio-Zusammenfassung.*(?:wird erstellt|geplant|in der Warteschlange)/i;
 const completedAudio = /\d+:\d{2}\s*·\s*Detaillierte Analyse/;
+const monthAndYear = new Intl.DateTimeFormat("de-DE", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 export function assertOutsideRepository(directory) {
   const path = resolve(directory);
@@ -175,11 +180,7 @@ export function buildPodcastJob(topic, date) {
     Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0),
   ).getUTCDate();
   start.setUTCDate(Math.min(end.getUTCDate(), lastDay));
-  const month = new Intl.DateTimeFormat("de-DE", {
-    month: "long",
-    year: "numeric",
-    timeZone: "Europe/Berlin",
-  }).format(end);
+  const month = monthAndYear.format(end);
   const key = createHash("sha256")
     .update(
       JSON.stringify([
@@ -287,9 +288,15 @@ export async function requestAudio(page, job, save) {
       name: new RegExp(`^${job.sourceUrls.length}\\s+Quelle[n]?$`),
     })
     .waitFor();
+  const date = new Date(job.date);
+  const day = date.getUTCDate();
+  const monthPart = day <= 10 ? "Anfang" : day <= 20 ? "Mitte" : "Ende";
+  const spokenDate = `${monthPart} ${monthAndYear.format(date)}`;
   await dialog
     .getByRole("textbox", { name: focusLabel, exact: true })
-    .fill(job.prompt);
+    .fill(
+      `${job.prompt} Nennt im Gespräch einmal beiläufig „${spokenDate}“ als zeitliche Einordnung dieser Folge.`,
+    );
   await expect(detailed).toBeChecked();
   await expect(standard).toBeChecked();
   const generate = dialog

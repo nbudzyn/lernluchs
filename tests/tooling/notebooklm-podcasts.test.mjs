@@ -310,6 +310,8 @@ describe("responsive NotebookLM controls", () => {
       height: 700,
       generate: "Jetzt generieren",
       language: "Sprache auswählen",
+      date: "2032-11-01",
+      spokenDate: "Anfang November 2032",
     },
     {
       width: 800,
@@ -317,6 +319,8 @@ describe("responsive NotebookLM controls", () => {
       generate: "Erstellen",
       language: "Sprache",
       delayed: true,
+      date: "2026-12-10",
+      spokenDate: "Anfang Dezember 2026",
     },
     {
       width: 1600,
@@ -324,6 +328,8 @@ describe("responsive NotebookLM controls", () => {
       generate: "Später generieren",
       language: "Sprache auswählen",
       scheduled: true,
+      date: "2027-01-11",
+      spokenDate: "Mitte Januar 2027",
     },
     {
       width: 800,
@@ -332,6 +338,9 @@ describe("responsive NotebookLM controls", () => {
       language: "Ausgabesprache",
       scheduled: true,
       instantDisabled: true,
+      date: "2028-02-20",
+      spokenDate: "Mitte Februar 2028",
+      resumed: true,
     },
     {
       width: 800,
@@ -339,6 +348,8 @@ describe("responsive NotebookLM controls", () => {
       generate: "Erstellen",
       language: "Sprache auswählen",
       languageButton: true,
+      date: "2028-02-21",
+      spokenDate: "Ende Februar 2028",
     },
   ]) {
     it(`submits the configured audio once with ${variant.generate}`, async () => {
@@ -368,14 +379,23 @@ describe("responsive NotebookLM controls", () => {
           <style>@media (min-width: 1000px) {#studio {display:none}}</style>
           <script>if(innerWidth>=1000)document.querySelector('section').hidden=false;setTimeout(()=>document.querySelector('#generate').hidden=false,120);</script>
         `);
-        const job = buildPodcastJob(topic, "2026-10-21");
+        const job = variant.resumed
+          ? {
+              notebookName: "Agent Skills - Primärquellen",
+              sourceUrls: topic.sourceUrls,
+              date: variant.date,
+              status: "imported",
+              prompt:
+                "Erstellt einen deutschsprachigen Podcast zum Thema Agent Skills.",
+            }
+          : buildPodcastJob(topic, variant.date);
         const checkpoints = [];
         await requestAudio(page, job, () => checkpoints.push(job.status));
         expect(job.status).toBe("generating");
         expect(checkpoints).toContain("submitting");
         expect(await page.evaluate(() => window.language)).toBe("Deutsch");
         expect(await page.evaluate(() => window.submittedPrompt)).toBe(
-          job.prompt,
+          `${job.prompt} Nennt im Gespräch einmal beiläufig „${variant.spokenDate}“ als zeitliche Einordnung dieser Folge.`,
         );
         await requestAudio(page, job, () => {});
         expect(await page.evaluate(() => window.submissions)).toBe(1);

@@ -94,8 +94,10 @@ Format „Detaillierte Analyse“, Sprache „Deutsch“, alle vorgesehenen Quel
 Aktuelle Längenwahl prüfen; „Standard“ verwenden und 35 Minuten im Prompt anstreben.
 Tatsächliche Laufzeit später ablesen, nicht vom Wunsch ableiten.
 
-Zielgruppe, Stichtag und konkreten Sechsmonatszeitraum im Fokusfeld angeben;
-Monat/Jahr bei jedem Auftrag neu bestimmen:
+Zielgruppe, Stichtag und konkreten Sechsmonatszeitraum im Fokusfeld angeben.
+Aus dem Berliner Stichtag des Auftrags auch die gesprochene Datumsangabe ableiten.
+Für die Tage 1 bis 10 „Anfang“ verwenden, für 11 bis 20 „Mitte“ und ab 21 „Ende“,
+jeweils mit Monatsname und Jahr, etwa „Anfang November 2032“.
 
 > Erstellt einen ausführlichen deutschsprachigen Podcast zum Thema <Thementitel>.
 > Adressat: Senior Java/Web-Entwickler mit KI im <aktueller Monat und Jahr>.
@@ -108,6 +110,8 @@ Monat/Jahr bei jedem Auftrag neu bestimmen:
 > Tatsachenbehauptungen auf die Quellen, kennzeichnet persönliche Positionen
 > als solche und erfindet keine Entwicklungen. Keine pauschalen Ansagen darüber,
 > dass aktuelle Neuigkeiten fehlen.
+> Nennt im Gespräch einmal beiläufig „<grobe Datumsangabe>“ als zeitliche
+> Einordnung dieser Folge.
 
 Themenschwerpunkte ergänzen; Prompt ist Erzeugungsanweisung, keine Notebook-Quelle.
 

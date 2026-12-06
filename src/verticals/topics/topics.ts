@@ -2590,6 +2590,19 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title: "So diszipliniert OpenSpec 2.3.0 KI-Agenten",
+          url: "podcasts/spec-driven-development-openspec-4.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/f2b52aa6-b183-418f-9ccd-4704b4215e03/artifact/e80d0eaf-1012-486f-8987-e9ae47e3aaa6",
+          publishedAt: "2026-12-06",
+          type: "audio-summary",
+          mediaType: "audio",
+          duration: "19:12",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-06",
+        },
+        {
           title: "Spec-Driven Development macht Doku zum Boss",
           url: "podcasts/spec-driven-development-openspec-1.m4a",
           previousCompletionUrl:

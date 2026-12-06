@@ -112,6 +112,13 @@ beider KI-E2E. Firefox läuft in der vollständigen CI-Suite mit `test:e2e`.
 Für eine abweichende Browserauswahl `test:e2e` mit ausdrücklichem `--project`
 verwenden; zusätzliche Projektfilter beim lokalen Aufruf ergänzen dessen Auswahl.
 
+Für lokale Windows-Läufe auf einem Host, auf dem die Standardparallelität
+bereits zu Zeitüberschreitungen geführt hat, können zwei Vitest-Worker und vier
+Playwright-Worker als gemessenes Profil dienen. Die laufbezogenen Optionen
+sind `VITEST_MAX_WORKERS=2` für `npm run check` und
+`npm run --silent test:e2e:local -- --workers=4` für Desktop und Mobil.
+Für andere Hosts die Parallelität anhand ihrer Laufzeiten und Fehler prüfen.
+
 | Auswahl | Unit / Komponenten | E2E lokal |
 | --- | --- | --- |
 | Alle | `npm run --silent test:unit` | `npm run --silent test:e2e:local` |

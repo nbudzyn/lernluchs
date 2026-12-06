@@ -5,6 +5,22 @@ import { topics } from "../../../src/verticals/topics/topics";
 
 import { validateTopics } from "../../../src/verticals/topics/validateTopics";
 
+it("offers the December OpenSpec update as the newest bundled podcast", () => {
+  const topic = topics.items.find(
+    (item) => item.id === "spec-driven-development-openspec",
+  );
+  expect(
+    topic?.sources.find((source) => source.type === "audio-summary"),
+  ).toMatchObject({
+    title: "So diszipliniert OpenSpec 2.3.0 KI-Agenten",
+    url: "podcasts/spec-driven-development-openspec-4.m4a",
+    publishedAt: "2026-12-06",
+    duration: "19:12",
+    origin: "secondary",
+    language: "de",
+  });
+});
+
 it("removes superseded OKF and MCP references and the unavailable Spec Kit history", () => {
   const obsolete =
     /GoogleCloudPlatform\/open-knowledge-format|modelcontextprotocol\/java-sdk\/blob\/main\/(?:ROADMAP|CHANGELOG)\.md|github\/spec-kit\/blob\/main\/docs\/history\.md/;
@@ -716,8 +732,8 @@ describe("public content topics", () => {
           notebookUrl.test(source.previousCompletionUrl ?? source.url),
       ),
     );
-    // Bewusst festgehaltener Katalogbestand zum Zeitpunkt der Migration.
-    expect(notebookSources).toHaveLength(79);
+    // Migrierter Bestand plus OpenSpec-Aktualisierung vom Dezember.
+    expect(notebookSources).toHaveLength(80);
     expect(new Set(notebookSources.map((source) => source.url)).size).toBe(
       notebookSources.length,
     );
@@ -778,9 +794,10 @@ describe("public content topics", () => {
       ],
       [
         "spec-driven-development-openspec",
-        "25:28",
-        "2026-10-24",
+        "19:12",
+        "2026-12-06",
         [
+          "https://notebook.google.com/notebook/e3f5dc74-c796-45e0-bd67-c188051843ab/artifact/a1c155d2-5eab-487b-bf11-f5cdbd5c260d",
           "https://notebook.google.com/notebook/b660f74e-9aa5-422a-bfca-f4b5935c11c0/artifact/fe6aa068-4945-4013-a02f-52cc1db8b771",
           "https://notebooklm.link.google/wZfxiPXJMLxP",
         ],
