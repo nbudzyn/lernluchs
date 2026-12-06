@@ -2,7 +2,7 @@
 
 ## Zeitpunkt und Verantwortung
 
-Nach dem letzten GREEN jeder Story beauftragt der Hauptagent genau einen eigenen
+Nach dem letzten GREEN jeder Story beauftragt der Hauptagent einen eigenen
 Subagenten mit einem fokussierten Review. Reine Dokumentations-Stories sind
 ausgenommen. Danach bearbeitet der
 Hauptagent die Vorschläge, führt die abschließenden Prüfungen gemäß
@@ -23,7 +23,7 @@ weiterhin RED → GREEN und gehören nicht nebenbei in die Reviewkorrekturen.
 Ausgangspunkt sind die Änderungen der Story im zugeordneten Worktree. Die Übergabe
 nennt den geprüften Basisstand und alle relevanten Änderungen: bereits committete,
 gestagte, ungestagte und neue Dateien. Unversionierte relevante Dateien ausdrücklich
-benennen, weil `git diff` sie nicht anzeigt. Fremde Änderungen nicht einbeziehen.
+benennen, weil `git diff` sie nicht anzeigt.
 
 Der Reviewer darf von diesen Änderungen aus gezielt den Zusammenhang in den
 genannten Vertikalen sowie `app` und `shared` lesen, etwa um Duplikate zu erkennen.
@@ -37,15 +37,15 @@ Verständnis und einfache Konzepte:
 
 - Vorrangig die 24 Code Smells aus Martin Fowlers *Refactoring*, 2. Auflage,
   anhand konkreter Stellen prüfen; Maßstab und Einordnung stehen im folgenden
-  Abschnitt. Keine spekulativen Umbauten.
+  Abschnitt. YAGNI-Prinzip.
 - Innerhalb einer Vertikale einheitliche Konzepte verwenden. Fachlich gleiche
   Lösungen nicht mehr als zweimal wiederholen; geeignete Zusammenführung vorschlagen.
 - Technischen Code, der dasselbe Problem mehr als zweimal löst, an einem zulässigen
-  Ort in `shared` oder `app` zusammenführen. Die Architekturgrenzen gehen vor:
+  Ort zusammenführen. Die Architekturgrenzen gehen vor:
   `app` komponiert, `shared` enthält keine fachlichen Abkürzungen; Vertikalen
   verbergen ihre Interna. Keine Abstraktion allein für äußerlich ähnlichen Code.
 - Fachlichen und technischen Code so trennen, dass der fachliche Ablauf gut lesbar
-  bleibt. Idiomatisches TypeScript im vorhandenen Projektstil bevorzugen.
+  bleibt. Idiomatisches TypeScript!
 - Tests auf verständliche fachliche Aussagen und passende Organisation prüfen;
   Styles, Templates und Konfiguration auf konkrete Wartbarkeitsprobleme prüfen.
 
@@ -78,11 +78,10 @@ Innerhalb des vereinbarten Reviewumfangs diese Smells als Prüfraster verwenden:
 23. Comments
 24. Loops
 
-Die Reihenfolge ist keine Schweregrad-Rangliste von Fowler. Nach konkretem
+Nach konkretem
 Fehlerrisiko, Änderungskosten und Schaden für lokales Verständnis priorisieren.
-Ein Smell ist ein Hinweis auf ein mögliches Problem, kein automatischer Fehler.
 Belegte Probleme von bloßen Kandidaten unterscheiden; fehlende Belege und
-Unsicherheit ausdrücklich benennen. Keine Funde oder Refactorings erzwingen.
+Unsicherheit ausdrücklich benennen.
 
 Das Prüfraster idiomatisch auf React/TypeScript anwenden: Eine überladene
 Komponente kann etwa Long Function und sinngemäß Large Class zeigen; gekoppelte
@@ -90,13 +89,12 @@ Hook-Zustände können Temporary Field oder Data Clumps entsprechen. Reine
 Datentypen, benannte Props, öffentliche Re-Exports, DOM-Refs, erklärende Kommentare
 und Schleifen sind für sich genommen keine Probleme. Vererbungs-Smells ohne
 Vererbung nicht künstlich übertragen. Überschneidende Funde zu einer konkreten
-Refactoring-Aufgabe bündeln, statt denselben Umbau mehrfach zu fordern.
+Refactoring-Aufgabe bündeln.
 
 Pro belegtem Fund den Smell, seine konkrete Auswirkung, ein verhaltenserhaltendes
 Refactoring und dessen Umsetzungsrisiken nennen. Vorrangiger Smell-Fokus ersetzt
 weder die übrigen Qualitätsmaßstäbe noch die Prüfung konkreter Funktionsfehler,
-Datenschutzprobleme oder Projektregelverletzungen. Die bestehenden Lesegrenzen
-und genau eine Reviewrunde bleiben unverändert.
+Datenschutzprobleme oder Projektregelverletzungen.
 
 Quellen: [Smell-Liste der 2. Auflage beim Verlag](https://www.informit.com/store/refactoring-improving-the-design-of-existing-code-9780134757711),
 [Fowlers Einordnung von Code Smells](https://martinfowler.com/bliki/CodeSmell.html).
