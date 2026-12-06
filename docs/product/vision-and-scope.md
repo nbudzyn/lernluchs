@@ -1,5 +1,18 @@
 # Produktstand
 
+## Fachliches Ziel
+
+Lernluchs hilft Java- und Webentwickelnden, KI-unterstützte Entwicklungsarbeit
+fachlich zu beurteilen und im eigenen Projekt verantwortungsvoll einzusetzen.
+Sie finden zu einer konkreten Arbeitssituation passende Methoden, prüfen
+Empfehlungen anhand nachvollziehbarer Quellen und überprüfen ihr Verständnis
+mit Lernchecks. So können sie zum Beispiel entscheiden, wie sie eine
+KI-unterstützte Änderung spezifizieren, absichern und zur Übernahme prüfen.
+Auch mit wenig Zeit oder beim Lernen durch Hören sollen sie einen sinnvollen
+nächsten Schritt finden und bei fachlichen Änderungen gezielt aufholen können.
+
+## Aktuelle Anwendung
+
 Öffentliche, statische Lernanwendung für KI-unterstützte Java-/Webentwicklung.
 Themen enthalten kurze deutsche Inhalte, kuratierte [Quellen](../content/source-selection.md)
 und Aktualitätsangaben; sie sind redaktionell geprüft, versioniert und nur lesbar.
