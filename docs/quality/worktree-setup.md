@@ -15,7 +15,7 @@ Dateisystemeinrichtung erledigt diese Schritte nicht.
 
 ## Installation und lokale Dateien
 
-Je neuem Worktree `npm ci`; bei fehlendem Chromium `npx playwright install chromium`.
+Je neuem Worktree `npm ci --no-audit`; bei fehlendem Chromium `npx playwright install chromium`.
 `node_modules`, Vite-Caches, `dist` und Testartefakte bleiben getrennt;
 keine Symlinks, Junctions oder Kopplung. Gemeinsam bleiben Git-Historie,
 npm-Downloadcache und versionierte Browser-Binaries im Benutzercache.

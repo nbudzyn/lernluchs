@@ -2,8 +2,26 @@
 
 ## Derzeit ausgeführte CI-Prüfungen
 
-CI für Pull Requests und Pushes auf `main`: `npm ci`, unmittelbar danach
-`npm audit --audit-level=high`; bei Auditfehler endet der Job vor den weiteren Prüfungen.
+Bei Pull Requests und Pushes auf `main` verwendet CI die öffentliche
+npm-Schwachstellendatenbank von OSV aus dem für diesen Lauf sichtbaren
+GitHub-Cache. Der Cache-Schlüssel gilt für den Kalendertag in
+`Europe/Berlin`. Fehlt er, lädt CI das öffentliche Archiv vor dem Checkout
+herunter, prüft es und speichert ausschließlich dieses Archiv im Cache.
+GitHub begrenzt den Cache-Zugriff auf bestimmte Branches. Zwei parallele
+Erstläufe oder Branches ohne Zugriff auf denselben Cache können das Archiv
+erneut herunterladen. Die CI startet keinen Lauf per Zeitplan.
+
+Der Linux-Scanner ist fest versioniert und wird gegen den veröffentlichten
+SHA-256-Wert geprüft. Der Job gleicht `package-lock.json` mit `--offline`
+lokal auf dem Runner ab. Der ausführliche Scanbericht bleibt im temporären
+Verzeichnis des Runners. Gemeldete Schwachstellen und technische Fehler
+lassen auch den bestehenden Pflichtstatus `verify` scheitern.
+
+Beide Workflows verwenden `npm ci --no-audit` ohne npm-Cache-Upload. Auch
+lokale npm-Aufrufe übernehmen aus `.npmrc` standardmäßig `audit=false`.
+Installationen können einzelne Paketdateien von ihren Paketquellen abrufen.
+Für lokale Abnahmen den npm-Lockfile-Scan ebenfalls mit einer aktuellen
+lokalen OSV-Datenbank und `--offline` ausführen.
 
 Die Unit-Suite enthält isolierte NotebookLM-Oberflächentests mit Playwrights
 Chromium. CI installiert vor dem ersten Unit-/Check-Lauf Browser und
@@ -34,10 +52,10 @@ des Repositorys und gehören nicht zu dieser CI-Auswahl. Die Modellartefakte wer
 zuvor mit `npm run prepare:ai` vorbereitet. Bekannte rote Modellprüfungen bleiben
 sichtbar; grüne algorithmische Tests ersetzen keine Qualitätsabnahme.
 
-`npm run check` umfasst Punkte 1–8; Audit, Browser-E2E und Commitgrenze separat prüfen.
+`npm run check` umfasst Punkte 1–8; OSV-Scan, Browser-E2E und Commitgrenze separat prüfen.
 Der Pages-Workflow baut mit `npm run check`, prüft den Pages-Basispfad und lädt nur
 `dist/` hoch. Bei Push auf `main` prüft er zusätzlich die Commitgrenze.
-Audit und Browser-E2E sind keine Voraussetzung des Pages-Deploy-Jobs.
+OSV-Scan und Browser-E2E sind keine Voraussetzung des Pages-Deploy-Jobs.
 
 ## Prüfumfang und Nachweise
 

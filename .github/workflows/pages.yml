@@ -19,8 +19,8 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24.15.0
-          cache: npm
-      - run: npm ci
+          package-manager-cache: false
+      - run: npm ci --no-audit
       - run: npm run check:vertical-scope -- "$BASE_SHA" "$HEAD_SHA"
         if: github.event_name == 'push'
         env:
