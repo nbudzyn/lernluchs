@@ -40,13 +40,6 @@ Mit den Praxiszielen kann der Lernende festhalten, welche Themen / Teilthemen er
 
 WENN DIR ETWAS VERKNÜPFTES AUS EINFÄLLT (GAMIFICATION), DAS MAN HIER MIT ENTWICKELN KÖNNTE, MACH EINEN VORSCHLAG!
 
-## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
-20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
-
-Dann jeweils für jedes Pattern Vorschläge an den Entwikckler, wie es in Lernluchs integriert werden könnte
-
-Nach Abstimmung mit dem Entwickler konkrete Stories anlegen, priorisiert nach Erfolgsaussichten für erhöhte Leselust und erhöhten Lernerfolg
-
 ## Kreativitätstechnik Bisoziation
 Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
 
@@ -960,3 +953,11 @@ bereitgestellten KI-Beispielausgaben ohne externes Konto durchführbar.
 
 **Architektur.** Themen besitzt den statischen Fall und stabile
 Themenreferenzen. Die Arbeit am Fall bleibt bei den Lernenden.
+
+## Eine passende Gamification-Idee umsetzen
+
+Aus den [20 Patterns und Lernluchs-Vorschlägen](gamification-patterns.md) später
+eine kleine, passende Idee auswählen und als abgeschlossenen Nutzerablauf
+umsetzen, um Leselust oder Lernerfolg zu unterstützen. Beim Refinement Umfang,
+Vertikalen und überprüfbare Abnahme festlegen; vorhandene Stories wiederverwenden
+und persönlichen Zustand lokal halten.

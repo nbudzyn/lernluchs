@@ -17,6 +17,7 @@ und Archivverweise bei Bedarf nachschlagen.
 | den aktuellen Aufbau oder Architekturgrenzen brauchst | [Architektur und Leitplanken](architecture/target-architecture.md) |
 | einen Begriff nachschlagen willst | [Glossar](product/glossary.md) |
 | die Reihenfolge geplanter Stories brauchst | [Story-Backlog](product/story-backlog.md) |
+| Gamification für Lernluchs auswählen willst | [20 Patterns und priorisierte Vorschläge](product/gamification-patterns.md) |
 | Code oder Laufzeitverhalten änderst | [Architekturregeln](governance/durable-rules.md#architektur-und-änderungen) |
 | in einer Vertikalen implementierst | [öffentliche Verträge](architecture/verticals-and-boundaries.md#übergreifende-grenzen) und die Abschnitte der betroffenen Vertikalen |
 | Themen, Quellen, Lernpfade oder Fragen bearbeitest oder prüfst | [Gemeinsame Inhaltsregeln](content/editorial-policy.md#gemeinsame-inhaltsregeln) |
