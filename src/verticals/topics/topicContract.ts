@@ -16,11 +16,13 @@ export type TopicSource = {
   type: SourceType;
   mediaType: "text" | "audio" | "video";
   duration?: string;
+  readingMinutes?: number;
   learningSegment?: { start: string; end: string };
   origin: "primary" | "secondary";
   language: "de" | "en";
   checkedAt: string;
   publishedAt?: string;
+  updatedAt?: string;
   previousCompletionUrl?: string;
 };
 

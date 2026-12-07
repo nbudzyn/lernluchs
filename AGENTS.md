@@ -24,8 +24,12 @@ ersten Lauf mit `node --version` prüfen.
 Vorhandener Node-24-Pfad:
 `C:\Users\nbudzyn\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe`.
 Unter PowerShell das zugehörige `bin`-Verzeichnis dem Prozess-`PATH` voranstellen.
-Falls `npm`/`npx` über einen Wrapper neben der globalen Node-Version laufen, deren
-JavaScript-Einstieg mit der Node-24-Executable starten. Keine globalen Wrapper ändern.
+Das Voranstellen im `PATH` genügt hier für `npm`/`npx` nicht: Die globalen
+PowerShell-Wrapper starten ihre nebenliegende Node-Version. Deshalb immer
+`C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js` beziehungsweise
+`npx-cli.js` ausdrücklich mit der Node-24-Executable starten. Bei verschachtelten
+npm-Aufrufen einen temporären, nur im Prozess-`PATH` sichtbaren Delegator auf
+denselben JavaScript-Einstieg verwenden. Keine globalen Wrapper ändern.
 
 ## SWC-Cache unter Windows
 

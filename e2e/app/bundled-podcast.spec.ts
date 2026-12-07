@@ -32,7 +32,7 @@ test("plays a bundled source while navigating and offers the same audio as a dow
     has: page.getByRole("checkbox", { name: `Gehört: ${title}` }),
   });
   await expect(row.getByRole("checkbox")).toBeChecked();
-  await expect(row.locator(".source-description > time")).toHaveText("Nov 26");
+  await expect(row.locator(".source-description > time")).toHaveText("Nov. 26");
   await expect(row.locator(".source-description > time")).toHaveAttribute(
     "datetime",
     "2026-11-29",

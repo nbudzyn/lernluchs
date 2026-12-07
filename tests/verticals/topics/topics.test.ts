@@ -5,6 +5,42 @@ import { topics } from "../../../src/verticals/topics/topics";
 
 import { validateTopics } from "../../../src/verticals/topics/validateTopics";
 
+it("keeps verified upload dates for the complete published video catalog", () => {
+  const undatedVideos = topics.items.flatMap((topic) =>
+    topic.sources
+      .filter((source) => source.mediaType === "video" && !source.publishedAt)
+      .map((source) => `${topic.id}: ${source.url}`),
+  );
+  expect(undatedVideos).toEqual([]);
+});
+
+it("provides a consistent time estimate or duration for every published source", () => {
+  const minutesByUrl = new Map<string, number>();
+  for (const topic of topics.items) {
+    for (const source of topic.sources) {
+      const label = `${topic.id}: ${source.url}`;
+      if (source.mediaType === "text") {
+        expect
+          .soft(
+            Number.isSafeInteger(source.readingMinutes) &&
+              source.readingMinutes! > 0,
+            label,
+          )
+          .toBe(true);
+        if (minutesByUrl.has(source.url))
+          expect
+            .soft(source.readingMinutes, label)
+            .toBe(minutesByUrl.get(source.url));
+        minutesByUrl.set(source.url, source.readingMinutes!);
+      } else {
+        expect
+          .soft(source.duration, label)
+          .toMatch(/^(?:\d+:)?\d{1,2}:[0-5]\d$/);
+      }
+    }
+  }
+});
+
 it("offers the December OpenSpec update as the newest bundled podcast", () => {
   const topic = topics.items.find(
     (item) => item.id === "spec-driven-development-openspec",

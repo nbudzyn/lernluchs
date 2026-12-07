@@ -91,6 +91,7 @@ function completeTopic(id: string): Topic {
         url: "https://example.test/source",
         type: "official-guide",
         mediaType: "text",
+        readingMinutes: 12,
         origin: "primary",
         language: "en",
         checkedAt: "2026-09-20",
@@ -100,6 +101,45 @@ function completeTopic(id: string): Topic {
 }
 
 describe("topic validation", () => {
+  it("validates optional source modification dates as calendar dates", () => {
+    const item = completeTopic("source-date");
+    for (const [updatedAt, valid] of [
+      [undefined, true],
+      ["2026-12-01", true],
+      ["2026-03", true],
+      ["2026-13", false],
+      ["2026-02-30", false],
+      ["Dec 2026", false],
+      ["", false],
+    ] as const) {
+      const source = { ...item.sources[0], updatedAt };
+      expect
+        .soft(
+          validateTopics({
+            version: "1",
+            items: [{ ...item, sources: [source] }],
+          }).valid,
+          String(updatedAt),
+        )
+        .toBe(valid);
+    }
+  });
+  it("requires positive whole minutes for text reading and comprehension", () => {
+    const item = completeTopic("reading-time");
+    for (const readingMinutes of [undefined, 0, -1, 1.5, NaN, Infinity, "12"]) {
+      const source = { ...item.sources[0], readingMinutes } as TopicSource;
+      expect
+        .soft(
+          validateTopics({
+            version: "1",
+            items: [{ ...item, sources: [source] }],
+          }).valid,
+          String(readingMinutes),
+        )
+        .toBe(false);
+    }
+    expect(validateTopics({ version: "1", items: [item] }).valid).toBe(true);
+  });
   it("rejects empty learning paths and topic IDs without a matching topic", () => {
     const result = validateTopics({
       version: "1",
@@ -152,7 +192,7 @@ describe("topic validation", () => {
     ).toBe(false);
   });
 
-  it("accepts audio with optional duration and rejects invalid media metadata", () => {
+  it("requires audio duration and rejects invalid media metadata", () => {
     const item = completeTopic("media-rules");
     const source = item.sources[0];
     const validAudio = {
@@ -176,7 +216,7 @@ describe("topic validation", () => {
           },
         ],
       }).valid,
-    ).toBe(true);
+    ).toBe(false);
     for (const invalidSource of [
       { ...source, mediaType: "unknown" },
       { ...source, mediaType: "text", duration: "25:00" },

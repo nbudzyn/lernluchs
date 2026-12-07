@@ -22,9 +22,15 @@ function seconds(duration: string): number {
 
 function validMedia(source: TopicSource): boolean {
   if (!["text", "audio", "video"].includes(source.mediaType)) return false;
+  if (
+    source.mediaType === "text" &&
+    (!Number.isSafeInteger(source.readingMinutes) ||
+      source.readingMinutes! <= 0)
+  )
+    return false;
   if (source.type === "learning-video" && source.mediaType !== "video")
     return false;
-  if (source.mediaType === "video" && !source.duration) return false;
+  if (source.mediaType !== "text" && !source.duration) return false;
   if (
     source.duration !== undefined &&
     (source.mediaType === "text" ||
@@ -90,6 +96,12 @@ function isCalendarDate(value: string): boolean {
   if (!datePattern.test(value)) return false;
   const date = new Date(value);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+function isSourceDate(value: string): boolean {
+  return /^\d{4}-\d{2}$/.test(value)
+    ? isCalendarDate(`${value}-01`)
+    : isCalendarDate(value);
 }
 
 export function validateTopics(candidate: Topics): TopicValidation {
@@ -171,7 +183,8 @@ export function validateTopics(candidate: Topics): TopicValidation {
         !["de", "en"].includes(source.language) ||
         !datePattern.test(source.checkedAt) ||
         (source.publishedAt !== undefined &&
-          !isCalendarDate(source.publishedAt))
+          !isSourceDate(source.publishedAt)) ||
+        (source.updatedAt !== undefined && !isSourceDate(source.updatedAt))
       ) {
         errors.push(`Invalid source for item: ${item.id}`);
       }

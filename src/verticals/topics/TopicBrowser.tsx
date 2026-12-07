@@ -103,6 +103,14 @@ function SourceGroup({
   );
 }
 
+function formatReadingTime(minutes: number): string {
+  const step = minutes >= 60 ? 30 : minutes > 20 ? 5 : 1;
+  const roundedMinutes = Math.round(minutes / step) * step;
+  if (roundedMinutes < 60) return `ca. ${roundedMinutes} Min.`;
+  const hours = roundedMinutes / 60;
+  return `ca. ${hours.toLocaleString("de-DE")} Std.`;
+}
+
 function SourceRow({
   source,
   completedSourceUrls,
@@ -115,6 +123,7 @@ function SourceRow({
   onPlayPodcast?: PlayPodcast;
 }) {
   const completionUrl = source.previousCompletionUrl ?? source.url;
+  const sourceDate = source.updatedAt ?? source.publishedAt;
   const title = source.title + (source.language === "de" ? " [DE]" : "");
   const bundled = isBundledAudioPath(source.url);
   const href = bundled ? bundledAudioUrl(source.url) : source.url;
@@ -183,24 +192,28 @@ function SourceRow({
             {title}
           </a>
         )}
+        {source.mediaType === "text" && source.readingMinutes && (
+          <> · {formatReadingTime(source.readingMinutes)}</>
+        )}
         {source.mediaType !== "text" && source.duration && (
           <> {source.duration}</>
+        )}
+        {sourceDate && (
+          <>
+            {" · "}
+            <time
+              dateTime={sourceDate}
+              title={source.updatedAt ? "Zuletzt geändert" : "Veröffentlicht"}
+            >
+              {sourceDateFormat.format(new Date(sourceDate))}
+            </time>
+          </>
         )}
         {source.mediaType === "video" && source.learningSegment && (
           <>
             {" "}
             · Lernabschnitt: {source.learningSegment.start}–
             {source.learningSegment.end}
-          </>
-        )}
-        {source.publishedAt && (
-          <>
-            {" · "}
-            <time dateTime={source.publishedAt}>
-              {sourceDateFormat
-                .format(new Date(source.publishedAt))
-                .replaceAll(".", "")}
-            </time>
           </>
         )}
         {bundled && (

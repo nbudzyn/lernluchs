@@ -39,6 +39,27 @@ letzten fachlichen Prüftag, Wiedervorlage, Quellen mit Typ/Sprache und Status
 (aktiv, beobachten, archiviert oder ersetzt).
 Fachliche Inhaltsversionen erst mit der dafür vorgesehenen Story einführen.
 
+Textquellen erhalten `readingMinutes`: geschätzte ganze Minuten zum Lesen und
+Verstehen für Senior-Entwickler mit bekannten Vorgängerthemen. Grundlage ist der
+Haupttext der verlinkten Seite, das README beziehungsweise das vollständige PDF
+(bei Paper-Landingpages das verknüpfte Paper). Richtwert: Wörter / 200 × 1,5 für
+Verständnis, bei Englisch zusätzlich × 1,3; aufrunden, mindestens eine Minute.
+Das sind redaktionelle Annahmen, keine gemessenen individuellen Zeiten. Bei
+Quellenänderungen Umfang und Schätzung nachprüfen; Übungen nicht einrechnen.
+Audio und Video führen stattdessen die belegte Gesamtlaufzeit in `duration`.
+
+Die Anzeige rundet Textzeiten über 20 Minuten auf fünf Minuten, ab einer Stunde
+direkt auf halbe Stunden, jeweils kaufmännisch; gespeicherte Minuten bleiben
+unverändert. Gerundete 60 Minuten erscheinen bereits als „ca. 1 Std.“.
+Kein Zusatz „Lesen & Verstehen“ und kein Erklärungstext im Quellenabschnitt.
+Nach der Zeit folgt ein belegbares Datum wie „Dez. 26“: letzte bekannte Änderung
+(`updatedAt`), sonst Veröffentlichung (`publishedAt`, bei Videos Upload).
+Nur bekannte Präzision speichern: `YYYY-MM-DD` oder bei ausschließlich bekanntem
+Monat `YYYY-MM`. Prüfdatum und Copyrightjahr sind kein Ersatz. Fehlt trotz
+Recherche ein belastbares Datum, es vollständig weglassen. Metadaten,
+sichtbare Datumsangaben und offizielle Dateihistorien sind mögliche Nachweise;
+reine Website-Builddaten oder Datumsangaben zu empfohlenen Artikeln ausschließen.
+
 ## Fachliche Qualitätsprüfung
 
 Vor Integration Aussagen anhand der [Quellenregeln](source-selection.md)

@@ -99,6 +99,9 @@ describe("TopicBrowser", () => {
         url: `https://example.test/${origin}/${mediaType}`,
         mediaType,
         origin,
+        readingMinutes: 17,
+        publishedAt: undefined,
+        updatedAt: undefined,
       })),
     );
     const props = {
@@ -120,7 +123,9 @@ describe("TopicBrowser", () => {
       expect(checkbox.checked).toBe(false);
       const link = screen.getByRole("link", { name: source.title });
       expect(checkbox.getAttribute("title")).toBe(label);
-      expect(sourceText(link.closest("li"))).toBe(source.title);
+      expect(sourceText(link.closest("li"))).toBe(
+        source.title + (source.mediaType === "text" ? " · ca. 17 Min." : ""),
+      );
       expect(
         checkbox.compareDocumentPosition(link) &
           Node.DOCUMENT_POSITION_FOLLOWING,
@@ -897,61 +902,137 @@ describe("TopicBrowser", () => {
     ).toBeTruthy();
   });
 
-  it("marks only audio sources and shows duration after the linked title", () => {
+  it.each([
+    [1, "ca. 1 Min."],
+    [20, "ca. 20 Min."],
+    [21, "ca. 20 Min."],
+    [22, "ca. 20 Min."],
+    [23, "ca. 25 Min."],
+    [43, "ca. 45 Min."],
+    [57, "ca. 55 Min."],
+    [58, "ca. 1 Std."],
+    [59, "ca. 1 Std."],
+    [60, "ca. 1 Std."],
+    [74, "ca. 1 Std."],
+    [75, "ca. 1,5 Std."],
+    [104, "ca. 1,5 Std."],
+    [105, "ca. 2 Std."],
+    [180, "ca. 3 Std."],
+    [195, "ca. 3,5 Std."],
+  ])(
+    "shows compact text time for %i minutes as %s and exact media duration",
+    (readingMinutes, expectedTime) => {
+      const item = topics.items[0];
+      render(
+        <TopicBrowser
+          items={[
+            {
+              ...item,
+              sources: [
+                {
+                  ...item.sources[0],
+                  mediaType: "text",
+                  readingMinutes,
+                  publishedAt: undefined,
+                  updatedAt: undefined,
+                },
+                {
+                  ...item.sources[0],
+                  title: "Podcast mit Laufzeit",
+                  url: "https://example.test/audio-1",
+                  origin: "secondary",
+                  language: "de",
+                  mediaType: "audio",
+                  duration: "1:37:13",
+                  publishedAt: undefined,
+                  updatedAt: undefined,
+                },
+              ],
+            },
+          ]}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: item.title }));
+      const textSource = screen.getByRole("link", {
+        name: sourceTitle("human-ai-responsibility", 0),
+      });
+      expect(sourceText(textSource.parentElement)).toBe(
+        sourceTitle("human-ai-responsibility", 0) + " · " + expectedTime,
+      );
+      const timedSource = screen.getByRole("link", {
+        name: "Podcast mit Laufzeit [DE]",
+      });
+      expect(sourceText(timedSource.parentElement)).toBe(
+        "Podcast mit Laufzeit [DE] 1:37:13",
+      );
+      expect(
+        timedSource.parentElement?.querySelector("svg[aria-label='Audio']"),
+      ).toBeTruthy();
+      expect(screen.queryByText(/Textzeiten schätzen/)).toBeNull();
+    },
+  );
+  it("shows source modification or publication dates after time across all media, without invented dates", () => {
     const item = topics.items[0];
-    render(
-      <TopicBrowser
-        items={[
-          {
-            ...item,
-            sources: [
-              { ...item.sources[0], mediaType: "text" },
-              {
-                ...item.sources[0],
-                title: "Podcast mit Laufzeit",
-                url: "https://example.test/audio-1",
-                origin: "secondary",
-                language: "de",
-                mediaType: "audio",
-                duration: "1:37:13",
-              },
-              {
-                ...item.sources[0],
-                title: "Podcast ohne Laufzeit",
-                url: "https://example.test/audio-2",
-                origin: "secondary",
-                mediaType: "audio",
-              },
-            ],
-          },
-        ]}
-      />,
-    );
+    const sources = [
+      {
+        ...item.sources[0],
+        title: "Text",
+        url: "https://example.test/text",
+        mediaType: "text" as const,
+        readingMinutes: 43,
+        publishedAt: "2025-01-01",
+        updatedAt: "2026-12-03",
+      },
+      {
+        ...item.sources[0],
+        title: "Audio",
+        url: "https://example.test/audio",
+        mediaType: "audio" as const,
+        duration: "1:37:13",
+        publishedAt: "2026-11",
+        updatedAt: undefined,
+      },
+      {
+        ...item.sources[0],
+        title: "Video",
+        url: "https://example.test/video",
+        mediaType: "video" as const,
+        duration: "96:14",
+        learningSegment: { start: "10:00", end: "52:36" },
+        publishedAt: "2026-10-04",
+        updatedAt: "2026-12-01",
+      },
+      {
+        ...item.sources[0],
+        title: "Ohne Datum",
+        url: "https://example.test/unknown",
+        mediaType: "text" as const,
+        readingMinutes: 13,
+        publishedAt: undefined,
+        updatedAt: undefined,
+      },
+    ];
+    render(<TopicBrowser items={[{ ...item, sources }]} paths={[]} />);
     fireEvent.click(screen.getByRole("button", { name: item.title }));
-    const textSource = screen.getByRole("link", {
-      name: sourceTitle("human-ai-responsibility", 0),
-    });
-    expect(sourceText(textSource.parentElement)).toBe(
-      sourceTitle("human-ai-responsibility", 0),
-    );
-    const timedSource = screen.getByRole("link", {
-      name: "Podcast mit Laufzeit [DE]",
-    });
-    expect(sourceText(timedSource.parentElement)).toBe(
-      "Podcast mit Laufzeit [DE] 1:37:13",
-    );
-    expect(
-      timedSource.parentElement?.querySelector("svg[aria-label='Audio']"),
-    ).toBeTruthy();
-    const untimedSource = screen.getByRole("link", {
-      name: "Podcast ohne Laufzeit",
-    });
-    expect(sourceText(untimedSource.parentElement)).toBe(
-      "Podcast ohne Laufzeit",
-    );
-    expect(
-      untimedSource.parentElement?.querySelector("svg[aria-label='Audio']"),
-    ).toBeTruthy();
+    for (const [title, expected, date] of [
+      ["Text", "Text · ca. 45 Min. · Dez. 26", "2026-12-03"],
+      ["Audio", "Audio 1:37:13 · Nov. 26", "2026-11"],
+      [
+        "Video",
+        "Video 96:14 · Dez. 26 · Lernabschnitt: 10:00–52:36",
+        "2026-12-01",
+      ],
+      ["Ohne Datum", "Ohne Datum · ca. 13 Min.", undefined],
+    ] as const) {
+      const row = screen.getByRole("link", { name: title }).parentElement;
+      expect.soft(sourceText(row), title).toBe(expected);
+      expect
+        .soft(
+          row?.querySelector(":scope > time")?.getAttribute("datetime"),
+          title,
+        )
+        .toBe(date);
+    }
   });
 });
 
