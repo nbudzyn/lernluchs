@@ -19,6 +19,8 @@ it("renders its guidance without topic data or callbacks", () => {
     "Klick auf einen Lernpfad filtert auf diesen einen Lernpfad",
     "startet einen Lerncheck",
     "Thema gelernt",
+    "Praxisziele teilweise erreicht",
+    "Alle Praxisziele erreicht",
     "„Kommt mir bekannt vor“ zeigt Situationen aus deinem Alltag als Randnotiz beim Thema",
     "Über der Liste wechselst du zwischen Themen und „Kommt mir bekannt vor“",
     "Mit „Lernpfade“ am Schnellfilter wählst du einen oder mehrere Lernpfade aus",
@@ -26,6 +28,12 @@ it("renders its guidance without topic data or callbacks", () => {
   ]) {
     expect.soft(screen.queryByText(text), text).not.toBeNull();
   }
+  expect(
+    screen.getByRole("img", { name: "Praxisziele: ein Drittel erreicht" }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("img", { name: "Praxisziele: vollständig erreicht" }),
+  ).toBeTruthy();
   expect(screen.queryByText(/Beim ersten Besuch/)).toBeNull();
   expect(screen.queryByText(/Der Schnellfilter durchsucht/)).toBeNull();
 });

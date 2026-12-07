@@ -62,3 +62,13 @@
   font-weight: 700;
   text-align: center;
 }
+
+.topic-help-content .help-practice-fill {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.topic-help-content .help-practice-check {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}

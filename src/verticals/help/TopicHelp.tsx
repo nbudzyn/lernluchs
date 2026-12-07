@@ -47,6 +47,31 @@ export function TopicHelp() {
           </span>{" "}
           <span>Thema gelernt</span>
         </li>
+        <li>
+          <svg
+            role="img"
+            aria-label="Praxisziele: ein Drittel erreicht"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path
+              className="help-practice-fill"
+              d="M12 12 L12 3 A9 9 0 0 1 19.794 16.5 Z"
+            />
+          </svg>
+          <span>Praxisziele teilweise erreicht</span>
+        </li>
+        <li>
+          <svg
+            role="img"
+            aria-label="Praxisziele: vollständig erreicht"
+            viewBox="0 0 24 24"
+          >
+            <circle className="help-practice-fill" cx="12" cy="12" r="9" />
+            <path className="help-practice-check" d="m7 12 3.2 3.2L17 8.5" />
+          </svg>
+          <span>Alle Praxisziele erreicht</span>
+        </li>
       </ul>
     </section>
   );
