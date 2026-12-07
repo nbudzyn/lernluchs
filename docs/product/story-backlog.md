@@ -705,17 +705,6 @@ unabhängig geprüften Beispielsuchen nachvollziehbare nächste Schritte.
 **Architektur.** Themen leitet die Hinweise aus lokalem Filterzustand ab.
 Suchtexte bleiben flüchtig, und das Modell liefert weiterhin Themenfilter.
 
-## Lese- und Hörzeit vor der Auswahl abschätzen
-
-Lernende sehen getrennte Zeitangaben für den Einstiegstext und mitgelieferte
-Podcasts und wählen etwas, das in ihre Pause oder Fahrt passt.
-
-**Randbedingungen.** Lesezeiten sind als Schätzungen erkennbar. Hörzeiten
-beziehen sich auf die konkrete Folge. Fehlende Angaben bleiben erkennbar.
-
-**Architektur.** Themen besitzt die Anzeige. Audiodauern werden mit den
-öffentlichen Inhalten bereitgestellt, ohne Dateien beim Listenaufbau abzurufen.
-
 ## Aus einem Lernpfad direkt in die nächste Lerneinheit starten
 
 Lernende sehen bei einem gewählten Lernpfad den nächsten sinnvollen Einstieg
@@ -757,8 +746,7 @@ zum Thema. Eine erneute Prüfung ohne fachliche Änderung löst keinen Eintrag a
 Lernende wählen ein Zeitbudget und finden einen klar abgegrenzten Einstieg,
 den sie lesen oder hören können, etwa fünf Minuten vor dem nächsten Termin.
 
-**Randbedingungen.** Baut auf [Lese- und Hörzeit vor der Auswahl abschätzen](#lese--und-hörzeit-vor-der-auswahl-abschätzen)
-auf. Das Ergebnis nennt Dauer und Medium je Angebot und macht sichtbar, wenn
+**Randbedingungen.** Das Ergebnis nennt Dauer und Medium je Angebot und macht sichtbar, wenn
 nichts in die gewählte Zeit passt.
 
 **Architektur.** Themen kombiniert Dauer und Medium mit den bestehenden
