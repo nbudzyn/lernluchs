@@ -58,8 +58,8 @@ test("shows the curated sources of topics outside the foundation path", async ({
       await diagnose(`after opening ${topic}`);
       const article = page.getByRole("article", { name: topic });
       expect(
-        (await article.locator("section > h3").allTextContents()).slice(-2),
-      ).toEqual(["Quellen", "Redaktionelle Metadaten"]);
+        (await article.locator("section > h3").allTextContents()).slice(-3),
+      ).toEqual(["Quellen", "Praxisziele", "Redaktionelle Metadaten"]);
       await expect(
         article.getByRole("heading", { name: "Primärquellen" }),
       ).toBeVisible();

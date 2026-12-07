@@ -344,8 +344,16 @@
   overflow-wrap: anywhere;
 }
 
-@keyframes ai-search-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ai-search-spinner { animation: none; } }
+@keyframes ai-search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-search-spinner {
+    animation: none;
+  }
+}
 
 .topic-filter-labels .learning-path-picker-trigger {
   position: relative;
@@ -578,7 +586,8 @@
   stroke-width: 1.8;
 }
 
-.topic-browser-detail article .source-completion-hint {
+.topic-browser-detail article .source-completion-hint,
+.topic-browser-detail article .practice-goals-hint {
   color: var(--muted-ink);
   font-size: 0.9rem;
 }

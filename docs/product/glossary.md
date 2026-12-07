@@ -250,3 +250,37 @@ einer Quelle setzt sie nicht; sie ist unabhängig vom Themenstatus „Gelernt“
 
 Abgegrenzte fachliche Verantwortung, etwa Themen, Lernchecks oder Lernstand;
 begrenzt Änderungsumfang und Datenbesitz.
+
+## Teilthema
+
+**Englisch:** Subtopic
+**Code:** Subtopic, subtopics.
+
+Redaktionell abgegrenzter Teil des Kernkonzepts eines Themas mit dauerhaftem,
+innerhalb des Themas eindeutigem Bezeichner. Titel und Praxisziel können sprachlich
+angepasst werden, ohne diese Identität zu ändern. Neue oder fachlich anders
+zugeschnittene Teilthemen erhalten neue IDs. Teilthemen sind unabhängig von Quellen
+und können später weitere Funktionen tragen.
+
+## Praxisziel
+
+**Englisch:** Practice goal
+**Code:** practiceGoal.
+**GUI:** Praxisziele.
+
+Kurze Phrase, mit der Lernende die Anwendung eines Teilthemas im eigenen Projekt
+manuell festhalten. Jedes Teilthema hat ein Praxisziel. Markierungen lassen sich
+zurücknehmen und bleiben ausschließlich lokal, getrennt von Quellenmarkierungen
+und bestandenen Lernchecks. Sie sind eine Selbsteinschätzung, kein Kompetenznachweis.
+Das Listensymbol zeigt den Anteil erreichter aktueller Ziele ab dem ersten erreichten
+Ziel; ein voller Kreis mit Häkchen bedeutet, dass alle aktuellen Ziele erreicht sind.
+
+## Relevanzbezug
+
+**Englisch:** Relevance reference
+**Code:** relevanceId, relevanceIds.
+
+Verweis auf eine zentrale Bewertung einer Technik in einem Einsatzkontext.
+Eine Quelle hat einen Relevanzbezug, ein Teilthema kann mehrere haben. Mehrere
+Teilthemen dürfen dieselbe Bewertung verwenden. Die Bewertungs-ID ist keine
+Teilthemen-ID und bestimmt weder den Zuschnitt noch die Zahl der Praxisziele.

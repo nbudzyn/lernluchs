@@ -1,3 +1,4 @@
+import { readLocalProgress, removeLocalProgress } from "./localProgressStorage";
 import { useCallback, useEffect, useState } from "react";
 
 const storageKey = "lernluchs.source-completion.v1";
@@ -11,20 +12,7 @@ type SourceSnapshot =
     };
 
 function readSourceProgress(): SourceSnapshot {
-  let value: string | null;
-  try {
-    value = localStorage.getItem(storageKey);
-  } catch {
-    return {
-      status: "unavailable",
-      completedSourceUrls: [],
-      notice: "Die Quellenmarkierungen konnten nicht geladen werden.",
-    };
-  }
-  if (value === null)
-    return { status: "ready", completedSourceUrls: [], notice: null };
-  try {
-    const parsed: unknown = JSON.parse(value);
+  const result = readLocalProgress<string[]>(storageKey, [], (parsed) => {
     if (
       typeof parsed === "object" &&
       parsed !== null &&
@@ -37,29 +25,30 @@ function readSourceProgress(): SourceSnapshot {
       ) &&
       new Set(parsed.completedSourceUrls).size ===
         parsed.completedSourceUrls.length
-    ) {
-      return {
-        status: "ready",
-        completedSourceUrls: parsed.completedSourceUrls,
-        notice: null,
-      };
-    }
-  } catch {
-    // Invalid JSON and invalid schema require the same local reset.
-  }
+    )
+      return parsed.completedSourceUrls;
+    return null;
+  });
+  if (result.status === "ready")
+    return { status: "ready", completedSourceUrls: result.value, notice: null };
+  if (result.status === "unavailable")
+    return {
+      status: "unavailable",
+      completedSourceUrls: [],
+      notice: "Die Quellenmarkierungen konnten nicht geladen werden.",
+    };
   return { status: "damaged", completedSourceUrls: [], notice: null };
 }
 
 function resetDamagedSourceProgress(): SourceSnapshot {
-  try {
-    localStorage.removeItem(storageKey);
+  if (removeLocalProgress(storageKey)) {
     return {
       status: "ready",
       completedSourceUrls: [],
       notice:
         "Die gespeicherten Quellenmarkierungen waren beschädigt und wurden zurückgesetzt.",
     };
-  } catch {
+  } else {
     return {
       status: "damaged",
       completedSourceUrls: [],

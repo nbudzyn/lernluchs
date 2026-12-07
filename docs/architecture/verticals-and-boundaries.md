@@ -88,3 +88,15 @@ stellt verschachtelten Scrollbereichen die verfügbare Inhaltshöhe bereit.
 App gibt verfügbare Check-IDs an die Liste, fragt beim Start Fragen nach gewählter
 ID ab und hält den aktuellen Check, ohne Fragenlogik zu übernehmen.
 Weitere Vertikalen werden im [Backlog](../product/story-backlog.md) geplant.
+
+## Praxisziel-Verbindung
+
+Themen besitzt öffentliche Teilthemen und deren Praxisziele sowie Checkboxen und
+anteilige Listensymbole. `TopicBrowser` konsumiert `completedPracticeGoals`
+(`{ topicId, subtopicId }[]`) und `onPracticeGoalCompletedChange(topicId, subtopicId,
+completed)`. App verbindet diese Props mit `usePracticeGoalCompletion` aus Lernstand.
+Lernstand besitzt dafür `lernluchs.practice-goal-completion.v1` (`version: 1`,
+`completedPracticeGoals`). Der Hook liefert Markierungen, explizite Speicheraktion
+und verständliche Hinweise. Fehlerbehandlung und isoliertes Zurücksetzen entsprechen
+den Quellenmarkierungen. Entfernte IDs bleiben lokal erhalten, zählen aber nicht zum
+aktuellen Anteil. Neue Ziele sind offen; Quellen und Lernchecks bleiben unabhängig.

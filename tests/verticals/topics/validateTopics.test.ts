@@ -62,6 +62,14 @@ function completeTopic(id: string): Topic {
   return {
     id,
     title: "Testthema",
+    subtopics: [
+      {
+        id: "practice",
+        title: "Praxis",
+        practiceGoal: "Im Projekt angewendet",
+        relevanceIds: ["human-ai-responsibility"],
+      },
+    ],
     everydayAnchor: "Mein Agent hat sich verrannt.",
     content: {
       language: "de",

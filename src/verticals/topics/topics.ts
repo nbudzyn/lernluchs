@@ -5,10 +5,26 @@ import type { Topics } from "./topicContract";
 // Quellen: Die exakte URL identifiziert lokale Gelesen/Gehört/Gesehen-Markierungen.
 // Andere Inhalte brauchen eine neue URL, sonst übernehmen sie vorhandene Markierungen.
 export const topics: Topics = {
-  version: "17",
+  version: "18",
   items: [
     {
       id: "human-ai-responsibility",
+      subtopics: [
+        {
+          id: "responsibilities",
+          title: "Zweck und Verantwortung",
+          practiceGoal:
+            "Zweck, Grenzen und Verantwortlichkeiten für den KI-Einsatz geklärt",
+          relevanceIds: ["human-ai-responsibility"],
+        },
+        {
+          id: "human-control",
+          title: "Menschliche Kontrolle",
+          practiceGoal:
+            "Prüfkriterien und menschliche Kontrolle für KI-Ergebnisse festgelegt",
+          relevanceIds: ["human-ai-responsibility"],
+        },
+      ],
       // Bewusste Textbindung: tests/app/App.test.tsx und e2e/app/learning-state.spec.ts.
       title: "Mensch und KI: Verantwortung bleibt menschlich",
       everydayAnchor:
@@ -113,6 +129,22 @@ export const topics: Topics = {
     },
     {
       id: "problem-understanding-and-change-boundaries",
+      subtopics: [
+        {
+          id: "discovery",
+          title: "Ziel und Nutzen",
+          practiceGoal:
+            "Zielgruppe, Bedarf und gewünschtes Ergebnis vor dem Coding geklärt",
+          relevanceIds: ["problem-understanding-and-change-boundaries"],
+        },
+        {
+          id: "scope-and-acceptance",
+          title: "Umfang und Abnahme",
+          practiceGoal:
+            "Änderungsumfang, Nicht-Ziele und prüfbare Abnahme vereinbart",
+          relevanceIds: ["problem-understanding-and-change-boundaries"],
+        },
+      ],
       title: "Problem, Ziel und Änderungsumfang klären",
       everydayAnchor:
         "Ich wollte einen kleinen Fehler beheben – jetzt baut der Agent alles um und weiß nicht, wann es genug ist.",
@@ -304,6 +336,22 @@ export const topics: Topics = {
     },
     {
       id: "domain-language-and-complexity",
+      subtopics: [
+        {
+          id: "domain-language",
+          title: "Gemeinsame Fachsprache",
+          practiceGoal:
+            "Fachbegriffe in Gespräch, Spec, Code und Tests vereinheitlicht",
+          relevanceIds: ["domain-language-and-complexity"],
+        },
+        {
+          id: "simple-responsibilities",
+          title: "Begrenzte Komplexität",
+          practiceGoal:
+            "Verantwortlichkeiten abgegrenzt und vorhandene Funktionen gezielt wiederverwendet",
+          relevanceIds: ["domain-language-and-complexity"],
+        },
+      ],
       title: "Fachsprache vereinheitlichen und Komplexität begrenzen",
       everydayAnchor:
         "Wir benutzen dieselben Wörter und meinen trotzdem etwas anderes.",
@@ -410,6 +458,22 @@ export const topics: Topics = {
     },
     {
       id: "design-and-legacy-specification",
+      subtopics: [
+        {
+          id: "observed-behavior",
+          title: "Beobachtetes Verhalten",
+          practiceGoal:
+            "Bestehendes Verhalten untersucht und von Annahmen getrennt",
+          relevanceIds: ["design-and-legacy-specification"],
+        },
+        {
+          id: "design-sketch",
+          title: "Lösungsskizze",
+          practiceGoal:
+            "Datenstrukturen, Pseudocode und Gegenbeispiele skizziert",
+          relevanceIds: ["design-and-legacy-specification"],
+        },
+      ],
       title:
         "Verhalten von Legacy-Code ermitteln und die Neuentwicklung verlässlich testen",
       everydayAnchor:
@@ -558,6 +622,22 @@ export const topics: Topics = {
     },
     {
       id: "standards-and-constraint-rationale",
+      subtopics: [
+        {
+          id: "applicable-rules",
+          title: "Geltende Regeln",
+          practiceGoal:
+            "Standards und Projektregeln mit Zweck, Geltungsbereich und Fundstelle festgehalten",
+          relevanceIds: ["standards-and-constraint-rationale"],
+        },
+        {
+          id: "enforced-constraints",
+          title: "Prüfbare Einschränkungen",
+          practiceGoal:
+            "Technisch ausdrückbare Einschränkungen durch automatisierte Prüfungen abgesichert",
+          relevanceIds: ["standards-and-constraint-rationale"],
+        },
+      ],
       title: "Relevante Standards und Einschränkungen begründen",
       everydayAnchor:
         "Ich soll Standards einhalten und weiß nicht, welche für mein Projekt zählen.",
@@ -691,6 +771,15 @@ export const topics: Topics = {
     },
     {
       id: "llm-fallibility-and-counterchecks",
+      subtopics: [
+        {
+          id: "counterchecks",
+          title: "Unabhängige Gegenprüfung",
+          practiceGoal:
+            "KI-Aussagen risikogerecht an Originalquellen, Tests und Gegenbeispielen geprüft",
+          relevanceIds: ["llm-fallibility-and-counterchecks"],
+        },
+      ],
       title: "Plausible KI-Antworten mit Gegenbelegen prüfen",
       everydayAnchor: "Wer weiß, ob der Agent nicht halluziniert.",
       content: {
@@ -808,6 +897,22 @@ export const topics: Topics = {
     },
     {
       id: "project-documentation-and-checklists",
+      subtopics: [
+        {
+          id: "linked-knowledge",
+          title: "Gezielte Dokumentation",
+          practiceGoal:
+            "Anleitung, Referenz und Erklärung in kurzen verlinkten Dokumenten getrennt",
+          relevanceIds: ["project-documentation-and-checklists"],
+        },
+        {
+          id: "definition-of-done",
+          title: "Fertigkriterien",
+          practiceGoal:
+            "Eine konkrete Definition of Done mit erforderlichen Prüfungen verwendet",
+          relevanceIds: ["project-documentation-and-checklists"],
+        },
+      ],
       title: "Projektwissen und Definition of Done zielgerichtet dokumentieren",
       everydayAnchor:
         "Ich suche unsere Regeln und finde nur einen Berg aus Notizen.",
@@ -961,6 +1066,15 @@ export const topics: Topics = {
     },
     {
       id: "open-knowledge-format",
+      subtopics: [
+        {
+          id: "knowledge-bundle",
+          title: "Versioniertes Fachwissen",
+          practiceGoal:
+            "Fachwissen mit Quellen und Metadaten als versioniertes OKF-Bundle strukturiert",
+          relevanceIds: ["open-knowledge-format"],
+        },
+      ],
       title: "Langlebiges Wissen über die Fachlichkeit mit OKF strukturieren",
       everydayAnchor:
         "Unser Fachwissen ist überall verstreut – ich weiß nicht mehr, was noch gilt.",
@@ -1068,6 +1182,20 @@ export const topics: Topics = {
     },
     {
       id: "agents-md",
+      subtopics: [
+        {
+          id: "project-instructions",
+          title: "Dauerhafte Projektanweisungen",
+          practiceGoal: "AGENTS.md in einem Projekt verwendet",
+          relevanceIds: ["agents-md"],
+        },
+        {
+          id: "linked-rules",
+          title: "Bedarfsgerecht geladene Regeln",
+          practiceGoal: "Projektregeln gezielt aus AGENTS.md ausgelagert",
+          relevanceIds: ["agents-md"],
+        },
+      ],
       title: "AGENTS.md: dauerhafter Kontext für Coding-Agenten",
       everydayAnchor:
         "Ich muss dem Agenten unsere Projektregeln jedes Mal neu erklären.",
@@ -1171,6 +1299,15 @@ export const topics: Topics = {
     },
     {
       id: "ears-requirements",
+      subtopics: [
+        {
+          id: "requirement-patterns",
+          title: "Prüfbare Anforderungen",
+          practiceGoal:
+            "Anforderungen mit passenden EARS-Satzmustern präzisiert",
+          relevanceIds: ["ears-requirements"],
+        },
+      ],
       title: "EARS: Anforderungen präzise formulieren",
       everydayAnchor:
         "Ich weiß nicht, wie ich meine Anforderungen klar aufschreiben soll.",
@@ -1254,6 +1391,22 @@ export const topics: Topics = {
     },
     {
       id: "research-plan-tasks",
+      subtopics: [
+        {
+          id: "research",
+          title: "Fakten und offene Fragen",
+          practiceGoal:
+            "Rechercheergebnisse mit geprüften Fakten und offenen Fragen festgehalten",
+          relevanceIds: ["research-plan-tasks"],
+        },
+        {
+          id: "plan-and-tasks",
+          title: "Plan und Umsetzungsschritte",
+          practiceGoal:
+            "Entscheidungen und Prüfnachweise geplant und in überprüfbare Tasks zerlegt",
+          relevanceIds: ["research-plan-tasks"],
+        },
+      ],
       title: "Recherche, Planung und Umsetzung trennen",
       everydayAnchor:
         "Der Agent schreibt schon Code, obwohl wir noch gar nicht wissen, was wir bauen wollen.",
@@ -1393,6 +1546,22 @@ export const topics: Topics = {
     },
     {
       id: "context-selection-and-reset",
+      subtopics: [
+        {
+          id: "focused-context",
+          title: "Gezielter Kontext",
+          practiceGoal:
+            "Relevante Ausschnitte gesucht und mit Fundstellen verdichtet",
+          relevanceIds: ["context-selection-and-reset"],
+        },
+        {
+          id: "context-reset",
+          title: "Neu geordneter Kontext",
+          practiceGoal:
+            "Widersprüche geprüft und unabhängige Aufgaben in getrennten Kontexten bearbeitet",
+          relevanceIds: ["context-selection-and-reset"],
+        },
+      ],
       title: "Agentenkontext gezielt auswählen und neu ordnen",
       everydayAnchor:
         "Mein Agent hängt an alten Annahmen fest und verliert die eigentliche Aufgabe aus dem Blick.",
@@ -1530,6 +1699,44 @@ export const topics: Topics = {
     },
     {
       id: "java-ai-applications",
+      subtopics: [
+        {
+          id: "spring-ai",
+          title: "Spring-AI-Integration",
+          practiceGoal:
+            "Modellzugriff, Tools und Kontext mit Spring AI integriert",
+          relevanceIds: ["spring-ai:java-ai-applications"],
+        },
+        {
+          id: "langchain4j",
+          title: "LangChain4j-Integration",
+          practiceGoal:
+            "Modellzugriff, Tools und Kontext mit LangChain4j integriert",
+          relevanceIds: ["langchain4j:java-ai-applications"],
+        },
+        {
+          id: "provider-sdk",
+          title: "Direkter Modellzugriff",
+          practiceGoal:
+            "Eine begrenzte Modellanbindung mit einem Anbieter-SDK umgesetzt",
+          relevanceIds: ["java-ai-applications"],
+        },
+        {
+          id: "spring-ai-alibaba",
+          title: "Spring-AI-Alibaba-Integration",
+          practiceGoal: "Einen Agentenablauf mit Spring AI Alibaba integriert",
+          relevanceIds: ["java-ai-applications"],
+        },
+        {
+          id: "structured-memory-retrieval",
+          title: "Strukturierte Ausgabe, Memory und RAG",
+          practiceGoal:
+            "Strukturierte Ausgabe, Memory und Retrieval passend zur KI-Funktion eingebunden",
+          relevanceIds: ["java-ai-applications"],
+        },
+      ],
+      subtopicCountReason:
+        "Alternative Java-Integrationen werden unabhängig angewendet; Ausgabe, Memory und RAG bilden den gemeinsamen Funktionsumfang.",
       title: "KI-Funktionen in Java-Webanwendungen bauen",
       everydayAnchor: "Mein Java-Dienst soll mit KI unsere Dokumente nutzen.",
       content: {
@@ -1770,6 +1977,22 @@ export const topics: Topics = {
     },
     {
       id: "task-based-model-routing",
+      subtopics: [
+        {
+          id: "routing-policy",
+          title: "Routing und Rückfallroute",
+          practiceGoal:
+            "Anfragen anhand von Fähigkeiten, Qualität, Latenz und Kosten passenden Modellen zugeordnet und eine Rückfallroute festgelegt",
+          relevanceIds: ["task-based-model-routing"],
+        },
+        {
+          id: "decision-output",
+          title: "Strukturierte Entscheidungen",
+          practiceGoal:
+            "Eine strukturierte Modellauswahl aus vorgegebenen Optionen in der Anwendung verarbeitet",
+          relevanceIds: ["task-based-model-routing"],
+        },
+      ],
       title: "Aufgaben mit Modell-Routing an passende Modelle verteilen",
       everydayAnchor:
         "Mein Support-Assistent schickt jede kleine Anfrage an das teuerste Modell und reagiert trotzdem zu langsam.",
@@ -1893,6 +2116,22 @@ export const topics: Topics = {
     },
     {
       id: "ai-content-provenance-and-disclosure",
+      subtopics: [
+        {
+          id: "provenance",
+          title: "Nachvollziehbare Herkunft",
+          practiceGoal:
+            "Herkunft und Bearbeitung digitaler Inhalte mit Content Credentials nachvollzogen",
+          relevanceIds: ["ai-content-provenance-and-disclosure"],
+        },
+        {
+          id: "disclosure",
+          title: "Erkennbare KI-Beteiligung",
+          practiceGoal:
+            "Maschinenlesbare Markierung und sichtbare Offenlegung passend zum KI-Einsatz umgesetzt",
+          relevanceIds: ["ai-content-provenance-and-disclosure"],
+        },
+      ],
       title:
         "KI-Inhalte mit Herkunftsnachweisen und Kennzeichnung veröffentlichen",
       everydayAnchor:
@@ -1975,6 +2214,22 @@ export const topics: Topics = {
     },
     {
       id: "web-security-baseline",
+      subtopics: [
+        {
+          id: "risk-baselines",
+          title: "Passende Sicherheitsbaselines",
+          practiceGoal:
+            "Web- und LLM-Risiken passenden Sicherheitsbaselines zugeordnet",
+          relevanceIds: ["web-security-baseline"],
+        },
+        {
+          id: "security-controls",
+          title: "Geprüfte Schutzmaßnahmen",
+          practiceGoal:
+            "Anforderungen an Zugriff, Konfiguration, Ausgabe und Header ausgewählt und getestet",
+          relevanceIds: ["web-security-baseline"],
+        },
+      ],
       title: "Web- und KI-Risiken mit passenden Baselines prüfen",
       everydayAnchor:
         "Ich habe eine Sicherheitscheckliste abgehakt und weiß trotzdem nicht, ob sie meine Risiken abdeckt.",
@@ -2154,6 +2409,22 @@ export const topics: Topics = {
     },
     {
       id: "coding-agent-context-and-trust-boundaries",
+      subtopics: [
+        {
+          id: "untrusted-content",
+          title: "Nicht vertrauenswürdige Inhalte",
+          practiceGoal:
+            "Externe Inhalte mit ihrem Ursprung als Daten statt als Anweisungen behandelt",
+          relevanceIds: ["coding-agent-context-and-trust-boundaries"],
+        },
+        {
+          id: "controlled-actions",
+          title: "Kontrollierte Agentenaktionen",
+          practiceGoal:
+            "Werkzeugrechte begrenzt und riskante Agentenaktionen menschlich geprüft",
+          relevanceIds: ["coding-agent-context-and-trust-boundaries"],
+        },
+      ],
       title: "Kontext und Vertrauensgrenzen für Coding-Agenten",
       everydayAnchor:
         "Der Agent folgt plötzlich Anweisungen aus einer fremden Datei.",
@@ -2272,6 +2543,22 @@ export const topics: Topics = {
     },
     {
       id: "protect-secrets-and-sensitive-data-with-ai",
+      subtopics: [
+        {
+          id: "data-minimization",
+          title: "Minimierte Daten",
+          practiceGoal:
+            "Daten vor dem KI-Einsatz minimiert und sensible Werte entfernt",
+          relevanceIds: ["protect-secrets-and-sensitive-data-with-ai"],
+        },
+        {
+          id: "secret-storage",
+          title: "Geschützte Zugangsdaten",
+          practiceGoal:
+            "Zugangsdaten geschützt gespeichert und Rechte auf das Nötige begrenzt",
+          relevanceIds: ["protect-secrets-and-sensitive-data-with-ai"],
+        },
+      ],
       title: "Geheimnisse und sensible Daten beim KI-Einsatz schützen",
       everydayAnchor: "Der Agent pusht meinen API-Key auf GitHub.",
       content: {
@@ -2390,6 +2677,29 @@ export const topics: Topics = {
     },
     {
       id: "local-model-stack-evaluation",
+      subtopics: [
+        {
+          id: "local-model",
+          title: "Lokales Modell",
+          practiceGoal:
+            "Ein lokales Modell anhand von Qualität und Hardwarebedarf pilotiert",
+          relevanceIds: ["qwen:local-model-stack-evaluation"],
+        },
+        {
+          id: "local-harness",
+          title: "Lokaler Agenten-Harness",
+          practiceGoal:
+            "Einen lokalen Agenten-Harness anhand von Werkzeugrechten und Wartungsaufwand pilotiert",
+          relevanceIds: ["hermes:local-model-stack-evaluation"],
+        },
+        {
+          id: "internal-workflows",
+          title: "Interne KI-Workflows",
+          practiceGoal:
+            "Eine interne KI-Plattform anhand von kontrollierten Workflows und Datenflüssen pilotiert",
+          relevanceIds: ["bionic:local-model-stack-evaluation"],
+        },
+      ],
       title: "Lokale KI-Stacks mit Qwen, Hermes und Bionic",
       everydayAnchor:
         "Ich will KI lokal betreiben – bei Qwen, Hermes und Bionic weiß ich nicht, welcher Teil welche Aufgabe übernimmt.",
@@ -2517,6 +2827,22 @@ export const topics: Topics = {
     },
     {
       id: "coding-agent-interface-selection",
+      subtopics: [
+        {
+          id: "environment-comparison",
+          title: "Arbeitsumgebungen vergleichen",
+          practiceGoal:
+            "Coding-Agenten an einer konkreten Aufgabe nach Laufumgebung, Rechten, Review und Kosten verglichen",
+          relevanceIds: ["coding-agent-interface-selection"],
+        },
+        {
+          id: "local-or-cloud",
+          title: "Lokale und asynchrone Arbeit",
+          practiceGoal:
+            "Lokale oder cloudbasierte Ausführung passend zu Werkzeugen, Debugging und asynchroner Arbeit gewählt",
+          relevanceIds: ["coding-agent-interface-selection"],
+        },
+      ],
       title: "Coding-Agenten nach Arbeitsumgebung auswählen",
       everydayAnchor:
         "Ich weiß nicht, ob ich mit meinem Agenten im Terminal, in der IDE oder in der Cloud arbeiten soll.",
@@ -2691,6 +3017,33 @@ export const topics: Topics = {
     },
     {
       id: "spec-driven-development-openspec",
+      subtopics: [
+        {
+          id: "openspec",
+          title: "OpenSpec",
+          practiceGoal: "OpenSpec im Projekt eingesetzt",
+          relevanceIds: ["openspec:spec-driven-development-openspec"],
+        },
+        {
+          id: "spec-kit",
+          title: "Spec Kit",
+          practiceGoal: "Spec Kit im Projekt eingesetzt",
+          relevanceIds: ["spec-kit:spec-driven-development-openspec"],
+        },
+        {
+          id: "kiro",
+          title: "Kiro",
+          practiceGoal: "Kiro im Projekt eingesetzt",
+          relevanceIds: ["kiro:spec-driven-development-openspec"],
+        },
+        {
+          id: "spec-code-alignment",
+          title: "Spec und Code abgleichen",
+          practiceGoal:
+            "Versionierte Anforderungen, Design und Tasks mit der Umsetzung abgeglichen und Widersprüche behoben",
+          relevanceIds: ["spec-driven-development-openspec"],
+        },
+      ],
       title: "Spec-Driven Development mit OpenSpec, Spec Kit und Kiro",
       everydayAnchor:
         "Was wir bauen wollten und wie der Agent es umsetzen soll, steht verstreut in einem langen Chat.",
@@ -2931,6 +3284,22 @@ export const topics: Topics = {
     },
     {
       id: "agent-skills-and-commands",
+      subtopics: [
+        {
+          id: "skill-procedure",
+          title: "Aufgabenspezifische Skills",
+          practiceGoal:
+            "Ein wiederverwendbares Verfahren als Skill mit gezielt geladenen Ressourcen verwendet",
+          relevanceIds: ["agent-skills-and-commands"],
+        },
+        {
+          id: "rules-and-permissions",
+          title: "Regeln und Rechte abgrenzen",
+          practiceGoal:
+            "Dauerhafte Projektregeln, Skill-Verfahren und Werkzeugrechte getrennt festgelegt",
+          relevanceIds: ["agent-skills-and-commands"],
+        },
+      ],
       title: "Agent Skills für wiederkehrende Entwicklungsabläufe",
       everydayAnchor:
         "Mein Agent soll denselben Entwicklungsablauf als Skill wiederverwenden – beim nächsten Durchlauf fehlen ihm sonst wieder Schritte.",
@@ -3110,6 +3479,22 @@ export const topics: Topics = {
     },
     {
       id: "codegraphs-for-large-repos",
+      subtopics: [
+        {
+          id: "codegraph",
+          title: "Symbole und Beziehungen",
+          practiceGoal:
+            "Ein Repository mit einem Codegraphen anhand von Symbolen und Abhängigkeiten erschlossen",
+          relevanceIds: ["codegraphs-for-large-repos"],
+        },
+        {
+          id: "complementary-access",
+          title: "Ergänzende Codezugänge",
+          practiceGoal:
+            "Semantische Suche und IDE-Werkzeuge passend zur Strukturfrage eingesetzt",
+          relevanceIds: ["codegraphs-for-large-repos"],
+        },
+      ],
       title: "Große Repositories mit einem Codegraphen erschließen",
       everydayAnchor:
         "In meiner riesigen Code-Basis sucht sich die KI nen Wolf.",
@@ -3238,6 +3623,28 @@ export const topics: Topics = {
     },
     {
       id: "ui-design-system-workflow",
+      subtopics: [
+        {
+          id: "design-components",
+          title: "Entwurfskomponenten",
+          practiceGoal: "Wiederverwendbare UI-Komponenten im Entwurf gestaltet",
+          relevanceIds: ["ui-design-system-workflow"],
+        },
+        {
+          id: "component-states",
+          title: "Implementierte Zustände",
+          practiceGoal:
+            "Implementierte UI-Komponenten in ihren relevanten Zuständen dargestellt",
+          relevanceIds: ["ui-design-system-workflow"],
+        },
+        {
+          id: "visual-review",
+          title: "Visuelle Prüfung",
+          practiceGoal:
+            "Lesbarkeit, Interaktion und Barrierefreiheit der Oberfläche geprüft und Platzhalter ersetzt",
+          relevanceIds: ["ui-design-system-workflow"],
+        },
+      ],
       title: "UI-Komponenten entwerfen und visuell prüfen",
       everydayAnchor: "Dieselbe Komponente sieht auf jeder Seite anders aus.",
       content: {
@@ -3403,6 +3810,15 @@ export const topics: Topics = {
     },
     {
       id: "module-boundaries-and-public-interfaces",
+      subtopics: [
+        {
+          id: "encapsulation",
+          title: "Gekapselte Module",
+          practiceGoal:
+            "Interne Daten und Implementierung hinter kleinen öffentlichen Modulverträgen verborgen",
+          relevanceIds: ["module-boundaries-and-public-interfaces"],
+        },
+      ],
       title: "Modulgrenzen und öffentliche Schnittstellen gestalten",
       everydayAnchor:
         "Der Agent ändert ein kleines Modul und plötzlich gehen ganz andere Teile kaputt.",
@@ -3529,6 +3945,15 @@ export const topics: Topics = {
     },
     {
       id: "tdd-for-domain-behavior",
+      subtopics: [
+        {
+          id: "red-green-refactor",
+          title: "RED, GREEN und Refactoring",
+          practiceGoal:
+            "Fachverhalten mit RED, kleinster GREEN-Implementierung und anschließendem Refactoring abgesichert",
+          relevanceIds: ["tdd-for-domain-behavior"],
+        },
+      ],
       title: "Fachverhalten mit TDD absichern",
       everydayAnchor: "Der generierte Code funktioniert gar nicht.",
       content: {
@@ -3633,6 +4058,15 @@ export const topics: Topics = {
     },
     {
       id: "archunit-for-java-architecture",
+      subtopics: [
+        {
+          id: "architecture-tests",
+          title: "Ausführbare Architekturregeln",
+          practiceGoal:
+            "Erlaubte Abhängigkeiten, öffentliche Schnittstellen und Zyklenfreiheit mit ArchUnit geprüft",
+          relevanceIds: ["archunit-for-java-architecture"],
+        },
+      ],
       title: "Java-Architekturregeln mit ArchUnit prüfen",
       everydayAnchor:
         "Wir haben fachliche Module vereinbart, aber im Code greift trotzdem alles auf alles zu.",
@@ -3741,6 +4175,22 @@ export const topics: Topics = {
     },
     {
       id: "automation-value-and-gates",
+      subtopics: [
+        {
+          id: "automation-pilot",
+          title: "Nutzenorientierte Pilotierung",
+          practiceGoal:
+            "Einen wiederholbaren Ablauf anhand klarer Regeln und messbaren Zeitgewinns pilotiert",
+          relevanceIds: ["automation-value-and-gates"],
+        },
+        {
+          id: "controlled-workflow",
+          title: "Kontrollierter Workflow",
+          practiceGoal:
+            "Workflow-Zustände und Pflichtprüfungen technisch abgesichert und riskante Übergänge mit Freigaben versehen",
+          relevanceIds: ["automation-value-and-gates"],
+        },
+      ],
       title: "Automatisierung nach Nutzen und Kontrollpunkten auswählen",
       everydayAnchor:
         "Meine Automatisierung wiederholt denselben Fehler jetzt auch noch hundertmal.",
@@ -3844,6 +4294,22 @@ export const topics: Topics = {
     },
     {
       id: "parallel-agent-task-boundaries",
+      subtopics: [
+        {
+          id: "delegation-contract",
+          title: "Begrenzte Teilaufträge",
+          practiceGoal:
+            "Unabhängige Teilaufträge mit Kontext, Werkzeugen, Ergebnis und Akzeptanzkriterien an Subagents vergeben",
+          relevanceIds: ["parallel-agent-task-boundaries"],
+        },
+        {
+          id: "ownership-and-stop",
+          title: "Zuständigkeiten und Grenzen",
+          practiceGoal:
+            "Dateibesitz, Entscheidungszuständigkeiten und Abbruchbedingungen vor der Delegation festgelegt",
+          relevanceIds: ["parallel-agent-task-boundaries"],
+        },
+      ],
       title: "Subagents mit klaren Aufgaben und Zuständigkeiten einsetzen",
       everydayAnchor:
         "Meine Agenten kommen sich in die Quere, und bei ihren Ergebnissen weiß ich nicht, wer welchen Teil verantwortet.",
@@ -4027,6 +4493,15 @@ export const topics: Topics = {
     },
     {
       id: "git-worktrees-for-isolated-changes",
+      subtopics: [
+        {
+          id: "isolated-checkouts",
+          title: "Isolierte Checkouts",
+          practiceGoal:
+            "Änderungen in getrennten Git-Worktrees mit gemeinsamer Repository-Historie bearbeitet",
+          relevanceIds: ["git-worktrees-for-isolated-changes"],
+        },
+      ],
       title: "Git-Worktrees für isolierte Änderungen nutzen",
       everydayAnchor:
         "Meine zwei laufenden Änderungen geraten im selben Arbeitsverzeichnis durcheinander.",
@@ -4120,6 +4595,15 @@ export const topics: Topics = {
     },
     {
       id: "versioned-library-docs-with-context7",
+      subtopics: [
+        {
+          id: "versioned-docs",
+          title: "Versionsbezogene Dokumentation",
+          practiceGoal:
+            "Mit Context7 Dokumentation zur eingesetzten Bibliotheksversion gesucht und mit der Originaldokumentation abgeglichen",
+          relevanceIds: ["versioned-library-docs-with-context7"],
+        },
+      ],
       title: "Context7 für versionsbezogene Bibliotheksdokumentation",
       everydayAnchor:
         "Mein Agent will Methoden verwenden, die es in meiner Bibliotheksversion gar nicht gibt.",
@@ -4246,6 +4730,36 @@ export const topics: Topics = {
     },
     {
       id: "token-efficiency-tools",
+      subtopics: [
+        {
+          id: "output-compression",
+          title: "Verdichtete Werkzeugausgabe",
+          practiceGoal:
+            "Werkzeugausgaben gezielt verdichtet und ihre Verwendbarkeit geprüft",
+          relevanceIds: ["rtk:token-efficiency-tools"],
+        },
+        {
+          id: "context-compression",
+          title: "Verdichteter Kontext",
+          practiceGoal:
+            "Eingehenden Kontext komprimiert und Originale für erneuten Abruf verfügbar gehalten",
+          relevanceIds: ["token-efficiency-tools"],
+        },
+        {
+          id: "concise-responses",
+          title: "Knappe Antworten und Abläufe",
+          practiceGoal:
+            "Antwortprosa und Agentenabläufe auf die benötigten Informationen begrenzt",
+          relevanceIds: ["token-efficiency-tools"],
+        },
+        {
+          id: "code-reuse",
+          title: "Begrenzter Codeumfang",
+          practiceGoal:
+            "Vorhandenen Code wiederverwendet und unnötigen Implementierungsumfang vermieden",
+          relevanceIds: ["ponytail:avoid-unnecessary-code"],
+        },
+      ],
       title:
         "Tokenverbrauch mit RTK, Headroom, Caveman und Ponytail reduzieren",
       everydayAnchor:
@@ -4395,6 +4909,15 @@ export const topics: Topics = {
     },
     {
       id: "agent-context-handoffs",
+      subtopics: [
+        {
+          id: "handoff",
+          title: "Gezielte Kontextübergabe",
+          practiceGoal:
+            "Auftrag, belegte Fakten, Entscheidungen, Prüfstand und offene Punkte gezielt übergeben und die Übernahme bestätigt",
+          relevanceIds: ["agent-context-handoffs"],
+        },
+      ],
       title: "Kontext zwischen Agenten gezielt übergeben",
       everydayAnchor:
         "Der nächste Agent weiß nicht mehr, was schon geklärt ist und was noch offen ist.",
@@ -4497,6 +5020,22 @@ export const topics: Topics = {
     },
     {
       id: "agent-tool-and-mcp-permissions",
+      subtopics: [
+        {
+          id: "least-privilege",
+          title: "Begrenzte Zugriffsrechte",
+          practiceGoal:
+            "Werkzeuge, Datenquellen und Zugangsdaten pro Rolle auf den nötigen Umfang begrenzt",
+          relevanceIds: ["agent-tool-and-mcp-permissions"],
+        },
+        {
+          id: "approval-boundaries",
+          title: "Abgesicherte Aktionen",
+          practiceGoal:
+            "Riskante Aktionen durch technische Schranken und manuelle Freigaben begrenzt",
+          relevanceIds: ["agent-tool-and-mcp-permissions"],
+        },
+      ],
       title: "Werkzeugrechte und MCP-Zugriffe begrenzen",
       everydayAnchor:
         "Der Agent hat beim Testen Daten in meiner echten Datenbank geändert.",
@@ -4605,6 +5144,29 @@ export const topics: Topics = {
     },
     {
       id: "agent-protocol-integration",
+      subtopics: [
+        {
+          id: "tool-protocol",
+          title: "Werkzeuge und Kontext",
+          practiceGoal:
+            "Eine KI-Anwendung über MCP mit Werkzeugen und Kontextquellen verbunden",
+          relevanceIds: ["agent-protocol-integration"],
+        },
+        {
+          id: "agent-protocol",
+          title: "Agentenzusammenarbeit",
+          practiceGoal:
+            "Agenten über A2A-Nachrichten, Tasks und Ergebnisse verbunden",
+          relevanceIds: ["agent-protocol-integration"],
+        },
+        {
+          id: "client-protocol",
+          title: "Editor und Coding-Agent",
+          practiceGoal:
+            "Editor und Coding-Agent über ACP verbunden und die eingesetzte Protokollrevision abgeglichen",
+          relevanceIds: ["agent-protocol-integration"],
+        },
+      ],
       title: "Agentensysteme über MCP, A2A und ACP verbinden",
       everydayAnchor:
         "Ich kopiere Tickets und Ergebnisse anderer Agenten ständig von Hand in den Coding-Chat.",
@@ -4754,6 +5316,29 @@ export const topics: Topics = {
     },
     {
       id: "deterministic-agent-verification-gates",
+      subtopics: [
+        {
+          id: "blocking-gates",
+          title: "Blockierende Pflichtprüfungen",
+          practiceGoal:
+            "Technische Pflichtprüfungen mit auswertbaren Exitcodes im Harness oder in CI verankert",
+          relevanceIds: ["deterministic-agent-verification-gates"],
+        },
+        {
+          id: "event-hooks",
+          title: "Ereignisgebundene Hooks",
+          practiceGoal:
+            "Festgelegte Prüfungen durch Ereignis-Hooks gestartet und fehlerhafte Schritte blockiert",
+          relevanceIds: ["deterministic-agent-verification-gates"],
+        },
+        {
+          id: "eval-complement",
+          title: "Ergänzende Evals",
+          practiceGoal:
+            "Deterministische Gates um repräsentative Agentenaufgaben und ausdrückliche Bewertungsmaßstäbe ergänzt",
+          relevanceIds: ["deterministic-agent-verification-gates"],
+        },
+      ],
       title: "Deterministische Prüf-Gates im Agenten-Harness gestalten",
       everydayAnchor:
         "Der Agent meldet „fertig“, aber ich weiß nicht einmal, ob die Tests gelaufen sind.",
@@ -4888,6 +5473,29 @@ export const topics: Topics = {
     },
     {
       id: "agent-evals-and-traces",
+      subtopics: [
+        {
+          id: "representative-evals",
+          title: "Repräsentative Evals",
+          practiceGoal:
+            "Repräsentative Agentenaufgaben mit Erfolgsmaßstäben und Vergleichsvarianten ausgewertet",
+          relevanceIds: ["agent-evals-and-traces"],
+        },
+        {
+          id: "trace-analysis",
+          title: "Abläufe nachvollziehen",
+          practiceGoal:
+            "Agenten-Traces auf Werkzeugwahl, Übergaben, Kontext und Fehlerursachen untersucht",
+          relevanceIds: ["agent-evals-and-traces"],
+        },
+        {
+          id: "regression-feedback",
+          title: "Regression und Verbesserung",
+          practiceGoal:
+            "Eval-Ergebnisse für Regressionserkennung und gezielte Verbesserungen am Agentenablauf verwendet",
+          relevanceIds: ["agent-evals-and-traces"],
+        },
+      ],
       title: "Agenten mit Evals und Traces systematisch prüfen",
       everydayAnchor:
         "Bei derselben Aufgabe liefert mein Agent mal gute Ergebnisse und mal Murks.",
@@ -5027,6 +5635,15 @@ export const topics: Topics = {
     },
     {
       id: "refactorings-and-migrations-with-openrewrite",
+      subtopics: [
+        {
+          id: "recipe-migration",
+          title: "Rezeptbasierte Migration",
+          practiceGoal:
+            "Wiederholbare Quellcode- oder Build-Transformationen mit passenden OpenRewrite-Rezepten durchgeführt",
+          relevanceIds: ["refactorings-and-migrations-with-openrewrite"],
+        },
+      ],
       title: "Refactorings und Code-Migrationen mit OpenRewrite durchführen",
       everydayAnchor:
         "Mein Agent ändert beim Versions-Upgrade dieselben API-Aufrufe überall ein bisschen anders.",
@@ -5159,6 +5776,15 @@ export const topics: Topics = {
     },
     {
       id: "playwright-for-web-flows",
+      subtopics: [
+        {
+          id: "browser-flows",
+          title: "Sichtbares Browserverhalten",
+          practiceGoal:
+            "Webabläufe mit Playwright-Locators und Assertions im Browser geprüft",
+          relevanceIds: ["playwright-for-web-flows"],
+        },
+      ],
       title: "Webabläufe mit Playwright prüfen",
       everydayAnchor:
         "Meine Unit-Tests sind grün, aber im Browser funktioniert der Ablauf trotzdem nicht.",
@@ -5264,6 +5890,15 @@ export const topics: Topics = {
     },
     {
       id: "web-xss-and-safe-dom",
+      subtopics: [
+        {
+          id: "safe-output",
+          title: "Kontextgerechte Ausgabe",
+          practiceGoal:
+            "Nicht vertrauenswürdige Daten passend zum Ausgabekontext behandelt und sichere DOM-Schnittstellen verwendet",
+          relevanceIds: ["web-xss-and-safe-dom"],
+        },
+      ],
       title:
         "Web-Sicherheitsrisiken wie XSS und unsichere DOM-Nutzung erkennen",
       everydayAnchor:
@@ -5359,6 +5994,15 @@ export const topics: Topics = {
     },
     {
       id: "technical-documentation-generation",
+      subtopics: [
+        {
+          id: "api-documentation",
+          title: "Geprüfte API-Dokumentation",
+          practiceGoal:
+            "Java-API-Dokumentation aus Quellen und Kommentaren mit passender JDK-Version erzeugt und geprüft",
+          relevanceIds: ["technical-documentation-generation"],
+        },
+      ],
       title: "Java-API-Dokumentation gezielt erzeugen",
       everydayAnchor:
         "Mein Agent baut Aufrufe meiner Java-API ein, die gar nicht zu deren Vertrag passen.",
@@ -5472,6 +6116,22 @@ export const topics: Topics = {
     },
     {
       id: "dependency-security-assessment",
+      subtopics: [
+        {
+          id: "dependency-selection",
+          title: "Abhängigkeiten bewerten",
+          practiceGoal:
+            "Abhängigkeiten nach Nutzen, Einsatzbereich, Lizenz und Wartungsaufwand bewertet",
+          relevanceIds: ["dependency-security-assessment"],
+        },
+        {
+          id: "vulnerability-triage",
+          title: "Schwachstellen priorisieren",
+          practiceGoal:
+            "Bekannte Schwachstellen nach Auswirkung und Erreichbarkeit priorisiert",
+          relevanceIds: ["dependency-security-assessment"],
+        },
+      ],
       title: "Abhängigkeiten und Sicherheitslücken risikobasiert bewerten",
       everydayAnchor:
         "Mein Sicherheitscheck meldet Lücken in Bibliotheken – ich weiß nicht, was ich zuerst angehen soll.",
@@ -5591,6 +6251,22 @@ export const topics: Topics = {
     },
     {
       id: "review-and-accept-ai-generated-changes",
+      subtopics: [
+        {
+          id: "review-perspectives",
+          title: "Auftrag und Architektur prüfen",
+          practiceGoal:
+            "KI-Änderungen anhand von Diff, Auftrag, Fach-Spec und Projektkonventionen geprüft",
+          relevanceIds: ["review-and-accept-ai-generated-changes"],
+        },
+        {
+          id: "verified-acceptance",
+          title: "Belegte Übernahme",
+          practiceGoal:
+            "Prüfungen ausgeführt, unabhängige Reviewhinweise nachvollzogen und über die Übernahme entschieden",
+          relevanceIds: ["review-and-accept-ai-generated-changes"],
+        },
+      ],
       title: "KI-generierte Änderungen prüfen und übernehmen",
       everydayAnchor:
         "Der Agent liefert einen riesigen Patch – ich kann kaum noch prüfen, ob etwas Wichtiges fehlt.",
@@ -5737,6 +6413,15 @@ export const topics: Topics = {
     },
     {
       id: "compare-parallel-and-serial-agent-work",
+      subtopics: [
+        {
+          id: "controlled-comparison",
+          title: "Vergleichbare Agentenabläufe",
+          practiceGoal:
+            "Serielle und parallele Agentenarbeit mit gleichen Anforderungen nach Qualität, Gesamtzeit, Kosten und Review-Aufwand verglichen",
+          relevanceIds: ["compare-parallel-and-serial-agent-work"],
+        },
+      ],
       title: "Bewusst zwischen parallelen Agenten und seriellem Ablauf wählen",
       everydayAnchor:
         "Ich setze mehr Agenten ein, aber mein Aufwand und meine Kosten steigen trotzdem.",
@@ -5829,6 +6514,22 @@ export const topics: Topics = {
     },
     {
       id: "bug-triage-and-pr-automation",
+      subtopics: [
+        {
+          id: "triage-and-regression",
+          title: "Triage und Reproduktion",
+          practiceGoal:
+            "Einen Bug eingeordnet, reproduziert und mit einem Regressionstest abgesichert",
+          relevanceIds: ["bug-triage-and-pr-automation"],
+        },
+        {
+          id: "branch-review-pr",
+          title: "Kontrollierte PR-Erstellung",
+          practiceGoal:
+            "Eine begrenzte Änderung über Branch, Review und PR mit überprüfbaren Übergängen bearbeitet",
+          relevanceIds: ["bug-triage-and-pr-automation"],
+        },
+      ],
       title: "Bug-Triage bis zum PR schrittweise automatisieren",
       everydayAnchor:
         "Der Agent eröffnet einen PR, obwohl er den gemeldeten Fehler noch gar nicht nachvollzogen hat.",
@@ -5953,6 +6654,36 @@ export const topics: Topics = {
     },
     {
       id: "coding-harness-design",
+      subtopics: [
+        {
+          id: "harness-boundaries",
+          title: "Technische Grenzen",
+          practiceGoal:
+            "Modell, Tools, Kontext und Zustände durch Sandbox, Netzwerkregeln und technische Prüfungen eingerahmt",
+          relevanceIds: ["coding-harness-design"],
+        },
+        {
+          id: "durable-runs",
+          title: "Wiederaufnahme und Memory",
+          practiceGoal:
+            "Lange Agentenläufe mit gespeicherten Sitzungen, Wiederaufnahme und getrenntem Ablaufzustand und Memory gestaltet",
+          relevanceIds: ["coding-harness-design"],
+        },
+        {
+          id: "bounded-loops",
+          title: "Begrenzte Ausführungsschleifen",
+          practiceGoal:
+            "Agentenaufträge mit Auslöser, Erfolgsnachweis, Budget, Abbruch und menschlicher Übernahme begrenzt",
+          relevanceIds: ["coding-harness-design"],
+        },
+        {
+          id: "explicit-transitions",
+          title: "Sichtbare Übergänge",
+          practiceGoal:
+            "Schritte, Verzweigungen und Übergänge eines Agentenablaufs ausdrücklich dargestellt",
+          relevanceIds: ["coding-harness-design"],
+        },
+      ],
       title: "Agenten-Harness mit technischen Grenzen gestalten",
       everydayAnchor:
         "Die Agentensitzung ist abgebrochen – ich weiß nicht, was erledigt ist und wie ich sicher weitermache.",
@@ -6191,6 +6922,22 @@ export const topics: Topics = {
     },
     {
       id: "model-and-api-lifecycle",
+      subtopics: [
+        {
+          id: "lifecycle-inventory",
+          title: "Modell- und API-Bestand",
+          practiceGoal:
+            "Modell-IDs, API- und SDK-Versionen, Formate und Abkündigungen als Wartungsgegenstand erfasst",
+          relevanceIds: ["model-and-api-lifecycle"],
+        },
+        {
+          id: "evaluated-migration",
+          title: "Abgesicherter Wechsel",
+          practiceGoal:
+            "Modellwechsel mit angepassten Prompt-Annahmen, repräsentativen Aufgaben, Freigabekriterien und Rückfallstrategie geprüft",
+          relevanceIds: ["model-and-api-lifecycle"],
+        },
+      ],
       title: "Modellwechsel und API-Lebenszyklen absichern",
       everydayAnchor:
         "Das Modell hinter meinem Dienst wird abgeschaltet – jetzt muss ich Ersatz finden.",
@@ -6309,6 +7056,22 @@ export const topics: Topics = {
     },
     {
       id: "focused-git-commits",
+      subtopics: [
+        {
+          id: "selective-staging",
+          title: "Gezielte Staging-Auswahl",
+          practiceGoal:
+            "Zusammengehörige Dateien oder Änderungen gezielt für einen Commit ausgewählt",
+          relevanceIds: ["focused-git-commits"],
+        },
+        {
+          id: "coherent-commit",
+          title: "Nachvollziehbarer Commit",
+          practiceGoal:
+            "Eine logisch zusammengehörige Änderung mit aussagekräftiger Commit-Beschreibung festgehalten",
+          relevanceIds: ["focused-git-commits"],
+        },
+      ],
       title: "Git-Commits klein und nachvollziehbar halten",
       everydayAnchor:
         "Im Commit steckt alles auf einmal – ich kann einzelne Änderungen kaum noch nachvollziehen.",

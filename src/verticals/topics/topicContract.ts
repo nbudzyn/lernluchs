@@ -46,6 +46,16 @@ export type Topic = {
   content: TopicContent;
   editorial: EditorialMetadata;
   sources: TopicSource[];
+  subtopics: Subtopic[];
+  subtopicCountReason?: string;
+};
+
+export type Subtopic = {
+  // Stable within its topic; never derive from title, position or relevance ID.
+  id: string;
+  title: string;
+  practiceGoal: string;
+  relevanceIds: string[];
 };
 
 export type Topics = {

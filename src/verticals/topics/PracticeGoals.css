@@ -1,0 +1,41 @@
+.topic-browser-detail article .practice-goals {
+  padding-left: 0;
+  list-style: none;
+}
+.practice-goals label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding-block: 0.35rem;
+  cursor: pointer;
+}
+.practice-goals input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.practice-goal-indicator {
+  flex: none;
+  align-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
+.practice-goal-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.practice-goal-fill {
+  fill: currentColor;
+}
+.practice-goal-check {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

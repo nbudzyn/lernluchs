@@ -103,6 +103,31 @@ export function validateTopics(candidate: Topics): TopicValidation {
     seenIds.add(item.id);
 
     if (
+      !Array.isArray(item.subtopics) ||
+      item.subtopics.length === 0 ||
+      (item.subtopics.length > 4 && !item.subtopicCountReason?.trim())
+    ) {
+      errors.push(`Invalid subtopics for item: ${item.id}`);
+    } else {
+      const seenSubtopics = new Set<string>();
+      for (const part of item.subtopics) {
+        if (
+          !/^[a-z][a-z0-9-]*$/.test(part.id) ||
+          seenSubtopics.has(part.id) ||
+          !hasText(part.title) ||
+          !hasText(part.practiceGoal) ||
+          part.relevanceIds.length === 0 ||
+          new Set(part.relevanceIds).size !== part.relevanceIds.length ||
+          part.relevanceIds.some(
+            (id) => !Object.hasOwn(relevanceAssessments, id),
+          )
+        )
+          errors.push(`Invalid subtopic for item: ${item.id}/${part.id}`);
+        seenSubtopics.add(part.id);
+      }
+    }
+
+    if (
       !hasText(item.title) ||
       typeof item.everydayAnchor !== "string" ||
       !hasText(item.everydayAnchor) ||

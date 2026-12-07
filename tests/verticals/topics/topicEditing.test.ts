@@ -11,7 +11,7 @@ describe("central topic editing", () => {
       /newLearningTopics|expandedLearningTopics|notebookPodcasts|learningVideos|additionsAfter/,
     );
     expect(source).not.toMatch(/\bfunction\b|\.flatMap\(|\.filter\(|\.map\(/);
-    expect(source.match(/\bid:/g)).toHaveLength(topics.items.length);
+    expect(source.match(/^      id:/gm)).toHaveLength(topics.items.length);
   });
 
   it("stores learning paths separately with valid unique references in list order", () => {

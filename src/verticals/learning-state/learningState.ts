@@ -1,3 +1,4 @@
+import { readLocalProgress, removeLocalProgress } from "./localProgressStorage";
 import { useCallback, useEffect, useState } from "react";
 
 // Bestehender Speichervertrag: Der neue Vertikalenname verändert gespeicherten Lernstand nicht.
@@ -25,22 +26,7 @@ export type Snapshot =
     };
 
 function readLearningState(): Snapshot {
-  let value: string | null;
-  try {
-    value = localStorage.getItem(storageKey);
-  } catch {
-    return {
-      learnedTopicIds: [],
-      notice: "Der Lernstand konnte nicht geladen werden.",
-      status: "unavailable",
-    };
-  }
-
-  if (value === null)
-    return { status: "ready", learnedTopicIds: [], notice: null };
-
-  try {
-    const parsed: unknown = JSON.parse(value);
+  const result = readLocalProgress<string[]>(storageKey, [], (parsed) => {
     if (
       typeof parsed === "object" &&
       parsed !== null &&
@@ -52,34 +38,30 @@ function readLearningState(): Snapshot {
         (id: unknown) => typeof id === "string" && id.length > 0,
       ) &&
       new Set(parsed.learnedTopicIds).size === parsed.learnedTopicIds.length
-    ) {
-      return {
-        learnedTopicIds: parsed.learnedTopicIds,
-        notice: null,
-        status: "ready",
-      };
-    }
-  } catch {
-    // Invalid JSON is treated like an invalid schema below.
-  }
-
-  return {
-    learnedTopicIds: [],
-    notice: null,
-    status: "damaged",
-  };
+    )
+      return parsed.learnedTopicIds;
+    return null;
+  });
+  if (result.status === "ready")
+    return { status: "ready", learnedTopicIds: result.value, notice: null };
+  if (result.status === "unavailable")
+    return {
+      status: "unavailable",
+      learnedTopicIds: [],
+      notice: "Der Lernstand konnte nicht geladen werden.",
+    };
+  return { status: "damaged", learnedTopicIds: [], notice: null };
 }
 
 function resetDamagedLearningState(): Snapshot {
-  try {
-    localStorage.removeItem(storageKey);
+  if (removeLocalProgress(storageKey)) {
     return {
       learnedTopicIds: [],
       notice:
         "Der gespeicherte Lernstand war beschädigt und wurde zurückgesetzt.",
       status: "ready",
     };
-  } catch {
+  } else {
     return {
       learnedTopicIds: [],
       notice:

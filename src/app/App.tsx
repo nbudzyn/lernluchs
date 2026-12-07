@@ -12,6 +12,7 @@ import {
   LearningStateNotice,
   useLearningState,
   useSourceCompletion,
+  usePracticeGoalCompletion,
 } from "../verticals/learning-state";
 import { TopicHelp } from "../verticals/help";
 import { Imprint } from "../verticals/imprint";
@@ -20,6 +21,7 @@ import "./App.css";
 export function App() {
   const learningState = useLearningState();
   const sourceCompletion = useSourceCompletion();
+  const practiceGoalCompletion = usePracticeGoalCompletion();
   const audioPlayer = useAudioPlayer();
   const checkTrigger = useRef<HTMLElement | null>(null);
   const [activeCheck, setActiveCheck] = useState<{
@@ -47,11 +49,16 @@ export function App() {
         </header>
         <LearningStateNotice notice={learningState.notice} />
         <LearningStateNotice notice={sourceCompletion.notice} />
+        <LearningStateNotice notice={practiceGoalCompletion.notice} />
         <TopicBrowser
           supplementaryViews={{ help: <TopicHelp />, imprint: <Imprint /> }}
           learnedTopicIds={learningState.learnedTopicIds}
           completedSourceUrls={sourceCompletion.completedSourceUrls}
           onSourceCompletedChange={sourceCompletion.setSourceCompleted}
+          completedPracticeGoals={practiceGoalCompletion.completedPracticeGoals}
+          onPracticeGoalCompletedChange={
+            practiceGoalCompletion.setPracticeGoalCompleted
+          }
           onPlayPodcast={audioPlayer.play}
           availableLearningCheckTopicIds={availableLearningCheckTopicIds}
           learningCheck={

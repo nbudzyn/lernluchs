@@ -817,8 +817,8 @@ describe("TopicBrowser", () => {
     expect(
       Array.from(article.querySelectorAll("section > h3"))
         .map((heading) => heading.textContent)
-        .slice(-2),
-    ).toEqual(["Quellen", "Redaktionelle Metadaten"]);
+        .slice(-3),
+    ).toEqual(["Quellen", "Praxisziele", "Redaktionelle Metadaten"]);
 
     const source = screen.getByRole("link", {
       name: sourceTitle("human-ai-responsibility", 0),
@@ -1424,4 +1424,118 @@ describe("Schnellfilter", () => {
     search("");
     expect(screen.queryByRole("article")).toBeNull();
   });
+});
+
+it("shows practice goals below sources and displays only current, topic-scoped progress before the learning check", () => {
+  const item = {
+    ...topics.items[0],
+    subtopics: [
+      {
+        id: "responsibility",
+        title: "Verantwortung",
+        practiceGoal: "Verantwortung im Projekt geklärt",
+        relevanceIds: ["human-ai-responsibility"],
+      },
+      {
+        id: "control",
+        title: "Kontrolle",
+        practiceGoal: "Menschliche Kontrolle eingerichtet",
+        relevanceIds: ["human-ai-responsibility"],
+      },
+    ],
+  };
+  const change = vi.fn();
+  const props = {
+    items: [item],
+    paths: [],
+    onPracticeGoalCompletedChange: change,
+    onStartLearningCheck: vi.fn(),
+    availableLearningCheckTopicIds: [item.id],
+  };
+  const view = render(
+    <TopicBrowser
+      {...props}
+      completedPracticeGoals={[
+        { topicId: "other", subtopicId: "control" },
+        { topicId: item.id, subtopicId: "removed" },
+      ]}
+    />,
+  );
+  expect(screen.queryByRole("img", { name: /Praxisziele/ })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: item.title }));
+  const headings = screen
+    .getAllByRole("heading")
+    .map((node) => node.textContent);
+  expect(headings.indexOf("Praxisziele")).toBeGreaterThan(
+    headings.indexOf("Quellen"),
+  );
+  expect(headings.indexOf("Praxisziele")).toBeLessThan(
+    headings.indexOf("Redaktionelle Metadaten"),
+  );
+  const checkbox = screen.getByRole("checkbox", {
+    name: item.subtopics[0].practiceGoal,
+  });
+  fireEvent.click(checkbox);
+  expect(change).toHaveBeenLastCalledWith(item.id, "responsibility", true);
+  view.rerender(
+    <TopicBrowser
+      {...props}
+      completedPracticeGoals={[
+        { topicId: item.id, subtopicId: "responsibility" },
+      ]}
+    />,
+  );
+  const partial = screen.getByRole("img", {
+    name: "Praxisziele: 1 von 2 erreicht",
+  });
+  expect(partial.querySelector("text")).toBeNull();
+  expect(
+    (
+      screen.getByRole("checkbox", {
+        name: item.subtopics[0].practiceGoal,
+      }) as HTMLInputElement
+    ).checked,
+  ).toBe(true);
+  fireEvent.click(
+    screen.getByRole("checkbox", { name: item.subtopics[0].practiceGoal }),
+  );
+  expect(change).toHaveBeenLastCalledWith(item.id, "responsibility", false);
+  view.rerender(
+    <TopicBrowser
+      {...props}
+      completedPracticeGoals={item.subtopics.map((part) => ({
+        topicId: item.id,
+        subtopicId: part.id,
+      }))}
+    />,
+  );
+  expect(
+    screen.getByRole("img", { name: "Praxisziele: alle 2 erreicht" }),
+  ).toBeTruthy();
+  // A later editorial addition must be outstanding, without losing the two old marks.
+  view.rerender(
+    <TopicBrowser
+      {...props}
+      items={[
+        {
+          ...item,
+          subtopics: [
+            ...item.subtopics,
+            {
+              ...item.subtopics[0],
+              id: "new",
+              practiceGoal: "Weiteren Teil angewendet",
+            },
+          ],
+        },
+      ]}
+      completedPracticeGoals={item.subtopics.map((part) => ({
+        topicId: item.id,
+        subtopicId: part.id,
+      }))}
+    />,
+  );
+  expect(
+    screen.getByRole("img", { name: "Praxisziele: 2 von 3 erreicht" }),
+  ).toBeTruthy();
 });

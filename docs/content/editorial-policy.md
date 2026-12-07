@@ -44,3 +44,24 @@ Fachliche Inhaltsversionen erst mit der dafür vorgesehenen Story einführen.
 Vor Integration Aussagen anhand der [Quellenregeln](source-selection.md)
 prüfen. Konkurrenztechnologien berücksichtigen, soweit sie die Einordnung
 verändern.
+
+## Teilthemen und Praxisziele
+
+Jedes Thema enthält redaktionell geschnittene `subtopics` mit dauerhafter, innerhalb
+des Themas eindeutiger `id`, kurzem neutralem `title`, einer kurzen angewendeten
+Tätigkeit als `practiceGoal` und expliziten `relevanceIds`. Teilthemen decken gemeinsam
+das Kernkonzept ab; Java-/Web-Beispiele müssen nicht einzeln abgebildet werden.
+Normalerweise 1–4 Ziele, keine künstliche Aufteilung gemeinsam erreichter Schritte.
+Mehr als vier nur bei alternativen Ansätzen mit `subtopicCountReason` begründen.
+Technologieneutrale Ziele verwenden, außer die Technologie selbst ist Gegenstand.
+
+Bei jeder fachlichen Ergänzung des Themas die Teilthemen, Kernkonzeptabdeckung und
+Praxisziele mitprüfen. IDs bei bloßer Umformulierung erhalten; bei neuem oder fachlich
+anders zugeschnittenem Gegenstand neue IDs vergeben. Aufteilen/Zusammenlegen
+überträgt keine persönlichen Markierungen automatisch. Neue Ziele starten offen;
+entfernte Einträge beeinflussen die aktuelle Anzeige nicht.
+
+Relevanzbewertungen beschreiben Techniken in Einsatzkontexten, keine Teilthemen.
+Teilthemen referenzieren passende vorhandene Bewertungen ausdrücklich; mehrere
+Teilthemen dürfen dieselbe Bewertung verwenden, eines mehrere Bewertungen.
+Keine automatische Ableitung aus Quellenanzahl, Quellenreihenfolge oder Relevanz-IDs.

@@ -28,6 +28,8 @@ import { useSemanticFilter } from "./useSemanticFilter";
 import { bundledAudioUrl, isBundledAudioPath } from "./bundledAudio";
 import { relevanceAssessments } from "./relevance";
 import { RelevanceIndicator, RelevanceLegend } from "./RelevanceIndicator";
+import { PracticeGoals, PracticeGoalIndicator } from "./PracticeGoals";
+import type { PracticeGoalCompletion } from "./PracticeGoals";
 
 type PlayPodcast = (title: string, url: string) => void;
 
@@ -230,12 +232,14 @@ export function TopicBrowser({
   learnedTopicIds = [],
   completedSourceUrls = [],
   onSourceCompletedChange,
+  completedPracticeGoals = [],
+  onPracticeGoalCompletedChange,
   onPlayPodcast,
   availableLearningCheckTopicIds = [],
   supplementaryViews,
   onStartLearningCheck,
   learningCheck = { status: "closed" },
-}: {
+}: PracticeGoalCompletion & {
   supplementaryViews: { help: ReactNode; imprint: ReactNode };
   items?: Topic[];
   paths?: LearningPath[];
@@ -886,6 +890,11 @@ export function TopicBrowser({
                         ✓
                       </span>
                     )}
+                  <PracticeGoalIndicator
+                    topicId={item.id}
+                    subtopics={item.subtopics}
+                    completedPracticeGoals={completedPracticeGoals}
+                  />
                   {checkIds.has(item.id) && onStartLearningCheck && (
                     <button
                       aria-label={`Lerncheck starten: ${item.title}`}
@@ -994,6 +1003,13 @@ export function TopicBrowser({
                 )}
               />
             </section>
+
+            <PracticeGoals
+              topicId={selectedItem.id}
+              subtopics={selectedItem.subtopics}
+              completedPracticeGoals={completedPracticeGoals}
+              onPracticeGoalCompletedChange={onPracticeGoalCompletedChange}
+            />
 
             <section>
               <h3>Redaktionelle Metadaten</h3>
