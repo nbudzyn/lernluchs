@@ -26,18 +26,18 @@ Leseschritte und drei Entscheidungen. Die 15 vorhandenen Kapitel sind somit kein
 - Jedes Praxisziel mindestens einer inhaltlich passenden Entscheidungsoption zuordnen;
   stabile Themen-/Teilthemen-IDs verwenden. Eine bloße Erwähnung im Text genügt nicht.
   Eine prüfbare Deckungsmatrix zeigt alle verwendeten und noch fehlenden Praxisziele.
-- Geschichten mit etwa 15 Leseschritten untersuchen und entwerfen. Ein Leseschritt
+- Geschichten mit etwa 12 bis 24 Leseschritten untersuchen und entwerfen. Ein Leseschritt
   ist ein gelesenes Kapitel einschließlich Einstieg und Abschluss. Lineare Folgeschritte
   und Ereignisse sind ebenso möglich wie Entscheidungen; nicht jeder Schritt muss verzweigen.
+  Es sind maximal 5 Alternativen pro Verzweigung möglich. 
 - Beim Refinement die tatsächliche Zahl vollständiger Wege, unterschiedliche Abschlüsse,
   minimale/maximale Schritte und geschätzte Lesezeit berechnen und dokumentieren.
-  15 Schritte mit 14 durchgängig binären Entscheidungen hätten theoretisch 16.384 Wege
-  und in einem vollständig getrennten Baum 32.767 Kapitel. Diese Vollverzweigung ist
-  keine Zielvorgabe: Umfang, Wiederholungen und redaktioneller Pflegeaufwand begrenzen.
+  Umfang, Wiederholungen und redaktioneller Pflegeaufwand begrenzen.
 - Rückschläge, Wendepunkte, Entdeckungen, geänderte Anforderungen und andere
   Erzählereignisse einbauen. Sie schaffen einen konkreten neuen Bedarf oder machen die
-  Folgen früherer Entscheidungen sichtbar. Der Begriff „Story Point“ ist hier vor
-  Aktivierung als Erzählereignis zu präzisieren.
+  Folgen früherer Entscheidungen sichtbar.
+- Befriedigendes Ende je Geschichte. - Auch beim Ende "in game" bleiben.
+- Die bestehenden Geschichten könnten ergänzt werden.
 - Lesestudio, Du-Form und szenischen Projektalltag erhalten. Keine sichtbare Baumansicht
   oder zukünftige Kapitel. Alte Schritte bleiben lesbar, Entscheidungen unveränderlich.
   Rückschläge entfernen keine Lernmarkierungen und schreiben keine alten Entscheidungen um.
