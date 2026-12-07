@@ -252,7 +252,9 @@ export function TopicBrowser({
   supplementaryViews,
   onStartLearningCheck,
   learningCheck = { status: "closed" },
+  requestedTopic,
 }: PracticeGoalCompletion & {
+  requestedTopic?: { readonly id: string; readonly request: number };
   supplementaryViews: { help: ReactNode; imprint: ReactNode };
   items?: Topic[];
   paths?: LearningPath[];
@@ -398,6 +400,28 @@ export function TopicBrowser({
     }
   }, [selectedId, visibleItems]);
   const sortedPaths = orderedPaths.filter((path) => activePaths.includes(path));
+  const handledTopicRequest = useRef<object | undefined>(undefined);
+  const requestedHeading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    if (!requestedTopic || handledTopicRequest.current === requestedTopic)
+      return;
+    handledTopicRequest.current = requestedTopic;
+    if (!items.some((item) => item.id === requestedTopic.id)) return;
+    setFilter(null);
+    setPathFilterNotSaved(!savePathFilter(null, paths));
+    setQuickFilter("");
+    aiFilter.clear();
+    setAiPickerOpen(false);
+    setPathPickerOpen(false);
+    setSelectedId(requestedTopic.id);
+    setMobileView("topic");
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      requestedHeading.current?.focus({ preventScroll: true });
+      requestedHeading.current?.scrollIntoView?.({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [requestedTopic, items, paths, aiFilter.clear]);
   useLayoutEffect(() => {
     if (scrollToPath.current) {
       scrollToPath.current = false;
@@ -967,7 +991,9 @@ export function TopicBrowser({
             >
               Zur Themenliste
             </button>
-            <h2 id="topic-title">{selectedItem.title}</h2>
+            <h2 id="topic-title" ref={requestedHeading} tabIndex={-1}>
+              {selectedItem.title}
+            </h2>
 
             <div
               className="topic-everyday-anchor"

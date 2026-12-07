@@ -67,6 +67,34 @@ unabhängig vom Lernstand.
 
 Nachvollziehbare Darstellung bestätigter Kompetenzen je Thema, aus Themen und Lernstand abgeleitet.
 
+## Architektur-Abenteuer
+
+**Englisch:** Architecture adventure
+**Code:** architecture-adventure
+
+Verzweigte, redaktionell vorgegebene Geschichte über die schrittweise Entwicklung
+eines Support-Assistenten mit eingebetteter KI. Der Einstieg ist eine per One-Shot
+erzeugte Anwendung. Konkrete Probleme begründen die folgenden Lernentscheidungen.
+Der zukünftige Baum bleibt verborgen.
+
+## Geschichte
+
+**Englisch:** Story
+
+Ein lokal gespeicherter persönlicher Durchlauf des Architektur-Abenteuers mit eigenem
+Namen und unveränderlichen Entscheidungen. Mehrere Geschichten können gleichzeitig
+bestehen. Frühere Schritte lassen sich nachlesen; andere Entscheidungen brauchen eine
+neue Geschichte. Löschen entfernt ausschließlich den gewählten Durchlauf.
+
+## Abenteuer-Entscheidung
+
+**Englisch:** Adventure decision
+
+Wahl eines nächsten Schrittes mit ausdrücklichem Bezug zu einem Teilthema und
+Praxisziel. Sie ist verfügbar, wenn dieses Praxisziel abgehakt oder das zugehörige
+Thema gelernt ist. Gesperrte Möglichkeiten bleiben mit Themenzugang sichtbar.
+Später entfernte Lernmarkierungen ändern bereits getroffene Entscheidungen nicht.
+
 ## Landkarte
 
 **Englisch:** Topic map

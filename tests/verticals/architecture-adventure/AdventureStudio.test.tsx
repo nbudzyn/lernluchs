@@ -1,0 +1,172 @@
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AdventureStudio } from "../../../src/verticals/architecture-adventure/AdventureStudio";
+import { chapters } from "../../../src/verticals/architecture-adventure/adventure";
+const first = chapters[0].choices[0];
+const references = [
+  {
+    id: first.requirement.topicId,
+    title: "Prüfbare Anforderungen",
+    subtopics: [
+      {
+        id: first.requirement.subtopicId,
+        title: "Anforderungen",
+        practiceGoal: "Erwartetes Verhalten beschrieben",
+      },
+    ],
+  },
+];
+const props = {
+  topicsView: <p>Themenansicht</p>,
+  topicReferences: references,
+  learnedTopicIds: [],
+  completedPracticeGoals: [],
+  onOpenTopic: vi.fn(),
+};
+beforeEach(() => {
+  localStorage.clear();
+  vi.restoreAllMocks();
+});
+afterEach(cleanup);
+function begin() {
+  fireEvent.click(
+    screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+}
+describe("reading studio", () => {
+  it("shows locked decisions and a working topic action, then unlocks the exact goal on return", () => {
+    const view = render(<AdventureStudio {...props} />);
+    begin();
+    expect(
+      screen.getByRole("heading", { name: chapters[0].title }),
+    ).toBeTruthy();
+    const option = screen.getByRole("button", { name: first.title });
+    expect(option.hasAttribute("disabled")).toBe(true);
+    expect(screen.queryByText(chapters[1].title)).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: /Zum Thema/ })[0]);
+    expect(props.onOpenTopic).toHaveBeenCalledWith(first.requirement.topicId);
+    expect(screen.getByText("Themenansicht")).toBeTruthy();
+    view.rerender(
+      <AdventureStudio
+        {...props}
+        completedPracticeGoals={[first.requirement]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Zur Geschichte" }));
+    expect(
+      screen
+        .getByRole("button", { name: first.title })
+        .hasAttribute("disabled"),
+    ).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: first.title }));
+    expect(
+      screen.getByRole("heading", { name: chapters[1].title }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Vorheriger Schritt" }));
+    expect(screen.queryByRole("button", { name: first.title })).toBeNull();
+    expect(screen.queryByText(chapters[0].choices[1].title)).toBeNull();
+    expect(screen.getByText(/Deine Entscheidung/)).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Nächster besuchter Schritt" }),
+    );
+    expect(
+      screen.getByRole("heading", { name: chapters[1].title }),
+    ).toBeTruthy();
+    view.unmount();
+    render(<AdventureStudio {...props} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    expect(
+      screen.getByRole("heading", { name: chapters[1].title }),
+    ).toBeTruthy();
+  });
+
+  it("creates independent stories, renames and confirms deletion without losing the other path", () => {
+    render(
+      <AdventureStudio
+        {...props}
+        learnedTopicIds={[first.requirement.topicId]}
+      />,
+    );
+    begin();
+    fireEvent.click(screen.getByRole("button", { name: first.title }));
+    fireEvent.click(screen.getByRole("button", { name: "Umbenennen" }));
+    fireEvent.change(
+      screen.getByRole("textbox", { name: "Name der Geschichte" }),
+      { target: { value: "Mein Support-Pilot" } },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Namen speichern" }));
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    expect(
+      screen.getByRole("heading", { name: chapters[0].title }),
+    ).toBeTruthy();
+    const library = screen.getByRole("complementary", {
+      name: "Deine Geschichten",
+    });
+    fireEvent.click(
+      within(library).getByRole("button", { name: "Mein Support-Pilot" }),
+    );
+    expect(
+      screen.getByRole("heading", { name: chapters[1].title }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Löschen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Behalten" }));
+    expect(
+      within(library).getByRole("button", { name: "Mein Support-Pilot" }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Löschen" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Geschichte endgültig löschen" }),
+    );
+    expect(
+      within(library).queryByRole("button", { name: "Mein Support-Pilot" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: chapters[0].title }),
+    ).toBeTruthy();
+  });
+
+  it("keeps failed writes out of the visible saved history and offers an isolated explicit reset for damaged data", () => {
+    const view = render(<AdventureStudio {...props} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("full");
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    expect(screen.getByRole("alert").textContent).toMatch(/nicht gespeichert/);
+    expect(
+      screen.queryByRole("heading", { name: chapters[0].title }),
+    ).toBeNull();
+    view.unmount();
+    vi.restoreAllMocks();
+    localStorage.setItem("lernluchs.architecture-adventure.v1", "bad");
+    localStorage.setItem("unrelated", "keep");
+    render(<AdventureStudio {...props} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Beschädigte Geschichten zurücksetzen",
+      }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Zurücksetzen bestätigen" }),
+    );
+    expect(localStorage.getItem("unrelated")).toBe("keep");
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    expect(
+      screen.getByRole("heading", { name: chapters[0].title }),
+    ).toBeTruthy();
+  });
+});

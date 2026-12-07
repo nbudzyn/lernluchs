@@ -98,6 +98,10 @@ export default defineConfig(({ mode }) => {
                 test: /[\\/]verticals[\\/]topics[\\/]relevance\.ts$/,
               },
               {
+                name: "architecture-adventure",
+                test: /[\\/]verticals[\\/]architecture-adventure[\\/]/,
+              },
+              {
                 name: "questions",
                 test: /question-pool:/,
                 maxSize: 400_000,

@@ -9,36 +9,68 @@ brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese C
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
 
-## Architekturdesign einer Anwendung vom einfachen zum Komplexen als "Choose a your own-adventure"
-Die Anwendung bietet eine fortlaufende Geschichte an. In der Geschichte wird eine Anwendung entwickelt - von Anfang an mit KI.
-Die Geschichte beginnt elementar bei "Level 0" (keine Anwendung oder einmaliger naiver Prompt).
-Jeder Schritt endet mit einem Folgeschritt oder - bevorzugt - einer Entscheidung zwischen zwei oder wenigen Möglichkeiten. Die Entscheidung betrifft jeweils ein Folgethema oder
-Folge-Teilthema (im Sinne der Praxisziele) - entweder Möglichkeiten, die einander ausschließen, der Möglichkeiten, die nur in sehr komplexen Anwendungen kombiniert auftreten.
+## Architektur-Abenteuer auf alle Praxisziele und längere Geschichten erweitern
 
-(Choose a your own-adventure)
+**Ziel:** Alle im Themenbestand geführten Praxisziele werden in fachlich passenden
+Geschichten verwendet. Das Lesestudio erzählt weiterhin den szenischen Projektalltag
+eines Support-Assistenten mit eingebetteter KI, ausgehend von einer per One-Shot
+erzeugten App. Konkrete Probleme führen zur Professionalisierung und zu begründeten
+Architekturentscheidungen.
 
-Der Lernende trifft die Entscheidung und kann damit die Geschichte weiterlesen. 
-Eine Entscheidung wird immer angezeigt, kann aber blockiert sein.
-- Entscheidung blockiert, wenn weder das Thema gelernt ist (Haken) noch das Praxisziel abgehakt.
-- Naviation von den Optionen zum Thema möglich.
+**Ausgangslage:** 13 von 96 Praxiszielen aus neun Themen sind verwendet. Der bestehende
+Baum besitzt insgesamt 15 Kapitel und acht vollständige Wege. Jeder Durchlauf hat vier
+Leseschritte und drei Entscheidungen. Die 15 vorhandenen Kapitel sind somit keine
+15 Schritte pro Geschichte. Bestandszahlen beim Refinement erneut aus den Daten ermitteln.
 
-Der Baum ist so sortiert, wie ein inkrementell und nach YAGNI geführtes Projekt sich entwickeln würde: Erst einfache, triviale Lösungen, die schon eine funktionierende Anwendung ergeben, später Ergänzung weitere Technologie oder Tools um weitere Funktionen oder Qualitätsattribute hinzuzufügen.
-- Priorisierung kann sich an Grundlagenwissen / bewährt / ... orientieren
-- Tools auf einem Zweig dürfen sich nicht wiedersprechen (nicht C#, aber ein Java-Tool etc.).
+**Umfang:**
+- Jedes Praxisziel mindestens einer inhaltlich passenden Entscheidungsoption zuordnen;
+  stabile Themen-/Teilthemen-IDs verwenden. Eine bloße Erwähnung im Text genügt nicht.
+  Eine prüfbare Deckungsmatrix zeigt alle verwendeten und noch fehlenden Praxisziele.
+- Geschichten mit etwa 15 Leseschritten untersuchen und entwerfen. Ein Leseschritt
+  ist ein gelesenes Kapitel einschließlich Einstieg und Abschluss. Lineare Folgeschritte
+  und Ereignisse sind ebenso möglich wie Entscheidungen; nicht jeder Schritt muss verzweigen.
+- Beim Refinement die tatsächliche Zahl vollständiger Wege, unterschiedliche Abschlüsse,
+  minimale/maximale Schritte und geschätzte Lesezeit berechnen und dokumentieren.
+  15 Schritte mit 14 durchgängig binären Entscheidungen hätten theoretisch 16.384 Wege
+  und in einem vollständig getrennten Baum 32.767 Kapitel. Diese Vollverzweigung ist
+  keine Zielvorgabe: Umfang, Wiederholungen und redaktioneller Pflegeaufwand begrenzen.
+- Rückschläge, Wendepunkte, Entdeckungen, geänderte Anforderungen und andere
+  Erzählereignisse einbauen. Sie schaffen einen konkreten neuen Bedarf oder machen die
+  Folgen früherer Entscheidungen sichtbar. Der Begriff „Story Point“ ist hier vor
+  Aktivierung als Erzählereignis zu präzisieren.
+- Lesestudio, Du-Form und szenischen Projektalltag erhalten. Keine sichtbare Baumansicht
+  oder zukünftige Kapitel. Alte Schritte bleiben lesbar, Entscheidungen unveränderlich.
+  Rückschläge entfernen keine Lernmarkierungen und schreiben keine alten Entscheidungen um.
+- Freigabe weiterhin über das genaue Praxisziel ODER das gelernte zugehörige Thema;
+  gesperrte Optionen und Themenzugang bleiben sichtbar. Technologien müssen pro Weg
+  zusammenpassen; Komplexität folgt einem Bedarf und nicht einer vermeintlichen Reifestufe.
 
-Irgendwann ist die Geschichte beendet (Blatt).
+**Beim Geschichtenentwurf zusätzlich festhalten:**
+1. Ausgangssituation, Zielgruppe, Perspektive und erzählerischer Bogen; Coding-KI und
+   eingebettete Produkt-KI ausdrücklich auseinanderhalten.
+2. Pro Schritt: konkrete Szene, neues Problem, Lernziel, bekannte Voraussetzungen,
+   Wahlmöglichkeiten und deren nachvollziehbare Konsequenzen. Twists vorbereiten;
+   Überraschungen dürfen frühere Informationen ergänzen, nicht beliebig entwerten.
+3. Redaktionelle Übersicht über Zweige, erlaubte Technologie-Kombinationen und
+   Abschlusskriterien; diese Übersicht ist kein Bestandteil der Lernendenoberfläche.
+4. Angestrebte Textlänge, Lesezeit ohne Themenlernen, Tempo und sinnvolle frühe Enden.
+   Im Refinement mit dem Entwickler klären, ob 15 Schritte Zielwert, Mindestlänge oder
+   optionale längere Wege sein sollen; keine künstliche Streckung zur Zielerfüllung.
+5. Stabile Inhalts-IDs, Quellen, Prüftag und Versionierung. Bestehende gespeicherte
+   Geschichten erhalten; Änderungen dürfen ihre Entscheidungen nicht umdeuten.
+   Bei nötiger Datenmigration ein ausdrückliches Kompatibilitätskonzept festlegen.
+6. Prüfungen für vollständige Praxisziel-Abdeckung, erreichbare Enden, konsistente
+   Voraussetzungen, zulässige Wege und Nachlesen ohne nachträgliche Auswahl.
 
-Der Stand wird gespeichert - der Lernende kann jederzeit eine neue Geschichte starten, es gibt beliebig viele Geschichten gleichzeitig. Jede Geschichte basiert auf demselben Baum.
+**Abnahme:** Vollständige Abdeckung aller Praxisziele ist nachgewiesen; Zahl und Länge
+der entworfenen Wege sind konkret beziffert. Der abgestimmte längere Storyumfang ist
+im Browser einschließlich mindestens eines Rückschlags/Wendepunkts nachvollziehbar,
+ohne zukünftige Handlung oder Baum zu verraten. Neue Praxisziele werden als offene
+redaktionelle Lücke erkennbar. Bestehende persönliche Geschichten bleiben nutzbar.
 
-Der Lernende kann die Geschichten umbenennen und löschen.
-
-Drei alternative GUI-Vorschläge (Subagenten)
-
-Neue Vertikale.
-
-Klären: Einmalige kreativ-fantasievolle Geschichte? Oder eher in "du"-Form und abstrakt, so dass sich der Lernende unter "die Software" sein eigenes / nächstes Projekt vorstellen könnte?
-
-Glossar ergänzen
+**Betroffene Vertikalen:** `architecture-adventure`; `topics` nur bei notwendiger
+Erweiterung seines öffentlichen Vertrags. Vor einer dritten Vertikale frühzeitig fragen.
+Diese Story ist geplant und wird mit dem aktuellen Abschluss noch nicht umgesetzt.
 
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten

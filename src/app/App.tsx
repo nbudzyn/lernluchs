@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
-import { TopicBrowser } from "../verticals/topics";
+import { TopicBrowser, topicReferences } from "../verticals/topics";
+import { AdventureStudio } from "../verticals/architecture-adventure";
 import { useAudioPlayer } from "../verticals/audio-player";
 import {
   availableLearningCheckTopicIds,
@@ -23,6 +24,10 @@ export function App() {
   const sourceCompletion = useSourceCompletion();
   const practiceGoalCompletion = usePracticeGoalCompletion();
   const audioPlayer = useAudioPlayer();
+  const [requestedTopic, setRequestedTopic] = useState<{
+    id: string;
+    request: number;
+  }>();
   const checkTrigger = useRef<HTMLElement | null>(null);
   const [activeCheck, setActiveCheck] = useState<{
     id: string;
@@ -50,29 +55,45 @@ export function App() {
         <LearningStateNotice notice={learningState.notice} />
         <LearningStateNotice notice={sourceCompletion.notice} />
         <LearningStateNotice notice={practiceGoalCompletion.notice} />
-        <TopicBrowser
-          supplementaryViews={{ help: <TopicHelp />, imprint: <Imprint /> }}
+        <AdventureStudio
+          topicReferences={topicReferences}
           learnedTopicIds={learningState.learnedTopicIds}
-          completedSourceUrls={sourceCompletion.completedSourceUrls}
-          onSourceCompletedChange={sourceCompletion.setSourceCompleted}
           completedPracticeGoals={practiceGoalCompletion.completedPracticeGoals}
-          onPracticeGoalCompletedChange={
-            practiceGoalCompletion.setPracticeGoalCompleted
+          onOpenTopic={(id) =>
+            setRequestedTopic((previous) => ({
+              id,
+              request: (previous?.request ?? 0) + 1,
+            }))
           }
-          onPlayPodcast={audioPlayer.play}
-          availableLearningCheckTopicIds={availableLearningCheckTopicIds}
-          learningCheck={
-            activeCheck
-              ? { status: "open", onExit: exitLearningCheck }
-              : { status: "closed" }
+          topicsView={
+            <TopicBrowser
+              requestedTopic={requestedTopic}
+              supplementaryViews={{ help: <TopicHelp />, imprint: <Imprint /> }}
+              learnedTopicIds={learningState.learnedTopicIds}
+              completedSourceUrls={sourceCompletion.completedSourceUrls}
+              onSourceCompletedChange={sourceCompletion.setSourceCompleted}
+              completedPracticeGoals={
+                practiceGoalCompletion.completedPracticeGoals
+              }
+              onPracticeGoalCompletedChange={
+                practiceGoalCompletion.setPracticeGoalCompleted
+              }
+              onPlayPodcast={audioPlayer.play}
+              availableLearningCheckTopicIds={availableLearningCheckTopicIds}
+              learningCheck={
+                activeCheck
+                  ? { status: "open", onExit: exitLearningCheck }
+                  : { status: "closed" }
+              }
+              onStartLearningCheck={(id, title) => {
+                const questions = questionsForTopic(id);
+                if (questions) {
+                  checkTrigger.current = document.activeElement as HTMLElement;
+                  setActiveCheck({ id, title, questions });
+                }
+              }}
+            />
           }
-          onStartLearningCheck={(id, title) => {
-            const questions = questionsForTopic(id);
-            if (questions) {
-              checkTrigger.current = document.activeElement as HTMLElement;
-              setActiveCheck({ id, title, questions });
-            }
-          }}
         />
       </div>
       {activeCheck && (

@@ -46,3 +46,10 @@ Textbereich hinterlegt. Pfadsymbole haben keine dauerhafte Filterhinterlegung;
 Tastaturfokus bleibt sichtbar, Touch erzeugt kein dauerhaftes Hover.
 
 Geplante Erweiterungen: [Story-Backlog](story-backlog.md).
+
+Das Architektur-Abenteuer erzählt die Entwicklung eines KI-Support-Assistenten
+vom One-Shot-Prototyp bis zur bedarfsgerechten Stabilisierung. Im Lesestudio werden
+Entscheidungen über gelernte Themen oder erreichte Teilthemen-Praxisziele verfügbar.
+Frühere Schritte sind lesbar, Entscheidungen unveränderlich; der zukünftige Baum
+bleibt verborgen. Mehrere Geschichten mit Namen und Verlauf bleiben ausschließlich
+auf dem Gerät und können einzeln gelöscht werden.

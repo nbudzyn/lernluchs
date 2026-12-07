@@ -91,6 +91,8 @@ Weitere Vertikalen werden im [Backlog](../product/story-backlog.md) geplant.
 
 ## Praxisziel-Verbindung
 
+Die Praxisziele werden ebenfalls mit dem Architektur-Abenteuer verbunden.
+
 Themen besitzt öffentliche Teilthemen und deren Praxisziele sowie Checkboxen und
 anteilige Listensymbole. `TopicBrowser` konsumiert `completedPracticeGoals`
 (`{ topicId, subtopicId }[]`) und `onPracticeGoalCompletedChange(topicId, subtopicId,
@@ -100,3 +102,23 @@ Lernstand besitzt dafür `lernluchs.practice-goal-completion.v1` (`version: 1`,
 und verständliche Hinweise. Fehlerbehandlung und isoliertes Zurücksetzen entsprechen
 den Quellenmarkierungen. Entfernte IDs bleiben lokal erhalten, zählen aber nicht zum
 aktuellen Anteil. Neue Ziele sind offen; Quellen und Lernchecks bleiben unabhängig.
+
+## Bestehende Vertikale: Architektur-Abenteuer
+
+`architecture-adventure` besitzt den redaktionellen Entscheidungsbaum, persönliche
+Geschichten und das Lesestudio. `AdventureStudio` konsumiert Themenansicht als JSX,
+schmale Themen-/Teilthemenreferenzen, gelernte Themen-IDs und erledigte Praxisziele.
+Ein Callback meldet die gewünschte Themen-ID. App verbindet diese mit
+`TopicBrowser.requestedTopic` (`id`, fortlaufende `request`-Nummer). Ein solcher
+Einstieg öffnet das Thema auch bei aktiven Filtern und hebt dafür die Filter auf.
+Themen exportiert in `topicReferences` zusätzlich Teilthemen-ID, Titel und Praxisziel.
+`data.ts` des Abenteuers exportiert ausschließlich die für die Prüfung benötigten
+Teilthemenbezüge; keine Navigation importiert fremde Vertikalinterna.
+
+Geschichten liegen getrennt vom Lernstand in `lernluchs.architecture-adventure.v1`
+mit `version: 1`, `treeVersion: 1` und `stories` (ID, Name, Entscheidungs-IDs).
+Nur gültige Wege werden geladen. Beschädigte/inkompatible Daten werden nicht
+überschrieben; ausdrücklich bestätigtes Zurücksetzen betrifft nur diesen Eintrag.
+Speicherfehler übernehmen keine ungespeicherten Änderungen in die Anzeige.
+Ein gespeicherter Weg bleibt bei später entfernten Lernmarkierungen erhalten.
+Frühere Entscheidungen und zukünftige Kapitel sind nicht neu auswählbar.

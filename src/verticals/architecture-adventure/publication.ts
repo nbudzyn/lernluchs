@@ -1,0 +1,36 @@
+export const publication = {
+  id: "support-assistant-adventure",
+  publishedAt: "2026-12-07",
+  reviewedAt: "2026-12-07",
+  reviewDueAt: "2027-03-07",
+  status: "active",
+  sources: [
+    {
+      title: "Building effective agents",
+      url: "https://www.anthropic.com/research/building-effective-agents",
+      type: "official-publication",
+      origin: "primary",
+      language: "en",
+      checkedAt: "2026-12-07",
+      readingMinutes: 30,
+    },
+    {
+      title: "Tool Calling – Spring AI",
+      url: "https://docs.spring.io/spring-ai/reference/api/tools.html",
+      type: "official-guide",
+      origin: "primary",
+      language: "en",
+      checkedAt: "2026-12-07",
+      readingMinutes: 45,
+    },
+    {
+      title: "Test Driven Development – Martin Fowler",
+      url: "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+      type: "reference-site",
+      origin: "primary",
+      language: "en",
+      checkedAt: "2026-12-07",
+      readingMinutes: 4,
+    },
+  ],
+} as const;
