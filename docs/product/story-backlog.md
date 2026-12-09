@@ -8,6 +8,29 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Zweites Architektur-Abenteuer
+Beim Einstieg kann man zwischen zwei Architektur-Abenteuern wählen.
+- Das bestehende
+- Ein zweites
+
+Das zweite Abenteuer spielt in einem Logistik-Kontext, z.B. Lagerverwaltung. Es kommen sehr realistische Ereignisse aus der Lagerpraxis vor
+(recherchieren). Recherchiere außerdem ein paar typische Verläufe von Geschichten (Konflikte, Story Points, Spannungsverlauf etc.) und
+lege die Pfade nach einigen von diesen Mustern an.
+
+Auch das zweite Abenteuer verwendet alle bestehenden Praxisziele. Pfadlänge und Häufigkeit der Verzweigungen sollte sich am ersten
+Abenteuer orientieren, ggf. auch längere Pfade.
+
+Orientiere dich an der Sprache des ersten Abenteuers, vermeide aber abstrakte Formeln - sprich kraftvoll, klar und konkret.
+Keine Weichspülsätze: Dies ist Prosa, kein Phsyikbuch.
+
+Verwende Subagenten, die sich gut auf ihre Aufgaben konzentrieren können.
+
+Denk bei der Strukturierung daran:
+- Später wird es weitere Themen, weitere Lernchecks (wo aktuell welche fehlen) und weitere Praxisziele geben.
+
+Ändere die GUI nicht mehr als notwendig. Keine zusätzlichen Metadaten-Felder - jedenfalls keine sichtbaren.
+
+Siehst du Migrationsaufwand der lokalen Daten? Falls ja, können die lokalen Abenteuerdaten (NUR DIE!!!) einmalig verworfen werden.
 
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
