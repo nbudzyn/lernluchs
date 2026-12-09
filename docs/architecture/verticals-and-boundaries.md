@@ -116,9 +116,28 @@ Themen exportiert in `topicReferences` zusätzlich Teilthemen-ID, Titel und Prax
 Teilthemenbezüge; keine Navigation importiert fremde Vertikalinterna.
 
 Geschichten liegen getrennt vom Lernstand in `lernluchs.architecture-adventure.v1`
-mit `version: 1`, `treeVersion: 1` und `stories` (ID, Name, Entscheidungs-IDs).
+mit `version: 1`, `treeVersion: 1` und `stories` (ID, Name, Entscheidungs-IDs,
+optionale `contentVersion`). Neue Geschichten verwenden `contentVersion: 3`;
+fehlend oder `1` verwendet die bisherigen kurzen Inhalte. Die Inhaltsfassungen
+1 und 2 bleiben mit ihrem bestehenden Verlauf fortsetzbar. Unbekannte Inhaltsversionen werden
+wie andere inkompatible Daten abgewiesen. Fassung 3 unterscheidet mehrere echte
+Optionen, lineare Erzählereignisse und Abschlüsse. Ein Ereignis hat eine explizite
+Fortsetzung mit eigener stabiler ID; sein Besuch wird im bestehenden Verlaufsfeld
+`decisions` gespeichert und braucht keine Lernmarkierung. Zukünftige Praxisziele fallen in der vollständigen
+Deckungsprüfung gegen die öffentlichen Themenreferenzen als redaktionelle Lücke auf.
 Nur gültige Wege werden geladen. Beschädigte/inkompatible Daten werden nicht
 überschrieben; ausdrücklich bestätigtes Zurücksetzen betrifft nur diesen Eintrag.
 Speicherfehler übernehmen keine ungespeicherten Änderungen in die Anzeige.
 Ein gespeicherter Weg bleibt bei später entfernten Lernmarkierungen erhalten.
 Frühere Entscheidungen und zukünftige Kapitel sind nicht neu auswählbar.
+
+Das Lesestudio besitzt während Geschichten und zugehöriger Themenbesuche die
+Browsernavigation für Ansicht, Geschichten-ID und besuchten Schritt. Browser-Zurück
+und -Vorwärts ändern ausschließlich die Ansicht. App verbindet dafür
+`AdventureStudio.onNavigationOwnershipChange` mit
+`TopicBrowser.browserNavigationEnabled`. Die unabhängige Themennavigation pausiert
+währenddessen; ein aktiver Lerncheck übernimmt seine vorhandene Zurück-Funktion.
+Jeder neue Verlaufseintrag erhält eine eigene gemeinsame Eintrags-ID. Kopierte
+ansichtsspezifische Marker gelten nur bei passender Eintrags-ID als eigener Eintrag.
+Der Fortschritt zeigt die mögliche Gesamtlänge des gewählten Verlaufs als Zahl
+oder Spanne, ohne zukünftige Kapiteltexte offenzulegen.

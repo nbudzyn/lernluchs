@@ -2,16 +2,68 @@ import type { Choice, Learning, Story, Chapter } from "./contracts";
 export type { Choice, Learning, Story, Chapter } from "./contracts";
 export { chapters } from "./chapters";
 import { chapters } from "./chapters";
+import { expandedChapters } from "./expandedChapters";
+import { revisedChapters } from "./revisedChapters";
+
+export function chaptersForStory(story: Story): readonly Chapter[] {
+  if (story.contentVersion === 3) return revisedChapters;
+  return story.contentVersion === 2 ? expandedChapters : chapters;
+}
 
 export function visitedChapters(story: Story): readonly Chapter[] {
-  const visited = [chapters[0]];
+  const content = chaptersForStory(story);
+  if (story.decisions.length >= content.length) return [];
+  const visited = [content[0]];
   for (const id of story.decisions) {
-    const choice = visited.at(-1)!.choices.find((item) => item.id === id);
-    const next = choice && chapters.find((item) => item.id === choice.next);
+    const current = visited.at(-1)!;
+    const transition =
+      current.continuation?.id === id
+        ? current.continuation
+        : current.choices.find((item) => item.id === id);
+    const next =
+      transition && content.find((item) => item.id === transition.next);
     if (!next) return [];
     visited.push(next);
   }
   return visited;
+}
+
+export function continueStory(story: Story, chapterId: string): Story | null {
+  const current = visitedChapters(story).at(-1);
+  if (!current || current.id !== chapterId || !current.continuation)
+    return null;
+  return { ...story, decisions: [...story.decisions, current.continuation.id] };
+}
+
+export function storyLengthRange(story: Story): { min: number; max: number } {
+  const content = chaptersForStory(story);
+  const visited = visitedChapters(story);
+  const current = visited.at(-1);
+  if (!current) return { min: 0, max: 0 };
+  const byId = new Map(content.map((chapter) => [chapter.id, chapter]));
+  const lengths = new Map<string, { min: number; max: number }>();
+  function remaining(id: string): { min: number; max: number } {
+    const cached = lengths.get(id);
+    if (cached) return cached;
+    const chapter = byId.get(id)!;
+    const next = chapter.continuation
+      ? [chapter.continuation.next]
+      : chapter.choices.map((choice) => choice.next);
+    const children = next.map(remaining);
+    const result = children.length
+      ? {
+          min: 1 + Math.min(...children.map((child) => child.min)),
+          max: 1 + Math.max(...children.map((child) => child.max)),
+        }
+      : { min: 1, max: 1 };
+    lengths.set(id, result);
+    return result;
+  }
+  const range = remaining(current.id);
+  return {
+    min: visited.length - 1 + range.min,
+    max: visited.length - 1 + range.max,
+  };
 }
 export function isAvailable(choice: Choice, learning: Learning): boolean {
   return (

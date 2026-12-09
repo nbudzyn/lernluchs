@@ -1,7 +1,7 @@
 export const publication = {
   id: "support-assistant-adventure",
   publishedAt: "2026-12-07",
-  reviewedAt: "2026-12-07",
+  reviewedAt: "2026-12-08",
   reviewDueAt: "2027-03-07",
   status: "active",
   sources: [

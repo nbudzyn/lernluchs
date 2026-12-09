@@ -253,7 +253,9 @@ export function TopicBrowser({
   onStartLearningCheck,
   learningCheck = { status: "closed" },
   requestedTopic,
+  browserNavigationEnabled = true,
 }: PracticeGoalCompletion & {
+  browserNavigationEnabled?: boolean;
   requestedTopic?: { readonly id: string; readonly request: number };
   supplementaryViews: { help: ReactNode; imprint: ReactNode };
   items?: Topic[];
@@ -568,6 +570,7 @@ export function TopicBrowser({
       }
     },
     isLearningCheckOpen,
+    browserNavigationEnabled,
   );
   const topicSections = selectedItem
     ? [

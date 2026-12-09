@@ -53,3 +53,11 @@ Entscheidungen über gelernte Themen oder erreichte Teilthemen-Praxisziele verf�
 Frühere Schritte sind lesbar, Entscheidungen unveränderlich; der zukünftige Baum
 bleibt verborgen. Mehrere Geschichten mit Namen und Verlauf bleiben ausschließlich
 auf dem Gerät und können einzeln gelöscht werden.
+Neue Geschichten verzweigen aus acht Ausgangssituationen in längere Wege mit eigenen
+Rückschlägen und Abschlüssen. Echte Entscheidungen bieten mehrere Alternativen;
+lineare Erzählereignisse werden mit „Weiterlesen“ fortgesetzt. Alle Praxisziele des Themenbestands sind mit
+passenden Handlungen verknüpft. Frühere Geschichten behalten ihre bisherigen
+Inhalte und können mit ihrem bestehenden Verlauf fortgesetzt werden.
+Browser-Zurück führt zu besuchten Schritten beziehungsweise aus einem zugehörigen
+Thema zur Geschichte; festgelegte Entscheidungen bleiben erhalten. Die
+Fortschrittsanzeige nennt die noch mögliche Gesamtlänge der Geschichte.

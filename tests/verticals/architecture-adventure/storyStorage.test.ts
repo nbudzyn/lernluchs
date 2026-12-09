@@ -4,6 +4,13 @@ import {
   saveStories,
   resetStories,
 } from "../../../src/verticals/architecture-adventure/storyStorage";
+import {
+  chaptersForStory,
+  decide,
+  continueStory,
+  visitedChapters,
+} from "../../../src/verticals/architecture-adventure/adventure";
+import type { Story } from "../../../src/verticals/architecture-adventure/contracts";
 const key = "lernluchs.architecture-adventure.v1";
 const story = { id: "one", name: "Support", decisions: ["clarify-behavior"] };
 beforeEach(() => {
@@ -11,6 +18,64 @@ beforeEach(() => {
   vi.restoreAllMocks();
 });
 describe("local adventure stories", () => {
+  it.each([2, 3] as const)(
+    "round-trips every complete version %s path alongside the unchanged legacy ending",
+    (contentVersion) => {
+      const newStory: Story = {
+        id: "long",
+        name: "Langer Weg",
+        decisions: [],
+        contentVersion,
+      };
+      const learnedTopicIds = chaptersForStory(newStory).flatMap((chapter) =>
+        chapter.choices.map((choice) => choice.requirement.topicId),
+      );
+      const learning = { learnedTopicIds, completedPracticeGoals: [] };
+      const completed: Story[] = [];
+      function finish(current: Story) {
+        const path = visitedChapters(current);
+        const chapter = path.at(-1)!;
+        if (chapter.continuation) {
+          const next = continueStory(current, chapter.id);
+          expect(next).not.toBeNull();
+          finish(next!);
+        } else if (!chapter.choices.length) {
+          expect(path.length).toBeGreaterThanOrEqual(12);
+          completed.push({ ...current, id: `long-${completed.length}` });
+        } else {
+          for (const choice of chapter.choices) {
+            const next = decide(current, chapter.id, choice.id, learning);
+            expect(next).not.toBeNull();
+            finish(next!);
+          }
+        }
+      }
+      finish(newStory);
+      expect(completed.length).toBe(contentVersion === 2 ? 8 : 51);
+      const legacy = {
+        ...story,
+        decisions: ["clarify-behavior", "keep-small", "evaluate-small"],
+      };
+      expect(visitedChapters(legacy)).toHaveLength(4);
+      expect(visitedChapters(legacy).at(-1)?.choices).toHaveLength(0);
+      const all = [legacy, ...completed];
+      expect(saveStories(all)).toBe(true);
+      expect(readStories()).toEqual({ status: "ready", stories: all });
+      for (const complete of completed) {
+        expect(
+          decide(complete, "one-shot", "reproduce-failure", learning),
+        ).toBeNull();
+      }
+    },
+  );
+  it("rejects unknown content versions without overwriting a legacy story", () => {
+    expect(saveStories([story])).toBe(true);
+    const raw = localStorage.getItem(key);
+    expect(
+      saveStories([{ ...story, contentVersion: 999 } as typeof story]),
+    ).toBe(false);
+    expect(localStorage.getItem(key)).toBe(raw);
+  });
   it("round-trips multiple independent stories and preserves immutable paths", () => {
     expect(readStories()).toEqual({ status: "ready", stories: [] });
     expect(

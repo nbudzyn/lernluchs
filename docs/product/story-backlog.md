@@ -9,69 +9,6 @@ brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese C
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
 
-## Architektur-Abenteuer auf alle Praxisziele und längere Geschichten erweitern
-
-**Ziel:** Alle im Themenbestand geführten Praxisziele werden in fachlich passenden
-Geschichten verwendet. Das Lesestudio erzählt weiterhin den szenischen Projektalltag
-eines Support-Assistenten mit eingebetteter KI, ausgehend von einer per One-Shot
-erzeugten App. Konkrete Probleme führen zur Professionalisierung und zu begründeten
-Architekturentscheidungen.
-
-**Ausgangslage:** 13 von 96 Praxiszielen aus neun Themen sind verwendet. Der bestehende
-Baum besitzt insgesamt 15 Kapitel und acht vollständige Wege. Jeder Durchlauf hat vier
-Leseschritte und drei Entscheidungen. Die 15 vorhandenen Kapitel sind somit keine
-15 Schritte pro Geschichte. Bestandszahlen beim Refinement erneut aus den Daten ermitteln.
-
-**Umfang:**
-- Jedes Praxisziel mindestens einer inhaltlich passenden Entscheidungsoption zuordnen;
-  stabile Themen-/Teilthemen-IDs verwenden. Eine bloße Erwähnung im Text genügt nicht.
-  Eine prüfbare Deckungsmatrix zeigt alle verwendeten und noch fehlenden Praxisziele.
-- Geschichten mit etwa 12 bis 24 Leseschritten untersuchen und entwerfen. Ein Leseschritt
-  ist ein gelesenes Kapitel einschließlich Einstieg und Abschluss. Lineare Folgeschritte
-  und Ereignisse sind ebenso möglich wie Entscheidungen; nicht jeder Schritt muss verzweigen.
-  Es sind maximal 5 Alternativen pro Verzweigung möglich. 
-- Beim Refinement die tatsächliche Zahl vollständiger Wege, unterschiedliche Abschlüsse,
-  minimale/maximale Schritte und geschätzte Lesezeit berechnen und dokumentieren.
-  Umfang, Wiederholungen und redaktioneller Pflegeaufwand begrenzen.
-- Rückschläge, Wendepunkte, Entdeckungen, geänderte Anforderungen und andere
-  Erzählereignisse einbauen. Sie schaffen einen konkreten neuen Bedarf oder machen die
-  Folgen früherer Entscheidungen sichtbar.
-- Befriedigendes Ende je Geschichte. - Auch beim Ende "in game" bleiben.
-- Die bestehenden Geschichten könnten ergänzt werden.
-- Lesestudio, Du-Form und szenischen Projektalltag erhalten. Keine sichtbare Baumansicht
-  oder zukünftige Kapitel. Alte Schritte bleiben lesbar, Entscheidungen unveränderlich.
-  Rückschläge entfernen keine Lernmarkierungen und schreiben keine alten Entscheidungen um.
-- Freigabe weiterhin über das genaue Praxisziel ODER das gelernte zugehörige Thema;
-  gesperrte Optionen und Themenzugang bleiben sichtbar. Technologien müssen pro Weg
-  zusammenpassen; Komplexität folgt einem Bedarf und nicht einer vermeintlichen Reifestufe.
-
-**Beim Geschichtenentwurf zusätzlich festhalten:**
-1. Ausgangssituation, Zielgruppe, Perspektive und erzählerischer Bogen; Coding-KI und
-   eingebettete Produkt-KI ausdrücklich auseinanderhalten.
-2. Pro Schritt: konkrete Szene, neues Problem, Lernziel, bekannte Voraussetzungen,
-   Wahlmöglichkeiten und deren nachvollziehbare Konsequenzen. Twists vorbereiten;
-   Überraschungen dürfen frühere Informationen ergänzen, nicht beliebig entwerten.
-3. Redaktionelle Übersicht über Zweige, erlaubte Technologie-Kombinationen und
-   Abschlusskriterien; diese Übersicht ist kein Bestandteil der Lernendenoberfläche.
-4. Angestrebte Textlänge, Lesezeit ohne Themenlernen, Tempo und sinnvolle frühe Enden.
-   Im Refinement mit dem Entwickler klären, ob 15 Schritte Zielwert, Mindestlänge oder
-   optionale längere Wege sein sollen; keine künstliche Streckung zur Zielerfüllung.
-5. Stabile Inhalts-IDs, Quellen, Prüftag und Versionierung. Bestehende gespeicherte
-   Geschichten erhalten; Änderungen dürfen ihre Entscheidungen nicht umdeuten.
-   Bei nötiger Datenmigration ein ausdrückliches Kompatibilitätskonzept festlegen.
-6. Prüfungen für vollständige Praxisziel-Abdeckung, erreichbare Enden, konsistente
-   Voraussetzungen, zulässige Wege und Nachlesen ohne nachträgliche Auswahl.
-
-**Abnahme:** Vollständige Abdeckung aller Praxisziele ist nachgewiesen; Zahl und Länge
-der entworfenen Wege sind konkret beziffert. Der abgestimmte längere Storyumfang ist
-im Browser einschließlich mindestens eines Rückschlags/Wendepunkts nachvollziehbar,
-ohne zukünftige Handlung oder Baum zu verraten. Neue Praxisziele werden als offene
-redaktionelle Lücke erkennbar. Bestehende persönliche Geschichten bleiben nutzbar.
-
-**Betroffene Vertikalen:** `architecture-adventure`; `topics` nur bei notwendiger
-Erweiterung seines öffentlichen Vertrags. Vor einer dritten Vertikale frühzeitig fragen.
-Diese Story ist geplant und wird mit dem aktuellen Abschluss noch nicht umgesetzt.
-
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
 

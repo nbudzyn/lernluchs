@@ -24,6 +24,8 @@ export function App() {
   const sourceCompletion = useSourceCompletion();
   const practiceGoalCompletion = usePracticeGoalCompletion();
   const audioPlayer = useAudioPlayer();
+  const [adventureNavigationOwned, setAdventureNavigationOwned] =
+    useState(false);
   const [requestedTopic, setRequestedTopic] = useState<{
     id: string;
     request: number;
@@ -56,6 +58,7 @@ export function App() {
         <LearningStateNotice notice={sourceCompletion.notice} />
         <LearningStateNotice notice={practiceGoalCompletion.notice} />
         <AdventureStudio
+          onNavigationOwnershipChange={setAdventureNavigationOwned}
           topicReferences={topicReferences}
           learnedTopicIds={learningState.learnedTopicIds}
           completedPracticeGoals={practiceGoalCompletion.completedPracticeGoals}
@@ -67,6 +70,9 @@ export function App() {
           }
           topicsView={
             <TopicBrowser
+              browserNavigationEnabled={
+                !adventureNavigationOwned || activeCheck !== null
+              }
               requestedTopic={requestedTopic}
               supplementaryViews={{ help: <TopicHelp />, imprint: <Imprint /> }}
               learnedTopicIds={learningState.learnedTopicIds}

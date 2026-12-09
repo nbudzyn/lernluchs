@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { isAvailable, visitedChapters } from "./adventure";
+import { useEffect, useRef } from "react";
+import { isAvailable, storyLengthRange, visitedChapters } from "./adventure";
 import type { Learning, Story } from "./adventure";
 import type { TopicReference } from "./contracts";
 
@@ -9,25 +9,31 @@ export function ChapterReader({
   topicReferences,
   onChoose,
   onOpenTopic,
+  page,
+  onPageChange,
+  onContinue,
 }: {
   story: Story;
   learning: Learning;
   topicReferences: readonly TopicReference[];
   onChoose: (chapterId: string, choiceId: string) => boolean;
   onOpenTopic: (id: string) => void;
+  page: number;
+  onPageChange: (page: number) => void;
+  onContinue: (chapterId: string) => boolean;
 }) {
   const visited = visitedChapters(story);
-  const [page, setPage] = useState(visited.length - 1);
   const heading = useRef<HTMLHeadingElement>(null);
-  const index = Math.min(page, visited.length - 1);
+  const index = Math.max(0, Math.min(page, visited.length - 1));
   const chapter = visited[index];
-  function turnPage(next: number) {
-    setPage(next);
-    requestAnimationFrame(() => {
+  const range = storyLengthRange(story);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
       heading.current?.focus();
       heading.current?.scrollIntoView?.({ block: "nearest" });
     });
-  }
+    return () => cancelAnimationFrame(frame);
+  }, [index]);
   const oldDecision =
     index < story.decisions.length
       ? chapter.choices.find((choice) => choice.id === story.decisions[index])
@@ -35,11 +41,12 @@ export function ChapterReader({
   return (
     <article className="adventure-reader" aria-label={chapter.title}>
       <div className="adventure-chapter-meta">
-        <span className="adventure-eyebrow">
-          Support-Assistent · Level {chapter.level}
-        </span>
+        <span className="adventure-eyebrow">Support-Assistent</span>
         <span>
-          Schritt {index + 1} von {visited.length} besucht
+          Schritt {index + 1} von{" "}
+          {range.min === range.max
+            ? range.max
+            : `${range.min} bis ${range.max}`}
         </span>
       </div>
       <h2 tabIndex={-1} ref={heading}>
@@ -60,12 +67,30 @@ export function ChapterReader({
             neuen Geschichte einen anderen Weg beginnen.
           </small>
         </section>
+      ) : chapter.continuation ? (
+        index === visited.length - 1 ? (
+          <button
+            type="button"
+            className="adventure-select"
+            onClick={() => {
+              if (onContinue(chapter.id)) onPageChange(visited.length);
+            }}
+          >
+            Weiterlesen <span aria-hidden="true">→</span>
+          </button>
+        ) : (
+          <p>Dieser Abschnitt gehört zu deinem bisherigen Weg.</p>
+        )
       ) : chapter.choices.length ? (
         <section
           className="adventure-choices"
           aria-label="Deine nächste Entscheidung"
         >
-          <h3>Wie gehst du weiter?</h3>
+          <h3>
+            {chapter.choices.length === 1
+              ? "So kannst du das Problem lösen"
+              : "Wie gehst du weiter vor?"}
+          </h3>
           <div className="adventure-choice-grid">
             {chapter.choices.map((choice) => {
               const available = isAvailable(choice, learning);
@@ -107,10 +132,13 @@ export function ChapterReader({
                     aria-label={choice.title}
                     onClick={() => {
                       if (onChoose(chapter.id, choice.id))
-                        turnPage(visited.length);
+                        onPageChange(visited.length);
                     }}
                   >
-                    Diesen Weg wählen <span aria-hidden="true">→</span>
+                    {chapter.choices.length === 1
+                      ? "Diesen Schritt umsetzen"
+                      : "Diesen Weg wählen"}{" "}
+                    <span aria-hidden="true">→</span>
                   </button>
                 </section>
               );
@@ -130,14 +158,14 @@ export function ChapterReader({
         <button
           type="button"
           disabled={index === 0}
-          onClick={() => turnPage(index - 1)}
+          onClick={() => onPageChange(index - 1)}
         >
           Vorheriger Schritt
         </button>
         <button
           type="button"
           disabled={index === visited.length - 1}
-          onClick={() => turnPage(index + 1)}
+          onClick={() => onPageChange(index + 1)}
         >
           Nächster besuchter Schritt
         </button>

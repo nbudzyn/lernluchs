@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Story } from "./adventure";
+import { visitedChapters } from "./adventure";
 
 export function StoryLibrary({
   stories,
@@ -54,9 +55,7 @@ export function StoryLibrary({
               <span>
                 {story.decisions.length === 0
                   ? "Am Anfang"
-                  : story.decisions.length === 1
-                    ? "1 Entscheidung"
-                    : `${story.decisions.length} Entscheidungen`}
+                  : `${visitedChapters(story).length} Schritte gelesen`}
               </span>
             </button>
           </li>

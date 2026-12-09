@@ -6,14 +6,23 @@ export type Choice = {
   requirement: Requirement;
   next: string;
 };
-export type Chapter = {
+type ChapterContent = {
   id: string;
   level: number;
   title: string;
   paragraphs: readonly string[];
-  choices: readonly Choice[];
 };
-export type Story = { id: string; name: string; decisions: string[] };
+export type Chapter = ChapterContent &
+  (
+    | { choices: readonly Choice[]; continuation?: undefined }
+    | { choices: readonly []; continuation: { id: string; next: string } }
+  );
+export type Story = {
+  id: string;
+  name: string;
+  decisions: string[];
+  contentVersion?: 1 | 2 | 3;
+};
 export type Learning = {
   learnedTopicIds: readonly string[];
   completedPracticeGoals: readonly Requirement[];

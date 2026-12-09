@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { decide } from "./adventure";
+import { continueStory, decide, visitedChapters } from "./adventure";
 import type { Learning } from "./adventure";
 import { useStories } from "./useStories";
 import { StoryLibrary } from "./StoryLibrary";
@@ -9,28 +9,35 @@ import "./AdventureStudio.css";
 import { StoryStorageNotice } from "./StoryStorageNotice";
 import { publication } from "./publication";
 import type { TopicReference } from "./contracts";
+import { useAdventureNavigation } from "./useAdventureNavigation";
 export function AdventureStudio({
   topicsView,
   topicReferences,
   onOpenTopic,
   learnedTopicIds,
   completedPracticeGoals,
+  onNavigationOwnershipChange,
 }: Learning & {
   topicsView: ReactNode;
   topicReferences: readonly TopicReference[];
   onOpenTopic: (id: string) => void;
+  onNavigationOwnershipChange?: (owned: boolean) => void;
 }) {
   const library = useStories();
-  const [mode, setMode] = useState<"topics" | "adventure">("topics");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [returnToStory, setReturnToStory] = useState(false);
+  const navigation = useAdventureNavigation(onNavigationOwnershipChange);
+  const { mode, returnToStory } = navigation;
   const topicTrigger = useRef<HTMLElement | null>(null);
   const storyScrollY = useRef(0);
   const panel = useRef<HTMLElement>(null);
   function returnToAdventure() {
-    setMode("adventure");
-    setReturnToStory(false);
-    requestAnimationFrame(() => {
+    navigation.navigate({ mode: "adventure", returnToStory: false });
+  }
+  const previousMode = useRef(mode);
+  useLayoutEffect(() => {
+    const returning = previousMode.current === "topics" && mode === "adventure";
+    previousMode.current = mode;
+    if (!returning || !topicTrigger.current) return;
+    const frame = requestAnimationFrame(() => {
       const target = topicTrigger.current?.isConnected
         ? topicTrigger.current
         : panel.current?.querySelector<HTMLElement>("article h2");
@@ -38,9 +45,10 @@ export function AdventureStudio({
       target?.focus({ preventScroll: true });
       target?.scrollIntoView?.({ block: "nearest" });
     });
-  }
+    return () => cancelAnimationFrame(frame);
+  }, [mode]);
   const selected =
-    library.stories.find((story) => story.id === selectedId) ??
+    library.stories.find((story) => story.id === navigation.storyId) ??
     library.stories[0];
   const learning = { learnedTopicIds, completedPracticeGoals };
   function create() {
@@ -48,16 +56,31 @@ export function AdventureStudio({
     if (
       library.update((stories) => [
         ...stories,
-        { id, name: `Support-Assistent ${stories.length + 1}`, decisions: [] },
+        {
+          id,
+          name: `Support-Assistent ${stories.length + 1}`,
+          decisions: [],
+          contentVersion: 3,
+        },
       ])
     )
-      setSelectedId(id);
+      navigation.navigate({ storyId: id, page: 0 });
   }
   function choose(chapterId: string, choiceId: string) {
     if (!selected) return false;
     return library.update((stories) => {
       const current = stories.find((story) => story.id === selected.id);
       const next = current && decide(current, chapterId, choiceId, learning);
+      return next
+        ? stories.map((story) => (story.id === selected.id ? next : story))
+        : null;
+    });
+  }
+  function continueReading(chapterId: string) {
+    if (!selected) return false;
+    return library.update((stories) => {
+      const current = stories.find((story) => story.id === selected.id);
+      const next = current && continueStory(current, chapterId);
       return next
         ? stories.map((story) => (story.id === selected.id ? next : story))
         : null;
@@ -73,7 +96,9 @@ export function AdventureStudio({
         <button
           type="button"
           aria-pressed={mode === "topics"}
-          onClick={() => setMode("topics")}
+          onClick={() =>
+            navigation.navigate({ mode: "topics", returnToStory: false })
+          }
         >
           Themenübersicht
         </button>
@@ -82,7 +107,12 @@ export function AdventureStudio({
           aria-pressed={mode === "adventure"}
           onClick={() => {
             if (returnToStory) returnToAdventure();
-            else setMode("adventure");
+            else if (mode !== "adventure")
+              navigation.navigate({
+                mode: "adventure",
+                storyId: selected?.id ?? null,
+                page: selected ? visitedChapters(selected).length - 1 : 0,
+              });
           }}
         >
           Architektur-Abenteuer
@@ -124,7 +154,14 @@ export function AdventureStudio({
             stories={library.stories}
             selected={selected}
             disabled={library.status !== "ready"}
-            onSelect={setSelectedId}
+            onSelect={(id) => {
+              const story = library.stories.find((item) => item.id === id);
+              if (story)
+                navigation.navigate({
+                  storyId: id,
+                  page: visitedChapters(story).length - 1,
+                });
+            }}
             onCreate={create}
             onRename={(id, name) =>
               library.update((stories) =>
@@ -146,6 +183,11 @@ export function AdventureStudio({
               learning={learning}
               topicReferences={topicReferences}
               onChoose={choose}
+              onContinue={continueReading}
+              page={navigation.page}
+              onPageChange={(page) =>
+                navigation.navigate({ storyId: selected.id, page })
+              }
               onOpenTopic={(id) => {
                 topicTrigger.current =
                   document.activeElement instanceof HTMLElement
@@ -153,8 +195,11 @@ export function AdventureStudio({
                     : null;
                 storyScrollY.current = window.scrollY;
                 onOpenTopic(id);
-                setReturnToStory(true);
-                setMode("topics");
+                navigation.navigate({
+                  mode: "topics",
+                  returnToStory: true,
+                  storyId: selected.id,
+                });
               }}
             />
           ) : (
@@ -182,7 +227,7 @@ export function AdventureStudio({
           </p>
           <p>
             Die weiterführenden Themen erläutern die konkreten Methoden und
-            Werkzeuge. Grundlegende Primärquellen dieser Geschichte (Englisch):
+            Tools. Grundlegende Primärquellen dieser Geschichte (Englisch):
           </p>
           <ul>
             {publication.sources.map((source) => (

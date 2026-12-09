@@ -31,6 +31,7 @@ const props = {
 };
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState(null, "");
   vi.restoreAllMocks();
 });
 afterEach(cleanup);
@@ -41,6 +42,96 @@ function begin() {
   fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
 }
 describe("reading studio", () => {
+  it("shows the possible total story length without a redundant level label", () => {
+    localStorage.setItem(
+      "lernluchs.architecture-adventure.v1",
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [
+          {
+            id: "range",
+            name: "Vorhandene Geschichte",
+            contentVersion: 2,
+            decisions: [],
+          },
+        ],
+      }),
+    );
+    render(
+      <AdventureStudio
+        {...props}
+        learnedTopicIds={[first.requirement.topicId]}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    expect(screen.queryByText("Schritt 1 von 14 bis 15")).toBeTruthy();
+    expect(screen.queryByText(/Level \d/)).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: "Wie gehst du weiter vor?" }),
+    ).toBeTruthy();
+    expect(screen.getAllByText("Diesen Weg wählen")).toHaveLength(2);
+    expect(screen.queryByText("Diesen Schritt umsetzen")).toBeNull();
+    expect(
+      screen
+        .getByRole("button", { name: chapters[0].choices[1].title })
+        .hasAttribute("disabled"),
+    ).toBe(true);
+  });
+  it("encourages solving a problem when there is exactly one option", () => {
+    localStorage.setItem(
+      "lernluchs.architecture-adventure.v1",
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [
+          {
+            id: "single",
+            name: "Vorhandene Geschichte",
+            contentVersion: 2,
+            decisions: ["clarify-behavior", "keep-small", "evaluate-small"],
+          },
+        ],
+      }),
+    );
+    render(<AdventureStudio {...props} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    expect(
+      screen.queryByRole("heading", { name: "So kannst du das Problem lösen" }),
+    ).toBeTruthy();
+    expect(screen.queryByText("Diesen Schritt umsetzen")).toBeTruthy();
+    expect(screen.queryByText("Diesen Weg wählen")).toBeNull();
+  });
+  it("creates an explicitly versioned longer story while keeping legacy stories unchanged", () => {
+    const old = {
+      id: "old",
+      name: "Alter Weg",
+      decisions: ["clarify-behavior", "keep-small", "evaluate-small"],
+    };
+    localStorage.setItem(
+      "lernluchs.architecture-adventure.v1",
+      JSON.stringify({ version: 1, treeVersion: 1, stories: [old] }),
+    );
+    render(<AdventureStudio {...props} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    expect(
+      screen.getByRole("heading", {
+        name: "Diese Geschichte ist abgeschlossen.",
+      }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    const saved = JSON.parse(
+      localStorage.getItem("lernluchs.architecture-adventure.v1")!,
+    ) as { stories: { contentVersion?: number }[] };
+    expect(saved.stories[0]).toEqual(old);
+    expect(saved.stories[1].contentVersion).toBe(3);
+  });
   it("shows locked decisions and a working topic action, then unlocks the exact goal on return", () => {
     const view = render(<AdventureStudio {...props} />);
     begin();

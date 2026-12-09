@@ -4,6 +4,7 @@ import {
   decide,
   isAvailable,
   visitedChapters,
+  storyLengthRange,
 } from "../../../src/verticals/architecture-adventure/adventure";
 import type {
   Learning,
@@ -18,6 +19,25 @@ const story: Story = {
 const empty: Learning = { learnedTopicIds: [], completedPracticeGoals: [] };
 
 describe("architecture adventure", () => {
+  it("narrows the total possible length using committed decisions without counting only visited pages", () => {
+    expect(storyLengthRange({ ...story, contentVersion: 2 })).toEqual({
+      min: 14,
+      max: 15,
+    });
+    expect(
+      storyLengthRange({
+        ...story,
+        contentVersion: 2,
+        decisions: ["clarify-behavior", "keep-small"],
+      }),
+    ).toEqual({ min: 14, max: 14 });
+    expect(
+      storyLengthRange({
+        ...story,
+        decisions: ["clarify-behavior", "keep-small", "evaluate-small"],
+      }),
+    ).toEqual({ min: 4, max: 4 });
+  });
   it("starts with a one-shot support app and has an entirely reachable finite tree with subtopic decisions", () => {
     expect(chapters[0]?.id).toBe("one-shot");
     expect(chapters[0]?.level).toBe(0);

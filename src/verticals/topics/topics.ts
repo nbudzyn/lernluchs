@@ -2598,7 +2598,7 @@ export const topics: Topics = {
           id: "controlled-actions",
           title: "Kontrollierte Agentenaktionen",
           practiceGoal:
-            "Werkzeugrechte begrenzt und riskante Agentenaktionen menschlich geprüft",
+            "Toolrechte begrenzt und riskante Agentenaktionen menschlich geprüft",
           relevanceIds: ["coding-agent-context-and-trust-boundaries"],
         },
       ],
@@ -2880,7 +2880,7 @@ export const topics: Topics = {
           id: "local-harness",
           title: "Lokaler Agenten-Harness",
           practiceGoal:
-            "Einen lokalen Agenten-Harness anhand von Werkzeugrechten und Wartungsaufwand pilotiert",
+            "Einen lokalen Agenten-Harness anhand von Toolrechten und Wartungsaufwand pilotiert",
           relevanceIds: ["hermes:local-model-stack-evaluation"],
         },
         {
@@ -3040,7 +3040,7 @@ export const topics: Topics = {
           id: "local-or-cloud",
           title: "Lokale und asynchrone Arbeit",
           practiceGoal:
-            "Lokale oder cloudbasierte Ausführung passend zu Werkzeugen, Debugging und asynchroner Arbeit gewählt",
+            "Lokale oder cloudbasierte Ausführung passend zu Tools, Debugging und asynchroner Arbeit gewählt",
           relevanceIds: ["coding-agent-interface-selection"],
         },
       ],
@@ -3536,7 +3536,7 @@ export const topics: Topics = {
           id: "rules-and-permissions",
           title: "Regeln und Rechte abgrenzen",
           practiceGoal:
-            "Dauerhafte Projektregeln, Skill-Verfahren und Werkzeugrechte getrennt festgelegt",
+            "Dauerhafte Projektregeln, Skill-Verfahren und Toolrechte getrennt festgelegt",
           relevanceIds: ["agent-skills-and-commands"],
         },
       ],
@@ -3748,7 +3748,7 @@ export const topics: Topics = {
           id: "complementary-access",
           title: "Ergänzende Codezugänge",
           practiceGoal:
-            "Semantische Suche und IDE-Werkzeuge passend zur Strukturfrage eingesetzt",
+            "Semantische Suche und IDE-Tools passend zur Strukturfrage eingesetzt",
           relevanceIds: ["codegraphs-for-large-repos"],
         },
       ],
@@ -4095,7 +4095,7 @@ export const topics: Topics = {
           id: "encapsulation",
           title: "Gekapselte Module",
           practiceGoal:
-            "Interne Daten und Implementierung hinter kleinen öffentlichen Modulverträgen verborgen",
+            "Interne Daten und Implementierung hinter kleinen öffentlichen Schnittstellen verborgen",
           relevanceIds: ["module-boundaries-and-public-interfaces"],
         },
       ],
@@ -4607,7 +4607,7 @@ export const topics: Topics = {
           id: "delegation-contract",
           title: "Begrenzte Teilaufträge",
           practiceGoal:
-            "Unabhängige Teilaufträge mit Kontext, Werkzeugen, Ergebnis und Akzeptanzkriterien an Subagents vergeben",
+            "Unabhängige Teilaufträge mit Kontext, Tools, Ergebnis und Akzeptanzkriterien an Subagents vergeben",
           relevanceIds: ["parallel-agent-task-boundaries"],
         },
         {
@@ -5074,7 +5074,7 @@ export const topics: Topics = {
           id: "output-compression",
           title: "Verdichtete Werkzeugausgabe",
           practiceGoal:
-            "Werkzeugausgaben gezielt verdichtet und ihre Verwendbarkeit geprüft",
+            "Toolausgaben gezielt verdichtet und ihre Verwendbarkeit geprüft",
           relevanceIds: ["rtk:token-efficiency-tools"],
         },
         {
@@ -5386,7 +5386,7 @@ export const topics: Topics = {
           id: "least-privilege",
           title: "Begrenzte Zugriffsrechte",
           practiceGoal:
-            "Werkzeuge, Datenquellen und Zugangsdaten pro Rolle auf den nötigen Umfang begrenzt",
+            "Tools, Datenquellen und Zugangsdaten pro Rolle auf den nötigen Umfang begrenzt",
           relevanceIds: ["agent-tool-and-mcp-permissions"],
         },
         {
@@ -5516,7 +5516,7 @@ export const topics: Topics = {
           id: "tool-protocol",
           title: "Werkzeuge und Kontext",
           practiceGoal:
-            "Eine KI-Anwendung über MCP mit Werkzeugen und Kontextquellen verbunden",
+            "Eine KI-Anwendung über MCP mit Tools und Kontextquellen verbunden",
           relevanceIds: ["agent-protocol-integration"],
         },
         {
@@ -5878,7 +5878,7 @@ export const topics: Topics = {
           id: "trace-analysis",
           title: "Abläufe nachvollziehen",
           practiceGoal:
-            "Agenten-Traces auf Werkzeugwahl, Übergaben, Kontext und Fehlerursachen untersucht",
+            "Agenten-Traces auf Toolwahl, Übergaben, Kontext und Fehlerursachen untersucht",
           relevanceIds: ["agent-evals-and-traces"],
         },
         {

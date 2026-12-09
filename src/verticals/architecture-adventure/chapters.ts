@@ -7,16 +7,16 @@ export const chapters: readonly Chapter[] = [
     level: 0,
     title: "Ein Prompt. Und plötzlich eine App.",
     paragraphs: [
-      "Am Bildschirm wartet die nächste Support-Anfrage. Wieder sucht jemand dieselbe Antwort zur Anmeldung. Du öffnest deinen Coding-Assistenten und tippst einen Prompt: ‚Bau mir einen Support-Assistenten mit eingebetteter KI. Er soll die FAQ durchsuchen, Rückfragen stellen und Antworten entwerfen.‘ Kein Plan, keine Tests. Einfach machen lassen.",
-      "Kurz darauf läuft die erzeugte Java-Webanwendung lokal. Der eingebettete Agent wählt ein lesendes FAQ-Werkzeug und formuliert eine Antwort. Den Modellzugang hält der erzeugte Server; im Browser liegt kein Schlüssel. Du probierst eine bekannte Frage. Die Antwort passt. Vielleicht braucht KI-Entwicklung wirklich nur diesen einen Prompt?",
-      "Dann kommt: ‚Ich komme nicht rein.‘ Der Agent schlägt vor, ein neues Konto anzulegen. Gemeint war aber ein gesperrtes bestehendes Konto. Du lässt die KI nachbessern. Jetzt klappt dieser Fall – doch eine zuvor passende Antwort hat sich verändert. Woran machst du den nächsten Schritt fest?",
+      "Am Bildschirm wartet die nächste Support-Anfrage. Wieder sucht jemand dieselbe Antwort zur Anmeldung. Du öffnest deinen Coding-Assistenten und tippst einen Prompt: „Bau mir einen Support-Assistenten mit eingebetteter KI. Er soll die FAQ durchsuchen, Rückfragen stellen und Antworten entwerfen.“ Kein Plan, keine Tests. Einfach machen lassen.",
+      "Kurz darauf läuft die erzeugte Java-Webanwendung auf deinem Rechner. Die eingebettete KI fragt über ein Tool die häufig gestellten Fragen ab und formuliert eine Antwort. Der Zugangsschlüssel für den KI-Dienst liegt nur auf dem Server. Der Browser erhält ihn nicht. Du probierst eine bekannte Frage. Die Antwort passt. Vielleicht braucht KI-Entwicklung wirklich nur diesen einen Prompt?",
+      "Dann kommt: „Ich komme nicht rein.“ Der Agent schlägt vor, ein neues Konto anzulegen. Gemeint war aber ein gesperrtes bestehendes Konto. Du lässt die KI nachbessern. Jetzt klappt dieser Fall – doch eine zuvor passende Antwort hat sich verändert. Woran machst du den nächsten Schritt fest?",
     ],
     choices: [
       {
         id: "clarify-behavior",
         title: "Erst klären, was eine gute Antwort ist",
         consequence:
-          "Du schreibst konkrete Erwartungen für Rückfragen und Antworten auf, bevor der nächste Prompt den Code verändert.",
+          "Du hältst an Beispielen fest, wann der Assistent nachfragen und was seine Antwort enthalten soll. Erst danach gibst du der Coding-KI den nächsten Änderungsauftrag.",
         requirement: {
           topicId: "ears-requirements",
           subtopicId: "requirement-patterns",
@@ -39,17 +39,17 @@ export const chapters: readonly Chapter[] = [
   {
     id: "requirements",
     level: 1,
-    title: "‚Hilfreich‘ reicht als Anforderung nicht.",
+    title: "„Hilfreich“ reicht als Anforderung nicht.",
     paragraphs: [
-      "Du legst die missverständliche Anfrage neben zwei eindeutige Beispiele. Bei ‚Ich komme nicht rein‘ soll der Assistent nachfragen. Ohne passende FAQ soll er die Wissenslücke benennen. Eine Antwort bleibt ein Entwurf, den du selbst versendest. Jetzt kann deine Coding-KI an konkreten Erwartungen arbeiten.",
+      "Du legst die missverständliche Anfrage neben zwei eindeutige Beispiele. Bei „Ich komme nicht rein“ soll der Assistent nachfragen. Findet er in den häufig gestellten Fragen keine passende Antwort, soll er das sagen. Seine Antwort erscheint zunächst nur als Vorschlag. Du prüfst den Text, verbesserst ihn bei Bedarf und versendest ihn selbst. Jetzt hat deine Coding-KI überprüfbare Beispiele für ihren nächsten Änderungsauftrag.",
       "Die nächste Änderung wird kleiner. Du prüfst die Beispiele erneut; eine einzelne gute Antwort gilt dir nicht mehr als Nachweis für alle Fragen. Im Prototyp liegen Oberfläche, Modellzugriff und FAQ-Suche allerdings noch dicht beieinander. Für den nächsten Bedarf hast du zwei Möglichkeiten.",
     ],
     choices: [
       {
         id: "keep-small",
-        title: "Einen kleinen, klaren Support-Ablauf stabilisieren",
+        title: "FAQ-Suche und geprüfte Antwortvorschläge zuverlässig machen",
         consequence:
-          "Du bleibst bei FAQ-Suche und Antwortentwurf. Zuerst sicherst du genau diesen Nutzen ab.",
+          "Du begrenzt den Auftrag auf die Suche in den häufig gestellten Fragen und einen Antwortvorschlag, den ein Mensch prüft und versendet. Genau diesen Ablauf sicherst du ab.",
         requirement: {
           topicId: "problem-understanding-and-change-boundaries",
           subtopicId: "scope-and-acceptance",
@@ -58,9 +58,9 @@ export const chapters: readonly Chapter[] = [
       },
       {
         id: "separate-modules",
-        title: "Wachsende Aufgaben hinter Modulgrenzen trennen",
+        title: "Wachsende Aufgaben durch Modulgrenzen trennen",
         consequence:
-          "FAQ-Suche und Modellanbindung ändern sich bereits unabhängig. Du gibst ihnen kleine öffentliche Verträge.",
+          "FAQ-Suche und Modellanbindung ändern sich bereits unabhängig voneinander. Du gibst jedem Modul eine kleine öffentliche Schnittstelle mit klaren Eingaben und Ergebnissen.",
         requirement: {
           topicId: "module-boundaries-and-public-interfaces",
           subtopicId: "encapsulation",
@@ -74,8 +74,8 @@ export const chapters: readonly Chapter[] = [
     level: 1,
     title: "Der Fehler bekommt einen Namen.",
     paragraphs: [
-      "Du frierst die Antwort des Modell-Doubles für den Test ein. Der neue Test zeigt: Bei einer mehrdeutigen Anfrage fehlt die Rückfrage. Er schlägt fehl. Erst danach lässt du die Coding-KI die kleinste passende Änderung schreiben. Der Test wird grün; die bisherigen Fälle laufen ebenfalls weiter.",
-      "Das Double prüft deinen Anwendungscode, nicht die Qualität des echten Modells. Trotzdem hast du erstmals einen Fehlerfall, den du gezielt wiederholen kannst. Beim Ausprobieren fällt dir nun auf: Die Oberfläche lässt manche Rückfragen verschwinden. Gleichzeitig möchte jemand, dass der Agent Tickets anlegt. Was braucht dein Projekt zuerst?",
+      "Für den Test ersetzt du den echten Modellaufruf durch eine feste Testantwort, ein Modell-Double. Der neue Test zeigt: Bei einer mehrdeutigen Anfrage fehlt die Rückfrage. Er schlägt fehl. Erst danach lässt du die Coding-KI die kleinste passende Änderung schreiben. Der Test wird grün.",
+      "Der Test mit der festen Antwort prüft deinen Anwendungscode, nicht die Qualität des echten Modells. Trotzdem hast du erstmals einen Fehlerfall, den du gezielt wiederholen kannst. Beim Ausprobieren von Hand fällt dir nun auf: Manche Rückfragen verschwinden vom Bildschirm. Gleichzeitig möchte jemand, dass der Assistent Tickets im Supportsystem anlegt. Was braucht dein Projekt zuerst?",
     ],
     choices: [
       {
@@ -91,7 +91,7 @@ export const chapters: readonly Chapter[] = [
       },
       {
         id: "constrain-tools",
-        title: "Vor dem Ticket-Werkzeug die Rechte begrenzen",
+        title: "Vor dem Ticket-Tool die Rechte begrenzen",
         consequence:
           "Aus einer Antwort würde eine Aktion. Du klärst zuerst erlaubte Daten und notwendige Freigaben.",
         requirement: {
@@ -107,7 +107,7 @@ export const chapters: readonly Chapter[] = [
     level: 2,
     title: "Klein genug, um es zu verstehen.",
     paragraphs: [
-      "Eine Anfrage, eine FAQ-Suche, gegebenenfalls eine Rückfrage, dann ein Entwurf. Du begrenzt den Ablauf auf diese Schritte. Dein Support-Assistent hilft bei wiederkehrenden Fragen; komplizierte Fälle übernimmst du selbst. Die Coding-KI bearbeitet jeweils eine überschaubare Änderung.",
+      "Jemand stellt eine Frage. Der Assistent durchsucht die häufig gestellten Fragen und fragt bei Unklarheiten nach. Anschließend schlägt er einen Antworttext vor, den du prüfst, bei Bedarf verbesserst und selbst versendest. Auf diese Schritte begrenzt du den Ablauf. Komplizierte Fälle übernimmst du selbst. Deine Coding-KI soll jeweils nur eine überschaubare Änderung daran umsetzen.",
       "Noch brauchst du keine autonome Bearbeitung ganzer Tickets. Für diese kleine Lösung willst du entweder die häufigsten Fragen systematisch auswerten oder bei belegtem Wissensbedarf weitere Dokumente erschließen. Beide Wege kosten Arbeit – welcher löst gerade dein Problem?",
     ],
     choices: [
@@ -126,7 +126,7 @@ export const chapters: readonly Chapter[] = [
         id: "retrieve-documents",
         title: "Gezielt freigegebene Dokumente hinzunehmen",
         consequence:
-          "Die FAQ reicht für wiederkehrende Fragen nicht mehr. Du ergänzt passende Suche mit nachvollziehbarem Quellenbezug.",
+          "Die häufig gestellten Fragen reichen nicht mehr aus. Du ergänzt eine passende Suche in freigegebenen Dokumenten. Der Antwortvorschlag zeigt den Dokumenttitel und die verwendete Textstelle mit einem Link zum Nachlesen.",
         requirement: {
           topicId: "java-ai-applications",
           subtopicId: "structured-memory-retrieval",
@@ -140,7 +140,7 @@ export const chapters: readonly Chapter[] = [
     level: 2,
     title: "Die nächste Änderung bleibt in ihrem Modul.",
     paragraphs: [
-      "Du lässt die Coding-KI FAQ-Suche, Antworterstellung und Oberfläche trennen. Jedes fachliche Modul verbirgt seine internen Daten. Der Support-Ablauf nutzt kleine öffentliche Schnittstellen. Tests prüfen nach dem Umbau dieselben Erwartungen wie vorher.",
+      "Du lässt die Coding-KI FAQ-Suche, Antworterstellung und Oberfläche in eigene Module aufteilen. Ein Modul muss nicht wissen, wie ein anderes seine Daten speichert. Es ruft nur dessen kleine öffentliche Schnittstelle auf, etwa mit einer Suchfrage, und erhält passende Treffer zurück. Tests prüfen nach dem Umbau dieselben Erwartungen wie vorher.",
       "Inzwischen brauchst du mehrere Tools und strukturiert auswertbare Modellantworten. Die bisherige Anbindung würde dafür immer mehr eigenen Verbindungscode verlangen. Du prüfst zwei alternative Java-Integrationen an demselben kleinen Ablauf. Auf diesem Weg wählst du eine davon; beide parallel einzubauen löst hier kein zusätzliches Problem.",
     ],
     choices: [
@@ -148,7 +148,7 @@ export const chapters: readonly Chapter[] = [
         id: "choose-spring",
         title: "Mit Spring AI integrieren",
         consequence:
-          "Du erprobst Modellzugriff und begrenzte Toolaufrufe mit Spring AI hinter deinem Modulvertrag.",
+          "Du bindest Modellaufrufe und ausgewählte Tools mit Spring AI an. Dein Support-Modul verwendet dafür weiterhin dieselbe kleine Schnittstelle mit klaren Eingaben und Ergebnissen.",
         requirement: {
           topicId: "java-ai-applications",
           subtopicId: "spring-ai",
@@ -159,7 +159,7 @@ export const chapters: readonly Chapter[] = [
         id: "choose-langchain",
         title: "Mit LangChain4j integrieren",
         consequence:
-          "Du erprobst dieselben Anforderungen mit LangChain4j und prüfst die Anbindung hinter deinem Modulvertrag.",
+          "Du bindest Modellaufrufe und ausgewählte Tools mit LangChain4j an. Du prüfst, ob deine bestehende kleine Schnittstelle damit die vereinbarten Ergebnisse liefert.",
         requirement: {
           topicId: "java-ai-applications",
           subtopicId: "langchain4j",
@@ -192,7 +192,7 @@ export const chapters: readonly Chapter[] = [
         id: "approve-tickets",
         title: "Tickets erst nach ausdrücklicher Freigabe anlegen",
         consequence:
-          "Du ergänzt eine technische Freigabegrenze vor dem schreibenden Werkzeug.",
+          "Du baust die Anwendung so, dass sie das Ticket-Tool erst nach deiner Bestätigung des konkreten Vorschlags aufrufen kann.",
         requirement: {
           topicId: "agent-tool-and-mcp-permissions",
           subtopicId: "approval-boundaries",
@@ -206,15 +206,15 @@ export const chapters: readonly Chapter[] = [
     level: 2,
     title: "Ein Entwurf wird noch nicht zur Aktion.",
     paragraphs: [
-      "Der Agent darf passende FAQ lesen. Für das neue Ticket-Werkzeug legst du engere Regeln fest: nur erlaubte Felder, nur die nötigen Rechte und kein Schreibzugriff allein aufgrund einer Modellantwort. Die Anwendung prüft den Aufruf; der Prompt ist keine Berechtigungsprüfung.",
-      "Eine Testanfrage führt den Agenten zu mehreren Werkzeugaufrufen. Dann bricht die Verbindung ab. Du weißt nicht, ob schon ein Ticket angelegt wurde. Jetzt liegt die nächste Entscheidung zwischen einem bewusst begrenzten kurzen Ablauf und verlässlicher Wiederaufnahme längerer Arbeit.",
+      "Bisher kann der Assistent über ein Tool passende FAQ-Einträge abfragen. Nun soll ein weiteres Tool Tickets anlegen. Du legst fest, welche Felder es ausfüllen und in welchem Bereich es schreiben darf. Die Anwendung prüft diese Grenzen vor jedem Aufruf. Ein Satz im Prompt wie „Lege nur erlaubte Tickets an“ wäre dafür keine ausreichende Sperre.",
+      "Eine Testanfrage führt den Agenten zu mehreren Toolaufrufen. Dann bricht die Verbindung ab. Du weißt nicht, ob schon ein Ticket angelegt wurde. Jetzt liegt die nächste Entscheidung zwischen einem bewusst begrenzten kurzen Ablauf und verlässlicher Wiederaufnahme längerer Arbeit.",
     ],
     choices: [
       {
         id: "bounded-run",
         title: "Den Auftrag kurz und begrenzt halten",
         consequence:
-          "Du setzt Abbruchgrenzen und menschliche Übernahme, statt den Agenten unbegrenzt weiterarbeiten zu lassen.",
+          "Du legst fest, nach wie vielen Versuchen oder welcher Laufzeit der Auftrag abbricht. Dann sieht ein Mensch den bisherigen Stand und übernimmt den ungeklärten Fall.",
         requirement: {
           topicId: "coding-harness-design",
           subtopicId: "bounded-loops",
@@ -225,7 +225,7 @@ export const chapters: readonly Chapter[] = [
         id: "durable-run",
         title: "Längere Arbeit nachvollziehbar wiederaufnehmen",
         consequence:
-          "Du speicherst Ablaufzustand und bestätigte Aktionen und behandelst wiederholte Ausführung ausdrücklich.",
+          "Du speicherst den erreichten Arbeitsschritt und bestätigte Ticketaktionen. Vor einer Wiederholung prüft die Anwendung, ob das Ticket bereits angelegt wurde.",
         requirement: {
           topicId: "coding-harness-design",
           subtopicId: "durable-runs",
@@ -249,7 +249,7 @@ export const chapters: readonly Chapter[] = [
     level: 3,
     title: "Mehr Wissen, mit sichtbaren Grenzen.",
     paragraphs: [
-      "Der Assistent findet nun auch passende Abschnitte aus freigegebenen Dokumenten. Du prüfst Quellenbezug, Zugriffsfilter und Fälle ohne ausreichenden Beleg. Eine gefundene Passage ist kein Beweis, dass jede daraus erzeugte Antwort stimmt.",
+      "Der Assistent findet nun auch passende Abschnitte aus freigegebenen Dokumenten. Neben dem Antwortvorschlag stehen der Dokumenttitel, die verwendete Textstelle und ein Link zum Nachlesen. Du prüfst, ob die Aussage dort wirklich belegt ist, ob der Nutzer das Dokument sehen darf und was bei fehlenden Belegen passiert. Eine gefundene Passage macht die daraus erzeugte Antwort nicht automatisch richtig.",
       "Der zusätzliche Suchschritt löst einen konkreten Wissensbedarf. Für neue Datenquellen würdest du Zugriff und Qualität erneut prüfen. Dein Weg endet mit einem recherchierenden Support-Assistenten, dessen Antworten weiterhin Entwürfe bleiben.",
     ],
     choices: [],
@@ -279,7 +279,7 @@ export const chapters: readonly Chapter[] = [
     level: 3,
     title: "Ein guter Durchlauf ist erst der Anfang.",
     paragraphs: [
-      "Der sichtbare Ablauf hält. Daneben wertest du echte Modellantworten anhand typischer Anfragen und erwarteter Eigenschaften aus. Du untersuchst Rückfragen, Quellenbezug und unberechtigte Sicherheit in Antworten getrennt von Darstellungsfehlern.",
+      "Der Ablauf im Browser funktioniert. Daneben prüfst du echte Modellantworten auf typische Anfragen: Fragt der Assistent bei Unklarheiten nach? Stützt die angezeigte Textstelle seine Aussage? Klingt er sicher, obwohl ein Beleg fehlt? Diese Fragen untersuchst du getrennt von Fehlern bei der Darstellung.",
       "Die Ergebnisse zeigen, was der begrenzte Assistent schon leistet und wo ein Mensch übernehmen muss. Du setzt ihn innerhalb dieser Grenzen ein. Der Weg endet mit überprüfbarem Verhalten; eine Garantie für jede künftige Anfrage hast du damit nicht.",
     ],
     choices: [],
@@ -289,7 +289,7 @@ export const chapters: readonly Chapter[] = [
     level: 3,
     title: "Das Ticket wartet auf dein Ja.",
     paragraphs: [
-      "Der Assistent bereitet ein Ticket vor. Du siehst Inhalt und Ziel und gibst die konkrete Aktion frei. Erst dann darf die Anwendung das schreibende Werkzeug aufrufen. Ablehnen und fehlende Berechtigung sind eigene geprüfte Fälle.",
+      "Der Assistent bereitet ein Ticket vor. Du siehst Inhalt und Ziel und gibst die konkrete Aktion frei. Erst dann darf die Anwendung das schreibende Tool aufrufen. Ablehnen und fehlende Berechtigung sind eigene geprüfte Fälle.",
       "Dein Support-Assistent recherchiert und bereitet Arbeit vor; du behältst die Entscheidung über diese Aktion. Der zusätzliche Kontrollschritt folgt aus der neuen Schreibfunktion. Für diesen Einsatz ist der Weg abgeschlossen.",
     ],
     choices: [],
@@ -309,7 +309,7 @@ export const chapters: readonly Chapter[] = [
     level: 3,
     title: "Nach dem Abbruch weißt du, wo es weitergeht.",
     paragraphs: [
-      "Du hältst den Ablaufzustand getrennt vom Gesprächswissen fest. Bestätigte Werkzeugaktionen bleiben nachvollziehbar; wiederholte Ausführung muss von der Anwendung erkannt oder unschädlich gemacht werden. Du prüfst Abbruch und Wiederaufnahme gerade an der Grenze zum Ticket-System.",
+      "Du hältst den Ablaufzustand getrennt vom Gesprächswissen fest. Bestätigte Toolaktionen bleiben nachvollziehbar; wiederholte Ausführung muss von der Anwendung erkannt oder unschädlich gemacht werden. Du prüfst Abbruch und Wiederaufnahme gerade an der Grenze zum Ticket-System.",
       "Nach dem nächsten Verbindungsabbruch beginnt der Assistent nicht blind von vorn. Diese zusätzliche Architektur löst deinen beobachteten Betriebsfall. Der Weg endet hier: mit begrenzten Rechten, nachvollziehbarem Zustand und menschlicher Übernahme bei ungeklärtem Ergebnis.",
     ],
     choices: [],

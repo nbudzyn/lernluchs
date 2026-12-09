@@ -3,7 +3,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "../../src/app/App";
 import { topicReferences } from "../../src/verticals/topics/data";
 import { adventureRequirements } from "../../src/verticals/architecture-adventure/data";
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  window.history.replaceState(null, "");
+});
 afterEach(cleanup);
 describe("adventure composition", () => {
   it("connects every decision to an existing public subtopic and practice goal", () => {
@@ -22,7 +25,29 @@ describe("adventure composition", () => {
           `${requirement.topicId}/${requirement.subtopicId}`,
         )
         .toBeTruthy();
+      expect
+        .soft(
+          subtopic?.practiceGoal,
+          `${requirement.topicId}/${requirement.subtopicId}`,
+        )
+        .not.toMatch(/vertr[aä]g|werkzeug/i);
     }
+    const uncovered = topicReferences.flatMap((topic) =>
+      topic.subtopics
+        .filter(
+          (subtopic) =>
+            !adventureRequirements.some(
+              (requirement) =>
+                requirement.topicId === topic.id &&
+                requirement.subtopicId === subtopic.id,
+            ),
+        )
+        .map((subtopic) => `${topic.id}/${subtopic.id}`),
+    );
+    expect(
+      uncovered,
+      "Redaktionelle Lücken im aktuellen Themenbestand",
+    ).toEqual([]);
   });
   it("opens the linked topic through active filters and unlocks the choice after marking its goal", () => {
     render(<App />);
@@ -59,7 +84,7 @@ describe("adventure composition", () => {
     fireEvent.click(choice);
     expect(
       screen.getByRole("heading", {
-        name: "‚Hilfreich‘ reicht als Anforderung nicht.",
+        name: "„Hilfreich“ reicht als Anforderung nicht.",
       }),
     ).toBeTruthy();
   });

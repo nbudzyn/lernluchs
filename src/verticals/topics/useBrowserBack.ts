@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { browserHistoryEntryKey } from "../../shared/browserHistory";
 
 const entryKey = "lernluchsBack";
 
@@ -7,7 +8,9 @@ function isBackEntry(state: unknown) {
     typeof state === "object" &&
     state !== null &&
     entryKey in state &&
-    state[entryKey] === true
+    browserHistoryEntryKey in state &&
+    typeof state[entryKey] === "string" &&
+    state[entryKey] === state[browserHistoryEntryKey]
   );
 }
 
@@ -15,8 +18,10 @@ export function useBrowserBack(
   detailOpen: boolean,
   onBack: () => void,
   alwaysEnabled = false,
+  navigationEnabled = true,
 ) {
   const callback = useRef(onBack);
+  const previousNavigationEnabled = useRef(navigationEnabled);
   const navigation = useRef({
     hasEntry: isBackEntry(window.history.state),
     removing: false,
@@ -28,6 +33,19 @@ export function useBrowserBack(
   });
 
   useLayoutEffect(() => {
+    const wasEnabled = previousNavigationEnabled.current;
+    previousNavigationEnabled.current = navigationEnabled;
+    if (!navigationEnabled || !wasEnabled) {
+      // Another view may own and change the history while this handler is off.
+      // Reset pending traversal flags as well, so an old timeout cannot go Back.
+      navigation.current = {
+        hasEntry: isBackEntry(window.history.state),
+        removing: false,
+        leaving: false,
+      };
+    }
+    if (!navigationEnabled) return;
+
     const narrow = window.matchMedia?.("(max-width: 799px)");
     const enabled = () =>
       alwaysEnabled ||
@@ -40,8 +58,13 @@ export function useBrowserBack(
       // The handler decides using the width at the time of the user action.
       const needsEntry = alwaysEnabled || detailOpen;
       if (needsEntry && !current.hasEntry) {
+        const entryId = crypto.randomUUID();
         window.history.pushState(
-          { ...window.history.state, [entryKey]: true },
+          {
+            ...window.history.state,
+            [browserHistoryEntryKey]: entryId,
+            [entryKey]: entryId,
+          },
           "",
         );
         current.hasEntry = true;
@@ -94,5 +117,5 @@ export function useBrowserBack(
       window.removeEventListener("pageshow", handlePageShow);
       narrow?.removeEventListener("change", synchronize);
     };
-  }, [detailOpen, alwaysEnabled]);
+  }, [detailOpen, alwaysEnabled, navigationEnabled]);
 }
