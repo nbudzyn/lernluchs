@@ -3,6 +3,7 @@ import { chapters } from "./chapters";
 import { expandedChapters } from "./expandedChapters";
 import { revisedChapters } from "./revisedChapters";
 import { warehouseChapters } from "./warehouseChapters";
+import { steampunkChapters } from "./steampunkChapters";
 import { publication } from "./publication";
 
 type Publication = {
@@ -89,6 +90,36 @@ export const adventures: readonly Adventure[] = [
         {
           title: "Hitchcock: My own methods",
           url: "https://www.bfi.org.uk/sight-and-sound/features/alfred-hitchcock-my-own-methods",
+        },
+      ],
+    },
+  },
+  {
+    id: "steampunk",
+    title: "Der Messingautomat",
+    heading: "Der Messingautomat von Grauhafen",
+    eyebrow: "Ein Mechanikus. Ein Räderhirn. Das Abendhochwasser.",
+    introduction:
+      "Amandus schneidet seine Steuerwalzen selbst. Du allein vermagst ihm deine Absicht verständlich zu machen. Nun steigt der Fluss.",
+    emptyTitle: "Ein Arbeitsbrief für eine ganze Stadt",
+    emptyText:
+      "Am Morgen hob dein kupferner Gefährte Wasser aus einem Probebassin. Am Abend soll er Grauhafen retten. Meister Severin reicht dir seinen Prüfzirkel; an der Werkstatttür wartet die Schleusenwärterin.",
+    currentVersion: 1,
+    versions: { 1: steampunkChapters },
+    publication: {
+      publishedAt: "2026-12-10",
+      reviewedAt: "2026-12-10",
+      reviewDueAt: "2027-03-10",
+      sources: [
+        {
+          title:
+            "Jules Verne: Der Nautilus – historische deutsche Stilvorlage [DE]",
+          url: "https://projekt-gutenberg.org/authors/jules-verne/books/zwanzigtausend-meilen-unterm-meer-erster-band/chapter/12/",
+        },
+        {
+          title:
+            "Joseph Campbell Foundation: Joseph Campbell and the Hero’s Journey",
+          url: "https://www.jcf.org/learn/joseph-campbell-heros-journey",
         },
       ],
     },

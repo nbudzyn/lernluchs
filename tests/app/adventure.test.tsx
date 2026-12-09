@@ -9,7 +9,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 describe("adventure composition", () => {
-  it.each(["support", "warehouse"])(
+  it.each(["support", "warehouse", "steampunk"])(
     "connects every %s decision and covers every public practice goal",
     (adventureId) => {
       const requirements = adventureRequirements.filter(

@@ -18,10 +18,43 @@ beforeEach(() => {
   vi.restoreAllMocks();
 });
 describe("local adventure stories", () => {
+  it("keeps all three settings separate and rejects decisions from another world", () => {
+    const warehouse: Story = {
+      id: "warehouse-one",
+      name: "Lager",
+      adventureId: "warehouse",
+      contentVersion: 1,
+      decisions: ["warehouse-define-receipt"],
+    };
+    const steampunk: Story = {
+      id: "steampunk-one",
+      name: "Grauhafen",
+      adventureId: "steampunk",
+      contentVersion: 1,
+      decisions: ["steampunk-follow-signal"],
+    };
+    const all = [story, warehouse, steampunk];
+    expect(saveStories(all)).toBe(true);
+    expect(readStories()).toEqual({ status: "ready", stories: all });
+    const saved = localStorage.getItem(key);
+    expect(
+      saveStories([
+        story,
+        warehouse,
+        { ...steampunk, decisions: warehouse.decisions },
+      ]),
+    ).toBe(false);
+    expect(
+      saveStories([story, warehouse, { ...steampunk, contentVersion: 3 }]),
+    ).toBe(false);
+    expect(localStorage.getItem(key)).toBe(saved);
+    expect(visitedChapters(steampunk).at(-1)?.id).toBe("steampunk-beacon");
+  });
   it.each([
     { adventureId: "support", contentVersion: 2, endings: 8 },
     { adventureId: "support", contentVersion: 3, endings: 51 },
     { adventureId: "warehouse", contentVersion: 1, endings: 51 },
+    { adventureId: "steampunk", contentVersion: 1, endings: 51 },
   ] as const)(
     "round-trips every complete $adventureId version $contentVersion path alongside the unchanged legacy ending",
     ({ adventureId, contentVersion, endings }) => {

@@ -37,135 +37,170 @@ test("previews the chosen adventure before creating a story", async ({
   ).toBeNull();
 });
 
-test("plays a warehouse story alongside support and preserves learning data", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.evaluate(
-    (ids) => {
-      localStorage.setItem(
-        "lernluchs.learning-progress.v1",
-        JSON.stringify({ version: 1, learnedTopicIds: ids }),
-      );
-      localStorage.setItem(
-        "lernluchs.architecture-adventure.v1",
-        JSON.stringify({
-          version: 1,
-          treeVersion: 1,
-          stories: [
-            {
-              id: "old-support",
-              name: "Alter Support",
-              decisions: ["clarify-behavior"],
-            },
-          ],
-        }),
-      );
-      localStorage.setItem(
-        "lernluchs.source-completion.v1",
-        JSON.stringify({
-          version: 1,
-          completedSourceUrls: ["https://example.org/kept"],
-        }),
-      );
-    },
-    topicReferences
-      .filter((topic) => topic.id !== "ears-requirements")
-      .map((topic) => topic.id),
-  );
-  await page.reload();
-  await page.getByRole("button", { name: "Architektur-Abenteuer" }).click();
-  await page
-    .getByRole("combobox", { name: "Abenteuer", exact: true })
-    .selectOption("warehouse");
-  await page.getByRole("button", { name: "Neue Geschichte" }).click();
-  const article = page.getByRole("article", {
-    name: "Elf Kartons auf der Palette.",
+for (const setting of [
+  {
+    id: "warehouse",
+    title: "Lagerverwaltung",
+    first: "Elf Kartons auf der Palette.",
+    choice: "Festlegen, was bei einer Mengenabweichung passieren muss",
+    topicId: "ears-requirements",
+    topicTitle: "EARS: Anforderungen präzise formulieren",
+    practiceGoal: "Anforderungen mit passenden EARS-Satzmustern präzisiert",
+    next: "Cem zählt. Die App fragt nach.",
+    heading: "Dein Lager. Dein Weg.",
+  },
+  {
+    id: "steampunk",
+    title: "Der Messingautomat",
+    first: "Die dreizehnte Glocke",
+    choice: "Mit Ada die Gewalt über die Schleusen zurückgewinnen",
+    topicId: "human-ai-responsibility",
+    topicTitle: "Mensch und KI: Verantwortung bleibt menschlich",
+    practiceGoal:
+      "Prüfkriterien und menschliche Kontrolle für KI-Ergebnisse festgelegt",
+    next: "Zwei Zeiger im Wasserwerk",
+    heading: "Der Messingautomat von Grauhafen",
+  },
+]) {
+  test(`plays a ${setting.id} story alongside support and preserves learning data`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.evaluate(
+      (ids) => {
+        localStorage.setItem(
+          "lernluchs.learning-progress.v1",
+          JSON.stringify({ version: 1, learnedTopicIds: ids }),
+        );
+        localStorage.setItem(
+          "lernluchs.architecture-adventure.v1",
+          JSON.stringify({
+            version: 1,
+            treeVersion: 1,
+            stories: [
+              {
+                id: "old-support",
+                name: "Alter Support",
+                decisions: ["clarify-behavior"],
+              },
+            ],
+          }),
+        );
+        localStorage.setItem(
+          "lernluchs.source-completion.v1",
+          JSON.stringify({
+            version: 1,
+            completedSourceUrls: ["https://example.org/kept"],
+          }),
+        );
+      },
+      topicReferences
+        .filter((topic) => topic.id !== setting.topicId)
+        .map((topic) => topic.id),
+    );
+    await page.reload();
+    await page.getByRole("button", { name: "Architektur-Abenteuer" }).click();
+    await page
+      .getByRole("combobox", { name: "Abenteuer", exact: true })
+      .selectOption(setting.id);
+    await page.getByRole("button", { name: "Neue Geschichte" }).click();
+    const article = page.getByRole("article", {
+      name: setting.first,
+    });
+    const firstChoice = article.getByRole("button", {
+      name: setting.choice,
+    });
+    await expect(firstChoice).toBeDisabled();
+    await article
+      .getByRole("button", {
+        name: `Zum Thema: ${setting.topicTitle}`,
+      })
+      .click();
+    await page
+      .getByRole("checkbox", {
+        name: setting.practiceGoal,
+      })
+      .check();
+    await page.getByRole("button", { name: "Zur Geschichte" }).click();
+    await expect(firstChoice).toBeEnabled();
+    await firstChoice.click();
+    await expect(
+      page.getByRole("article").getByRole("heading", { level: 2 }),
+    ).toHaveText(setting.next);
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", { name: "Deine Entscheidung", exact: true }),
+    ).toBeVisible();
+    await page.goForward();
+    for (let step = 0; step < 30; step++) {
+      const action = page
+        .locator(".adventure-reader .adventure-select")
+        .first();
+      if (!(await action.count())) break;
+      await expect(action).toBeEnabled();
+      await action.click();
+    }
+    await expect(
+      page.getByRole("heading", {
+        name: "Diese Geschichte ist abgeschlossen.",
+      }),
+    ).toBeVisible();
+    const snapshot = await page.evaluate(() => ({
+      stories: localStorage.getItem("lernluchs.architecture-adventure.v1"),
+      goals: localStorage.getItem("lernluchs.practice-goal-completion.v1"),
+      progress: localStorage.getItem("lernluchs.learning-progress.v1"),
+      sources: localStorage.getItem("lernluchs.source-completion.v1"),
+    }));
+    await page.reload();
+    await page
+      .getByRole("button", { name: `${setting.title} 2`, exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: setting.heading }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        name: "Diese Geschichte ist abgeschlossen.",
+      }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Alter Support", exact: true })
+      .click();
+    await expect(
+      page.getByRole("article").getByRole("heading", { level: 2 }),
+    ).toHaveText("„Hilfreich“ reicht als Anforderung nicht.");
+    await page
+      .getByRole("button", { name: `${setting.title} 2`, exact: true })
+      .click();
+    await page.getByRole("button", { name: "Löschen", exact: true }).click();
+    await page
+      .getByRole("button", {
+        name: "Geschichte endgültig löschen",
+        exact: true,
+      })
+      .click();
+    const remaining = await page.evaluate(() => ({
+      stories: localStorage.getItem("lernluchs.architecture-adventure.v1"),
+      goals: localStorage.getItem("lernluchs.practice-goal-completion.v1"),
+      progress: localStorage.getItem("lernluchs.learning-progress.v1"),
+      sources: localStorage.getItem("lernluchs.source-completion.v1"),
+    }));
+    expect(remaining).toEqual({
+      ...snapshot,
+      stories: JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [
+          {
+            id: "old-support",
+            name: "Alter Support",
+            decisions: ["clarify-behavior"],
+          },
+        ],
+      }),
+    });
   });
-  const firstChoice = article.getByRole("button", {
-    name: "Festlegen, was bei einer Mengenabweichung passieren muss",
-  });
-  await expect(firstChoice).toBeDisabled();
-  await article
-    .getByRole("button", {
-      name: "Zum Thema: EARS: Anforderungen präzise formulieren",
-    })
-    .click();
-  await page
-    .getByRole("checkbox", {
-      name: "Anforderungen mit passenden EARS-Satzmustern präzisiert",
-    })
-    .check();
-  await page.getByRole("button", { name: "Zur Geschichte" }).click();
-  await expect(firstChoice).toBeEnabled();
-  await firstChoice.click();
-  await expect(
-    page.getByRole("article").getByRole("heading", { level: 2 }),
-  ).toHaveText("Cem zählt. Die App fragt nach.");
-  await page.goBack();
-  await expect(
-    page.getByRole("heading", { name: "Deine Entscheidung", exact: true }),
-  ).toBeVisible();
-  await page.goForward();
-  for (let step = 0; step < 30; step++) {
-    const action = page.locator(".adventure-reader .adventure-select").first();
-    if (!(await action.count())) break;
-    await expect(action).toBeEnabled();
-    await action.click();
-  }
-  await expect(
-    page.getByRole("heading", { name: "Diese Geschichte ist abgeschlossen." }),
-  ).toBeVisible();
-  const snapshot = await page.evaluate(() => ({
-    stories: localStorage.getItem("lernluchs.architecture-adventure.v1"),
-    goals: localStorage.getItem("lernluchs.practice-goal-completion.v1"),
-    progress: localStorage.getItem("lernluchs.learning-progress.v1"),
-    sources: localStorage.getItem("lernluchs.source-completion.v1"),
-  }));
-  await page.reload();
-  await page
-    .getByRole("button", { name: "Lagerverwaltung 2", exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: "Dein Lager. Dein Weg." }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Diese Geschichte ist abgeschlossen." }),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Alter Support", exact: true })
-    .click();
-  await expect(
-    page.getByRole("article").getByRole("heading", { level: 2 }),
-  ).toHaveText("„Hilfreich“ reicht als Anforderung nicht.");
-  await page
-    .getByRole("button", { name: "Lagerverwaltung 2", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Löschen", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Geschichte endgültig löschen", exact: true })
-    .click();
-  const remaining = await page.evaluate(() => ({
-    stories: localStorage.getItem("lernluchs.architecture-adventure.v1"),
-    goals: localStorage.getItem("lernluchs.practice-goal-completion.v1"),
-    progress: localStorage.getItem("lernluchs.learning-progress.v1"),
-    sources: localStorage.getItem("lernluchs.source-completion.v1"),
-  }));
-  expect(remaining).toEqual({
-    ...snapshot,
-    stories: JSON.stringify({
-      version: 1,
-      treeVersion: 1,
-      stories: [
-        {
-          id: "old-support",
-          name: "Alter Support",
-          decisions: ["clarify-behavior"],
-        },
-      ],
-    }),
-  });
-});
+}
 
 test("keeps the topic list when switching from an open topic through the adventure", async ({
   page,

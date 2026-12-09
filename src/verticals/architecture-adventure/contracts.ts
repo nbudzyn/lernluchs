@@ -17,7 +17,7 @@ export type Chapter = ChapterContent &
     | { choices: readonly Choice[]; continuation?: undefined }
     | { choices: readonly []; continuation: { id: string; next: string } }
   );
-export type AdventureId = "support" | "warehouse";
+export type AdventureId = "support" | "warehouse" | "steampunk";
 export type Story = {
   id: string;
   name: string;

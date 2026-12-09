@@ -36,20 +36,27 @@ beforeEach(() => {
   vi.restoreAllMocks();
 });
 afterEach(cleanup);
-it("previews the selected adventure before creating the first story", () => {
+it.each([
+  {
+    id: "warehouse",
+    empty: "Die Palette stimmt nicht.",
+    heading: "Dein Lager. Dein Weg.",
+  },
+  {
+    id: "steampunk",
+    empty: "Ein Arbeitsbrief für eine ganze Stadt",
+    heading: "Der Messingautomat von Grauhafen",
+  },
+])("previews $id before creating the first story", ({ id, empty, heading }) => {
   render(<AdventureStudio {...props} />);
   fireEvent.click(
     screen.getByRole("button", { name: "Architektur-Abenteuer" }),
   );
   fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
-    target: { value: "warehouse" },
+    target: { value: id },
   });
-  expect(
-    screen.getByRole("heading", { name: "Die Palette stimmt nicht." }),
-  ).toBeTruthy();
-  expect(
-    screen.getByRole("heading", { name: "Dein Lager. Dein Weg." }),
-  ).toBeTruthy();
+  expect(screen.getByRole("heading", { name: empty })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
   expect(
     screen.queryByText(/Du startest mit einer per KI erzeugten Support-App/),
   ).toBeNull();
@@ -62,9 +69,7 @@ it("previews the selected adventure before creating the first story", () => {
   expect(
     screen.getByRole("heading", { name: "„Das lasse ich mir schnell bauen.“" }),
   ).toBeTruthy();
-  expect(
-    screen.queryByRole("heading", { name: "Die Palette stimmt nicht." }),
-  ).toBeNull();
+  expect(screen.queryByRole("heading", { name: empty })).toBeNull();
 });
 function begin() {
   fireEvent.click(
@@ -293,46 +298,56 @@ describe("reading studio", () => {
   });
 });
 
-it("offers both adventures when creating stories and restores the correct setting on selection", () => {
-  render(
-    <AdventureStudio
-      topicsView={<p>Themen</p>}
-      topicReferences={[]}
-      learnedTopicIds={[]}
-      completedPracticeGoals={[]}
-      onOpenTopic={() => {}}
-    />,
-  );
-  fireEvent.click(
-    screen.getByRole("button", { name: "Architektur-Abenteuer" }),
-  );
-  fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
-    target: { value: "warehouse" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
-  expect(
-    screen.getByRole("article", { name: "Elf Kartons auf der Palette." }),
-  ).toBeTruthy();
-  const saved = readStories();
-  expect(saved.status).toBe("ready");
-  expect(saved.stories[0]).toMatchObject({
-    adventureId: "warehouse",
-    contentVersion: 1,
-  });
-  fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
-    target: { value: "support" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
-  expect(
-    screen.getByRole("article", {
-      name: "Ein Prompt. Und plötzlich eine App.",
-    }),
-  ).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Lagerverwaltung 1" }));
-  expect(
-    screen.getByRole("article", { name: "Elf Kartons auf der Palette." }),
-  ).toBeTruthy();
-  expect(
-    screen.getByRole("heading", { name: "Dein Lager. Dein Weg." }),
-  ).toBeTruthy();
-});
+it.each([
+  {
+    id: "warehouse",
+    title: "Lagerverwaltung",
+    first: "Elf Kartons auf der Palette.",
+    heading: "Dein Lager. Dein Weg.",
+  },
+  {
+    id: "steampunk",
+    title: "Der Messingautomat",
+    first: "Die dreizehnte Glocke",
+    heading: "Der Messingautomat von Grauhafen",
+  },
+])(
+  "creates $id alongside support and restores its setting on selection",
+  ({ id, title, first, heading }) => {
+    render(
+      <AdventureStudio
+        topicsView={<p>Themen</p>}
+        topicReferences={[]}
+        learnedTopicIds={[]}
+        completedPracticeGoals={[]}
+        onOpenTopic={() => {}}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
+      target: { value: id },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    expect(screen.getByRole("article", { name: first })).toBeTruthy();
+    const saved = readStories();
+    expect(saved.status).toBe("ready");
+    expect(saved.stories[0]).toMatchObject({
+      adventureId: id,
+      contentVersion: 1,
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
+      target: { value: "support" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    expect(
+      screen.getByRole("article", {
+        name: "Ein Prompt. Und plötzlich eine App.",
+      }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: `${title} 1` }));
+    expect(screen.getByRole("article", { name: first })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
+  },
+);

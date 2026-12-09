@@ -227,7 +227,8 @@ export function AdventureStudio({
           </p>
           <p>
             Die weiterführenden Themen erläutern die konkreten Methoden und
-            Tools. Grundlegende Primärquellen dieser Geschichte (Englisch):
+            Tools. Quellen für Fachlichkeit und Erzählgestaltung dieser
+            Geschichte:
           </p>
           <ul>
             {publication.sources.map((source) => (
