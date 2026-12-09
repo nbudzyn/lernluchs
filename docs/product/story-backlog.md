@@ -8,6 +8,26 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Drittes ARchitektur-Abenteuer: Steampunk
+Es gibt ein drittes Architektur-Abenteuer zur freien Auswahl.
+
+Das Abenteuer spielt in einer generischen Steampunkt-Welt. Die Hauptfigur ist ein Aooaratebauer / Mechanikus / Kybernetiker / Tüftler -
+er ist der einzige, der einen - anfangs etwas
+unzuverlässige - Automaten programmieren kann (steht in der Welt für die KI - binde die KI-Entwicklung möglichst nahtlos in die Welt ein!).
+Die einzelnen Pfade bilden jeweils eine klassische Heldenreise (mit Mentor etc. - recherchieren).
+- Die Geschichte soll nicht davon ausgehen, dass Menschen entwickeln. Der Techniker
+
+Zum Schreibstil: Lade ein Leseprobe (deutsche Übersetzung, Ausschnitt!) eines klassischen public-domain-Autors des Genres herunter und orientiere dich an an dem Stil.
+Wählte passende Benennungen, schreib in der damaligen Sprache, finde Bezeichnungen / Analogien für die heutigen Herausforderungen in der KI-Entwicklung.
+Denk dran: Prosa, keine Weichspülsätze! Fall nicht aus der Zeit - keine modernen Vokabeln in der Geschichte!
+
+Auch dieses Abenteuer geht von einem Oneshot aus (dem anfänglichen Automaten), der verfeinert wird.
+
+Pfadlänge und Häufigkeit der Verzweigungen sollte sich am ersten
+Abenteuer orientieren, ggf. auch längere Pfade.
+
+Verwende Subagenten, die sich gut auf ihre Aufgaben konzentrieren können.
+
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
 
@@ -26,10 +46,6 @@ Je Partner mindestens 2 innovative Funktionen finden (Fleißbienchen für mehr, 
 Funktionen dem Entwickler vorstellen, priorisiert, nummeriert.
 
 Entwickler wählt aus, neue User Stories.
-
-## Link kann nicht geladen werden. Wurde die Datei gelöscht?
-Link kann nicht geladen werden. Wurde die Datei gelöscht?
-Wie stellt man aktuell lokale KI zur Verfügung? Inference Server, Vllm, Llamacpp, Audit trails,  Q3,  FTS5, BionicGPT, Everything-is-Context - https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1
 
 ## Automatische Diagonse nach fehlgeschlagenen CI-Läufen
 Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
