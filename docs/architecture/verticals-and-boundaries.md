@@ -115,9 +115,17 @@ Themen exportiert in `topicReferences` zusätzlich Teilthemen-ID, Titel und Prax
 `data.ts` des Abenteuers exportiert ausschließlich die für die Prüfung benötigten
 Teilthemenbezüge; keine Navigation importiert fremde Vertikalinterna.
 
+Beim Anlegen einer Geschichte stehen Support-Assistent und Lagerverwaltung zur Wahl.
+Der interne Katalog kapselt Inhalte, Fassungen und Quellen je Abenteuer.
+Die UI-freien Praxiszielbezüge tragen ihre Abenteuerkennung; die vollständige
+Deckungsprüfung läuft für jedes Abenteuer gegen die öffentlichen Themenreferenzen.
+
 Geschichten liegen getrennt vom Lernstand in `lernluchs.architecture-adventure.v1`
 mit `version: 1`, `treeVersion: 1` und `stories` (ID, Name, Entscheidungs-IDs,
-optionale `contentVersion`). Neue Geschichten verwenden `contentVersion: 3`;
+optionale `contentVersion` und `adventureId`). Fehlende `adventureId` bedeutet
+Support; Lagergeschichten verwenden `adventureId: "warehouse"` und Inhaltsfassung 1.
+Inhaltsfassungen gelten je Abenteuer. Alte Daten brauchen keine Migration.
+Neue Support-Geschichten verwenden `contentVersion: 3`;
 fehlend oder `1` verwendet die bisherigen kurzen Inhalte. Die Inhaltsfassungen
 1 und 2 bleiben mit ihrem bestehenden Verlauf fortsetzbar. Unbekannte Inhaltsversionen werden
 wie andere inkompatible Daten abgewiesen. Fassung 3 unterscheidet mehrere echte

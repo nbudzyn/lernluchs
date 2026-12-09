@@ -1,6 +1,10 @@
-import { revisedChapters } from "./revisedChapters";
+import { adventures } from "./adventures";
 export const adventureRequirements = Object.freeze(
-  revisedChapters.flatMap((chapter) =>
-    chapter.choices.map((choice) => Object.freeze({ ...choice.requirement })),
+  adventures.flatMap((adventure) =>
+    adventure.versions[adventure.currentVersion]!.flatMap((chapter) =>
+      chapter.choices.map((choice) =>
+        Object.freeze({ adventureId: adventure.id, ...choice.requirement }),
+      ),
+    ),
   ),
 );

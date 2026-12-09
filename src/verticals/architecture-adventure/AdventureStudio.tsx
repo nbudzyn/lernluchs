@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { continueStory, decide, visitedChapters } from "./adventure";
 import type { Learning } from "./adventure";
@@ -7,8 +7,8 @@ import { StoryLibrary } from "./StoryLibrary";
 import { ChapterReader } from "./ChapterReader";
 import "./AdventureStudio.css";
 import { StoryStorageNotice } from "./StoryStorageNotice";
-import { publication } from "./publication";
-import type { TopicReference } from "./contracts";
+import { adventures, adventureForStory } from "./adventures";
+import type { AdventureId, TopicReference } from "./contracts";
 import { useAdventureNavigation } from "./useAdventureNavigation";
 export function AdventureStudio({
   topicsView,
@@ -24,6 +24,7 @@ export function AdventureStudio({
   onNavigationOwnershipChange?: (owned: boolean) => void;
 }) {
   const library = useStories();
+  const [newAdventureId, setNewAdventureId] = useState<AdventureId>("support");
   const navigation = useAdventureNavigation(onNavigationOwnershipChange);
   const { mode, returnToStory } = navigation;
   const topicTrigger = useRef<HTMLElement | null>(null);
@@ -51,16 +52,22 @@ export function AdventureStudio({
     library.stories.find((story) => story.id === navigation.storyId) ??
     library.stories[0];
   const learning = { learnedTopicIds, completedPracticeGoals };
-  function create() {
+  const adventure = selected
+    ? adventureForStory(selected)
+    : adventures.find((item) => item.id === newAdventureId)!;
+  const publication = adventure.publication;
+  function create(adventureId: AdventureId) {
+    const definition = adventures.find((item) => item.id === adventureId)!;
     const id = crypto.randomUUID();
     if (
       library.update((stories) => [
         ...stories,
         {
           id,
-          name: `Support-Assistent ${stories.length + 1}`,
+          name: `${definition.title} ${stories.length + 1}`,
           decisions: [],
-          contentVersion: 3,
+          contentVersion: definition.currentVersion,
+          adventureId,
         },
       ])
     )
@@ -135,14 +142,9 @@ export function AdventureStudio({
         ref={panel}
       >
         <header className="adventure-intro">
-          <p className="adventure-eyebrow">
-            Vom One-Shot zum verlässlichen System
-          </p>
-          <h2>Dein Support-Assistent. Dein Weg.</h2>
-          <p>
-            Ein Prompt ist der Anfang. Was danach passiert, entscheidest du –
-            Schritt für Schritt.
-          </p>
+          <p className="adventure-eyebrow">{adventure.eyebrow}</p>
+          <h2>{adventure.heading}</h2>
+          <p>{adventure.introduction}</p>
         </header>
         <StoryStorageNotice
           status={library.status}
@@ -151,6 +153,8 @@ export function AdventureStudio({
         />
         <div className="adventure-layout">
           <StoryLibrary
+            newAdventureId={newAdventureId}
+            onAdventureChange={setNewAdventureId}
             stories={library.stories}
             selected={selected}
             disabled={library.status !== "ready"}
@@ -205,12 +209,8 @@ export function AdventureStudio({
           ) : (
             <div className="adventure-empty">
               <p className="adventure-eyebrow">Deine erste Geschichte</p>
-              <h2>„Das lasse ich mir schnell bauen.“</h2>
-              <p>
-                Du startest mit einer per KI erzeugten Support-App. Der erste
-                Versuch beeindruckt. Dann kommt die erste Anfrage, auf die er
-                keine gute Antwort hat.
-              </p>
+              <h2>{adventure.emptyTitle}</h2>
+              <p>{adventure.emptyText}</p>
               <p>
                 Starte eine neue Geschichte und finde heraus, was dein Projekt
                 als Nächstes braucht.

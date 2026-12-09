@@ -18,14 +18,19 @@ beforeEach(() => {
   vi.restoreAllMocks();
 });
 describe("local adventure stories", () => {
-  it.each([2, 3] as const)(
-    "round-trips every complete version %s path alongside the unchanged legacy ending",
-    (contentVersion) => {
+  it.each([
+    { adventureId: "support", contentVersion: 2, endings: 8 },
+    { adventureId: "support", contentVersion: 3, endings: 51 },
+    { adventureId: "warehouse", contentVersion: 1, endings: 51 },
+  ] as const)(
+    "round-trips every complete $adventureId version $contentVersion path alongside the unchanged legacy ending",
+    ({ adventureId, contentVersion, endings }) => {
       const newStory: Story = {
         id: "long",
         name: "Langer Weg",
         decisions: [],
         contentVersion,
+        adventureId,
       };
       const learnedTopicIds = chaptersForStory(newStory).flatMap((chapter) =>
         chapter.choices.map((choice) => choice.requirement.topicId),
@@ -51,7 +56,7 @@ describe("local adventure stories", () => {
         }
       }
       finish(newStory);
-      expect(completed.length).toBe(contentVersion === 2 ? 8 : 51);
+      expect(completed.length).toBe(endings);
       const legacy = {
         ...story,
         decisions: ["clarify-behavior", "keep-small", "evaluate-small"],

@@ -9,46 +9,55 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 describe("adventure composition", () => {
-  it("connects every decision to an existing public subtopic and practice goal", () => {
-    expect(adventureRequirements.length).toBeGreaterThan(0);
-    for (const requirement of adventureRequirements) {
-      const topic = topicReferences.find(
-        (item) => item.id === requirement.topicId,
+  it.each(["support", "warehouse"])(
+    "connects every %s decision and covers every public practice goal",
+    (adventureId) => {
+      const requirements = adventureRequirements.filter(
+        (requirement) =>
+          ("adventureId" in requirement
+            ? requirement.adventureId
+            : "support") === adventureId,
       );
-      expect.soft(topic, requirement.topicId).toBeTruthy();
-      const subtopic = topic?.subtopics.find(
-        (item) => item.id === requirement.subtopicId,
+      expect(requirements.length).toBeGreaterThan(0);
+      for (const requirement of requirements) {
+        const topic = topicReferences.find(
+          (item) => item.id === requirement.topicId,
+        );
+        expect.soft(topic, requirement.topicId).toBeTruthy();
+        const subtopic = topic?.subtopics.find(
+          (item) => item.id === requirement.subtopicId,
+        );
+        expect
+          .soft(
+            subtopic?.practiceGoal,
+            `${requirement.topicId}/${requirement.subtopicId}`,
+          )
+          .toBeTruthy();
+        expect
+          .soft(
+            subtopic?.practiceGoal,
+            `${requirement.topicId}/${requirement.subtopicId}`,
+          )
+          .not.toMatch(/vertr[aä]g|werkzeug/i);
+      }
+      const uncovered = topicReferences.flatMap((topic) =>
+        topic.subtopics
+          .filter(
+            (subtopic) =>
+              !requirements.some(
+                (requirement) =>
+                  requirement.topicId === topic.id &&
+                  requirement.subtopicId === subtopic.id,
+              ),
+          )
+          .map((subtopic) => `${topic.id}/${subtopic.id}`),
       );
-      expect
-        .soft(
-          subtopic?.practiceGoal,
-          `${requirement.topicId}/${requirement.subtopicId}`,
-        )
-        .toBeTruthy();
-      expect
-        .soft(
-          subtopic?.practiceGoal,
-          `${requirement.topicId}/${requirement.subtopicId}`,
-        )
-        .not.toMatch(/vertr[aä]g|werkzeug/i);
-    }
-    const uncovered = topicReferences.flatMap((topic) =>
-      topic.subtopics
-        .filter(
-          (subtopic) =>
-            !adventureRequirements.some(
-              (requirement) =>
-                requirement.topicId === topic.id &&
-                requirement.subtopicId === subtopic.id,
-            ),
-        )
-        .map((subtopic) => `${topic.id}/${subtopic.id}`),
-    );
-    expect(
-      uncovered,
-      "Redaktionelle Lücken im aktuellen Themenbestand",
-    ).toEqual([]);
-  });
+      expect(
+        uncovered,
+        "Redaktionelle Lücken im aktuellen Themenbestand",
+      ).toEqual([]);
+    },
+  );
   it("opens the linked topic through active filters and unlocks the choice after marking its goal", () => {
     render(<App />);
     fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {

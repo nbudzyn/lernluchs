@@ -1,5 +1,6 @@
 import { visitedChapters } from "./adventure";
 import type { Story } from "./adventure";
+import { adventures } from "./adventures";
 const storageKey = "lernluchs.architecture-adventure.v1";
 export type StoriesSnapshot =
   | { status: "ready"; stories: Story[] }
@@ -16,6 +17,8 @@ function isStory(value: unknown): value is Story {
     typeof value.name !== "string" ||
     !value.name.trim() ||
     value.name.length > 80 ||
+    ("adventureId" in value &&
+      !adventures.some((adventure) => adventure.id === value.adventureId)) ||
     ("contentVersion" in value &&
       value.contentVersion !== 1 &&
       value.contentVersion !== 2 &&

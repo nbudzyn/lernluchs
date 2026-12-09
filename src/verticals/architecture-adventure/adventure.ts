@@ -1,13 +1,10 @@
 import type { Choice, Learning, Story, Chapter } from "./contracts";
 export type { Choice, Learning, Story, Chapter } from "./contracts";
 export { chapters } from "./chapters";
-import { chapters } from "./chapters";
-import { expandedChapters } from "./expandedChapters";
-import { revisedChapters } from "./revisedChapters";
+import { adventureForStory } from "./adventures";
 
 export function chaptersForStory(story: Story): readonly Chapter[] {
-  if (story.contentVersion === 3) return revisedChapters;
-  return story.contentVersion === 2 ? expandedChapters : chapters;
+  return adventureForStory(story).versions[story.contentVersion ?? 1] ?? [];
 }
 
 export function visitedChapters(story: Story): readonly Chapter[] {

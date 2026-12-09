@@ -8,6 +8,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdventureStudio } from "../../../src/verticals/architecture-adventure/AdventureStudio";
 import { chapters } from "../../../src/verticals/architecture-adventure/adventure";
+import { readStories } from "../../../src/verticals/architecture-adventure/storyStorage";
 const first = chapters[0].choices[0];
 const references = [
   {
@@ -35,6 +36,36 @@ beforeEach(() => {
   vi.restoreAllMocks();
 });
 afterEach(cleanup);
+it("previews the selected adventure before creating the first story", () => {
+  render(<AdventureStudio {...props} />);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+  );
+  fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
+    target: { value: "warehouse" },
+  });
+  expect(
+    screen.getByRole("heading", { name: "Die Palette stimmt nicht." }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("heading", { name: "Dein Lager. Dein Weg." }),
+  ).toBeTruthy();
+  expect(
+    screen.queryByText(/Du startest mit einer per KI erzeugten Support-App/),
+  ).toBeNull();
+  expect(
+    localStorage.getItem("lernluchs.architecture-adventure.v1"),
+  ).toBeNull();
+  fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
+    target: { value: "support" },
+  });
+  expect(
+    screen.getByRole("heading", { name: "„Das lasse ich mir schnell bauen.“" }),
+  ).toBeTruthy();
+  expect(
+    screen.queryByRole("heading", { name: "Die Palette stimmt nicht." }),
+  ).toBeNull();
+});
 function begin() {
   fireEvent.click(
     screen.getByRole("button", { name: "Architektur-Abenteuer" }),
@@ -260,4 +291,48 @@ describe("reading studio", () => {
       screen.getByRole("heading", { name: chapters[0].title }),
     ).toBeTruthy();
   });
+});
+
+it("offers both adventures when creating stories and restores the correct setting on selection", () => {
+  render(
+    <AdventureStudio
+      topicsView={<p>Themen</p>}
+      topicReferences={[]}
+      learnedTopicIds={[]}
+      completedPracticeGoals={[]}
+      onOpenTopic={() => {}}
+    />,
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+  );
+  fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
+    target: { value: "warehouse" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+  expect(
+    screen.getByRole("article", { name: "Elf Kartons auf der Palette." }),
+  ).toBeTruthy();
+  const saved = readStories();
+  expect(saved.status).toBe("ready");
+  expect(saved.stories[0]).toMatchObject({
+    adventureId: "warehouse",
+    contentVersion: 1,
+  });
+  fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
+    target: { value: "support" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+  expect(
+    screen.getByRole("article", {
+      name: "Ein Prompt. Und plötzlich eine App.",
+    }),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Lagerverwaltung 1" }));
+  expect(
+    screen.getByRole("article", { name: "Elf Kartons auf der Palette." }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("heading", { name: "Dein Lager. Dein Weg." }),
+  ).toBeTruthy();
 });

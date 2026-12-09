@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { isAvailable, storyLengthRange, visitedChapters } from "./adventure";
 import type { Learning, Story } from "./adventure";
 import type { TopicReference } from "./contracts";
+import { adventureForStory } from "./adventures";
 
 export function ChapterReader({
   story,
@@ -41,7 +42,9 @@ export function ChapterReader({
   return (
     <article className="adventure-reader" aria-label={chapter.title}>
       <div className="adventure-chapter-meta">
-        <span className="adventure-eyebrow">Support-Assistent</span>
+        <span className="adventure-eyebrow">
+          {adventureForStory(story).title}
+        </span>
         <span>
           Schritt {index + 1} von{" "}
           {range.min === range.max

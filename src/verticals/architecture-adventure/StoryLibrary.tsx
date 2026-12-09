@@ -1,8 +1,12 @@
 import { useState } from "react";
 import type { Story } from "./adventure";
 import { visitedChapters } from "./adventure";
+import { adventures } from "./adventures";
+import type { AdventureId } from "./contracts";
 
 export function StoryLibrary({
+  newAdventureId,
+  onAdventureChange,
   stories,
   selected,
   onSelect,
@@ -11,11 +15,13 @@ export function StoryLibrary({
   onDelete,
   disabled,
 }: {
+  newAdventureId: AdventureId;
+  onAdventureChange: (id: AdventureId) => void;
   stories: readonly Story[];
   selected: Story | undefined;
   disabled: boolean;
   onSelect: (id: string) => void;
-  onCreate: () => void;
+  onCreate: (adventureId: AdventureId) => void;
   onRename: (id: string, name: string) => boolean;
   onDelete: (id: string) => boolean;
 }) {
@@ -30,6 +36,26 @@ export function StoryLibrary({
   return (
     <aside className="adventure-library" aria-label="Deine Geschichten">
       <p className="adventure-eyebrow">Deine Geschichten</p>
+      <label className="adventure-picker" htmlFor="adventure-choice">
+        Abenteuer
+        <select
+          id="adventure-choice"
+          value={newAdventureId}
+          disabled={disabled}
+          onChange={(event) => {
+            const adventure = adventures.find(
+              (item) => item.id === event.target.value,
+            );
+            if (adventure) onAdventureChange(adventure.id);
+          }}
+        >
+          {adventures.map((adventure) => (
+            <option key={adventure.id} value={adventure.id}>
+              {adventure.title}
+            </option>
+          ))}
+        </select>
+      </label>
       <button
         className="adventure-new"
         type="button"
@@ -37,7 +63,7 @@ export function StoryLibrary({
         onClick={() => {
           setEditing(false);
           setDeleting(false);
-          onCreate();
+          onCreate(newAdventureId);
         }}
       >
         Neue Geschichte

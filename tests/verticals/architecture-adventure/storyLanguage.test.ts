@@ -2,12 +2,14 @@ import { expect, it } from "vitest";
 import { chapters } from "../../../src/verticals/architecture-adventure/chapters";
 import { expandedChapters } from "../../../src/verticals/architecture-adventure/expandedChapters";
 import { revisedChapters } from "../../../src/verticals/architecture-adventure/revisedChapters";
+import { warehouseChapters } from "../../../src/verticals/architecture-adventure/warehouseChapters";
 
 it("uses German double quotation marks and concrete interface language throughout the stories", () => {
   const problems = [
     ...chapters,
     ...expandedChapters,
     ...revisedChapters,
+    ...warehouseChapters,
   ].flatMap((chapter) => {
     const text = [
       chapter.title,

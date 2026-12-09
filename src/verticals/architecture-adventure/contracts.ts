@@ -17,11 +17,13 @@ export type Chapter = ChapterContent &
     | { choices: readonly Choice[]; continuation?: undefined }
     | { choices: readonly []; continuation: { id: string; next: string } }
   );
+export type AdventureId = "support" | "warehouse";
 export type Story = {
   id: string;
   name: string;
   decisions: string[];
   contentVersion?: 1 | 2 | 3;
+  adventureId?: AdventureId;
 };
 export type Learning = {
   learnedTopicIds: readonly string[];
