@@ -194,8 +194,8 @@ Die Reviewkorrekturen fuhren die Pflichtsuite erneut vollständig grün (Zeile o
 
 ## Arbeitsstand und nächste Schritte
 
-Branch `codex/resume-adventure-stories` (Basis `main` 40c59c4), Arbeit
-uncommittet. Laufzeit: Node 24 aus
+Branch `codex/resume-adventure-stories` (Basis `main` 40c59c4), abgeschlossen
+mit Commit `85021f1`, über Fast-forward auf `origin/main`. Laufzeit: Node 24 aus
 `C:\Users\nbudzyn\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin`,
 `$env:SWC_NATIVE_BINDING_CACHE` auf `%USERPROFILE%\.swc-cache` setzen und
 `node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run --silent test:unit -- …`
@@ -237,7 +237,8 @@ Erledigt:
 
 Offen, in dieser Reihenfolge:
 
-1. Manuelle Abnahme im Browser durch den Entwickler und Commit-Freigabe.
+1. Manuelle Abnahme im Browser durch den Entwickler und Commit-Freigabe —
+   erfolgt; Abnahme bestanden, Freigabe erteilt, wie oben dokumentiert.
 
 Nach dem letzten GREEN gemessen: `npm run --silent check` vollständig grün
 (Exitcode 0), darin 367 Unit-/Komponententests in 68,91 s;
