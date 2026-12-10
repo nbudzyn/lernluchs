@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateQuestionPool } from "../../../src/verticals/learning-checks/validateQuestionPool";
 
 const item = {
-  id: "agents-md",
+  id: "example-topic",
   sources: [{ url: "https://agents.md/" }],
 };
 
@@ -48,16 +48,44 @@ describe("question pool validation", () => {
 
   it("requires at least 25 questions", () => {
     expect(validateQuestionPool(item, pool().slice(1))).toEqual([
-      "agents-md: fewer than 25 questions",
+      "example-topic: fewer than 25 questions",
     ]);
   });
 
-  it("allows only the reviewed 24-question token pool after removing obsolete guidance", () => {
-    const tokenTopic = { ...item, id: "token-efficiency-tools" };
-    expect.soft(validateQuestionPool(tokenTopic, pool().slice(1))).toEqual([]);
-    expect
-      .soft(validateQuestionPool(tokenTopic, pool().slice(2)))
-      .toEqual(["token-efficiency-tools: fewer than 24 questions"]);
+  it("enforces each approved smaller pool minimum without allowing further shrinkage", () => {
+    const minimums: Record<string, number> = {
+      "human-ai-responsibility": 24,
+      "agents-md": 24,
+      "ears-requirements": 22,
+      "research-plan-tasks": 24,
+      "archunit-for-java-architecture": 24,
+      "design-and-legacy-specification": 7,
+      "context-selection-and-reset": 24,
+      "codegraphs-for-large-repos": 13,
+      "token-efficiency-tools": 23,
+      "automation-value-and-gates": 19,
+      "agent-context-handoffs": 20,
+      "agent-tool-and-mcp-permissions": 20,
+      "refactorings-and-migrations-with-openrewrite": 5,
+      "compare-parallel-and-serial-agent-work": 21,
+      "coding-harness-design": 12,
+      "versioned-library-docs-with-context7": 24,
+    };
+    const results = Object.entries(minimums).map(([id, minimum]) => {
+      const topic = { ...item, id };
+      return {
+        id,
+        valid: validateQuestionPool(topic, pool().slice(0, minimum)),
+        belowMinimum: validateQuestionPool(topic, pool().slice(0, minimum - 1)),
+      };
+    });
+    expect(results).toEqual(
+      Object.entries(minimums).map(([id, minimum]) => ({
+        id,
+        valid: [],
+        belowMinimum: [`${id}: fewer than ${minimum} questions`],
+      })),
+    );
   });
 
   it("requires nonempty unique question IDs", () => {
@@ -66,7 +94,7 @@ describe("question pool validation", () => {
       questions[0].id = id;
       expect
         .soft(validateQuestionPool(item, questions), `ID: ${id}`)
-        .toEqual([`agents-md: invalid or duplicate question ID ${id}`]);
+        .toEqual([`example-topic: invalid or duplicate question ID ${id}`]);
     }
   });
 

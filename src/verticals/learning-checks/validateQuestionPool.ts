@@ -2,14 +2,34 @@ import type { Question } from "../../shared/question";
 
 import type { SourceOwner } from "./sourceOwner";
 
+// Approved existing-pool minima after removing context-dependent questions.
+// New pools still require 25 questions; these exceptions do not permit further shrinkage.
+const reviewedPoolMinimums = new Map<string, number>([
+  ["human-ai-responsibility", 24],
+  ["agents-md", 24],
+  ["ears-requirements", 22],
+  ["research-plan-tasks", 24],
+  ["archunit-for-java-architecture", 24],
+  ["design-and-legacy-specification", 7],
+  ["context-selection-and-reset", 24],
+  ["codegraphs-for-large-repos", 13],
+  ["token-efficiency-tools", 23],
+  ["automation-value-and-gates", 19],
+  ["agent-context-handoffs", 20],
+  ["agent-tool-and-mcp-permissions", 20],
+  ["refactorings-and-migrations-with-openrewrite", 5],
+  ["compare-parallel-and-serial-agent-work", 21],
+  ["coding-harness-design", 12],
+  ["versioned-library-docs-with-context7", 24],
+]);
+
 export function validateQuestionPool(
   item: SourceOwner,
   questions: readonly Question[],
 ): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
-  // Quellenprüfung November 2026: TK21 entfernt, keine Ersatzfragen beauftragt.
-  const minimum = item.id === "token-efficiency-tools" ? 24 : 25;
+  const minimum = reviewedPoolMinimums.get(item.id) ?? 25;
   if (questions.length < minimum)
     errors.push(`${item.id}: fewer than ${minimum} questions`);
 

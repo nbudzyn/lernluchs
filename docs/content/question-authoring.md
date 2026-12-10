@@ -16,6 +16,15 @@ Zusätzlich gelten die [Quellenregeln](source-selection.md) bei Quellenwahl oder
 
 ## Frage und Antworten formulieren
 
+- Jede Frage muss für sich kontextfrei verständlich und eindeutig beantwortbar sein:
+  Eine sachkundige Person darf andere Quellen zur selben Materie gelernt haben.
+  Sie muss weder vorherige Fragen noch genau die verlinkte Primärquelle, deren Beispiele,
+  Fallstudie oder Formulierungen kennen. Frage und Optionen müssen den benötigten
+  fachlichen Geltungsbereich eindeutig benennen; der Pool- oder Themenname genügt nicht.
+  Verweise wie „das Beispiel“, „die Autoren“, „der beschriebene Ablauf“ oder „laut SDK“
+  sind ohne eindeutigen Bezug unzulässig. Ein benötigtes Szenario gehört vollständig
+  in die Frage, ohne die Lösung vorwegzunehmen. Nicht kontextfreie Fragen entfernen.
+
 - Jede Frage hat genau eine eindeutig richtige Antwort und drei bis fünf plausible Optionen. Falsche Optionen sind plausibel und eindeutig
   falsch; „nur“, „ausschließlich“, „immer“, „nie“ und vergleichbare verräterische Absolutformulierungen sind darin verboten.
 - Erkläre je Option kurz, warum sie richtig oder falsch ist, mit konkretem Quellenbezug. Verlinke möglichst den tragenden Originalabschnitt;
@@ -23,6 +32,9 @@ Zusätzlich gelten die [Quellenregeln](source-selection.md) bei Quellenwahl oder
 - Quellenlinks erst nach bewusster Nutzeraktion öffnen. Unerreichbare externe Links dürfen Lesen und Beantworten nicht verhindern.
 - Nach unabhängiger Prüfung müssen je betroffenem neuen Pool mindestens 25 fachlich unterschiedliche, gültige Fragen verbleiben.
   Spätere Specs dürfen für ihren Umfang einen höheren Mindestbestand festlegen.
+  Für ausdrücklich beauftragte Bereinigungen bestehender Pools darf die aktive Spec
+  kleinere Bestände ohne Ersatzfragen zulassen; die freigegebenen Mindestbestände
+  werden im Validator festgehalten. Mindestens fünf Fragen für einen Lerncheck erhalten.
 
 ## Plausible Falschantworten entwickeln
 
@@ -56,7 +68,10 @@ Code-Subagentenreview getrennt; korrigierte Fragen werden weiterhin erneut gepr�
    Unsicherheiten, bewusste Auslassungen und begründete Quellenänderungen in der Spec.
 2. Erstelle einen kopierbaren Prompt zur unabhängigen externen KI-Prüfung mit **allen Fragen der betroffenen Themen**: stabile Fragen-IDs,
    Optionen, richtige Antwort, Erklärung je Option und Quellen-URLs. Er soll fachliche Fehler, Mehrdeutigkeit, schwache Ablenkungen und
-   unzutreffende Quellenbezüge prüfen und nur eine sehr kurze Liste beanstandeter Fragen-IDs liefern. Der Nutzer führt die Prüfung aus
+   unzutreffende Quellenbezüge und fehlende Kontextfreiheit prüfen und nur eine sehr kurze Liste beanstandeter Fragen-IDs liefern.
+   Jede Frage dazu isoliert samt Optionen betrachten: Ist sie auch ohne vorherige Fragen
+   und ohne Kenntnis der konkreten Quellenbeispiele für eine sachkundige Person eindeutig?
+   Der Nutzer führt die Prüfung aus
    und gibt das Ergebnis zurück.
 3. Entferne beanstandete Fragen oder kläre und korrigiere sie vor Integration fachlich. Korrigierte Fragen erneut unabhängig prüfen.
    Ergänze nötigenfalls Fragen bis zum Mindestbestand nach der Prüfung.

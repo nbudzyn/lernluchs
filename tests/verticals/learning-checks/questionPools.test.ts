@@ -1,5 +1,6 @@
 import { fingerprint } from "../../shared/fingerprint";
 import { describe, expect, it } from "vitest";
+import { contextDependentQuestions } from "./contextDependentQuestions";
 
 import {
   availableLearningCheckTopicIds,
@@ -56,9 +57,20 @@ const weakExamples: Record<string, string[]> = {
 };
 
 describe("questionPools", () => {
+  it("removes reviewed questions that require an unstated context", () => {
+    const remaining = [];
+    for (const [topicId, removedIds] of Object.entries(
+      contextDependentQuestions,
+    )) {
+      const ids = questionsForTopic(topicId)!.map(({ id }) => id);
+      for (const id of removedIds)
+        if (ids.includes(id)) remaining.push(`${topicId}/${id}`);
+    }
+    expect(remaining, "questions requiring an unstated context").toEqual([]);
+  });
   it("removes the obsolete Caveman Code maintenance claim without replacing it", () => {
     const questions = questionsForTopic("token-efficiency-tools")!;
-    expect.soft(questions).toHaveLength(24);
+    expect.soft(questions).toHaveLength(23);
     expect(questions.map(({ id }) => id)).not.toContain("TK21");
   });
   it("reuses deeply immutable pools and the published topic ID list", () => {
@@ -100,7 +112,7 @@ describe("questionPools", () => {
       );
       expect
         .soft(distractors.length, `${topicId}: distractor count`)
-        .toBeGreaterThanOrEqual(50);
+        .toBeGreaterThanOrEqual(questions.length * 2);
       for (const { question, option } of distractors) {
         const context = `${topicId}/${question.id}/${option.id}`;
         expect
@@ -156,13 +168,13 @@ describe("questionPools", () => {
     }
   });
 
-  it("preserves the reviewed questions after consolidation, TK21 removal and OKF source migration", async () => {
+  it("preserves every retained question after removing context-dependent questions", async () => {
     const questions = availableLearningCheckTopicIds
       .flatMap((id) => questionsForTopic(id)!)
       .sort((a, b) => a.id.localeCompare(b.id));
     expect(availableLearningCheckTopicIds).toHaveLength(42);
     expect(await fingerprint(questions)).toBe(
-      "0cb1ca9188d1e480903f1d671399f78dc87d9cbaf888601d6d487f48c006e450",
+      "992cc53a113b95b055ea26cca14f8129dc7a5e2299d7cb8db5a5f1f8fbf3d483",
     );
   });
 });

@@ -8,13 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Fragen entfernen, die nicht kontextfrei sind
-Aus allen Lerntests diejenigen Testfragen entfernen, die ohne Kontext nicht zu verstehen / nicht zu beantworten sind.
-- Beispielweise Fragen, die sich auf "das Beispiel" beziehen
-
-Ein sachkundiger Benutzer soll die Fragen richtig beantworten können, auch wenn er nicht genau diese Primärquellen gelesen hat (also z.B.
-nicht "das Beispiel" kennt) - sondern andere Quellen, die dieselbe Materie mit anderen Beispielen erklären.
-
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
 
