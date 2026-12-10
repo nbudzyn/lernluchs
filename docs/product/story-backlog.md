@@ -463,6 +463,8 @@ OWASP Dependency Check einbinden?
 
 - Immer? Nach jeder Änderung von... was? Am Ende vor dem Commit? Vor jedem install...?
 
+Keine Abhängigkeiten ins Netz hochladen!!
+
 ## Prozess schärfen, ggf. vereinfachen
 Prozess schärfen, ggf. vereinfachen
 - Entwickeln immer in dem Workspace, der für die Session gewählt wurde?
@@ -518,32 +520,6 @@ Regelmäßig nachfragen:
 - Können wir ein gecodetes kleines Tool gebrauchen, dass dir beim nächsten Mal bei Aufgabe X hilft?
 - Würde uns ein eigener Skill helfen?
 - Sollte man die Doku fürs nächste Mal anpassen, um Zeit / Tokens zu sparen?
-
-## Initial in einem Projekt angewendet / umfassend in einem Projekt umgesetzt
-
-Zusätzlich zu "nicht gelernt" / "gelernt" gibt es einen weiteren Status je Thema: Die Praxiserfahrung (--> Glossar!).
-
-Praxiserfahrung wird manuell angegeben - dazu gibt es in der Themenliste (--> Glossar!) ein weiteres Icon rechts neben dem Testfragen-Icon,
-das eine kleine Ansicht öffnet.
-
-- Die neue Ansicht ist gestaltet wie die Testfragen-Ansicht (Lernchecks)
-- Der Benutzer wählt dort manuell zwischen:
-    - Nicht angewendet
-    - Initial in einem Projekt angewendet
-    - Umfassend in einem Projekt umgesetzt
-    - In Leib und Blut übergegangen (bitte weniger emphatisch formuliert)
-- Es muss 1 Auswahl getroffen werden, die Auswahl wird sofort gespeichert
-- Alternativ kann der User auch abbrechen, denn bleibt die bisherige Auswahl erhalten.
-
-Implizit gilt für alle (alten und neuen) Themen: "Nicht angewendet"
-
-Die Praxiserfahrung wird (analog zum grünen Haken für "gelern") in der Themenliste durch ein Symbol angezeigt.
-
-- Nicht angewendet: Kein Symbol
-- Initial in einem Projekt angewendet: Symbol soundso
-- Umfassend in einem Projekt umgesetzt: Symbol soundso
-- In Leib und Blut übergegangen: Symbol soundso
-- Falls nötig werden Symbole nach den Projektregeln als Grafiken erzeugt (oder textuelle Zeichen in einer Farbe)
 
 ## Nichtbestehen auf Wunsch lokal speichern
 
@@ -625,13 +601,9 @@ ergänzen.
 
 ## Aktualisierte und ersetzte Themen nachvollziehen
 
-Lernende erkennen bei einem geänderten oder ersetzten Thema das geänderte fachliche Prüfdatum und gegebenenfalls einen Nachfolger. Ein archiviertes
-Thema bleibt lesbar, damit frühere Lernschritte nachvollziehbar sind. Redaktionell werden fachliche Prüfung und bloße Textänderung getrennt
-erfasst. Tests prüfen Archivierung und Nachfolgerhinweis.
+Lernende erkennen bei einem geänderten oder ersetzten Thema das geänderte fachliche Prüfdatum.
 
 Vertikale: Themen
-
-Dokumentation nach Umsetzung: Archivierungs- und Nachfolgerregeln knapp in Produktstand und redaktioneller Richtlinie ergänzen.
 
 ## Persönliche Hinweise zu Themen festhalten
 
@@ -695,26 +667,6 @@ Browser-Tests prüfen Export, Vorschau, Import und Fehlerfall.
 Vertikalen: Lernstand, PWA/Zuverlässigkeit
 
 Dokumentation nach Umsetzung: Exportformat, Importregeln und Datenschutz knapp in Produktstand und Architektur ergänzen.
-
-## Inhaltsversionen von Themen und gelerntem Stand berücksichtigen
-
-Erst mit dieser Story erhalten Themen fachliche Inhaltsversionen. Jede Änderung an einem Thema erzeugt eine neue Inhaltsversion. Zusätzliche
-Fragen dürfen jederzeit zu einer bestehenden Inhaltsversion hinzukommen, ohne deren Nummer zu ändern. Quellen und Fragen sind jeweils einer
-konkreten Inhaltsversion zugeordnet.
-
-Wird ein Thema beantwortet, wird die zugehörige Inhaltsversion beim Speichern des Lernstands mitgeführt. Die Anzeige unterscheidet, ob ein
-Thema in der aktuellen Inhaltsversion oder nur in einer älteren gelernt wurde. Ein späterer Versionswechsel löscht den bisherigen Lernstand
-nicht. **Offene Frage für die spätere Spec:** Wird die Version schon nach jeder Antwort oder erst nach bewusster Bestätigung dauerhaft
-gespeichert? Die Änderungs-Spec legt außerdem die genaue Versions- und Migrationsregel fest, auch für Lernstand ohne bisherige
-Inhaltsversion und für reine Quellenänderungen. Browser-Tests prüfen Lernen, Versionswechsel, ältere Lernstände und zusätzliche Fragen ohne
-Versionswechsel.
-
-Bis zur Umsetzung dieser Story gibt es keine fachlichen Inhaltsversionen. Eine technische App- oder Buildnummer der Themen ist davon getrennt.
-Die betroffenen Vertikalen Themen, Lernchecks und Lernstand werden für die Umsetzung in Schritte mit höchstens zwei Vertikalen pro
-fachlichem Commit geschnitten.
-
-Dokumentation nach Umsetzung: Versionsregeln und Bezug von Fragen, Quellen und Lernstand knapp in Produktstand, Architektur und
-redaktioneller Richtlinie ergänzen.
 
 ## Persönlichen Zustand ohne Login zwischen Geräten synchronisieren
 
