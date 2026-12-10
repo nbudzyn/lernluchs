@@ -1622,6 +1622,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Wie Markdown-Pläne deinen KI-Code retten",
+          url: "podcasts/research-plan-tasks-update-2026-12.m4a",
+          relevanceId: "research-plan-tasks",
+          duration: "20:31",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-10",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/8932be36-08e1-4ce6-ab5c-70d96050e9a5/artifact/d85b9288-45d3-42e8-a724-7019628c189e",
+          publishedAt: "2026-12-10",
+        },
+        {
           relevanceId: "research-plan-tasks",
           title: "Warum KI-Agenten ohne Markdown-Plan scheitern",
           url: "podcasts/research-plan-tasks-1.m4a",
@@ -2271,6 +2286,21 @@ export const topics: Topics = {
           checkedAt: "2026-12-10",
         },
 
+        {
+          title:
+            "Aktualisierung Dezember 2026: Von Chunking bis GraphRAG im Enterprise",
+          url: "podcasts/rag-pipelines-update-2026-12.m4a",
+          relevanceId: "rag-pipelines",
+          duration: "20:13",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-10",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/5ff355f4-b0d2-40b4-93de-14082c7c4acb/artifact/9c23008d-15d2-4419-9a7b-a20c48fd6244",
+          publishedAt: "2026-12-10",
+        },
         {
           relevanceId: "rag-pipelines",
           title:
@@ -4941,6 +4971,21 @@ export const topics: Topics = {
           checkedAt: "2026-12-10",
         },
 
+        {
+          title:
+            "Aktualisierung Dezember 2026: Warum 100 Prozent Test Coverage dich anlügt",
+          url: "podcasts/test-strength-and-assertions-update-2026-12.m4a",
+          relevanceId: "mutation:test-strength-and-assertions",
+          duration: "18:47",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-10",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/114cf0b3-1700-4ece-8738-552ece7ab6e4/artifact/a2121155-5d2b-49d9-be05-a30c7ea290d9",
+          publishedAt: "2026-12-10",
+        },
         {
           relevanceId: "mutation:test-strength-and-assertions",
           title: "Philipp Lackner – schwache KI-Tests mit PIT aufdecken",

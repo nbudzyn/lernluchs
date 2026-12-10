@@ -8,14 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Drei beauftragte Aktualisierungspodcasts übernehmen
-
-Die bereits beauftragten Folgen zu RAG-Pipelines, Tests/Zusicherungen und
-Recherche/Planung prüfen und ohne Doppelbeauftragung übernehmen. Deutsche Sprache,
-tatsächliche Laufzeit, Aktualisierungsfokus Dezember 2026 und öffentlichen Zugriff
-prüfen; M4A vor älteren Sekundärquellen einbinden. Bestehende Folgen erhalten.
-Lokalen Auftragsstand wiederverwenden, Wiedergabe in der App nachweisen.
-
 ## 18 weitere Aktualisierungspodcasts erstellen und einbinden
 
 Je eine Folge ausschließlich zu den Ergänzungen vom Dezember 2026 erstellen:

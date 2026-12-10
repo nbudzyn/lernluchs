@@ -850,8 +850,9 @@ describe("public content topics", () => {
           notebookUrl.test(source.previousCompletionUrl ?? source.url),
       ),
     );
-    // Migrierter Bestand plus vier Aktualisierungen vom Dezember.
-    expect(notebookSources).toHaveLength(83);
+    // 80 migrierte Folgen plus sechs Aktualisierungen vom Dezember
+    // (je drei vom 06.12. und 10.12.2026).
+    expect(notebookSources).toHaveLength(86);
     expect(new Set(notebookSources.map((source) => source.url)).size).toBe(
       notebookSources.length,
     );
@@ -877,107 +878,139 @@ describe("public content topics", () => {
       expect.soft(file?.isFile() && file.size > 0, source.title).toBe(true);
     }
   });
-  it("places the new primary-source podcasts first and retains the earlier audio", () => {
-    // Bewusste redaktionelle Abnahme der geprüften Laufzeiten und Bestandsquellen.
-    const updateUrls: Record<string, string> = {
-      "agent-protocol-integration":
-        "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
-      "versioned-library-docs-with-context7":
-        "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
-      "design-and-legacy-specification":
-        "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
-      "token-efficiency-tools":
-        "https://notebook.google.com/notebook/2bd3ad40-6db7-4ef5-8dac-350448099a89/artifact/d6ff40b6-78ec-47f6-bf4c-1d58bd14af6d",
-      "open-knowledge-format":
-        "https://notebook.google.com/notebook/f4fdeb4c-1bf6-4afb-a262-575ee3d26afe/artifact/88fad341-ba98-4457-8af3-b5bbf3c5e42f",
-      "refactorings-and-migrations-with-openrewrite":
-        "https://notebook.google.com/notebook/36d5b562-aed2-4927-85ea-eccb53409037/artifact/7a6fd3f0-fcc1-4fa3-9c16-e7e91655a9d3",
-      "model-and-api-lifecycle":
-        "https://notebook.google.com/notebook/5baa409a-dcbf-4afb-858c-7508f2411dba/artifact/221e6e34-b7f9-48c6-b429-515667650442",
-    };
-    for (const [id, duration, checkedAt, oldUrls] of [
-      [
-        "agent-skills-and-commands",
-        "22:33",
-        "2026-10-21",
-        ["https://notebooklm.link.google/3r54pMvsIYVd"],
-      ],
-      [
-        "research-plan-tasks",
-        "20:03",
-        "2026-10-21",
-        [
-          "https://notebook.google.com/notebook/e8f2213d-6d4e-4a47-a523-fd9163a6a96e/artifact/afab811e-4bd2-4fb2-96fc-59406ac984be",
+  it("places each adopted update podcast first and retains the earlier audio", () => {
+    // Bewusste redaktionelle Abnahme: je Thema die geprüfte Laufzeit, der
+    // Markierungsschlüssel der übernommenen Folge und alle bisherigen Folgen.
+    const cases = [
+      {
+        topicId: "agent-skills-and-commands",
+        duration: "22:33",
+        checkedAt: "2026-10-21",
+        completionUrl:
+          "https://notebook.google.com/notebook/ae71e380-e0d3-4e72-b918-7d0640e22297/artifact/e2cbd97e-5cb1-4bff-9573-bd9a94f36f8c",
+        earlier: [
+          "https://notebooklm.link.google/3r54pMvsIYVd",
+          "https://www.youtube.com/watch?v=-qwEBmCo2f8",
+          "https://www.youtube.com/watch?v=fOxC44g8vig",
+          "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
+          "https://www.youtube.com/watch?v=qYNs80FKIVc",
         ],
-      ],
-      [
-        "spec-driven-development-openspec",
-        "19:12",
-        "2026-12-06",
-        [
+      },
+      {
+        topicId: "research-plan-tasks",
+        duration: "20:31",
+        checkedAt: "2026-12-10",
+        completionUrl:
+          "https://notebook.google.com/notebook/8932be36-08e1-4ce6-ab5c-70d96050e9a5/artifact/d85b9288-45d3-42e8-a724-7019628c189e",
+        earlier: [
+          "https://notebook.google.com/notebook/4d11bf4c-c3b3-4f0e-a69e-8dc0be511835/artifact/13a375b4-f5fd-4e99-aa84-9c0565a3b164",
+          "https://notebook.google.com/notebook/e8f2213d-6d4e-4a47-a523-fd9163a6a96e/artifact/afab811e-4bd2-4fb2-96fc-59406ac984be",
+          "https://www.youtube.com/watch?v=JDX-ljnaW2A",
+          "https://www.youtube.com/watch?v=xJQuF02NAK8",
+          "https://www.youtube.com/watch?v=WNx-s-RxVxk",
+          "https://www.youtube.com/watch?v=kZ-zzHVUrO4",
+        ],
+      },
+      {
+        topicId: "spec-driven-development-openspec",
+        duration: "19:12",
+        checkedAt: "2026-12-06",
+        completionUrl:
+          "https://notebook.google.com/notebook/f2b52aa6-b183-418f-9ccd-4704b4215e03/artifact/e80d0eaf-1012-486f-8987-e9ae47e3aaa6",
+        earlier: [
           "https://notebook.google.com/notebook/e3f5dc74-c796-45e0-bd67-c188051843ab/artifact/a1c155d2-5eab-487b-bf11-f5cdbd5c260d",
           "https://notebook.google.com/notebook/b660f74e-9aa5-422a-bfca-f4b5935c11c0/artifact/fe6aa068-4945-4013-a02f-52cc1db8b771",
           "https://notebooklm.link.google/wZfxiPXJMLxP",
+          "https://www.youtube.com/watch?v=P4EwAIflyq8",
+          "https://www.youtube.com/watch?v=YHPMs252Opc",
+          "https://www.youtube.com/watch?v=raPTOBUpc3M",
+          "https://www.youtube.com/watch?v=fsVX9OfkFi0",
+          "https://www.youtube.com/watch?v=z6MWGIa-bos",
+          "https://www.youtube.com/watch?v=qQZENQkraT4",
         ],
-      ],
-      [
-        "agent-evals-and-traces",
-        "23:00",
-        "2026-10-24",
-        ["https://notebooklm.link.google/LxibEYMXuVso"],
-      ],
-      [
-        "agent-protocol-integration",
-        "20:12",
-        "2026-11-29",
-        [
+      },
+      {
+        topicId: "agent-evals-and-traces",
+        duration: "23:00",
+        checkedAt: "2026-10-24",
+        completionUrl:
+          "https://notebook.google.com/notebook/e5136ac5-e0b6-4e20-95b4-4bbc839ddc35/artifact/06446223-ae06-41f8-ad1e-74530716cb61",
+        earlier: [
+          "https://notebooklm.link.google/LxibEYMXuVso",
+          "https://www.testmuai.com/blog/build-trustworthy-ai-agents/",
+        ],
+      },
+      {
+        topicId: "agent-protocol-integration",
+        duration: "20:12",
+        checkedAt: "2026-11-29",
+        completionUrl:
+          "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
+        earlier: [
           "https://notebook.google.com/notebook/eaa1e619-f45e-4055-bb61-5bab8de704bf/artifact/dadbcad1-8cc5-4279-8474-199ff40295a1",
           "https://notebooklm.link.google/fmEZjflpZjTm",
+          "https://www.infoq.com/news/2026/08/mcp-stateless-gateway/",
         ],
-      ],
-      [
-        "versioned-library-docs-with-context7",
-        "14:01",
-        "2026-11-29",
-        ["https://notebooklm.link.google/8eFGLrldN073"],
-      ],
-      [
-        "task-based-model-routing",
-        "23:30",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "versioned-library-docs-with-context7",
+        duration: "14:01",
+        checkedAt: "2026-11-29",
+        completionUrl:
+          "https://notebook.google.com/notebook/0d96e3fa-020b-410b-8a4f-625e6351cfc5/artifact/e9e9fa64-45a8-4be7-852d-dddf96096736",
+        earlier: [
+          "https://notebooklm.link.google/8eFGLrldN073",
+          "https://www.youtube.com/watch?v=9RiTjWRT8kA",
+          "https://www.youtube.com/watch?v=Tk4y63IsA4s",
+          "https://www.youtube.com/watch?v=IJipWGrElhE",
+          "https://www.youtube.com/watch?v=-ls0D-rtET4",
+        ],
+      },
+      {
+        topicId: "task-based-model-routing",
+        duration: "23:30",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/e0ee0994-81f4-4a2b-88a3-832438ac23a9/artifact/a1c6561d-bed3-42e2-870f-f6540e111095",
+        earlier: [
           "https://notebooklm.link.google/cMwKUNuKYShC",
           "https://www.ibm.com/think/topics/agent-gateway",
           "https://www.youtube.com/watch?v=cdvNTmDIvec",
         ],
-      ],
-      [
-        "model-and-api-lifecycle",
-        "21:11",
-        "2026-11-28",
-        [
+      },
+      {
+        topicId: "model-and-api-lifecycle",
+        duration: "21:11",
+        checkedAt: "2026-11-28",
+        completionUrl:
+          "https://notebook.google.com/notebook/5baa409a-dcbf-4afb-858c-7508f2411dba/artifact/221e6e34-b7f9-48c6-b429-515667650442",
+        earlier: [
           "https://notebook.google.com/notebook/4db1470e-29f0-46d0-a10f-79c2d6a5d232/artifact/0efb3e6f-d82e-4913-b717-1eb581ebb103",
           "https://notebooklm.link.google/dJnOZfMw39BC",
           "https://martinfowler.com/articles/gen-ai-patterns/",
         ],
-      ],
-      [
-        "refactorings-and-migrations-with-openrewrite",
-        "18:12",
-        "2026-11-28",
-        [
+      },
+      {
+        topicId: "refactorings-and-migrations-with-openrewrite",
+        duration: "18:12",
+        checkedAt: "2026-11-28",
+        completionUrl:
+          "https://notebook.google.com/notebook/36d5b562-aed2-4927-85ea-eccb53409037/artifact/7a6fd3f0-fcc1-4fa3-9c16-e7e91655a9d3",
+        earlier: [
           "https://notebook.google.com/notebook/4a21743d-3270-4920-a694-4c25f4e531e3/artifact/d63f9455-4c09-4a79-97d9-fe08f6f6dccc",
           "https://notebooklm.link.google/koj4x9y1KFDR",
           "https://www.youtube.com/watch?v=e4R6AZHpAD8",
           "https://www.youtube.com/watch?v=6LGL64AwEEY",
           "https://www.youtube.com/watch?v=50mhP1SBTis",
         ],
-      ],
-      [
-        "design-and-legacy-specification",
-        "12:58",
-        "2026-11-28",
-        [
+      },
+      {
+        topicId: "design-and-legacy-specification",
+        duration: "12:58",
+        checkedAt: "2026-11-28",
+        completionUrl:
+          "https://notebook.google.com/notebook/8382adb5-cf70-4292-8606-063ded9faec9/artifact/b4a39ffa-e0bc-4176-82f7-e7b3e0b9613a",
+        earlier: [
           "https://notebook.google.com/notebook/e3146540-4862-4f85-a548-e13ceb9b0ad6/artifact/10bf36a3-b005-438a-ae65-35c950f738eb",
           "https://notebooklm.link.google/FkCKFPc1qhmF",
           "https://www.youtube.com/watch?v=3wPZGfSiWYw",
@@ -985,133 +1018,197 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=P_6eDL1aqtA&t=411s",
           "https://www.youtube.com/watch?v=UiU6khrBuV8",
         ],
-      ],
-      [
-        "codegraphs-for-large-repos",
-        "13:32",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "codegraphs-for-large-repos",
+        duration: "13:32",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/f2fc9664-9a43-4b1a-8410-ec877e1c9bba/artifact/443597d6-9964-492d-9f73-8f7de5d9ec22",
+        earlier: [
           "https://notebooklm.link.google/he847C693xb5",
           "https://www.youtube.com/watch?v=3GuP8gdE2Fk",
           "https://www.youtube.com/watch?v=5kAJ7CA7ZB4",
           "https://www.youtube.com/watch?v=Xr2MjfirjqA",
           "https://www.dsebastien.net/jetbrains-context/",
         ],
-      ],
-      [
-        "coding-agent-context-and-trust-boundaries",
-        "23:45",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "coding-agent-context-and-trust-boundaries",
+        duration: "23:45",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/abd9c365-49cd-42c2-b847-0e628eaf9f3d/artifact/374d1ad8-f7a8-4fa0-af3c-87f76e92ad4d",
+        earlier: [
           "https://notebook.google.com/notebook/b48701c3-1b7f-47f7-9725-242e0a8f22e8/artifact/eb2c1bae-2423-483a-b5ad-2289bd1afca4",
           "https://www.youtube.com/watch?v=sPQfn_nGr30",
           "https://www.youtube.com/watch?v=5ZA1lTxTH3c",
           "https://www.youtube.com/watch?v=jrHRe9lSqqA",
           "https://www.youtube.com/watch?v=NH0plIdqDMk",
         ],
-      ],
-      [
-        "archunit-for-java-architecture",
-        "27:55",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "archunit-for-java-architecture",
+        duration: "27:55",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/39e76abf-63e1-41df-a746-72e302f6fca7/artifact/226c754e-e40c-4794-99c5-071552ed5e6e",
+        earlier: [
           "https://notebooklm.link.google/mNsAbcCSJbuy",
           "https://www.youtube.com/watch?v=hcT2yZRxRvg",
           "https://www.youtube.com/watch?v=FAykZTP4Aa4",
           "https://www.youtube.com/watch?v=ef0lUToWxI8",
           "https://www.youtube.com/watch?v=sGmhaizFcEA",
         ],
-      ],
-      [
-        "module-boundaries-and-public-interfaces",
-        "25:06",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "module-boundaries-and-public-interfaces",
+        duration: "25:06",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/98fbbd83-2a48-45f4-94b0-9bd075155d3c/artifact/c9fe67f9-c3f3-4e84-9435-8064fc4c77d6",
+        earlier: [
           "https://notebooklm.link.google/3gLdqqbwL36m",
           "https://www.youtube.com/watch?v=6PuLzd5rvAc",
           "https://www.youtube.com/watch?v=3KP5YiKLkeo",
           "https://www.youtube.com/watch?v=MGX-JfMl9-Y",
           "https://www.youtube.com/watch?v=89tplxrXJTU",
         ],
-      ],
-      [
-        "web-security-baseline",
-        "18:44",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "web-security-baseline",
+        duration: "18:44",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/02ced92f-9fe2-4d16-a43e-a138710f57a8/artifact/12778ed9-d818-4571-87cb-84b49cbd328e",
+        earlier: [
           "https://notebooklm.link.google/XF3Q0l2PVblq",
           "https://www.youtube.com/watch?v=R1KSXSd_lmk",
           "https://www.youtube.com/watch?v=qzvfKXynk-I",
           "https://www.youtube.com/watch?v=soFWS8NBcSU",
           "https://www.youtube.com/watch?v=5ZA1lTxTH3c",
         ],
-      ],
-      [
-        "protect-secrets-and-sensitive-data-with-ai",
-        "15:07",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "protect-secrets-and-sensitive-data-with-ai",
+        duration: "15:07",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/96789260-2d66-465c-b6ad-5beb35a81cb1/artifact/bd596799-dc7a-40f1-9dc2-665bc89f2116",
+        earlier: [
           "https://notebook.google.com/notebook/ffcf3f8a-7112-4ece-a5d0-7ca0440b8eda/artifact/eb19995d-ec09-4d27-8736-7f5266fd741d",
           "https://www.youtube.com/watch?v=yS0rEzcXfm4",
           "https://www.youtube.com/watch?v=BqekRTA6VCs",
           "https://www.youtube.com/watch?v=kyJ1vd7yEPc",
           "https://www.youtube.com/watch?v=LyfG7SGRiZA",
         ],
-      ],
-      [
-        "local-model-stack-evaluation",
-        "19:06",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "local-model-stack-evaluation",
+        duration: "19:06",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1502e464",
+        earlier: [
           "https://notebooklm.link.google/ecxzpX9FMo7r",
           "https://www.youtube.com/watch?v=M1j_uRqKMKI",
           "https://www.youtube.com/watch?v=i96JY0zzEZg",
           "https://www.youtube.com/watch?v=UtSSMs6ObqY",
           "https://www.youtube.com/watch?v=MAZUI4jGlU8",
         ],
-      ],
-      [
-        "dependency-security-assessment",
-        "19:17",
-        "2026-11-03",
-        [
+      },
+      {
+        topicId: "dependency-security-assessment",
+        duration: "19:17",
+        checkedAt: "2026-11-03",
+        completionUrl:
+          "https://notebook.google.com/notebook/57153066-87f3-4699-b975-8c4e0f307656/artifact/06d1d220-3c64-4a3d-82ae-1cf47587f972",
+        earlier: [
           "https://notebooklm.link.google/HEqpUp9TtMsa",
           "https://www.youtube.com/watch?v=2cEKEEJraDk",
           "https://www.youtube.com/watch?v=7IoXciSucw4",
           "https://www.youtube.com/watch?v=ee-jtLAmGnI",
           "https://www.youtube.com/watch?v=WqvCJLpwExY",
         ],
-      ],
-      [
-        "llm-fallibility-and-counterchecks",
-        "22:13",
-        "2026-12-10",
-        [
+      },
+      {
+        topicId: "llm-fallibility-and-counterchecks",
+        duration: "22:13",
+        checkedAt: "2026-12-10",
+        completionUrl:
+          "https://notebook.google.com/notebook/40b88499-eada-41b2-8851-766b43c0c6c2/artifact/733c58c3-cba9-4400-b326-dd75d25923e0",
+        earlier: [
+          "https://notebook.google.com/notebook/6e4945e5-4da3-451f-a55f-567d0752d498/artifact/d1d3e847-c26d-4e7a-94c3-869278079ad9",
           "https://notebooklm.link.google/oHeFwonSdM7H",
           "https://www.youtube.com/watch?v=-ttJuqi8Rho",
           "https://www.youtube.com/watch?v=cfqtFvWOfg0",
           "https://www.youtube.com/watch?v=bNRhppHct54",
           "https://www.youtube.com/watch?v=005JLRt3gXI",
         ],
-      ],
-      [
-        "token-efficiency-tools",
-        "23:22",
-        "2026-11-28",
-        ["https://notebooklm.link.google/PfVKsYCYeOHz"],
-      ],
-      [
-        "open-knowledge-format",
-        "28:26",
-        "2026-11-28",
-        ["https://notebooklm.link.google/3F9u8SJass7g"],
-      ],
-    ] as const) {
-      const topic = topics.items.find((item) => item.id === id);
+      },
+      {
+        topicId: "token-efficiency-tools",
+        duration: "23:22",
+        checkedAt: "2026-11-28",
+        completionUrl:
+          "https://notebook.google.com/notebook/2bd3ad40-6db7-4ef5-8dac-350448099a89/artifact/d6ff40b6-78ec-47f6-bf4c-1d58bd14af6d",
+        earlier: [
+          "https://notebooklm.link.google/PfVKsYCYeOHz",
+          "https://www.youtube.com/watch?v=vq70qWphRfk",
+          "https://www.youtube.com/watch?v=3BHcuLZhZgM",
+          "https://www.youtube.com/watch?v=_Fo9hfgTlMw",
+          "https://www.youtube.com/watch?v=fgIbgHMwtWg",
+        ],
+      },
+      {
+        topicId: "open-knowledge-format",
+        duration: "28:26",
+        checkedAt: "2026-11-28",
+        completionUrl:
+          "https://notebook.google.com/notebook/f4fdeb4c-1bf6-4afb-a262-575ee3d26afe/artifact/88fad341-ba98-4457-8af3-b5bbf3c5e42f",
+        earlier: [
+          "https://notebooklm.link.google/3F9u8SJass7g",
+          "https://www.youtube.com/watch?v=_LZJ-OiPzV0",
+          "https://www.youtube.com/watch?v=14C0E6pwBIQ",
+          "https://www.youtube.com/watch?v=wczuwg9EZdg",
+          "https://www.youtube.com/watch?v=5zUK_UB5HtY",
+        ],
+      },
+      {
+        topicId: "rag-pipelines",
+        duration: "20:13",
+        checkedAt: "2026-12-10",
+        completionUrl:
+          "https://notebook.google.com/notebook/5ff355f4-b0d2-40b4-93de-14082c7c4acb/artifact/9c23008d-15d2-4419-9a7b-a20c48fd6244",
+        earlier: [
+          "https://www.youtube.com/watch?v=UrqpEhTr8Ow",
+          "https://www.youtube.com/watch?v=xkPiDtqdQjs",
+        ],
+      },
+      {
+        topicId: "test-strength-and-assertions",
+        duration: "18:47",
+        checkedAt: "2026-12-10",
+        completionUrl:
+          "https://notebook.google.com/notebook/114cf0b3-1700-4ece-8738-552ece7ab6e4/artifact/a2121155-5d2b-49d9-be05-a30c7ea290d9",
+        earlier: [
+          "https://www.youtube.com/watch?v=sgKa3T3yykg",
+          "https://www.youtube.com/watch?v=ToDILLd_aTM",
+        ],
+      },
+    ];
+    for (const {
+      topicId,
+      duration,
+      checkedAt,
+      completionUrl,
+      earlier: expectedEarlier,
+    } of cases) {
+      const topic = topics.items.find((item) => item.id === topicId);
       const [newest, ...earlier] =
         topic?.sources.filter((source) => source.origin === "secondary") ?? [];
 
-      expect.soft(newest, id + ": erster Sekundärpodcast").toMatchObject({
+      expect.soft(newest, topicId + ": erster Sekundärpodcast").toMatchObject({
         type: "audio-summary",
         mediaType: "audio",
         origin: "secondary",
@@ -1119,20 +1216,21 @@ describe("public content topics", () => {
         checkedAt,
         duration,
       });
-      if (updateUrls[id]) {
-        expect
-          .soft(newest?.previousCompletionUrl ?? newest?.url, id)
-          .toBe(updateUrls[id]);
-      }
       expect
-        .soft(newest?.duration, id + ": Laufzeit")
+        .soft(
+          newest?.previousCompletionUrl ?? newest?.url,
+          topicId + ": Markierungsschlüssel",
+        )
+        .toBe(completionUrl);
+      expect
+        .soft(newest?.duration, topicId + ": Laufzeit")
         .toMatch(/^(?:\d+:)?\d{1,2}:[0-5]\d$/);
       expect
         .soft(
           earlier.map((source) => source.previousCompletionUrl ?? source.url),
-          id + ": bisherige Podcasts",
+          topicId + ": bisherige Folgen in Reihenfolge",
         )
-        .toEqual(expect.arrayContaining([...oldUrls]));
+        .toEqual([...expectedEarlier]);
     }
   });
   it("offers the Spring update before architecture and earlier Java podcasts", () => {
