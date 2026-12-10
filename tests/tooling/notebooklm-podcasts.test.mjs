@@ -14,6 +14,7 @@ import {
   assertExpectedSources,
   shareNotebook,
   openAudioMenu,
+  openPanel,
 } from "../../scripts/notebooklm-podcasts.mjs";
 
 const topic = {
@@ -21,6 +22,9 @@ const topic = {
   title: "Agent Skills",
   sourceUrls: ["https://example.org/skills", "https://example.org/evals"],
 };
+
+// Der Helfer hält die Bestätigung einer gespeicherten Linkfreigabe zwölf Sekunden offen.
+const shareConfirmCeiling = 20_000;
 
 it("keeps status and browser profiles outside the repository, including dot-prefixed children", () => {
   for (const directory of [".", "profile", "..status"])
@@ -165,6 +169,30 @@ describe("responsive NotebookLM controls", () => {
     },
   );
 
+  it.each([{ as: "button" }, { as: "tab" }])(
+    "opens the panel whose accessible name is offered as %j",
+    async ({ as: role }) => {
+      const page = await browser.newPage();
+      page.setDefaultTimeout(500);
+      try {
+        await page.setContent(
+          role === "tab"
+            ? `<div role="tablist"><button role="tab" aria-selected="false" onclick="window.opened='tab';this.setAttribute('aria-selected','true');document.getElementById('control').hidden=false">Studio</button></div><button id="control" hidden>Audio-Zusammenfassung</button>`
+            : `<button onclick="window.opened='button';document.getElementById('control').hidden=false">Studio</button><button id="control" hidden>Audio-Zusammenfassung</button>`,
+        );
+        await openPanel(page, "Studio");
+        expect(await page.evaluate(() => window.opened)).toBe(role);
+        expect(
+          await page
+            .getByRole("button", { name: /^Audio-Zusammenfassung/ })
+            .isVisible(),
+        ).toBe(true);
+      } finally {
+        await page.close();
+      }
+    },
+  );
+
   it("resumes existing sources without importing them again when checkbox labels differ", async () => {
     const page = await browser.newPage();
     page.setDefaultTimeout(500);
@@ -255,6 +283,8 @@ describe("responsive NotebookLM controls", () => {
         await page.close();
       }
     },
+    // Ohne gespeicherte Freigabe prüft der Helfer das Bestätigen bis zum Zeitfenster ab.
+    shareConfirmCeiling,
   );
 
   it("selects verified source checkboxes even when source buttons overlay their pointer area", async () => {
@@ -304,6 +334,32 @@ describe("responsive NotebookLM controls", () => {
     }
   });
 
+  it(
+    "waits for link access that persists only after a brief stale dialog state",
+    async () => {
+      const page = await browser.newPage();
+      page.setDefaultTimeout(1000);
+      try {
+        await page.setContent(`<button onclick="window.openShare()">Notebook freigeben</button>
+        <dialog>
+          <button role="combobox" id="access" aria-label="Eingeschränkt" onclick="document.querySelector('[role=option]').hidden=false">Zugriff</button>
+          <button role="option" hidden onclick="document.querySelector('#access').setAttribute('aria-label','Nutzer mit einem Link')">Linkzugriff</button>
+          <label><input type="checkbox">Kopien zulassen</label>
+          <button onclick="window.saved=(window.saved||0)+1;window.persistAt=Date.now()+3500;document.querySelector('dialog').close()">Speichern</button>
+          <button onclick="document.querySelector('dialog').close()">Fertig</button>
+        </dialog>
+        <script>window.saved=0;window.persistAt=0;window.openShare=()=>{const access=document.querySelector('#access');access.setAttribute('aria-label',window.saved&&Date.now()>window.persistAt?'Nutzer mit einem Link':'Eingeschränkt');document.querySelector('dialog').showModal();};</script>`);
+        const job = {};
+        await shareNotebook(page, job, () => {});
+        expect(job.shared).toBe(true);
+        expect(await page.evaluate(() => window.saved)).toBe(1);
+      } finally {
+        await page.close();
+      }
+    },
+    shareConfirmCeiling,
+  );
+
   it.each([false, true])(
     "persists a late copying change and rereads saved state (ignored save: %s)",
     async (ignoreSave) => {
@@ -334,6 +390,7 @@ describe("responsive NotebookLM controls", () => {
         await page.close();
       }
     },
+    shareConfirmCeiling,
   );
 
   for (const variant of [

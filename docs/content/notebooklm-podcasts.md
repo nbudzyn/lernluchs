@@ -69,6 +69,7 @@ Anpassung erfordern; Kontingente nicht durch Upgrade/Zahlung erweitern.
 1. Nach dem ersten Oberflächenfehler lokale Diagnose und aktuellen UI-Zustand prüfen. Den unverändert fehlschlagenden Skriptweg nicht für jedes weitere Thema wiederholen; vorhandene lokale Helfer im Statusverzeichnis prüfen und einen verifizierten Ablauf wiederverwenden.
 2. Freigabedialog vollständig laden lassen. „Kopien zulassen“ kann erst nach Auswahl des Linkzugriffs erscheinen. Nach dem Speichern die deaktivierte Kopieroption erneut prüfen.
 3. Erzeugungsschaltflächen können „Jetzt generieren“, „Erstellen“ oder „Später generieren“ heißen. Bei unklarem Ergebnis denselben Auftrag prüfen und auf erneutes Absenden verzichten.
+   Bereichsschaltflächen wie „Studio“ und „Sources“ können als Knopf oder als Reiter erscheinen; beide Angebote gleichberechtigt annehmen.
    Längenauswahl als Radiobutton oder Menüschaltfläche unterstützen; den zugänglichen Namen statt eingeblendeter Symboltexte prüfen. Die Quellenanzahl kann mit „Quellen“ beschriftet sein. Bei zunächst alten Freigabewerten den Dialog erneut öffnen und nur bestätigte gespeicherte Werte übernehmen.
 4. Der Helfer prüft die Original-URLs vor der Auswahl und vor der Konfiguration.
    Überlagerte Quellen-Checkboxen über Fokus und Leertaste bedienen, ohne die

@@ -8,11 +8,19 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## 18 weitere Aktualisierungspodcasts erstellen und einbinden
+## Ausstehende Aktualisierungspodcasts beauftragen, abrufen und einbinden
 
-Je eine Folge ausschließlich zu den Ergänzungen vom Dezember 2026 erstellen:
-`java-ai-applications`, `web-security-baseline`,
-`coding-agent-context-and-trust-boundaries`, `local-model-stack-evaluation`,
+Fortsetzung der ausdrücklich beendeten Story nach
+[Spec 0116](../changes/implemented/0116-eighteen-update-podcasts.md):
+je eine deutsche Folge ausschließlich zu den Ergänzungen vom Dezember 2026 für 18 Themen.
+Drei Folgen sind beauftragt und gestartet, 15 Aufträge sind vollständig vorbereitet.
+Auftragsstand und Browserprofil liegen außerhalb von Git und sind flüchtig: Fehlt
+der Stand, ergibt `plan` aus `topics.ts` dieselben Auftrags-Keys, wodurch
+Doppelaufträge auch danach ausgeschlossen bleiben.
+
+**Auftragsstand (Stand 11.12.2026):** beauftragt und gestartet `java-ai-applications`,
+`web-security-baseline`, `coding-agent-context-and-trust-boundaries`; vollständig
+importiert, nicht beauftragt `local-model-stack-evaluation`; geplant
 `coding-agent-interface-selection`, `spec-driven-development-openspec`,
 `agent-skills-and-commands`, `codegraphs-for-large-repos`,
 `module-boundaries-and-public-interfaces`, `tdd-for-domain-behavior`,
@@ -20,10 +28,41 @@ Je eine Folge ausschließlich zu den Ergänzungen vom Dezember 2026 erstellen:
 `deterministic-agent-verification-gates`, `agent-evals-and-traces`,
 `dependency-security-assessment`, `review-and-accept-ai-generated-changes`,
 `coding-harness-design`, `focused-git-commits`.
-Lokale Vorbereitungen erhalten; die drei unvollständigen Importe für Java-KI,
-Web-Sicherheit und Vertrauensgrenzen zuerst vervollständigen. Nur kostenlose Wege,
-keine Doppelaufträge. Übernahme und App-Wiedergabe nach Podcast-Ablauf prüfen.
-Pro Commit höchstens zwei fachliche Vertikalen.
+
+**Umfang:**
+1. Auftragsstand unangemeldet prüfen (`check` je Thema): Fertigstellung, generierter
+   Titel, tatsächliche Laufzeit, Deutsch und Anzahl importierter Primärquellen.
+2. Die 15 vorbereiteten Aufträge beauftragen, sobald die Oberfläche wieder einen der
+   beiden kostenlosen Wege anbietet; sofortige und spätere Erzeugung ausschöpfen und
+   nach jedem bestätigten Auftrag das nächste Thema nehmen.
+3. Fertige Folgen nach [Podcast-Ablauf](../content/notebooklm-podcasts.md) übernehmen:
+   M4A laden, `public/podcasts/<topicId>-update-2026-12.m4a`, Titel
+   `Aktualisierung Dezember 2026: <generierter Folgentitel>`, eigene
+   `publishedAt`/`checkedAt`, `previousCompletionUrl` als Markierungsschlüssel,
+   jeweils erster Eintrag vor den bisherigen Sekundärquellen. Bestandszahl der
+   NotebookLM-Folgen von 86 auf 104 erhöhen (ohne `java-ai-applications` 103).
+4. Vor der Übernahme von `java-ai-applications` die ausdrücklich freigegebene
+   redaktionelle Entscheidung einholen, welche der 20 bestehenden Quellen entfällt;
+   ohne diese Freigabe wird diese Folge nicht eingeordnet und die übrigen 17 Folgen
+   werden ohne sie übernommen.
+5. Arbeitsnotebooks nach gesicherter Einbindung und geprüfter Wiedergabe löschen.
+
+**Akzeptanz:**
+- Jede beauftragte Folge ist als lokale Audiodatei mit eigenem Themeneintrag
+  eingebunden oder einzeln mit Grund ausgestellt; kein Thema hat zwei Aufträge.
+- Wiedergabe im lokalen Browser mit tatsächlicher Medienlaufzeit, Reihenfolge vor den
+  älteren Folgen und Datumsangabe „Dez. 26“.
+- Bestehende Folgen und Primärquellen unverändert; keine Quelle ohne ausdrückliche
+  Freigabe entfernt.
+- Kein Abo, kein Upgrade, keine bezahlte API, kein Warten auf eine
+  Kontingentrücksetzung; weiterhin ausstehende Themen einzeln melden.
+- Übernahme und Bereinigung im selben Commit wie die Spec-Archivierung, höchstens
+  zwei fachliche Vertikale.
+
+Grundlagen: [Podcast-Ablauf](../content/notebooklm-podcasts.md) besonders
+„Bei geänderter Oberfläche“, [Inhalts- und Podcastplan](../changes/implemented/0113-content-updates.md#inhalts--und-podcastplan).
+Der Helfer `scripts/notebooklm-podcasts.mjs` versteht Knopf- und Reiter-Angebot sowie
+die verzögert bestätigte Linkfreigabe bereits.
 
 ## Mehrdeutiges „Vertrag“ in übrigen Vertikalen präzisieren
 

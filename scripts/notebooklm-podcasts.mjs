@@ -202,8 +202,13 @@ export function buildPodcastJob(topic, date) {
 }
 
 export async function openPanel(page, name) {
-  const button = page.getByRole("button", { name, exact: true });
-  if (await button.isVisible()) await button.click();
+  // Die Bereiche werden je nach Ansicht als Knopf oder als Reiter angeboten.
+  const trigger = page
+    .getByRole("button", { name, exact: true })
+    .or(page.getByRole("tab", { name, exact: true }))
+    .filter({ visible: true })
+    .first();
+  if (await trigger.isVisible()) await trigger.click();
   const control =
     name === "Sources" ? /^Quelle hinzufügen$/ : /^Audio-Zusammenfassung/;
   await page.getByRole("button", { name: control }).first().waitFor();
@@ -642,7 +647,9 @@ export async function shareNotebook(page, job, save) {
       .click();
     await dialog.waitFor({ state: "hidden" });
   } else await closeSharing(page, dialog);
-  const deadline = Date.now() + 2000;
+  // Die gespeicherte Freigabe erscheint im wieder geöffneten Dialog erst nach
+  // der Round trip-Zeit; vorher gilt der Wert nur als noch nicht bestätigt.
+  const deadline = Date.now() + 12_000;
   let confirmed = false;
   do {
     dialog = await openSharing(page);
