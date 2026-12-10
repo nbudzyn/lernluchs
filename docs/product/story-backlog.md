@@ -8,6 +8,25 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Content aktualisieren nach forContentUpdates.md
+Ich möchte, dass Inhalte der Anwendung (Themen, Themenberschreibungen, Lernpfade, 
+Praxisziele, Primärquellen, Sekundärquellen, Podcasts, Adventures, ... - NICHT die Fragen und Lernchecks!) so ergänzt sind,
+dass alle in forContentUpdates.md enthaltenen Themen repräsentiert sind. Der Nutzer soll in den dort angesprochenen Themen in Lernluchs
+eine aktuelle, praxisnahe Übersicht finden.
+- Inhalte auf Aktualität prüfen:
+  - Veraltete Inhalte (nicht mehr sinnvoll) nicht neu hinzufügen; ggf. Quellen als veraltet markieren
+  - Bei Inhalten, die aktuell sind, die du aber zu detailliert findest: Nachfragen, ob wir sie unter den Tisch fallen lassen wollen
+- Neue / aktualisierte Tehmen sollen nicht schlechter / schwächer repräsentiert sein als alte.
+  - Falls es neue Praxisziele gibt: Mindestens in zwei Abenteuern berücksichtigen
+  - Falls es neue Themen gibt: In die Lernpfade hinzufügen (wo sie passen, midenstens in 1 Lernpfad), Themen voll ausstatten
+  (Praxisziele etc. - außer Lernchecks / Fragen)
+  - Gibt es neue Lernpfade?
+
+Keine Generalinventur, von den konkreten Notizen ausgehen (mitnehmen, was sich anbietet, klar veraltete Quellen entfernen)
+- Bevor du einen Podcast entfernst: Nachfragen.
+
+KLÄRE ALLE FRAGEN zum AUFTRAG, bevor du anfängst (Refinement!).
+
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
 
