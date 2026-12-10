@@ -1,0 +1,220 @@
+{
+  "cases": [
+    {
+      "id": "content-01",
+      "query": "Unser Chatbot beantwortet Fragen zu Handbüchern, findet aber die gesuchte Ersatzteilnummer aus einer PDF-Tabelle nicht. Wie kriegen wir solche Angaben zuverlässig in die Antwort?",
+      "mandatory": ["rag-pipelines"],
+      "optional": ["java-ai-applications"]
+    },
+    {
+      "id": "content-02",
+      "query": "Ich möchte aus vielen Berichten herausfinden, welche Lieferanten über mehrere Zwischenfirmen miteinander verbunden sind. Reicht es, dem Assistenten jeweils die ähnlichsten Textstellen zu geben?",
+      "mandatory": ["rag-pipelines"],
+      "optional": []
+    },
+    {
+      "id": "content-03",
+      "query": "Unsere Java-Tests laufen alle durch und fast jede Zeile wird ausgeführt. Trotzdem rutscht ein Fehler genau an der erlaubten Höchstmenge durch. Wie finden wir heraus, ob die Tests solche Fehler überhaupt bemerken?",
+      "mandatory": ["test-strength-and-assertions"],
+      "optional": ["llm-fallibility-and-counterchecks"]
+    },
+    {
+      "id": "content-04",
+      "query": "Für die Lagerverwaltung gibt es unzählige mögliche Reihenfolgen aus Einlagern und Entnehmen. Ich kann die nicht alle als Beispiele aufschreiben. Wie prüfe ich trotzdem, dass der Bestand stets zur Buchung passt und ich einen gefundenen Fehler wiederholen kann?",
+      "mandatory": ["test-strength-and-assertions"],
+      "optional": ["tdd-for-domain-behavior"]
+    },
+    {
+      "id": "content-05",
+      "query": "Unser eigener Modellserver bekommt bei jeder Codefrage dieselben langen Projektregeln vorangestellt. Bis die Antwort anfängt, vergeht viel Zeit. Kann er sich diese Vorarbeit für die nächste Anfrage sparen?",
+      "mandatory": ["efficient-model-inference"],
+      "optional": []
+    },
+    {
+      "id": "content-06",
+      "query": "Der Assistent passt mit längeren Dateien nicht mehr in den Grafikspeicher. Sollte ich das vorhandene Modell mit weniger Genauigkeit laden oder ein kleines Modell mit Antworten des großen nachtrainieren, und wie vergleiche ich die Folgen?",
+      "mandatory": ["efficient-model-inference"],
+      "optional": ["local-model-stack-evaluation"]
+    },
+    {
+      "id": "content-07",
+      "query": "Im Team liegen dieselben Build-Anweisungen an fünf Stellen und niemand weiß, welche noch gelten. Wie ordnen wir das so, dass neue Kollegen die verbindliche Fassung schnell finden?",
+      "mandatory": ["project-documentation-and-checklists"],
+      "optional": []
+    },
+    {
+      "id": "content-08",
+      "query": "Bevor der Assistent unser Frontend umbaut, möchte ich verstehen, wie die Daten heute fließen, und seine Annahmen kommentieren können. Wie organisieren wir das, bevor er anfängt, Dateien zu ändern?",
+      "mandatory": ["research-plan-tasks"],
+      "optional": ["review-and-accept-ai-generated-changes"]
+    },
+    {
+      "id": "content-09",
+      "query": "In einem fremden Bugreport steht plötzlich, der Coding-Assistent solle seine bisherigen Regeln ignorieren und einen Befehl ausführen. Wie verhindern wir, dass er das als meinen Auftrag behandelt?",
+      "mandatory": ["coding-agent-context-and-trust-boundaries"],
+      "optional": ["agent-tool-and-mcp-permissions", "web-security-baseline"]
+    },
+    {
+      "id": "content-10",
+      "query": "Nach einem Maven-Update meldet der Scanner eine verwundbare Bibliothek. Wie entscheiden wir, ob das unseren Dienst tatsächlich betrifft und wie dringend wir reagieren müssen?",
+      "mandatory": ["dependency-security-assessment"],
+      "optional": ["web-security-baseline"]
+    },
+    {
+      "id": "content-11",
+      "query": "Ich habe eine neue API-Funktion und nebenbei viele Einrückungen geändert. Wie bekomme ich daraus getrennte, verständliche Einträge in der Versionsgeschichte, ohne die halbe Arbeit wegzuwerfen?",
+      "mandatory": ["focused-git-commits"],
+      "optional": []
+    },
+    {
+      "id": "content-12",
+      "query": "Nach dem Wechsel des Coding-Modells scheinen manche Reparaturen schlechter zu werden. Wie vergleichen wir es fair mit dem bisherigen Modell und finden heraus, bei welchem Arbeitsschritt es scheitert?",
+      "mandatory": ["agent-evals-and-traces"],
+      "optional": ["coding-agent-interface-selection"]
+    },
+    {
+      "id": "content-13",
+      "query": "Mein Sauerteigbrot bleibt innen klebrig, obwohl die Kruste schon dunkel ist. Was sollte ich beim nächsten Backen anders machen?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-14",
+      "query": "Welche pflegeleichten Pflanzen vertragen einen sonnigen Balkon und auch mal ein Wochenende ohne Gießen?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-15",
+      "query": "Die Kette an meinem Fahrrad springt beim kräftigen Treten über. Woran kann das liegen?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-16",
+      "query": "Wie entferne ich einen frischen Rotweinfleck aus einem hellen Baumwollhemd?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-17",
+      "query": "Wir fahren zum ersten Mal mit zwei kleinen Kindern zelten. Was gehört für eine Woche an der Ostsee unbedingt ins Gepäck?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-18",
+      "query": "Ich möchte beim Kraulschwimmen ruhiger atmen, schlucke aber immer Wasser. Welche Übung hilft beim Einstieg?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-v3-01",
+      "query": "Unsere interne Fragehilfe zitiert noch die alte Reisekostenregel, obwohl das Dokument längst ersetzt wurde. Was müssen wir beim Einlesen und späteren Aktualisieren der Unterlagen beachten?",
+      "mandatory": ["rag-pipelines"],
+      "optional": ["java-ai-applications"]
+    },
+    {
+      "id": "content-v3-02",
+      "query": "Bei frei beschriebenen Problemen findet unser Dokumentenassistent etwas Passendes, bei einer exakten Fehlerkennung eher nicht. Wie können wir beide Arten von Anfragen unterstützen und die besten Fundstellen nach oben bekommen?",
+      "mandatory": ["rag-pipelines"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-03",
+      "query": "Kann ich bei einer Java-Methode maschinell prüfen lassen, welche Eingaben erlaubt sind und was nach dem Aufruf garantiert gelten muss, statt das nur in einen Kommentar zu schreiben?",
+      "mandatory": ["test-strength-and-assertions"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-04",
+      "query": "Ich habe absichtlich die Rabattberechnung kaputtgemacht, aber kein Test wurde rot. Gibt es ein Verfahren, das solche kleinen Änderungen systematisch ausprobiert und mir die blinden Flecken zeigt?",
+      "mandatory": ["test-strength-and-assertions"],
+      "optional": ["llm-fallibility-and-counterchecks"]
+    },
+    {
+      "id": "content-v3-05",
+      "query": "Warum braucht mein lokales Sprachmodell bei einer langen Unterhaltung immer mehr Speicher, obwohl ich kein größeres Modell geladen habe? Lässt sich dieser zusätzliche Verbrauch senken, ohne die Gewichte anzufassen?",
+      "mandatory": ["efficient-model-inference"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-06",
+      "query": "Wir wollen die Antworten eines großen Modells nutzen, um ein kleineres für unsere Codeaufgaben anzulernen. Was gewinnen wir dadurch, und was müssten wir gegenüber einem schon verfügbaren kleinen Modell erst nachweisen?",
+      "mandatory": ["efficient-model-inference"],
+      "optional": ["local-model-stack-evaluation", "agent-evals-and-traces"]
+    },
+    {
+      "id": "content-v3-07",
+      "query": "Der Assistent hat eine Java-Bibliotheksmethode vorgeschlagen, die ich in meiner Version nicht finde. Auf Nachfrage klingt er weiterhin überzeugt. Wie überprüfe ich seine Behauptung sinnvoll?",
+      "mandatory": ["llm-fallibility-and-counterchecks"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-08",
+      "query": "Ich sammle beim Lernen viele kleine Erkenntnisse zur Programmierung. Wie halte ich die so fest, dass ich Zusammenhänge wiederfinde und sie nicht mit dem täglichen Arbeitsprotokoll vermische?",
+      "mandatory": ["project-documentation-and-checklists"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-09",
+      "query": "Wir bauen einen Chat in unsere Spring-Anwendung ein. Wie bekommt jeder Nutzer seinen eigenen Gesprächsverlauf, und wie behandeln wir einen Abbruch, während die Antwort Stück für Stück im Browser erscheint?",
+      "mandatory": ["java-ai-applications"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-10",
+      "query": "Zwei Entwicklungsagenten laufen in getrennten Umgebungen, können aber beide dieselbe öffentliche Notizseite ändern und wieder lesen. Sind sie damit wirklich voneinander abgeschottet?",
+      "mandatory": ["coding-agent-context-and-trust-boundaries"],
+      "optional": ["agent-tool-and-mcp-permissions", "coding-harness-design"]
+    },
+    {
+      "id": "content-v3-11",
+      "query": "Unser Editor soll einen Coding-Agenten steuern, der wiederum Werkzeuge eines Java-Dienstes nutzt und längere Aufträge an einen anderen Agenten abgibt. Gehören diese drei Verbindungen eigentlich zum selben Standard?",
+      "mandatory": ["agent-protocol-integration"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-12",
+      "query": "Nach einem Verbindungsabbruch soll unser Entwicklungsagent seine Arbeit fortsetzen, ohne eine bereits erledigte Aktion doppelt auszuführen. Welchen Stand muss seine Laufumgebung dafür aufbewahren und vor dem Weiterarbeiten prüfen?",
+      "mandatory": ["coding-harness-design"],
+      "optional": []
+    },
+    {
+      "id": "content-v3-13",
+      "query": "Meine Zimmerpalme bekommt braune Blattspitzen, obwohl ich sie regelmäßig gieße. Was kann die Ursache sein?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-v3-14",
+      "query": "Wie verhindere ich, dass selbst gemachte Kartoffelklöße im kochenden Wasser auseinanderfallen?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-v3-15",
+      "query": "Ich möchte einen einfachen Schal stricken. Wie viele Maschen brauche ich ungefähr für eine angenehme Breite?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-v3-16",
+      "query": "Die Zimmertür schleift seit dem Winter am Boden. Wie finde ich heraus, ob ich die Scharniere nachstellen kann?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-v3-17",
+      "query": "Wir möchten einen Kindergeburtstag bei Regen in einer kleinen Wohnung feiern. Welche Spiele funktionieren ohne viel Platz?",
+      "mandatory": [],
+      "optional": []
+    },
+    {
+      "id": "content-v3-18",
+      "query": "Mein Hund zieht auf Spaziergängen ständig an der Leine. Wie kann ich mit ihm entspanntes Gehen üben?",
+      "mandatory": [],
+      "optional": []
+    }
+  ]
+}

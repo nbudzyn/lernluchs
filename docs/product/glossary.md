@@ -4,7 +4,19 @@ Begriffe für Oberfläche, Code und aktuelle Vorgaben, einschließlich geplanter
 Funktionen. Definition bedeutet nicht Umsetzung; Stories präzisieren bei Bedarf.
 GUI-Beschriftungen gelten für die Oberfläche. „Nicht verwenden“ grenzt unerwünschte
 Synonyme ab, ausgenommen technische Standard- und fremde Produkt-/Quellenbegriffe.
-Bestehende Speicherschlüssel bleiben als Kompatibilitätsvertrag erhalten.
+Bestehende Speicherschlüssel bleiben aus Gründen der Kompatibilität erhalten.
+
+## Vertrag
+
+**Englisch:** Contract
+**Nicht verwenden:** Vertrag, Verträge und Zusammensetzungen wie API-Vertrag ohne konkrete Bedeutung.
+
+Das Wort ist mehrdeutig und wird in eigenen Erklärungstexten möglichst durch
+den tatsächlich gemeinten Begriff ersetzt: öffentliche Schnittstelle,
+API-Spezifikation, Aufrufregeln, Datenschema, Vor- und Nachbedingungen,
+Zusicherungen oder Abnahmekriterien. Technische Standardbegriffe wie
+Design by Contract und Contract Testing beim ersten Auftreten erklären.
+Rechtliche Verträge, Originalquellentitel und etablierte Codebezeichner bleiben erhalten.
 
 ## Frage
 

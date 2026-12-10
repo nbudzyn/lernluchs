@@ -16,6 +16,7 @@ const coreTopicIds = [
   "spec-driven-development-openspec",
   "module-boundaries-and-public-interfaces",
   "tdd-for-domain-behavior",
+  "test-strength-and-assertions",
   "archunit-for-java-architecture",
   "parallel-agent-task-boundaries",
   "git-worktrees-for-isolated-changes",
@@ -42,6 +43,7 @@ const workflowTopicIds = [
   "context-selection-and-reset",
   "web-security-baseline",
   "local-model-stack-evaluation",
+  "efficient-model-inference",
   "coding-agent-interface-selection",
   "agent-skills-and-commands",
   "codegraphs-for-large-repos",
@@ -56,6 +58,7 @@ const workflowTopicIds = [
 // Alle Themen folgen der freigegebenen gemeinsamen Reihenfolge.
 const integrationTopicIds = [
   "java-ai-applications",
+  "rag-pipelines",
   "task-based-model-routing",
   "ai-content-provenance-and-disclosure",
   "agent-protocol-integration",
@@ -106,6 +109,7 @@ const coreLearningPaths = [
       "design-and-legacy-specification",
       "module-boundaries-and-public-interfaces",
       "tdd-for-domain-behavior",
+      "test-strength-and-assertions",
       "archunit-for-java-architecture",
       "git-worktrees-for-isolated-changes",
       "versioned-library-docs-with-context7",
@@ -242,6 +246,7 @@ describe("vollständige Lernpfade", () => {
     expect(selection?.topicIds).toContain("agent-protocol-integration");
     expect(topics.paths?.at(-1)?.topicIds).toEqual([
       "java-ai-applications",
+      "rag-pipelines",
       "task-based-model-routing",
       "ai-content-provenance-and-disclosure",
       "web-security-baseline",
@@ -272,6 +277,7 @@ const modernizationTopicIds = [
   "design-and-legacy-specification",
   "module-boundaries-and-public-interfaces",
   "tdd-for-domain-behavior",
+  "test-strength-and-assertions",
   "archunit-for-java-architecture",
   "git-worktrees-for-isolated-changes",
   "versioned-library-docs-with-context7",
@@ -347,6 +353,9 @@ describe("published path regression", () => {
             .filter(
               (id) =>
                 ![
+                  "rag-pipelines",
+                  "efficient-model-inference",
+                  "test-strength-and-assertions",
                   "task-based-model-routing",
                   "ai-content-provenance-and-disclosure",
                 ].includes(id),

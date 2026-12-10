@@ -1,9 +1,10 @@
+import { withContentUpdates, steampunkContentUpdates } from "./contentUpdates";
 import type { Chapter } from "./contracts";
 import { goal } from "./chapterArc";
 import { steampunkFoundationArcs } from "./steampunkFoundations";
 import { steampunkOperationArcs } from "./steampunkOperations";
 
-export const steampunkChapters: readonly Chapter[] = [
+const baseChapters: readonly Chapter[] = [
   {
     id: "steampunk-start",
     level: 0,
@@ -139,3 +140,8 @@ export const steampunkChapters: readonly Chapter[] = [
   ...steampunkFoundationArcs.flat(),
   ...steampunkOperationArcs.flat(),
 ];
+
+export const steampunkChapters = withContentUpdates(
+  baseChapters,
+  steampunkContentUpdates,
+);

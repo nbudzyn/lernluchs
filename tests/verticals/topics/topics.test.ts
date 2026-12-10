@@ -5,6 +5,85 @@ import { topics } from "../../../src/verticals/topics/topics";
 
 import { validateTopics } from "../../../src/verticals/topics/validateTopics";
 
+// Redaktionelle Abnahme der freigegebenen Ergänzungen aus forContentUpdates.md.
+it("represents the three approved additions with distinct applied goals and learning paths", () => {
+  const additions = [
+    ["rag-pipelines", ["Docling", "Chunking", "Reranking", "GraphRAG"], 4],
+    [
+      "test-strength-and-assertions",
+      ["jqwik", "Mutation", "JML", "Nullability"],
+      3,
+    ],
+    [
+      "efficient-model-inference",
+      ["KV-Cache", "Quantisierung", "Distillation"],
+      3,
+    ],
+  ] as const;
+  for (const [id, concepts, goalCount] of additions) {
+    const topic = topics.items.find((item) => item.id === id);
+    expect.soft(topic, id).toBeDefined();
+    if (!topic) continue;
+    for (const concept of concepts)
+      expect
+        .soft(Object.values(topic.content).join(" "), `${id}: ${concept}`)
+        .toContain(concept);
+    expect
+      .soft(topic.subtopics, `${id}: eigenständige Praxisziele`)
+      .toHaveLength(goalCount);
+    expect
+      .soft(
+        topics.paths?.some((path) => path.topicIds.includes(id)),
+        `${id}: Lernpfad`,
+      )
+      .toBe(true);
+    expect
+      .soft(
+        topic.sources.some(
+          (source) =>
+            source.origin === "primary" && source.mediaType === "text",
+        ),
+        `${id}: Primärquelle`,
+      )
+      .toBe(true);
+  }
+});
+
+it("explains the concrete additions to existing topics without conflating similarly named tools", () => {
+  const additions = [
+    ["llm-fallibility-and-counterchecks", "Rationalisierung"],
+    ["project-documentation-and-checklists", "Zettelkasten"],
+    ["research-plan-tasks", "Traceability"],
+    ["java-ai-applications", "Streaming"],
+    ["web-security-baseline", "SAST"],
+    ["coding-agent-context-and-trust-boundaries", "Wiki"],
+    ["local-model-stack-evaluation", "LM Studio Bionic"],
+    ["coding-agent-interface-selection", "OpenCode"],
+    ["spec-driven-development-openspec", "GSD"],
+    ["agent-skills-and-commands", "pstack"],
+    ["codegraphs-for-large-repos", "DeepWiki"],
+    ["module-boundaries-and-public-interfaces", "Deep Modules"],
+    ["tdd-for-domain-behavior", "Beyoncé"],
+    ["agent-tool-and-mcp-permissions", "Blast Radius"],
+    ["agent-protocol-integration", "Zod"],
+    ["deterministic-agent-verification-gates", "SpotBugs"],
+    ["agent-evals-and-traces", "OpenLIT"],
+    ["dependency-security-assessment", "Anti-AI"],
+    ["review-and-accept-ai-generated-changes", "Gray Cat"],
+    ["coding-harness-design", "ReAct"],
+    ["focused-git-commits", "Trunk-Based"],
+  ];
+  const missing = additions.flatMap(([id, concept]) => {
+    const topic = topics.items.find((item) => item.id === id);
+    return Object.values(topic?.content ?? {})
+      .join(" ")
+      .includes(concept)
+      ? []
+      : [`${id}: ${concept}`];
+  });
+  expect(missing).toEqual([]);
+});
+
 it("keeps verified upload dates for the complete published video catalog", () => {
   const undatedVideos = topics.items.flatMap((topic) =>
     topic.sources
@@ -106,32 +185,35 @@ it("explains the November updates and their migration boundaries", () => {
 // Bewusste redaktionelle Abnahme: exakte Prüfdaten nur an dieser Stelle.
 const expectedEditorialDatesByTopic: Record<string, readonly [string, string]> =
   {
+    "rag-pipelines": ["2026-12-10", "2027-03-10"],
+    "test-strength-and-assertions": ["2026-12-10", "2027-06-10"],
+    "efficient-model-inference": ["2026-12-10", "2027-03-10"],
     "human-ai-responsibility": ["2026-11-28", "2027-02-28"],
     "problem-understanding-and-change-boundaries": ["2026-11-28", "2027-02-28"],
     "domain-language-and-complexity": ["2026-11-28", "2027-02-28"],
     "design-and-legacy-specification": ["2026-11-28", "2027-02-28"],
     "standards-and-constraint-rationale": ["2026-11-28", "2027-02-28"],
-    "llm-fallibility-and-counterchecks": ["2026-11-28", "2027-05-28"],
-    "project-documentation-and-checklists": ["2026-11-28", "2027-05-28"],
+    "llm-fallibility-and-counterchecks": ["2026-12-10", "2027-03-10"],
+    "project-documentation-and-checklists": ["2026-12-10", "2027-03-10"],
     "open-knowledge-format": ["2026-11-28", "2027-02-28"],
     "agents-md": ["2026-11-28", "2027-02-28"],
     "ears-requirements": ["2026-11-28", "2027-05-28"],
-    "research-plan-tasks": ["2026-11-28", "2027-02-28"],
+    "research-plan-tasks": ["2026-12-10", "2027-03-10"],
     "context-selection-and-reset": ["2026-11-28", "2027-02-28"],
-    "java-ai-applications": ["2026-11-28", "2027-02-28"],
+    "java-ai-applications": ["2026-12-10", "2027-03-10"],
     "task-based-model-routing": ["2026-11-28", "2027-02-28"],
     "ai-content-provenance-and-disclosure": ["2026-11-28", "2027-02-28"],
-    "web-security-baseline": ["2026-11-28", "2027-02-28"],
-    "coding-agent-context-and-trust-boundaries": ["2026-11-28", "2027-05-28"],
+    "web-security-baseline": ["2026-12-10", "2027-03-10"],
+    "coding-agent-context-and-trust-boundaries": ["2026-12-10", "2027-03-10"],
     "protect-secrets-and-sensitive-data-with-ai": ["2026-11-28", "2027-05-28"],
-    "local-model-stack-evaluation": ["2026-11-28", "2027-02-28"],
-    "coding-agent-interface-selection": ["2026-11-28", "2027-02-28"],
-    "spec-driven-development-openspec": ["2026-11-28", "2027-02-28"],
-    "agent-skills-and-commands": ["2026-11-28", "2027-02-28"],
-    "codegraphs-for-large-repos": ["2026-11-28", "2027-02-28"],
+    "local-model-stack-evaluation": ["2026-12-10", "2027-03-10"],
+    "coding-agent-interface-selection": ["2026-12-10", "2027-03-10"],
+    "spec-driven-development-openspec": ["2026-12-10", "2027-03-10"],
+    "agent-skills-and-commands": ["2026-12-10", "2027-03-10"],
+    "codegraphs-for-large-repos": ["2026-12-10", "2027-03-10"],
     "ui-design-system-workflow": ["2026-11-28", "2027-02-28"],
-    "module-boundaries-and-public-interfaces": ["2026-11-28", "2027-05-28"],
-    "tdd-for-domain-behavior": ["2026-11-28", "2027-05-28"],
+    "module-boundaries-and-public-interfaces": ["2026-12-10", "2027-03-10"],
+    "tdd-for-domain-behavior": ["2026-12-10", "2027-03-10"],
     "archunit-for-java-architecture": ["2026-11-28", "2027-02-28"],
     "automation-value-and-gates": ["2026-11-28", "2027-02-28"],
     "parallel-agent-task-boundaries": ["2026-11-28", "2027-02-28"],
@@ -139,10 +221,10 @@ const expectedEditorialDatesByTopic: Record<string, readonly [string, string]> =
     "versioned-library-docs-with-context7": ["2026-11-28", "2027-02-28"],
     "token-efficiency-tools": ["2026-11-28", "2027-02-28"],
     "agent-context-handoffs": ["2026-11-28", "2027-02-28"],
-    "agent-tool-and-mcp-permissions": ["2026-11-28", "2027-02-28"],
-    "agent-protocol-integration": ["2026-11-28", "2027-02-28"],
-    "deterministic-agent-verification-gates": ["2026-11-28", "2027-02-28"],
-    "agent-evals-and-traces": ["2026-11-28", "2027-02-28"],
+    "agent-tool-and-mcp-permissions": ["2026-12-10", "2027-03-10"],
+    "agent-protocol-integration": ["2026-12-10", "2027-03-10"],
+    "deterministic-agent-verification-gates": ["2026-12-10", "2027-03-10"],
+    "agent-evals-and-traces": ["2026-12-10", "2027-03-10"],
     "refactorings-and-migrations-with-openrewrite": [
       "2026-11-28",
       "2027-02-28",
@@ -150,13 +232,13 @@ const expectedEditorialDatesByTopic: Record<string, readonly [string, string]> =
     "playwright-for-web-flows": ["2026-11-28", "2027-05-28"],
     "web-xss-and-safe-dom": ["2026-11-28", "2027-05-28"],
     "technical-documentation-generation": ["2026-11-28", "2027-05-28"],
-    "dependency-security-assessment": ["2026-11-28", "2027-05-28"],
-    "review-and-accept-ai-generated-changes": ["2026-11-28", "2027-02-28"],
+    "dependency-security-assessment": ["2026-12-10", "2027-03-10"],
+    "review-and-accept-ai-generated-changes": ["2026-12-10", "2027-03-10"],
     "compare-parallel-and-serial-agent-work": ["2026-11-28", "2027-02-28"],
     "bug-triage-and-pr-automation": ["2026-11-28", "2027-02-28"],
-    "coding-harness-design": ["2026-12-06", "2027-02-28"],
+    "coding-harness-design": ["2026-12-10", "2027-03-10"],
     "model-and-api-lifecycle": ["2026-11-28", "2027-02-28"],
-    "focused-git-commits": ["2026-11-28", "2027-05-28"],
+    "focused-git-commits": ["2026-12-10", "2027-03-10"],
   };
 
 it("keeps the agreed review and revisit dates for all published topics", () => {
@@ -768,8 +850,8 @@ describe("public content topics", () => {
           notebookUrl.test(source.previousCompletionUrl ?? source.url),
       ),
     );
-    // Migrierter Bestand plus OpenSpec-Aktualisierung vom Dezember.
-    expect(notebookSources).toHaveLength(80);
+    // Migrierter Bestand plus vier Aktualisierungen vom Dezember.
+    expect(notebookSources).toHaveLength(83);
     expect(new Set(notebookSources.map((source) => source.url)).size).toBe(
       notebookSources.length,
     );
@@ -1002,8 +1084,8 @@ describe("public content topics", () => {
       ],
       [
         "llm-fallibility-and-counterchecks",
-        "22:09",
-        "2026-11-03",
+        "22:13",
+        "2026-12-10",
         [
           "https://notebooklm.link.google/oHeFwonSdM7H",
           "https://www.youtube.com/watch?v=-ttJuqi8Rho",
@@ -1116,7 +1198,7 @@ describe("public content topics", () => {
     const otherTopics = topics.items.filter(
       (item) => !foundationIds.has(item.id) && !expandedIds.has(item.id),
     );
-    expect(otherTopics).toHaveLength(18);
+    expect(otherTopics).toHaveLength(21);
     expect(otherTopics.map((item) => item.id)).toContain("focused-git-commits");
     for (const item of otherTopics) {
       const expectedReviewDate = expectedEditorialDatesByTopic[item.id]![0];
@@ -1267,12 +1349,14 @@ describe("public content topics", () => {
       "research-plan-tasks",
       "context-selection-and-reset",
       "java-ai-applications",
+      "rag-pipelines",
       "task-based-model-routing",
       "ai-content-provenance-and-disclosure",
       "web-security-baseline",
       "coding-agent-context-and-trust-boundaries",
       "protect-secrets-and-sensitive-data-with-ai",
       "local-model-stack-evaluation",
+      "efficient-model-inference",
       "coding-agent-interface-selection",
       "spec-driven-development-openspec",
       "agent-skills-and-commands",
@@ -1280,6 +1364,7 @@ describe("public content topics", () => {
       "ui-design-system-workflow",
       "module-boundaries-and-public-interfaces",
       "tdd-for-domain-behavior",
+      "test-strength-and-assertions",
       "archunit-for-java-architecture",
       "automation-value-and-gates",
       "parallel-agent-task-boundaries",

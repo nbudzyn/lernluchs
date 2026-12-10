@@ -263,7 +263,22 @@ export async function requestAudio(page, job, save) {
   if (!(await detailed.isChecked()))
     await dialog.getByText("Detaillierte Analyse", { exact: true }).click();
   const standard = dialog.getByRole("radio", { name: "Standard", exact: true });
-  if (!(await standard.isChecked())) await standard.press("Space");
+  const lengthMenu = dialog.getByRole("button", { name: /^Länge(?:\s|$)/ });
+  await standard.or(lengthMenu).first().waitFor();
+  if (await standard.isVisible()) {
+    if (!(await standard.isChecked())) await standard.press("Space");
+  } else if (
+    !(await dialog
+      .getByRole("button", { name: "Länge Standard", exact: true })
+      .isVisible())
+  ) {
+    await lengthMenu.click();
+    await page
+      .getByRole("menuitemradio", { name: "Standard", exact: true })
+      .or(page.getByRole("option", { name: "Standard", exact: true }))
+      .or(page.getByRole("menuitem", { name: "Standard", exact: true }))
+      .click();
+  }
   const language = dialog
     .getByRole("combobox", {
       name: /^(Sprache(?: auswählen)?|Ausgabesprache)(?:\s|$)/,
@@ -285,7 +300,9 @@ export async function requestAudio(page, job, save) {
   }
   await dialog
     .getByRole("button", {
-      name: new RegExp(`^${job.sourceUrls.length}\\s+Quelle[n]?$`),
+      name: new RegExp(
+        `^(?:Quellen\\s+)?${job.sourceUrls.length}\\s+Quelle[n]?$`,
+      ),
     })
     .waitFor();
   const date = new Date(job.date);
@@ -298,7 +315,8 @@ export async function requestAudio(page, job, save) {
       `${job.prompt} Nennt im Gespräch einmal beiläufig „${spokenDate}“ als zeitliche Einordnung dieser Folge.`,
     );
   await expect(detailed).toBeChecked();
-  await expect(standard).toBeChecked();
+  if (await standard.isVisible()) await expect(standard).toBeChecked();
+  else await expect(lengthMenu).toHaveAccessibleName("Länge Standard");
   const generate = dialog
     .getByRole("button", {
       name: /^(Jetzt generieren|Erstellen|Später generieren)$/,
@@ -380,6 +398,14 @@ async function createNotebook(page, job, save) {
   await page.keyboard.press("Tab");
 }
 
+export async function openAudioMenu(page) {
+  const artifactMenu = page
+    .getByTestId("artifact-more-button")
+    .getByRole("button", { name: "Mehr", exact: true });
+  if (await artifactMenu.isVisible()) await artifactMenu.click();
+  else await page.getByRole("button", { name: "Mehr", exact: true }).click();
+}
+
 async function collectAudio(page, job, save) {
   await openPanel(page, "Studio");
   const cards = page.getByRole("button", {
@@ -401,7 +427,7 @@ async function collectAudio(page, job, save) {
   assertExpectedSources(await readImportedSources(page), job.sourceUrls);
   await openPanel(page, "Studio");
   let details;
-  await page.getByRole("button", { name: "Mehr", exact: true }).click();
+  await openAudioMenu(page);
   const opened = page.context().waitForEvent("page", { timeout: 12_000 });
   await page
     .getByRole("menuitem", { name: "In neuem Tab öffnen", exact: true })
@@ -556,7 +582,10 @@ async function readNotebookSharing(dialog) {
           previous = state;
           stableSince = Date.now();
         }
-        return Date.now() - stableSince >= 300;
+        return (
+          Date.now() - stableSince >= 300 &&
+          (!result.linkAccess || result.copying !== null)
+        );
       },
       { timeout: 2000, intervals: [100] },
     )
@@ -613,21 +642,19 @@ export async function shareNotebook(page, job, save) {
       .click();
     await dialog.waitFor({ state: "hidden" });
   } else await closeSharing(page, dialog);
-  dialog = await openSharing(page);
-  const confirmed = await expect
-    .poll(
-      async () => {
-        const persisted = await readNotebookSharing(dialog);
-        return persisted.linkAccess && persisted.copying === false;
-      },
-      { timeout: 2000, intervals: [100] },
-    )
-    .toBe(true)
-    .then(
-      () => true,
-      () => false,
-    );
-  await closeSharing(page, dialog);
+  const deadline = Date.now() + 2000;
+  let confirmed = false;
+  do {
+    dialog = await openSharing(page);
+    try {
+      const persisted = await readNotebookSharing(dialog);
+      confirmed = persisted.linkAccess && persisted.copying === false;
+    } finally {
+      await closeSharing(page, dialog);
+    }
+    if (confirmed) break;
+    await page.waitForTimeout(200);
+  } while (Date.now() < deadline);
   if (!confirmed)
     throw new Error("Gespeicherte Linkfreigabe konnte nicht bestätigt werden.");
   job.shared = true;

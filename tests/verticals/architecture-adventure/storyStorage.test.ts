@@ -52,9 +52,9 @@ describe("local adventure stories", () => {
   });
   it.each([
     { adventureId: "support", contentVersion: 2, endings: 8 },
-    { adventureId: "support", contentVersion: 3, endings: 51 },
-    { adventureId: "warehouse", contentVersion: 1, endings: 51 },
-    { adventureId: "steampunk", contentVersion: 1, endings: 51 },
+    { adventureId: "support", contentVersion: 3, endings: 61 },
+    { adventureId: "warehouse", contentVersion: 1, endings: 61 },
+    { adventureId: "steampunk", contentVersion: 1, endings: 61 },
   ] as const)(
     "round-trips every complete $adventureId version $contentVersion path alongside the unchanged legacy ending",
     ({ adventureId, contentVersion, endings }) => {

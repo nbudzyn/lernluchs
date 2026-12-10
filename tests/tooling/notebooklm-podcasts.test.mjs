@@ -13,6 +13,7 @@ import {
   assertOutsideRepository,
   assertExpectedSources,
   shareNotebook,
+  openAudioMenu,
 } from "../../scripts/notebooklm-podcasts.mjs";
 
 const topic = {
@@ -148,6 +149,22 @@ describe("responsive NotebookLM controls", () => {
     await browser?.close();
   });
 
+  it.each([false, true])(
+    "opens the audio menu without opening source menus (separate source actions: %s)",
+    async (separateSources) => {
+      const page = await browser.newPage();
+      try {
+        await page.setContent(
+          `${separateSources ? '<button onclick="window.action=\'source\'">Mehr</button><button onclick="window.action=\'source\'">Mehr</button><div data-testid="artifact-more-button">' : ""}<button onclick="window.action='audio'">Mehr</button>${separateSources ? "</div>" : ""}`,
+        );
+        await openAudioMenu(page);
+        expect(await page.evaluate(() => window.action)).toBe("audio");
+      } finally {
+        await page.close();
+      }
+    },
+  );
+
   it("resumes existing sources without importing them again when checkbox labels differ", async () => {
     const page = await browser.newPage();
     page.setDefaultTimeout(500);
@@ -272,6 +289,21 @@ describe("responsive NotebookLM controls", () => {
     }
   });
 
+  it("refreshes the sharing dialog when its first reopening still shows the previous permission", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(500);
+    try {
+      await page.setContent(`<button onclick="window.opens++;document.querySelector('input').checked=window.opens===2;document.querySelector('dialog').showModal()">Notebook freigeben</button>
+        <dialog><button role="combobox" aria-label="Nutzer mit einem Link">Zugriff</button><label><input type="checkbox">Kopien zulassen</label><button onclick="document.querySelector('dialog').close()">Schließen</button></dialog><script>window.opens=0;</script>`);
+      const job = {};
+      await shareNotebook(page, job, () => {});
+      expect(job.shared).toBe(true);
+      expect(await page.evaluate(() => window.opens)).toBeGreaterThanOrEqual(3);
+    } finally {
+      await page.close();
+    }
+  });
+
   it.each([false, true])(
     "persists a late copying change and rereads saved state (ignored save: %s)",
     async (ignoreSave) => {
@@ -305,6 +337,27 @@ describe("responsive NotebookLM controls", () => {
   );
 
   for (const variant of [
+    {
+      width: 1100,
+      height: 850,
+      generate: "Jetzt generieren",
+      language: "Sprache auswählen",
+      languageButton: true,
+      lengthButton: true,
+      date: "2026-12-10",
+      spokenDate: "Anfang Dezember 2026",
+    },
+    {
+      width: 800,
+      height: 650,
+      generate: "Später generieren",
+      language: "Sprache auswählen",
+      lengthButton: true,
+      shortLength: true,
+      scheduled: true,
+      date: "2026-12-10",
+      spokenDate: "Anfang Dezember 2026",
+    },
     {
       width: 430,
       height: 700,
@@ -352,7 +405,7 @@ describe("responsive NotebookLM controls", () => {
       spokenDate: "Ende Februar 2028",
     },
   ]) {
-    it(`submits the configured audio once with ${variant.generate}`, async () => {
+    it(`submits the configured audio once with ${variant.generate} (length menu: ${variant.lengthButton ?? false}, short: ${variant.shortLength ?? false})`, async () => {
       const page = await browser.newPage({
         viewport: { width: variant.width, height: variant.height },
       });
@@ -368,9 +421,9 @@ describe("responsive NotebookLM controls", () => {
           </section>
           <dialog>
             <label><input type="radio" name="format" checked>Detaillierte Analyse</label>
-            <label><input type="radio" name="length" checked>Standard</label>
-            ${variant.languageButton ? '<button id="language" onclick="document.querySelector(\'[role=menuitemradio]\').hidden=false">Sprache auswählen Englisch</button><button role="menuitemradio" hidden onclick="document.querySelector(\'#language\').textContent=\'Sprache auswählen Deutsch\';this.hidden=true">Deutsch</button>' : `<label>${variant.language}<select aria-label="${variant.language}"><option ${variant.delayed ? "" : "selected"}>Deutsch</option><option ${variant.delayed ? "selected" : ""}>Englisch</option></select></label>`}
-            <button>2 Quellen</button>
+            ${variant.lengthButton ? `<button id="length" aria-label="Länge ${variant.shortLength ? "Kurz" : "Standard"}" onclick="document.querySelector('[role=menuitemradio][data-length]').hidden=false"><span aria-hidden="true">keyboard_arrow_down</span>${variant.shortLength ? "Kurz" : "Standard"}</button><button role="menuitemradio" data-length hidden onclick="document.querySelector('#length').setAttribute('aria-label','Länge Standard');document.querySelector('#length').textContent='keyboard_arrow_downStandard';this.hidden=true">Standard</button>` : '<label><input type="radio" name="length" checked>Standard</label>'}
+            ${variant.languageButton ? '<button id="language" onclick="document.querySelector(\'[role=menuitemradio]:not([data-length])\').hidden=false">Sprache auswählen Englisch</button><button role="menuitemradio" hidden onclick="document.querySelector(\'#language\').textContent=\'Sprache auswählen Deutsch\';this.hidden=true">Deutsch</button>' : `<label>${variant.language}<select aria-label="${variant.language}"><option ${variant.delayed ? "" : "selected"}>Deutsch</option><option ${variant.delayed ? "selected" : ""}>Englisch</option></select></label>`}
+            <button>${variant.lengthButton ? "Quellen " : ""}2 Quellen</button>
             <label>Worauf sollen sich die KI‑Moderatoren in dieser Folge konzentrieren?<textarea></textarea></label>
             <button disabled>Upgrade</button>
             ${variant.instantDisabled ? "<button disabled>Jetzt generieren</button>" : ""}

@@ -8,24 +8,85 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Content aktualisieren nach forContentUpdates.md
-Ich möchte, dass Inhalte der Anwendung (Themen, Themenberschreibungen, Lernpfade, 
-Praxisziele, Primärquellen, Sekundärquellen, Podcasts, Adventures, ... - NICHT die Fragen und Lernchecks!) so ergänzt sind,
-dass alle in forContentUpdates.md enthaltenen Themen repräsentiert sind. Der Nutzer soll in den dort angesprochenen Themen in Lernluchs
-eine aktuelle, praxisnahe Übersicht finden.
-- Inhalte auf Aktualität prüfen:
-  - Veraltete Inhalte (nicht mehr sinnvoll) nicht neu hinzufügen; ggf. Quellen als veraltet markieren
-  - Bei Inhalten, die aktuell sind, die du aber zu detailliert findest: Nachfragen, ob wir sie unter den Tisch fallen lassen wollen
-- Neue / aktualisierte Tehmen sollen nicht schlechter / schwächer repräsentiert sein als alte.
-  - Falls es neue Praxisziele gibt: Mindestens in zwei Abenteuern berücksichtigen
-  - Falls es neue Themen gibt: In die Lernpfade hinzufügen (wo sie passen, midenstens in 1 Lernpfad), Themen voll ausstatten
-  (Praxisziele etc. - außer Lernchecks / Fragen)
-  - Gibt es neue Lernpfade?
+## Alte Abenteuer dauerhaft lesen und halbfertige Geschichten weiterspielen
 
-Keine Generalinventur, von den konkreten Notizen ausgehen (mitnehmen, was sich anbietet, klar veraltete Quellen entfernen)
-- Bevor du einen Podcast entfernst: Nachfragen.
+Als Lernender möchte ich meine abgeschlossenen Geschichten später von Anfang
+bis Ende in ihrer bisherigen Fassung wieder lesen und durchgehen können.
+Halbfertige alte Geschichten möchte ich jederzeit auf derselben Grundlage
+bis zum Ende weiterspielen können, auch wenn Lernluchs inzwischen neue
+Abenteuerschritte anbietet oder Themen und Praxisziele entfernt wurden.
 
-KLÄRE ALLE FRAGEN zum AUFTRAG, bevor du anfängst (Refinement!).
+**Akzeptanz:**
+- Abgeschlossene Geschichten erhalten ihre Texte, gewählten Entscheidungen,
+  Konsequenzen und ihr Ende. Inhaltsupdates verändern den gespeicherten Weg nicht.
+- Laufende Geschichten behalten die beim Start zugeordnete vollständige
+  Abenteuerfassung einschließlich aller noch möglichen Wege. Neue Geschichten
+  verwenden den aktuellen Stand; bestehende wechseln nicht automatisch dorthin.
+- Eingefügte, geänderte oder entfernte Schritte in einer neuen Fassung verhindern
+  weder das Wiederlesen noch das Fortsetzen einer alten Geschichte.
+- Entfallen ein Praxisziel oder ein ganzes Thema, bleiben alte Geschichten
+  lesbar und sämtliche damaligen Wege bis zum Ende spielbar. Damalige Bezeichnungen
+  bleiben verständlich; fehlende Themenverweise oder Voraussetzungen erzeugen
+  keine Sackgasse und verändern keine aktuellen Lernmarkierungen.
+- Bestehende Spielstände mit bisherigen IDs werden verlustfrei zugeordnet.
+  Ein einzelner nicht zuordenbarer Spielstand blockiert keine anderen Geschichten;
+  Originaldaten werden nicht stillschweigend gelöscht.
+
+**Speicher und Inhaltsaufbau:** Unveränderte Schritte stehen nur einmal im
+Quellcode. Abenteuerfassungen verknüpfen gemeinsame, stabile Bausteine;
+nur tatsächlich geänderte Bausteine erhalten zusätzliche Fassungen.
+Veröffentlichte Texte, Voraussetzungen und Übergänge bleiben über die zugehörige
+Abenteuerfassung reproduzierbar und werden weiter mit der App bereitgestellt.
+Der persönliche Browserspeicher enthält nur die Fassungskennung, Entscheidungen
+und nötige Metadaten, keine vollständigen Textkopien je Geschichte.
+Keine Versionierung der Themeninhalte, keine Cloud-Synchronisation.
+
+**Nachweis:** Schnelle Unit-Tests ohne Browserstart für Spielstände an Schritt 4
+und 5 nach Einfügungen vor und hinter dem bisherigen Fortschritt, für das
+vollständige Wiederlesen abgeschlossener Geschichten und für das Weiterspielen
+bis zum Ende nach Entfernung eines Praxisziels beziehungsweise Themas.
+Gezielte Browserabnahme für Wiederöffnen, Neuladen und Fortsetzen.
+
+## Drei beauftragte Aktualisierungspodcasts übernehmen
+
+Die bereits beauftragten Folgen zu RAG-Pipelines, Tests/Zusicherungen und
+Recherche/Planung prüfen und ohne Doppelbeauftragung übernehmen. Deutsche Sprache,
+tatsächliche Laufzeit, Aktualisierungsfokus Dezember 2026 und öffentlichen Zugriff
+prüfen; M4A vor älteren Sekundärquellen einbinden. Bestehende Folgen erhalten.
+Lokalen Auftragsstand wiederverwenden, Wiedergabe in der App nachweisen.
+
+## 18 weitere Aktualisierungspodcasts erstellen und einbinden
+
+Je eine Folge ausschließlich zu den Ergänzungen vom Dezember 2026 erstellen:
+`java-ai-applications`, `web-security-baseline`,
+`coding-agent-context-and-trust-boundaries`, `local-model-stack-evaluation`,
+`coding-agent-interface-selection`, `spec-driven-development-openspec`,
+`agent-skills-and-commands`, `codegraphs-for-large-repos`,
+`module-boundaries-and-public-interfaces`, `tdd-for-domain-behavior`,
+`agent-tool-and-mcp-permissions`, `agent-protocol-integration`,
+`deterministic-agent-verification-gates`, `agent-evals-and-traces`,
+`dependency-security-assessment`, `review-and-accept-ai-generated-changes`,
+`coding-harness-design`, `focused-git-commits`.
+Lokale Vorbereitungen erhalten; die drei unvollständigen Importe für Java-KI,
+Web-Sicherheit und Vertrauensgrenzen zuerst vervollständigen. Nur kostenlose Wege,
+keine Doppelaufträge. Übernahme und App-Wiedergabe nach Podcast-Ablauf prüfen.
+Pro Commit höchstens zwei fachliche Vertikalen.
+
+## Mehrdeutiges „Vertrag“ in übrigen Vertikalen präzisieren
+
+Neun bekannte Vorkommen in `learning-checks/questions.json` nach Glossarregel
+präzisieren; weitere betroffene Vertikalen gezielt prüfen. Fachliche Aussage,
+richtige Antwort und Quellenbindung bewahren, nach Fragenregeln abnehmen.
+Originaltitel und rechtliche Begriffe erhalten. Ausdrücklicher Folgeauftrag:
+separat von der Content-Story und mit eigenem Commit, keine neuen Podcasts.
+
+## Semantische Themensuche gezielter machen
+
+Die dokumentierten Suchgrenzen untersuchen: drei verfehlte Pflichtzuordnungen
+bei 72 erwarteten Treffern und durchschnittlich 12,95 zusätzliche Themen je
+positiver Anfrage. Mit unabhängig erstellten, vorab eingefrorenen Fragen
+bessere fachliche Auswahl nachweisen; keine bekannte Fehlfrage durch angepasste
+Erwartungen grün machen. Bestehende Datenschutz- und Modellgrenzen erhalten.
 
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten

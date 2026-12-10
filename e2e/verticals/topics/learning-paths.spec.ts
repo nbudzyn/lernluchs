@@ -7,7 +7,7 @@ test("zeigt einen Lernpfad und ein quellengebundenes Thema", async ({
 }) => {
   await page.goto("/");
   const navigation = page.getByRole("navigation", { name: "Themen" });
-  await expect(navigation.locator("li")).toHaveCount(48);
+  await expect(navigation.locator("li")).toHaveCount(51);
 
   await page
     .getByRole("button", {
@@ -70,7 +70,7 @@ test("reads current integration and eval topics through their paths without lear
       .getByRole("button", { name: javaTitle, exact: true })
       .first()
       .click();
-    await expect(navigation.locator("li")).toHaveCount(11);
+    await expect(navigation.locator("li")).toHaveCount(12);
   }
   await checkCases(
     [
@@ -168,6 +168,55 @@ test("reads current integration and eval topics through their paths without lear
     videoRow.getByRole("img", { name: "Video", exact: true }),
   ).toBeVisible();
 });
+test("opens the three approved new topics through their paths with goals and sources but no learning checks", async ({
+  page,
+}) => {
+  await checkCases(
+    [
+      "rag-pipelines",
+      "test-strength-and-assertions",
+      "efficient-model-inference",
+    ],
+    (id) => id,
+    async (id) => {
+      const topic = topics.items.find((item) => item.id === id)!;
+      await page.goto("/");
+      const clearFilters = page.getByRole("button", {
+        name: "Filter aufheben",
+        exact: true,
+      });
+      if (await clearFilters.isVisible()) await clearFilters.click();
+      await page
+        .getByRole("button", { name: `Lernpfade von ${topic.title} filtern` })
+        .click();
+      await page
+        .getByRole("navigation", { name: "Themen" })
+        .getByRole("button", { name: topic.title, exact: true })
+        .click();
+      const article = page.getByRole("article", { name: topic.title });
+      await expect(
+        article.getByRole("heading", { name: "Praxisziele", exact: true }),
+      ).toBeVisible();
+      for (const goal of topic.subtopics)
+        await expect(
+          article.getByRole("checkbox", {
+            name: goal.practiceGoal,
+            exact: true,
+          }),
+        ).toBeVisible();
+      await expect(
+        article.getByRole("link", {
+          name: topic.sources[0].title,
+          exact: true,
+        }),
+      ).toHaveAttribute("href", topic.sources[0].url);
+      await expect(
+        page.getByRole("button", { name: `Lerncheck starten: ${topic.title}` }),
+      ).toHaveCount(0);
+    },
+  );
+});
+
 function sourceTitle(id: string, index: number) {
   return topics.items.find((item) => item.id === id)!.sources[index].title;
 }
@@ -182,6 +231,7 @@ const pathCases = [
       topicTitle("design-and-legacy-specification"),
       topicTitle("module-boundaries-and-public-interfaces"),
       topicTitle("tdd-for-domain-behavior"),
+      topicTitle("test-strength-and-assertions"),
       topicTitle("archunit-for-java-architecture"),
       topicTitle("git-worktrees-for-isolated-changes"),
       topicTitle("versioned-library-docs-with-context7"),
@@ -219,7 +269,7 @@ test("shows paths with sourced topics and a learning check", async ({
     async (path) => {
       await page.goto("/");
       const navigation = page.getByRole("navigation", { name: "Themen" });
-      await expect(navigation.locator("li")).toHaveCount(48);
+      await expect(navigation.locator("li")).toHaveCount(51);
       await expect(
         page.getByRole("button", {
           name: topicTitle("focused-git-commits"),

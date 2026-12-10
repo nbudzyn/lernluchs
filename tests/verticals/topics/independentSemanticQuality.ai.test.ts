@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { afterAll, expect, it } from "vitest";
 import cases from "./independentSemanticCases.json";
+import contentCases from "./contentUpdateSemanticCases.json";
 import { requireExternalArtifactDirectory } from "../../shared/requireExternalArtifactDirectory";
 import { openLocalModelFixture } from "./localModelFixture";
 import {
@@ -21,7 +22,7 @@ it("retains at least 95% of mandatory topics and rejects every independently aut
   let found = 0;
   let additional = 0;
   const rows = [];
-  for (const sample of cases.cases) {
+  for (const sample of [...cases.cases, ...contentCases.cases]) {
     const started = performance.now();
     const result = await searchSemanticTopics(
       sample.query,
@@ -53,7 +54,9 @@ it("retains at least 95% of mandatory topics and rejects every independently aut
     additional,
     additionalPerPositive:
       additional /
-      cases.cases.filter((sample) => sample.mandatory.length).length,
+      [...cases.cases, ...contentCases.cases].filter(
+        (sample) => sample.mandatory.length,
+      ).length,
     unrelatedFailures: unrelatedFailures.map((row) => row.id),
     missed: rows
       .filter((row) => row.missing.length)

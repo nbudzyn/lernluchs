@@ -1,10 +1,11 @@
+import { withContentUpdates, warehouseContentUpdates } from "./contentUpdates";
 import type { Chapter } from "./contracts";
 import { goal } from "./chapterArc";
 import { warehouseFoundationArcs } from "./warehouseFoundations";
 import { warehouseOperationArcs } from "./warehouseOperations";
 
 // Die acht Wege bauen auf Entscheidungen aus derselben ersten Frühschicht auf.
-export const warehouseChapters: readonly Chapter[] = [
+const baseChapters: readonly Chapter[] = [
   {
     id: "warehouse-start",
     level: 0,
@@ -210,3 +211,8 @@ export const warehouseChapters: readonly Chapter[] = [
   ...warehouseFoundationArcs.flat(),
   ...warehouseOperationArcs.flat(),
 ];
+
+export const warehouseChapters = withContentUpdates(
+  baseChapters,
+  warehouseContentUpdates,
+);

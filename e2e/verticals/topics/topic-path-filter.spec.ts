@@ -38,9 +38,9 @@ test("opens all paths without adding list height and preserves explicit selectio
   await choices.nth(0).check();
   await choices.nth(1).check();
   await expect(
-    picker.getByText("2 / 14 Lernpfade (10 / 48 Themen)"),
+    picker.getByText("2 / 14 Lernpfade (10 / 51 Themen)"),
   ).toBeVisible();
-  await expect(page.getByText("10 / 48 Themen", { exact: true })).toBeVisible();
+  await expect(page.getByText("10 / 51 Themen", { exact: true })).toBeVisible();
   await picker.getByRole("button", { name: "Schließen" }).click();
   await page.reload();
   await trigger.click();
@@ -103,7 +103,7 @@ test("opens all paths without adding list height and preserves explicit selectio
   await expect(picker.locator("input:checked")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Filter aufheben" }).click();
-  await expect(page.getByText("48 Themen")).toBeVisible();
+  await expect(page.getByText("51 Themen")).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
@@ -141,7 +141,7 @@ test("filters with a keyboard accessible icon and keeps its row visible", async 
   await expect(icon).toHaveAttribute("aria-pressed", "true");
   const summary = page.locator(".path-filter-summary");
   await expect(summary.getByText("Gefiltert nach")).toBeVisible();
-  await expect(page.getByText("10 / 48 Themen")).toBeVisible();
+  await expect(page.getByText("10 / 51 Themen")).toBeVisible();
   const after = await row.boundingBox();
   const summaryBox = await summary.boundingBox();
   if (!after) throw new Error("Filtered topic row disappeared");
@@ -150,7 +150,7 @@ test("filters with a keyboard accessible icon and keeps its row visible", async 
   expect(summaryBox.y + summaryBox.height).toBeLessThanOrEqual(after.y);
   await page.getByRole("button", { name: "Filter aufheben" }).click();
   await expect(summary).toHaveCount(0);
-  await expect(page.getByText("48 Themen")).toBeVisible();
+  await expect(page.getByText("51 Themen")).toBeVisible();
   await page.getByRole("button", { name: title, exact: true }).click();
   await expect(
     page.getByRole("heading", {
@@ -259,7 +259,7 @@ test("shows all active path names above the list without horizontal overflow", a
     .click();
   const summary = page.getByRole("region", { name: "Aktive Lernpfade" });
   await expect(summary.locator(".path-name-button")).toHaveCount(3);
-  await expect(page.getByText("16 / 48 Themen")).toBeVisible();
+  await expect(page.getByText("16 / 51 Themen")).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

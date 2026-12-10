@@ -45,6 +45,7 @@ export const learningPaths: LearningPath[] = [
       "design-and-legacy-specification",
       "module-boundaries-and-public-interfaces",
       "tdd-for-domain-behavior",
+      "test-strength-and-assertions",
       "archunit-for-java-architecture",
       "git-worktrees-for-isolated-changes",
       "versioned-library-docs-with-context7",
@@ -157,6 +158,7 @@ export const learningPaths: LearningPath[] = [
     name: "Lokale KI-Stacks für sensible Projekte prüfen",
     topicIds: [
       "local-model-stack-evaluation",
+      "efficient-model-inference",
       "coding-agent-interface-selection",
       "agent-tool-and-mcp-permissions",
       "coding-harness-design",
@@ -166,6 +168,7 @@ export const learningPaths: LearningPath[] = [
     name: "KI-Funktionen in Java-Webanwendungen bauen",
     topicIds: [
       "java-ai-applications",
+      "rag-pipelines",
       "task-based-model-routing",
       "ai-content-provenance-and-disclosure",
       "web-security-baseline",

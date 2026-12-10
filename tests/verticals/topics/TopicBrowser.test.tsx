@@ -324,21 +324,21 @@ describe("TopicBrowser", () => {
   });
   it("shows active paths before the list and visible versus total topic counts", () => {
     render(<TopicBrowser />);
-    expect(screen.getByText("48 Themen")).toBeTruthy();
+    expect(screen.getByText("51 Themen")).toBeTruthy();
     expect(screen.queryByText("LERNTHEMEN")).toBeNull();
     fireEvent.click(
       screen.getByRole("button", {
         name: `Lernpfade von ${topicTitle("human-ai-responsibility")} filtern`,
       }),
     );
-    expect(screen.getByText("10 / 48 Themen")).toBeTruthy();
+    expect(screen.getByText("10 / 51 Themen")).toBeTruthy();
     const summary = screen.getByRole("region", { name: "Aktive Lernpfade" });
     const list = screen.getByRole("navigation", { name: "Themen" });
     expect(
       summary.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Filter aufheben" }));
-    expect(screen.getByText("48 Themen")).toBeTruthy();
+    expect(screen.getByText("51 Themen")).toBeTruthy();
     expect(summary.isConnected).toBe(false);
   });
 
@@ -473,7 +473,7 @@ describe("TopicBrowser", () => {
     expect(screen.getByRole("navigation", { name: "Themen" })).toBeTruthy();
     expect(
       screen.getByRole("navigation", { name: "Themen" }).querySelectorAll("li"),
-    ).toHaveLength(48);
+    ).toHaveLength(51);
     expect(
       screen.getByRole("button", {
         name: topicTitle("human-ai-responsibility"),
@@ -857,8 +857,8 @@ describe("TopicBrowser", () => {
       ).slice(0, 3),
     ).toEqual([
       sourceTitle("tdd-for-domain-behavior", 0),
-      sourceTitle("tdd-for-domain-behavior", 1) + " [DE] abspielen",
-      sourceTitle("tdd-for-domain-behavior", 2),
+      sourceTitle("tdd-for-domain-behavior", 1),
+      sourceTitle("tdd-for-domain-behavior", 2) + " [DE] abspielen",
     ]);
     cleanup();
     const item = topics.items[0];

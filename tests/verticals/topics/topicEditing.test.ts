@@ -20,7 +20,7 @@ describe("central topic editing", () => {
     expect(source).not.toMatch(/\bfunction\b|\.map\(/);
     expect(topics.paths).toHaveLength(14);
     const ids = topics.items.map((item) => item.id);
-    expect(new Set(ids).size).toBe(48);
+    expect(new Set(ids).size).toBe(51);
     for (const removed of [
       "goal-discovery-and-stop-criteria",
       "spec-framework-selection",
@@ -46,7 +46,6 @@ describe("central topic editing", () => {
         "youtube:uj3PlPDAlHU",
       ],
       "spec-driven-development-openspec": [
-        "https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md",
         "https://github.com/github/spec-kit/blob/main/docs/index.md",
         "https://github.com/github/spec-kit/blob/main/newsletters/2026-June.md",
         "https://kiro.dev/docs/getting-started/first-project/",
@@ -56,7 +55,6 @@ describe("central topic editing", () => {
         "https://openspec.dev/",
         "https://openspec.dev/docs/quickstart",
         "https://openspec.dev/docs/schemas/spec-driven",
-        "https://www.infoq.com/news/2026/10/ai-spec-driven-delivery/",
         "youtube:P4EwAIflyq8",
         "youtube:YHPMs252Opc",
         "youtube:fsVX9OfkFi0",

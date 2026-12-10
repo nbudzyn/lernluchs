@@ -69,6 +69,7 @@ Anpassung erfordern; Kontingente nicht durch Upgrade/Zahlung erweitern.
 1. Nach dem ersten Oberflächenfehler lokale Diagnose und aktuellen UI-Zustand prüfen. Den unverändert fehlschlagenden Skriptweg nicht für jedes weitere Thema wiederholen; vorhandene lokale Helfer im Statusverzeichnis prüfen und einen verifizierten Ablauf wiederverwenden.
 2. Freigabedialog vollständig laden lassen. „Kopien zulassen“ kann erst nach Auswahl des Linkzugriffs erscheinen. Nach dem Speichern die deaktivierte Kopieroption erneut prüfen.
 3. Erzeugungsschaltflächen können „Jetzt generieren“, „Erstellen“ oder „Später generieren“ heißen. Bei unklarem Ergebnis denselben Auftrag prüfen und auf erneutes Absenden verzichten.
+   Längenauswahl als Radiobutton oder Menüschaltfläche unterstützen; den zugänglichen Namen statt eingeblendeter Symboltexte prüfen. Die Quellenanzahl kann mit „Quellen“ beschriftet sein. Bei zunächst alten Freigabewerten den Dialog erneut öffnen und nur bestätigte gespeicherte Werte übernehmen.
 4. Der Helfer prüft die Original-URLs vor der Auswahl und vor der Konfiguration.
    Überlagerte Quellen-Checkboxen über Fokus und Leertaste bedienen, ohne die
    Quellenschaltfläche zu öffnen. Freigabewerte über zugängliche Namen und den
@@ -126,6 +127,7 @@ festhalten. Für Auftragsdaten gilt die [Datenschutzregel](../governance/durable
 3. Beim Thema `type: "audio-summary"`, `mediaType: "audio"`, `origin: "secondary"`, `language: "de"`, tatsächliche Laufzeit/Prüftag eintragen. Auch aus Primärquellen erzeugtes Audio bleibt Sekundärquelle.
 4. Vor bisherigen Sekundärquellen anordnen, bestehende Podcasts erhalten. HTTPS, Eindeutigkeit, Quellenobergrenze und Datumsregeln beachten. Keine vorgeschaltete Nutzer-Hörprobe erforderlich.
 5. Nach [Prüfumfang](../quality/verification-strategy.md#prüfumfang-und-nachweise) prüfen. Reihenfolge, Sprache, Laufzeit und Link im lokalen App-Browser nachweisen; Auftrag lokal als integriert markieren.
+6. Das für diese Folge neu angelegte Arbeitsnotebook danach löschen, sobald die heruntergeladene M4A-Datei sicher in `public/podcasts/` eingebunden und ihre Wiedergabe geprüft ist. Vorher Notebook-Zuordnung und unveränderte Audiodatei abgleichen; nach dem Löschen das Verschwinden aus der Notebook-Liste prüfen und die Bereinigung nur lokal im Auftragsstatus festhalten. Keine Bestandsnotebooks oder Notebooks mit noch benötigten weiteren Aufträgen/Artefakten löschen. Die lokale Audiodatei und `previousCompletionUrl` als Markierungsschlüssel erhalten; die App benötigt den anschließend entfallenden externen Notebook-/Audiolink nicht zur Wiedergabe.
 
 ## Grundlagen
 

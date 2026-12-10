@@ -714,7 +714,7 @@ export const relevanceAssessments: Readonly<
       "KI-unterstützte Java- oder Webentwicklung: Java-API-Dokumentation gezielt erzeugen.",
     category: "established",
     reason:
-      "Für öffentliche Java-APIs lernen: Javadoc erzeugt Dokumentation direkt aus Kommentaren und Signaturen. JDK und Spring veröffentlichen damit nutzbare API-Referenzen. KI kann Entwürfe liefern; fachliche Verträge, Beispiele und Aktualität müssen weiterhin geprüft werden.",
+      "Für öffentliche Java-APIs lernen: Javadoc erzeugt Dokumentation direkt aus Kommentaren und Signaturen. JDK und Spring veröffentlichen damit nutzbare API-Referenzen. KI kann Entwürfe liefern; fachliche Aufrufregeln, Beispiele und Aktualität müssen weiterhin geprüft werden.",
     evidence: [
       "https://docs.oracle.com/en/java/javase/25/docs/specs/man/javadoc.html",
       "https://docs.spring.io/spring-framework/docs/current/javadoc-api/",
@@ -877,5 +877,98 @@ export const relevanceAssessments: Readonly<
       "https://angular.dev/guide/components",
     ],
     checkedAt: "2026-12-06",
+  },
+  "rag-pipelines": {
+    technique: "RAG-Pipelines",
+    context: "Quellengebundene Antworten in Java-/Webanwendungen.",
+    category: "established",
+    reason:
+      "Bei dokumentgestützten Antworten gezielt lernen: Aufbereitung, Suche und Belegauswahl sind eigenständige Qualitätsentscheidungen. Die Framework-Dokumentation zeigt die Integration, keine Garantie korrekter Antworten.",
+    evidence: [
+      "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html",
+    ],
+    checkedAt: "2026-12-10",
+  },
+  "graphrag:rag-pipelines": {
+    technique: "GraphRAG",
+    context: "Fragen über Beziehungen und Zusammenhänge in Dokumentbeständen.",
+    category: "experimental",
+    reason:
+      "Bei passenden Beziehungen erproben: Die Projektbeschreibung erklärt Graphen und Gruppenzusammenfassungen. Zusätzliche Indexkosten und Nutzen gegenüber einfacheren Suchverfahren müssen im eigenen Bestand geprüft werden.",
+    evidence: ["https://microsoft.github.io/graphrag/"],
+    checkedAt: "2026-12-10",
+  },
+  "property-testing:test-strength-and-assertions": {
+    technique: "Property-based Testing",
+    context:
+      "Fachliche Eigenschaften von Java-Funktionen über viele Eingaben prüfen.",
+    category: "established",
+    reason:
+      "Für wichtige Fachlogik lernen: Generierte Eingaben und verkleinerte Gegenbeispiele ergänzen ausgewählte Beispiele. Die Qualität hängt von den formulierten Eigenschaften ab; Projektbedingungen des gewählten Werkzeugs gesondert prüfen.",
+    evidence: ["https://jqwik.net/"],
+    checkedAt: "2026-12-10",
+  },
+  "mutation:test-strength-and-assertions": {
+    technique: "Mutation Testing",
+    context: "Fehlererkennung durch Java-Tests gezielt untersuchen.",
+    category: "established",
+    reason:
+      "Gezielt für wichtige Logik einsetzen: Eingebaute Fehler zeigen Lücken, die Zeilenabdeckung allein nicht erkennt. Gleichwertige Mutanten und Laufzeitkosten verhindern eine sinnvolle pauschale Quote.",
+    evidence: ["https://pitest.org/quickstart/basic_concepts/"],
+    checkedAt: "2026-12-10",
+  },
+  "assertions:test-strength-and-assertions": {
+    technique: "Zusicherungen und Nullability",
+    context:
+      "Erwartetes Verhalten und erlaubte Nullwerte an Java-Schnittstellen.",
+    category: "foundation",
+    reason:
+      "Vorbedingungen, Ergebnisse und erlaubte Werte früh klären. JML und JSpecify drücken unterschiedliche Aussagen aus; ihr Nutzen setzt passende Werkzeuge und korrekt formulierte Annahmen voraus.",
+    evidence: [
+      "https://www.openjml.org/tutorial/",
+      "https://jspecify.dev/docs/user-guide/",
+    ],
+    checkedAt: "2026-12-10",
+  },
+  "efficient-model-inference": {
+    technique: "Caching und Quantisierung",
+    context:
+      "Lokale Inferenz mit begrenztem Speicher und wiederkehrenden Eingaben.",
+    category: "established",
+    reason:
+      "Bei lokalem Betrieb lernen: Die Laufzeitdokumentation erklärt Cache- und Quantisierungsoptionen. Welche Kombination Speicher, Geschwindigkeit und Qualität verbessert, wird an den eigenen Aufgaben gemessen.",
+    evidence: [
+      "https://huggingface.co/docs/transformers/kv_cache",
+      "https://huggingface.co/docs/transformers/quantization/overview",
+    ],
+    checkedAt: "2026-12-10",
+  },
+  "distillation:efficient-model-inference": {
+    technique: "Knowledge Distillation",
+    context: "Ein Modell für eine begrenzte Aufgabe verkleinern.",
+    category: "established",
+    reason:
+      "Als Trainingsverfahren einordnen: Das Originalpaper beschreibt Wissenstransfer vom Lehrer zum Schüler. Für ein Java-Team ist ein vorhandenes kleines Modell häufig zuerst zu vergleichen; eigene Trainingsdaten und Evals kosten Aufwand.",
+    evidence: ["https://arxiv.org/abs/1503.02531"],
+    checkedAt: "2026-12-10",
+  },
+  "lm-studio-bionic:local-model-stack-evaluation": {
+    technique: "LM Studio Bionic",
+    context:
+      "Offene Modelle in lokalen oder freigegebenen entfernten Agentenabläufen.",
+    category: "open",
+    reason:
+      "Bei der lokalen Pilotierung gesondert vergleichen: Die Dokumentation unterscheidet lokale, entfernte und Cloud-Modelle. Daraus folgt keine allgemeine Reife- oder Qualitätszusage für die eigene Java-Aufgabe; Bionic-GPT ist ein anderes Projekt.",
+    evidence: ["https://lmstudio.ai/docs/bionic"],
+    checkedAt: "2026-12-10",
+  },
+  "gemma:local-model-stack-evaluation": {
+    technique: "Gemma",
+    context: "Lokale Modelle für begrenzte Java-/Webaufgaben vergleichen.",
+    category: "open",
+    reason:
+      "Bei passender Hardware im eigenen Aufgabenvergleich prüfen. Eine verfügbare lokale Laufzeit belegt noch keine ausreichende Modellqualität, geeignete Toolnutzung oder Eignung jeder Modellvariante.",
+    evidence: ["https://github.com/google/gemma.cpp"],
+    checkedAt: "2026-12-10",
   },
 };

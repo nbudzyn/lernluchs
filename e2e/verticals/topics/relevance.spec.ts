@@ -22,7 +22,7 @@ test("explains relevance with keyboard and touch without loading external eviden
     "Relevanz: Grundlagenwissen – Test-Driven Development",
     { exact: true },
   );
-  await expect(indicators).toHaveCount(7);
+  await expect(indicators).toHaveCount(8);
   const first = indicators.first();
   const details = first.locator("..");
   const explanation = details.getByText(

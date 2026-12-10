@@ -10,6 +10,9 @@ describe("published topics and question pools", () => {
   it("owns the published pools by stable ID and leaves new topics without pools", () => {
     expect(availableLearningCheckTopicIds).toHaveLength(42);
     const topicsWithoutPool = [
+      "rag-pipelines",
+      "test-strength-and-assertions",
+      "efficient-model-inference",
       "task-based-model-routing",
       "ai-content-provenance-and-disclosure",
       "agent-evals-and-traces",

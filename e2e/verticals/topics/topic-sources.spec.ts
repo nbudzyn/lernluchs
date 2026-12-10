@@ -24,7 +24,7 @@ test("shows the curated sources of topics outside the foundation path", async ({
       [
         topicTitle("coding-agent-context-and-trust-boundaries"),
         [
-          sourceTitle("web-security-baseline", 5),
+          sourceTitle("coding-agent-context-and-trust-boundaries", 0),
           sourceTitle("coding-agent-context-and-trust-boundaries", 1),
         ],
         sourceByUrl(

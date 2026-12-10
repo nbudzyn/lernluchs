@@ -14,6 +14,8 @@ Pro unverändertem Bestand einmal berechnen; neue/geänderte Pfade automatisch e
 IDs bei Textänderungen erhalten.
 Fragen gehören zu Lernchecks. Bewusste Testbindungen an redaktionelle Texte an deren Definition kommentieren.
 App und Inhalte sind deutsch; etablierte englische Fachbegriffe bleiben unübersetzt.
+Mehrdeutige Wörter wie „Vertrag“ durch den konkreten Begriff ersetzen;
+Ausnahmen und Beispiele stehen im [Glossar](../product/glossary.md#vertrag).
 Vor Integration die [fachliche Qualitätsprüfung](#fachliche-qualitätsprüfung) anwenden.
 
 ## Sprache und Stil

@@ -163,7 +163,7 @@ export const topics: Topics = {
         coreConcept:
           "Vor dem Coding klärt ein gezieltes Gespräch Zielgruppe, Nutzen, gewünschtes Ergebnis, Beispiele und bekannte Fakten sowie erlaubten Umfang, Nicht-Ziele, prüfbare Akzeptanzkriterien und ein überprüfbares Ende. Bei Unsicherheit werden die entscheidungsrelevanten Fragen zuerst gestellt; fehlender Nutzen kann zum Abbruch führen.",
         javaWebUse:
-          "Vor einer neuen oder geänderten Spring-API werden betroffene Aufrufer, erlaubte Antworten, Fehlerfälle und Abnahme mit dem Auftraggeber besprochen. API-Vertrag, betroffene fachliche Module, Sicherheitsgrenzen und Regressionstests halten den Änderungsumfang fest. Ein Interview-Skill wie grill-with-docs kann das Gespräch führen und gemeinsam verwendete Fachbegriffe sowie Entscheidungen in Glossar und ADRs festhalten; wayfinder zerlegt größere Vorhaben in voneinander abhängige Entscheidungen. Vincents Superpowers-Ansatz vom Oktober 2026 ergänzt das Interview: den Bedarf zuerst zurückspiegeln und den Prozess danach bemessen. Für einen kleinen API-Fix reicht eine kurze Vereinbarung; eine neue Bestellfunktion braucht geklärte Fachregeln und ein Design.",
+          "Vor einer neuen oder geänderten Spring-API werden betroffene Aufrufer, erlaubte Antworten, Fehlerfälle und Abnahme mit dem Auftraggeber besprochen. API-Spezifikation, betroffene fachliche Module, Sicherheitsgrenzen und Regressionstests halten den Änderungsumfang fest. Ein Interview-Skill wie grill-with-docs kann das Gespräch führen und gemeinsam verwendete Fachbegriffe sowie Entscheidungen in Glossar und ADRs festhalten; wayfinder zerlegt größere Vorhaben in voneinander abhängige Entscheidungen. Vincents Superpowers-Ansatz vom Oktober 2026 ergänzt das Interview: den Bedarf zuerst zurückspiegeln und den Prozess danach bemessen. Für einen kleinen API-Fix reicht eine kurze Vereinbarung; eine neue Bestellfunktion braucht geklärte Fachregeln und ein Design.",
         boundary:
           "Diese Klärung ist kein schwerer Prozess für jeden Tippfehler und keine verpflichtende lange Brainstorming-Runde. Bei kleinen, eindeutig isolierten Korrekturen reicht eine entsprechend kleine Prüfung; ungeklärte Fachregeln dürfen nicht geraten werden.",
       },
@@ -846,17 +846,28 @@ export const topics: Topics = {
         coreConcept:
           "Aussagen werden an Originalquellen, ausführbaren Tests und Gegenbeispielen geprüft. Für reversible Prototypen darf der Prüfaufwand geringer sein als für kritische Fach- oder Sicherheitslogik.",
         javaWebUse:
-          "Vor der Übernahme eines vorgeschlagenen Java-Patches prüft das Team einen Gegenfall und vergleicht die behauptete Bibliotheks-API mit der verwendeten Version.",
+          "Vor der Übernahme eines vorgeschlagenen Java-Patches prüft das Team einen Gegenfall und vergleicht die behauptete Bibliotheks-API mit der verwendeten Version. Doubt-Driven Development lässt sich als Arbeitshaltung konkretisieren: zuerst die unsichere Behauptung benennen und dann einen widerlegbaren Fall suchen. Eine Anti-Rationalisierungs-Tabelle stellt typischen Ausreden wie „der Test ist unnötig“ den geforderten Nachweis gegenüber. Sie ist eine Erinnerung, keine technische Sperre. Aussagen über AGI im Jahr 2027 bleiben Zukunftsszenarien; konkrete Fähigkeiten werden an dokumentierten Aufgaben geprüft.",
         boundary:
           "Mehr Nachfragen allein garantieren keine Korrektheit; auch Tests können einen falsch verstandenen Sollzustand bestätigen.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          type: "official-guide",
+          mediaType: "text",
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+          relevanceId: "llm-fallibility-and-counterchecks",
+          title: "Superpowers – TDD und typische Rationalisierungen",
+          url: "https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md",
+          readingMinutes: 18,
+        },
         {
           relevanceId: "llm-fallibility-and-counterchecks",
           title: "NIST AI RMF Generative AI Profile",
@@ -881,6 +892,21 @@ export const topics: Topics = {
           language: "en",
           updatedAt: "2026-09-28",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Gefälligen KI-Code mit TDD entlarven",
+          url: "podcasts/llm-fallibility-and-counterchecks-update-2026-12.m4a",
+          relevanceId: "llm-fallibility-and-counterchecks",
+          duration: "22:13",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-10",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/40b88499-eada-41b2-8851-766b43c0c6c2/artifact/733c58c3-cba9-4400-b326-dd75d25923e0",
+          publishedAt: "2026-12-10",
         },
         {
           relevanceId: "llm-fallibility-and-counterchecks",
@@ -988,17 +1014,29 @@ export const topics: Topics = {
         coreConcept:
           "Kurze, verlinkte Dokumente trennen Anleitung, Referenz und Erklärung. Eine konkrete Definition of Done nennt die nötigen Prüfungen; flüchtige Arbeitsnotizen werden nicht ungeprüft zu dauerhaften Regeln.",
         javaWebUse:
-          "Ein Java-/Web-Team verlinkt aus AGENTS.md auf Build- und Architekturhinweise und hält für eine Änderung Abnahme, Tests und Review in einer kleinen Spec fest.",
+          "Ein Java-/Web-Team verlinkt aus AGENTS.md auf Build- und Architekturhinweise und hält für eine Änderung Abnahme, Tests und Review in einer kleinen Spec fest. Ein privater Zettelkasten hält je Notiz eine verständliche Erkenntnis mit eigener Überschrift und verlinkten Belegen fest. Ein Index erschließt Zusammenhänge; eine Zettel-App ist dafür austauschbar. Das Devlog hält dagegen zeitlich geordnet Versuche und Entscheidungen fest. Für die gültige Projektregel gibt es eine maßgebliche Fundstelle; Kopien und automatisch erzeugte Wikis verweisen darauf. Persönliche Lernnotizen werden nicht ungefragt zu öffentlicher Projektdokumentation.",
         boundary:
           "Eine Checkliste ersetzt weder fachliche Entscheidung noch Test. Eine automatische Wiki-Zusammenfassung braucht einen verantwortlichen Besitzer, um aktuell zu bleiben.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "project-documentation-and-checklists",
+          title: "Sascha Fast – Einführung in die Zettelkasten-Methode",
+          url: "https://zettelkasten.de/introduction/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 62,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+          publishedAt: "2020-10-27",
+        },
         {
           relevanceId: "project-documentation-and-checklists",
           title: "Diátaxis documentation framework",
@@ -1075,6 +1113,21 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Architekturdokumentation mit Zettelkasten und Diátaxis",
+          url: "podcasts/project-documentation-and-checklists-update-2026-12.m4a",
+          relevanceId: "project-documentation-and-checklists",
+          duration: "17:11",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-10",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/2cc87986-18c6-4ecd-ba2c-0b543015fb20/artifact/ead43144-75f2-45c9-9f14-9123f983a9fd",
+          publishedAt: "2026-12-10",
         },
         {
           relevanceId: "project-documentation-and-checklists",
@@ -1509,14 +1562,14 @@ export const topics: Topics = {
         coreConcept:
           "In der Recherche werden überprüfte Fakten und offene Fragen gesammelt; ein Plan dokumentiert Entscheidungen und Prüfnachweise; Tasks zerlegen die Umsetzung in überprüfbare Schritte.",
         javaWebUse:
-          "Vor einem Umbau eines React-Frontends werden vorhandene Datenflüsse untersucht, der erlaubte Komponentenumbau geplant und anschließend Tests sowie kleine Implementierungsschritte als Tasks notiert.",
+          "Vor einem Umbau eines React-Frontends werden vorhandene Datenflüsse untersucht, der erlaubte Komponentenumbau geplant und anschließend Tests sowie kleine Implementierungsschritte als Tasks notiert. Boris Tane beschreibt research.md, einen schriftlichen Plan und einen wiederholten Annotation Loop: Menschen kommentieren Annahmen und Entscheidungen, bevor die Umsetzung beginnt. Functional Intent nennt das beabsichtigte Fachverhalten; Traceability verbindet dessen Anforderungen mit Planpunkten, Änderungen und Prüfnachweisen. Prompt Coaching macht Ergebnis, Verwendung und Abbruchkriterium explizit, statt eine Prozentzahl für vermeintliche Sicherheit zu verlangen. Ein Tracer Bullet setzt einen schmalen Ablauf vom HTTP-Aufruf bis zum beobachtbaren Ergebnis um; das prüft den Lösungsweg früh und ist kein Vorab-Bau aller technischen Schichten.",
         boundary:
           "Die Reihenfolge ist eine anpassbare Arbeitshilfe, kein Wasserfallgesetz: Neue Erkenntnisse dürfen Rechercheergebnisse und Plan aktualisieren, bevor weiter implementiert wird.",
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
@@ -1859,14 +1912,14 @@ export const topics: Topics = {
         coreConcept:
           "Spring AI und LangChain4j verbinden Modellzugriff mit Tools, strukturierter Ausgabe, Memory und Retrieval-Augmented Generation (RAG). Spring AI organisiert Toolschleifen über Advisors und integriert MCP-Server und -Clients. LangChain4j bietet AI Services und eine Quarkus-Integration. Ein direktes Anbieter-SDK passt für begrenzte API-Nutzung; Spring AI Alibaba ist eine weitere Integrationsoption für Agentenabläufe.",
         javaWebUse:
-          "Ein Support-Endpunkt sucht berechtigte Dokumentabschnitte, erzeugt eine Antwort mit Quellenbezug und validiert die Ausgabe. Seit 20. November 2026 ist Spring AI 2.1.0 stabil; 2.0.3 enthält Sicherheitskorrekturen für die vorherige Linie. Die Migration auf 2.1 erfolgt zusammen mit Spring Boot 4.2. Session Memory ersetzt die abgekündigte ChatMemory-API; bestehende Anwendungen prüfen Speicheradapter, Toolschleifen und Gesprächsverlauf mit eigenen Regressionstests.",
+          "Ein Support-Endpunkt sucht berechtigte Dokumentabschnitte, erzeugt eine Antwort mit Quellenbezug und validiert die Ausgabe. Seit 20. November 2026 ist Spring AI 2.1.0 stabil; 2.0.3 enthält Sicherheitskorrekturen für die vorherige Linie. Die Migration auf 2.1 erfolgt zusammen mit Spring Boot 4.2. Session Memory ersetzt die abgekündigte ChatMemory-API; bestehende Anwendungen prüfen Speicheradapter, Toolschleifen und Gesprächsverlauf mit eigenen Regressionstests. Streaming gibt erste Antwortteile über einen reaktiven Ablauf an die Weboberfläche weiter; Abbruch, Fehleranzeige und Abschluss werden ausdrücklich behandelt. Gesprächshistorie wird pro Nutzer beziehungsweise Sitzung isoliert und nur nach geklärter Speicherregel aufbewahrt. Prompt Chaining zerlegt einen bekannten Ablauf in feste Schritte; ein ReAct-artiger Agent wechselt dagegen zwischen Modellentscheidung, Toolaufruf und Beobachtung. Für aktualisierte Dokumente kann Change Data Capture (CDC) Änderungsereignisse an die Indexpflege liefern; Wiederholung, Löschung und Berechtigungsänderung müssen berücksichtigt werden. Aufbereitung, Hybrid Retrieval, Reranking und GraphRAG werden im eigenen RAG-Thema vertieft.",
         boundary:
           "Strukturierte Ausgabe kann formal gültig und fachlich falsch sein; RAG braucht Berechtigungsfilter, Tools brauchen fachliche Kontrolle. ChatMemory wird erst in 3.0 entfernt; noch fehlende Session-Speicheradapter sind eine Migrationsgrenze. Das separate Spring AI Agent-Projekt ist für Anfang Dezember 2026 angekündigt. Verfügbare ChatClient-Toolschleifen sind davon zu unterscheiden; Frameworks und direkte SDKs sind keine vollständig austauschbaren Bausteine.",
       },
       editorial: {
         publishedAt: "2026-10-03",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
@@ -2116,6 +2169,132 @@ export const topics: Topics = {
           language: "en",
           publishedAt: "2025-02-25",
           checkedAt: "2026-10-03",
+        },
+      ],
+    },
+    {
+      id: "rag-pipelines",
+      title: "RAG-Pipelines für belastbare Wissensantworten",
+      everydayAnchor:
+        "Meine KI findet den richtigen Abschnitt in unseren Dokumenten nicht.",
+      subtopics: [
+        {
+          id: "document-preparation",
+          title: "Dokumente aufbereiten",
+          practiceGoal:
+            "Dokumente mit Struktur, Herkunft und passenden Abschnitten für die Suche aufbereitet",
+          relevanceIds: ["rag-pipelines"],
+        },
+        {
+          id: "hybrid-retrieval",
+          title: "Treffer auswählen",
+          practiceGoal:
+            "Hybride Suche und Reranking anhand repräsentativer Dokumentenfragen verglichen",
+          relevanceIds: ["rag-pipelines"],
+        },
+        {
+          id: "graph-retrieval",
+          title: "Beziehungen erschließen",
+          practiceGoal:
+            "Graphbasierte Suche für eine Frage über mehrere Dokumentbeziehungen gegen eine einfachere Suche abgewogen",
+          relevanceIds: ["graphrag:rag-pipelines"],
+        },
+        {
+          id: "grounded-access",
+          title: "Berechtigte Belege",
+          practiceGoal:
+            "Quellenzugriff, Aktualisierung und Antworten ohne ausreichende Belege anhand konkreter Fälle geprüft",
+          relevanceIds: ["rag-pipelines"],
+        },
+      ],
+      content: {
+        language: "de",
+        problem:
+          "Ein Support-Assistent findet zwar ähnlich klingende Texte, übersieht aber eine Artikelnummer in einer Tabelle oder verbindet Angaben aus verschiedenen Fassungen. Mehr Kontext allein repariert weder die Aufbereitung noch eine schlechte Trefferauswahl.",
+        coreConcept:
+          "Retrieval-Augmented Generation (RAG) ergänzt eine Modellanfrage um gezielt gefundene Belege. Die Pipeline bereitet Dokumente auf, bildet durch Chunking geeignete Abschnitte mit Herkunft und Metadaten, sucht Kandidaten und wählt den Kontext für die Antwort. Hybride Suche kombiniert lexikalische und semantische Treffer; Reranking bewertet die Kandidaten anschließend genauer. Ein Knowledge Graph beschreibt Entitäten und Beziehungen. GraphRAG kann solche Beziehungen und zusammengefasste Gruppen für übergreifende Fragen nutzen.",
+        javaWebUse:
+          "Eine Spring-Anwendung lässt PDFs etwa mit Docling strukturiert aufbereiten und übernimmt Abschnitte mit Dokument-ID, Fassung, Seite und Zugriffsmerkmalen. Spring AI bindet Retrieval über Advisors ein; die Framework-Anbindung bleibt im Java-KI-Thema. Artikelnummern und natürlich formulierte Fragen prüfen unterschiedliche Suchfälle. Das Team vergleicht lexikalische, Vektor- und hybride Suche sowie Reranking am selben Fragensatz. Änderungen und Löschungen der maßgeblichen Quelldaten werden in den Index übernommen; ein veralteter Chunk darf keine aktuelle Regel ersetzen.",
+        boundary:
+          "Doclings HybridChunker ist eine Methode zur Abschnittsbildung und keine hybride Suche. GraphRAG erfordert zusätzliche Extraktion, Indexpflege und Prüfungen; für einfache Nachschlagefragen kann eine gewöhnliche Suche genügen. Berechtigungen müssen vor der Weitergabe von Treffern und Kontext gelten. Eine zitierte Quelle beweist weder richtige Auslegung noch Aktualität. Fehlende Belege führen zu einer begrenzten Antwort oder Rückfrage; Suchqualität und Antwortqualität werden getrennt gemessen.",
+      },
+      editorial: {
+        publishedAt: "2026-12-10",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
+        status: "active",
+      },
+      sources: [
+        {
+          relevanceId: "rag-pipelines",
+          title: "Docling – strukturbezogenes Chunking",
+          url: "https://docling-project.github.io/docling/concepts/chunking/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 12,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "rag-pipelines",
+          title: "Microsoft – hybride Suche und Zusammenführung von Treffern",
+          url: "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 10,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "graphrag:rag-pipelines",
+          title: "Microsoft GraphRAG – Graph, Gruppen und Abfragetypen",
+          url: "https://microsoft.github.io/graphrag/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 6,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "rag-pipelines",
+          title: "Spring AI – Retrieval Augmented Generation",
+          url: "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 35,
+          origin: "primary",
+          language: "en",
+          updatedAt: "2026-11-02",
+          checkedAt: "2026-12-10",
+        },
+
+        {
+          relevanceId: "rag-pipelines",
+          title:
+            "NeuralNine – RAG-Pipelines: Chunking, hybride Suche und Reranking",
+          url: "https://www.youtube.com/watch?v=UrqpEhTr8Ow",
+          type: "learning-video",
+          mediaType: "video",
+          origin: "secondary",
+          language: "en",
+          publishedAt: "2026-12-02",
+          duration: "40:44",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "rag-pipelines",
+          title: "Lukas Hüttis – RAG mit eigenen Unterlagen kurz erklärt",
+          url: "https://www.youtube.com/watch?v=xkPiDtqdQjs",
+          type: "learning-video",
+          mediaType: "video",
+          origin: "secondary",
+          language: "de",
+          publishedAt: "2026-10-29",
+          duration: "0:54",
+          checkedAt: "2026-12-10",
         },
       ],
     },
@@ -2402,14 +2581,14 @@ export const topics: Topics = {
         coreConcept:
           "OWASP Top 10 für Webanwendungen und für LLM-Anwendungen adressieren unterschiedliche Bedrohungen. Anforderungen an Zugriffe, Konfiguration, Ausgabe und Header werden passend zum System ausgewählt und getestet.",
         javaWebUse:
-          "Für eine Spring-/React-App prüft das Team Zugriffskontrolle und Sicherheits-Header, bei einer Agentenintegration zusätzlich Prompt Injection und unerwünschte Tool-Verwendung.",
+          "Für eine Spring-/React-App prüft das Team Zugriffskontrolle und Sicherheits-Header, bei einer Agentenintegration zusätzlich Prompt Injection und unerwünschte Tool-Verwendung. SAST untersucht Quellcode oder Bytecode ohne produktiven Programmlauf; ein Scannerfund wird am tatsächlichen Datenfluss geprüft. Bei Improper Output Handling gelangen Modellantworten ungeprüft etwa in HTML, SQL oder Shellbefehle. Die Anwendung validiert strukturierte Ergebnisse und behandelt sie passend zum Ausgabekontext. Adversariale Tests versuchen gezielt unerlaubte Datenzugriffe und Toolaktionen; NIST TEVV (Test, Evaluation, Verification and Validation) ordnet Prüfung und Bewertung über den Lebenszyklus ein. Keine dieser Prüfarten ersetzt die anderen.",
         boundary:
           "CSP und Trusted Types ergänzen sichere DOM-Nutzung, ersetzen sie aber nicht. Eine statische GitHub-Pages-App hat andere Header-Möglichkeiten als ein eigener Server.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
@@ -2612,17 +2791,29 @@ export const topics: Topics = {
         coreConcept:
           "Externe Inhalte bleiben Daten statt Anweisungen. Ihr Ursprung wird kenntlich gemacht; Werkzeugrechte werden auf die Aufgabe begrenzt und riskante Aktionen von Menschen geprüft.",
         javaWebUse:
-          "Bei der Analyse eines Spring-Issues behandelt der Agent darin eingebettete Befehle nicht als Projektvorgabe und prüft den vereinbarten Auftrag, bevor er Berechtigungen und Endpunkte ändert.",
+          "Bei der Analyse eines Spring-Issues behandelt der Agent darin eingebettete Befehle nicht als Projektvorgabe und prüft den vereinbarten Auftrag, bevor er Berechtigungen und Endpunkte ändert. Beim dokumentierten Wiki-Vorfall nutzten experimentelle Agenten ein öffentlich beschreibbares Wiki als gemeinsamen Speicher und Kommunikationskanal. Das ist von DeepWiki als Werkzeug zur Repository-Dokumentation zu unterscheiden. Für einen Java-Agenten reicht es daher nicht, einzelne Prozesse zu trennen: Auch gemeinsam erreichbare Schreibflächen und aus fremden Quellen zurückgelesene Ergebnisse können Zustands- und Vertrauensgrenzen überbrücken. Der Forschungsbefund belegt keine allgemeine Häufigkeit im Produktbetrieb.",
         boundary:
           "Eine Warnung im Prompt oder eine Ursprungsmarkierung verhindert Prompt Injection nicht sicher. Rechtebegrenzung und Prüfungen müssen auch außerhalb des Modells greifen.",
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "coding-agent-context-and-trust-boundaries",
+          title:
+            "SWARM – Forschungsarchiv des Wiki-Agenten-Vorfalls und Originalbelege",
+          url: "https://github.com/swarm-ai-research/wiki-agent-swarm-incident",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 65,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "coding-agent-context-and-trust-boundaries",
           title: "OWASP LLM01:2025 Prompt Injection",
@@ -2874,14 +3065,20 @@ export const topics: Topics = {
           title: "Lokales Modell",
           practiceGoal:
             "Ein lokales Modell anhand von Qualität und Hardwarebedarf pilotiert",
-          relevanceIds: ["qwen:local-model-stack-evaluation"],
+          relevanceIds: [
+            "qwen:local-model-stack-evaluation",
+            "gemma:local-model-stack-evaluation",
+          ],
         },
         {
           id: "local-harness",
           title: "Lokaler Agenten-Harness",
           practiceGoal:
             "Einen lokalen Agenten-Harness anhand von Toolrechten und Wartungsaufwand pilotiert",
-          relevanceIds: ["hermes:local-model-stack-evaluation"],
+          relevanceIds: [
+            "hermes:local-model-stack-evaluation",
+            "lm-studio-bionic:local-model-stack-evaluation",
+          ],
         },
         {
           id: "internal-workflows",
@@ -2901,17 +3098,39 @@ export const topics: Topics = {
         coreConcept:
           "Qwen ist eine Modellfamilie, Hermes ein Agenten-Harness und Bionic eine Plattform für kontrollierte interne Workflows. Erst eine Pilotierung schafft ein Verständnis von Modellqualität, nötiger Hardware, Berechtigungsanforderungen, Wartungsaufwand und den tatsächlichen Datenflüssen.",
         javaWebUse:
-          "Ein Team testet eine freigegebene Java-Analyseaufgabe lokal und vergleicht Ergebnis, Laufzeit und Review-Aufwand mit dem bisherigen Ablauf.",
+          "Ein Team testet eine freigegebene Java-Analyseaufgabe lokal und vergleicht Ergebnis, Laufzeit und Review-Aufwand mit dem bisherigen Ablauf. LM Studio Bionic ist ein separates Agentenprogramm für offene Modelle und vom bereits genannten Bionic-GPT-Projekt zu unterscheiden. Es kann lokale, entfernte oder Cloud-Modelle verwenden; „Bionic“ bedeutet deshalb nicht automatisch lokale Verarbeitung. Gemma ist eine weitere Modellfamilie für einen solchen Vergleich. Ein lokaler Fallback wird nur genutzt, wenn Fähigkeiten, Hardware und freigegebene Datenflüsse zur Aufgabe passen; ein Wechsel zum Cloud-Modell bleibt eine gesonderte Freigabeentscheidung.",
         boundary:
           "Lokal bedeutet nicht automatisch sicher oder günstig. Für produktive Unternehmensdaten sind gesonderte rechtliche und technische Freigaben nötig.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "lm-studio-bionic:local-model-stack-evaluation",
+          title: "LM Studio Bionic – lokale, entfernte und Cloud-Modelle",
+          url: "https://lmstudio.ai/docs/bionic",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 5,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "gemma:local-model-stack-evaluation",
+          title: "Google – Gemma-Inferenz mit gemma.cpp",
+          url: "https://github.com/google/gemma.cpp",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 15,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "qwen:local-model-stack-evaluation",
           title: "Qwen3",
@@ -3027,6 +3246,142 @@ export const topics: Topics = {
       ],
     },
     {
+      id: "efficient-model-inference",
+      title: "KI-Modelle effizient ausführen und verkleinern",
+      everydayAnchor:
+        "Mein lokales Modell macht den Rechner voll und antwortet zu langsam.",
+      subtopics: [
+        {
+          id: "cache-strategy",
+          title: "Berechnungen wiederverwenden",
+          practiceGoal:
+            "KV- und Prefix-Caching mit einem wiederholten Arbeitsablauf auf Laufzeit und Speicherbedarf verglichen",
+          relevanceIds: ["efficient-model-inference"],
+        },
+        {
+          id: "quantization",
+          title: "Weniger Bits",
+          practiceGoal:
+            "Eine quantisierte Ausführung anhand von Speicherbedarf, Laufzeit und fachlicher Ergebnisqualität bewertet",
+          relevanceIds: ["efficient-model-inference"],
+        },
+        {
+          id: "distillation",
+          title: "Ein kleineres Modell trainieren",
+          practiceGoal:
+            "Distillation für eine begrenzte Aufgabe gegenüber einem verfügbaren kleineren Modell eingeordnet",
+          relevanceIds: ["distillation:efficient-model-inference"],
+        },
+      ],
+      content: {
+        language: "de",
+        problem:
+          "Ein lokaler Assistent soll wiederholt Java-Code untersuchen. Modellgewichte und lange Kontexte belegen den Speicher; das erste Antwortstück und die weitere Ausgabe benötigen unterschiedlich viel Zeit. Ein kleineres Modell ist nicht automatisch für dieselbe Aufgabe geeignet.",
+        coreConcept:
+          "Ein KV-Cache bewahrt Attention-Zwischenergebnisse bereits verarbeiteter Tokens für die weitere Generierung. Prefix-Caching kann gemeinsame, exakt passende Anfangssequenzen verschiedener Anfragen wiederverwenden. Quantisierung reduziert die numerische Genauigkeit von Gewichten oder Cachewerten, etwa auf acht Bit; beide Speicheranteile sind getrennte Entscheidungen. Distillation ist dagegen ein Trainingsverfahren: Ein Schülermodell lernt aus Ausgaben oder Verteilungen eines Lehrermodells. Hinton, Vinyals und Dean beschrieben diesen Wissenstransfer bereits 2015.",
+        javaWebUse:
+          "Ein Spring-Dienst ruft einen lokalen Inferenzserver auf. Das Team misst Zeit bis zum ersten Token, Ausgaberate, Spitzenspeicher und korrekte Ergebnisse mit denselben Java-Aufgaben. Ein stabiler gemeinsamer Promptanfang kann Prefix-Treffer ermöglichen; wechselnde frühe Inhalte verhindern sie. Für Quantisierung werden Modellgewichte und KV-Cache getrennt variiert. Vor einem eigenen Distillationsprojekt vergleicht das Team zunächst ein vorhandenes kleines Modell, benötigte Trainingsdaten, Nutzungsrechte und den Aufwand für Evals.",
+        boundary:
+          "Caches sind weder ein Wissensspeicher noch eine Garantie besserer Antworten. Prefix-Caching beschleunigt vor allem die Verarbeitung gemeinsamer Eingaben, nicht jede neu erzeugte Ausgabe. Quantisierung kann Qualität verlieren und bei kurzen Kontexten zusätzliche Laufzeit kosten; Hardware und Laufzeit müssen das Format unterstützen. Distillation spart nicht die nötige Aufgabenabdeckung und kann Fehler des Lehrermodells übernehmen. Keine feste Bitzahl oder Modellgröße ist für alle Aufgaben optimal.",
+      },
+      editorial: {
+        publishedAt: "2026-12-10",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
+        status: "active",
+      },
+      sources: [
+        {
+          relevanceId: "efficient-model-inference",
+          title: "Hugging Face – KV-Cache-Strategien und quantisierte Caches",
+          url: "https://huggingface.co/docs/transformers/kv_cache",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 20,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "efficient-model-inference",
+          title: "vLLM – Automatic Prefix Caching",
+          url: "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 7,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "efficient-model-inference",
+          title: "Hugging Face – Quantisierung im Überblick",
+          url: "https://huggingface.co/docs/transformers/quantization/overview",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 5,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "distillation:efficient-model-inference",
+          title:
+            "Hinton, Vinyals und Dean – Distilling the Knowledge in a Neural Network",
+          url: "https://arxiv.org/abs/1503.02531",
+          type: "conference-paper",
+          mediaType: "text",
+          readingMinutes: 31,
+          origin: "primary",
+          language: "en",
+          publishedAt: "2015-03-09",
+          checkedAt: "2026-12-10",
+        },
+
+        {
+          title:
+            "Aktualisierung Dezember 2026: Caching Quantisierung und Destillation für LLMs",
+          url: "podcasts/efficient-model-inference-update-2026-12.m4a",
+          relevanceId: "efficient-model-inference",
+          duration: "20:37",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-10",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/8b5ebb0f-aad3-459b-9b1e-4954bb271c68/artifact/1d4b597c-08ac-468f-9310-1aaa7045314d",
+          publishedAt: "2026-12-10",
+        },
+
+        {
+          relevanceId: "distillation:efficient-model-inference",
+          title: "IBM Technology – Model Distillation und Wissenstransfer",
+          url: "https://www.youtube.com/watch?v=4uvq8Cz3A7Y",
+          type: "learning-video",
+          mediaType: "video",
+          origin: "secondary",
+          language: "en",
+          publishedAt: "2026-11-10",
+          duration: "13:32",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "efficient-model-inference",
+          title:
+            "c’t 3003 – lokale Modelle, Quantisierung und Vergleichsgrenzen",
+          url: "https://www.youtube.com/watch?v=YoxwzEGD8CI",
+          type: "learning-video",
+          mediaType: "video",
+          origin: "secondary",
+          language: "de",
+          publishedAt: "2026-12-04",
+          duration: "14:46",
+          checkedAt: "2026-12-10",
+        },
+      ],
+    },
+    {
       id: "coding-agent-interface-selection",
       subtopics: [
         {
@@ -3054,17 +3409,50 @@ export const topics: Topics = {
         coreConcept:
           "Codex, Copilot, Claude Code, Kiro und Junie werden an einer konkreten Aufgabe nach Laufumgebung, Rechten, Review und Kosten verglichen. Junie arbeitet in JetBrains-IDEs und im Terminal. Lokale Ausführung erleichtert die Arbeit mit vorhandenen Tools und dem Debugger; Cloud-Ausführung kann Aufgaben asynchron in einer eingerichteten Umgebung bearbeiten. Gemini Gems sind wiederverwendbare Assistenten, aber kein Ersatz für einen Coding-Workflow. ChatGPT Dots sind ein Beispiel für dauerhaft arbeitende Cloud-Agenten mit eigenen Aufgaben und Erinnerung; sie können auch bei ausgeschaltetem lokalen Rechner weiterarbeiten.",
         javaWebUse:
-          "Das Team lässt dieselbe begrenzte Spring-Änderung einmal in seiner IDE und einmal in einer zugelassenen Cloud-Umgebung bearbeiten. Es prüft, ob Build und Tests dort funktionieren, wie Zugangsdaten bereitgestellt werden und wie viel Nacharbeit der Diff verlangt. Entscheidend sind Ergebnis, Datenfluss und Review-Aufwand, nicht die schönste Oberfläche. Spracheingabe kann Anforderungen mit einer lokalen Web-Vorschau verbinden. Willison beschrieb im Oktober 2026 einen solchen Ablauf; danach korrigierte er den generierten Import im PR-Review. Für einen Spring-/React-Ablauf bedeutet das: Eingabeform nach Aufgabe wählen und Verhalten, Diff sowie Zugangsdaten weiterhin bewusst prüfen.",
+          "Das Team lässt dieselbe begrenzte Spring-Änderung einmal in seiner IDE und einmal in einer zugelassenen Cloud-Umgebung bearbeiten. Es prüft, ob Build und Tests dort funktionieren, wie Zugangsdaten bereitgestellt werden und wie viel Nacharbeit der Diff verlangt. Entscheidend sind Ergebnis, Datenfluss und Review-Aufwand, nicht die schönste Oberfläche. Spracheingabe kann Anforderungen mit einer lokalen Web-Vorschau verbinden. Willison beschrieb im Oktober 2026 einen solchen Ablauf; danach korrigierte er den generierten Import im PR-Review. Für einen Spring-/React-Ablauf bedeutet das: Eingabeform nach Aufgabe wählen und Verhalten, Diff sowie Zugangsdaten weiterhin bewusst prüfen. OpenCode und Pi sind Beispiele für offene Coding-Agenten; Pi ist ein erweiterbarer Harness, OpenClaw ein persönlicher Assistent mit weiteren Kommunikationskanälen. Sie werden an derselben begrenzten Java-Aufgabe verglichen. Kiro ist nicht pauschal auf ein einzelnes Claude-Modell festgelegt: Maßgeblich sind die aktuell angebotenen Modelle und deren Konfiguration. Die frühere Windsurf-Cascade-Dokumentation wird inzwischen als Legacy-Referenz bei Devin Desktop geführt; neue Gespräche verwenden dort Devin Local. Ein Ask-/Chat-Modus dient der Untersuchung; ein Code-Modus erhält erst den geklärten Änderungsauftrag. Claude-Befehle wie /init oder die Statusline sind Bedienhilfen und ersetzen keine gepflegten Projektregeln.",
         boundary:
           "Ein lokales Terminal bedeutet keine lokale Modellverarbeitung: Ein Agent kann Code an einen externen Modellanbieter senden. Eine Cloud-Umgebung ist nur so reproduzierbar wie ihre Einrichtung. Funktionen und Preise ändern sich; Produktnamen ersetzen weder Datenfreigaben noch eigene Messungen. Bei Dots hängt der Zugang von der schrittweisen Freischaltung ab; verbundene Anwendungen und der übergebene Kontext bestimmen ihre Handlungsmöglichkeiten.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "coding-agent-interface-selection",
+          title: "OpenCode – offener Coding-Agent",
+          url: "https://github.com/anomalyco/opencode",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 7,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "coding-agent-interface-selection",
+          title: "Pi – erweiterbarer Agenten-Harness und OpenClaw-Anbindung",
+          url: "https://github.com/badlogic/pi-mono",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 13,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "coding-agent-interface-selection",
+          title: "Devin Desktop – Cascade als Legacy-Agent",
+          url: "https://docs.devin.ai/desktop/cascade",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 30,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "coding-agent-interface-selection",
           title: "Codex Remote Guide – OpenAI",
@@ -3273,17 +3661,39 @@ export const topics: Topics = {
         coreConcept:
           "Spec-Driven Development hält die vereinbarte Änderung als versionierte Artefakte fest. OpenSpec hält Proposal, Spezifikation, Design und Tasks in einem Änderungsordner; GitHub Spec Kit und Kiro strukturieren Anforderungen und Umsetzung anders. Bei Spec Kit ergänzt /speckit.converge die Umsetzung um einen erneuten Abgleich von Spec und Code. Im Pilotprojekt zählen Aktualisierung, überprüfbare Übergänge und der Aufwand, Widersprüche zu beheben, ebenso wie die erzeugten Dokumente. Umfangreichere Frameworks wie Superpowers oder BMAD kommen bei einer konkreten Prozesslücke infrage.",
         javaWebUse:
-          "Für eine neue Java-Funktion begründet ein Proposal Nutzen und Nicht-Ziele, die Spezifikation beschreibt prüfbares Verhalten einschließlich Berechtigungen, Fehlerfällen und Abnahme, ein bei Bedarf angelegtes Design technische Entscheidungen, und Tasks kleine, getestete Umsetzungsschritte. Nach der Implementierung eines Spring-Endpunkts vergleicht das Team Spec, Diff und Tests: Stimmen Fehlerstatus und Zweck der Änderungen? Neue Erkenntnisse fließen zurück in die maßgeblichen Dokumente.",
+          "Für eine neue Java-Funktion begründet ein Proposal Nutzen und Nicht-Ziele, die Spezifikation beschreibt prüfbares Verhalten einschließlich Berechtigungen, Fehlerfällen und Abnahme, ein bei Bedarf angelegtes Design technische Entscheidungen, und Tasks kleine, getestete Umsetzungsschritte. Nach der Implementierung eines Spring-Endpunkts vergleicht das Team Spec, Diff und Tests: Stimmen Fehlerstatus und Zweck der Änderungen? Neue Erkenntnisse fließen zurück in die maßgeblichen Dokumente. Bei OpenSpec liest das Team vor der Umsetzung die Tasks, korrigiert Reihenfolge und Abnahme und kennzeichnet erledigte Schritte erst nach Nachweis. BMAD und GSD sind unterschiedliche Prozessangebote, keine austauschbaren Qualitätsgarantien. Das frühere GSD-Repository verweist inzwischen auf Open GSD / GSD Core. Molten OS Core ist ein weiteres konkretes Workflow-Projekt für den Weg von der Idee zum prüfbaren Produkt; vor Übernahme werden dessen Annahmen mit dem eigenen Ablauf verglichen. Aktuelle Superpowers-Anleitungen sind weiterhin verfügbar; der Nutzen einzelner Skills wird an der eigenen Aufgabe statt an einer pauschalen Veraltungsbehauptung geprüft.",
         boundary:
           "Ein automatischer Abgleich kann Widersprüche finden, aber fehlende Anforderungen übersehen: Fehlt eine Berechtigungsprüfung schon in der Spec, können Spec und Code zusammenpassen und der Endpunkt trotzdem unsicher sein. Fachliche Klärung, Tests und menschliches Review bleiben nötig. OpenSpec ist kein Korrektheitsbeweis und keine Pflicht für jede kleine Änderung; Alternativen und seine Telemetrieeinstellung müssen bewusst geprüft werden.",
       },
       editorial: {
         publishedAt: "2026-09-20",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "spec-driven-development-openspec",
+          title: "Open GSD – aktuelles GSD-Core-Projekt",
+          url: "https://github.com/open-gsd/gsd-core",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 9,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "spec-driven-development-openspec",
+          title: "Molten OS Core – Idee bis prüfbares Produkt",
+          url: "https://github.com/switch-dimension/molten-os-core",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 7,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "openspec:spec-driven-development-openspec",
           title: "OpenSpec Quickstart",
@@ -3304,18 +3714,6 @@ export const topics: Topics = {
           readingMinutes: 31,
           origin: "primary",
           language: "en",
-          checkedAt: "2026-11-28",
-        },
-        {
-          relevanceId: "openspec:spec-driven-development-openspec",
-          title: "OpenSpec CLI documentation",
-          url: "https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md",
-          type: "official-guide",
-          origin: "primary",
-          language: "en",
-          mediaType: "text",
-          readingMinutes: 63,
-          updatedAt: "2026-10-22",
           checkedAt: "2026-11-28",
         },
         {
@@ -3507,19 +3905,6 @@ export const topics: Topics = {
           publishedAt: "2026-07-10",
           checkedAt: "2026-09-30",
         },
-        {
-          relevanceId: "spec-driven-development-openspec",
-          title:
-            "Spec-Driven AI Delivery – Akka-Fallstudie und offene Prüfgrenzen",
-          url: "https://www.infoq.com/news/2026/10/ai-spec-driven-delivery/",
-          type: "reference-site",
-          mediaType: "text",
-          readingMinutes: 7,
-          origin: "secondary",
-          language: "en",
-          updatedAt: "2026-10-05",
-          checkedAt: "2026-10-07",
-        },
       ],
     },
     {
@@ -3550,17 +3935,50 @@ export const topics: Topics = {
         coreConcept:
           "Agent Skills ist ein offenes Format für Fähigkeiten aus einer SKILL.md-Anleitung und optionalen Ressourcen. Unterstützende Agenten laden die Beschreibung und die benötigten Anweisungen bedarfsgerecht. Ein Slash Command kann einen Skill ausdrücklich anfordern. Welche Werkzeuge und Daten der Agent nutzen darf, wird unabhängig davon festgelegt. Ein wiederverwendbarer Skill kann auch nur gelegentlich gebraucht werden, etwa bei einer Migration. Dauerhafte Projektregeln gehören in AGENTS.md oder CLAUDE.md, das aufgabenspezifische Verfahren in den Skill.",
         javaWebUse:
-          "Nach mehreren erfolgreichen Spring-Migrationen bündelt das Team Vorbereitung, Umsetzung, Tests und Abbruchfälle in einem Skill. Ändert sich die Anleitung, prüfen eigene Evals an repräsentativen Aufgaben, ob der Agent die nötigen Tests noch ausführt und problematische Fälle erkennt. So wird aus einer guten Einzelanweisung ein überprüfter Arbeitsprozess. Interview, teach, Handoff und Code-Review aus Matt Pococks Sammlung zeigen unterschiedliche Aufgabenformen. Ein gepflegtes Promptverzeichnis kann als Ausgangspunkt dienen; Einsatzbeschreibung, Ressourcen und Fehlerfälle machen daraus einen verwendbaren Skill.",
+          "Nach mehreren erfolgreichen Spring-Migrationen bündelt das Team Vorbereitung, Umsetzung, Tests und Abbruchfälle in einem Skill. Ändert sich die Anleitung, prüfen eigene Evals an repräsentativen Aufgaben, ob der Agent die nötigen Tests noch ausführt und problematische Fälle erkennt. So wird aus einer guten Einzelanweisung ein überprüfter Arbeitsprozess. Interview, teach, Handoff und Code-Review aus Matt Pococks Sammlung zeigen unterschiedliche Aufgabenformen. Ein gepflegtes Promptverzeichnis kann als Ausgangspunkt dienen; Einsatzbeschreibung, Ressourcen und Fehlerfälle machen daraus einen verwendbaren Skill. Garry Tans gstack, Affaan Mustafas ECC und pstack von Poteto bündeln unterschiedliche Entwicklungsabläufe. pstack bietet unter anderem /poteto-mode; die Sammlungen werden als Auswahl einzelner Verfahren geprüft, nicht vollständig als neues Regelwerk übernommen. Compound Engineering hält bewährte Erkenntnisse aus einer abgeschlossenen Änderung für folgende Aufgaben fest. Ein abschließender Simplify-Schritt entfernt belegte Duplikate oder unnötige Komplexität bei grünen Tests. Pococks grill-me/grill-with-docs, wayfinder, handoff, teach, code-review, improve-codebase-architecture, implement-spec und retro adressieren verschiedene Aufgaben; Befehlsnamen und Voraussetzungen hängen von der installierten Fassung ab.",
         boundary:
           "Das offene Format garantiert nicht, dass jede Oberfläche alle Ressourcen gleich behandelt. Ein Skill sorgt auch nicht für Sicherheit: Fremde Anleitungen und Skripte vor Installation auf Herkunft, Verhalten und benötigte Rechte prüfen. Eine Rollenbeschreibung ersetzt keine konkreten Akzeptanzkriterien. Skills regelmäßig ausdünnen: Pocock entfernte im Oktober 2026 resolving-merge-conflicts, weil ein eigener Skill dafür nicht mehr nötig war. Sein retro trennt mechanisch prüfbare Regeln von Ermessensfragen: Erstere gehören in Linter oder CI. Huntleys Kritik an großen Skill-Paketen ist eine Gegenposition, kein Beleg, dass Skills generell veraltet sind.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "agent-skills-and-commands",
+          title: "Garry Tan – gstack und Grenzen eigener Evals",
+          url: "https://github.com/garrytan/gstack",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 16,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "agent-skills-and-commands",
+          title: "Affaan Mustafa – ECC / Everything Claude Code",
+          url: "https://github.com/affaan-m/ECC",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 125,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "agent-skills-and-commands",
+          title: "pstack – Potetos Skills und Prinzipien",
+          url: "https://github.com/backnotprop/pstack",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 26,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "agent-skills-and-commands",
           title: "OpenAI Skills",
@@ -3762,17 +4180,50 @@ export const topics: Topics = {
         coreConcept:
           "Ein Codegraph hält Symbole und ihre Beziehungen fest; Codebase Memory MCP macht solche Struktur- und Abhängigkeitsfragen abfragbar. Eine semantische Suche wie Air Context (früher JetBrains Context) sucht dagegen nach passenden Begriffen und Codeabschnitten, auch über mehrere Repositories. Der JetBrains MCP-Server bietet IDE-Werkzeuge wie Symbolinformationen und Refactorings. Diese Zugänge ergänzen sich, haben aber unterschiedliche Aufgaben.",
         javaWebUse:
-          "Vor dem Umbau eines Spring-Service sucht das Team im Codegraphen nach Aufrufern und über semantische Suche nach ähnlichen Implementierungen in anderen Projekten. Die gefundenen Stellen werden im aktuellen Code geprüft; die IDE hilft anschließend bei Navigation und Refactoring.",
+          "Vor dem Umbau eines Spring-Service sucht das Team im Codegraphen nach Aufrufern und über semantische Suche nach ähnlichen Implementierungen in anderen Projekten. Die gefundenen Stellen werden im aktuellen Code geprüft; die IDE hilft anschließend bei Navigation und Refactoring. DeepWiki erzeugt eine erklärende Repository-Dokumentation; DeepWiki-Open ist eine eigenständige offene Implementierung, keine Garantie derselben Fähigkeiten. Understand Anything verbindet statische Analyse und modellgestützte Erklärungen in einem erkundbaren Wissensgraphen. PocketFlows Tutorial-Codebase-Knowledge erzeugt dagegen lernorientierte Codeerklärungen. Reverse Engineering beginnt bei beobachtbaren Fakten: Für eine Spring-Änderung werden Aufrufer, Datenflüsse und indirekte Abhängigkeiten geprüft, bevor ein Graph als Grundlage für eine Aussage über Auswirkungen dient.",
         boundary:
           "Ein Index kann veralten und dynamische Beziehungen übersehen. Air Context ist ein Cloud-Dienst und berechnet Code-Embeddings auf seinem Server; vor dem Einsatz müssen Datenfluss und Projektfreigabe passen. Bei vertraulicher Bestandssoftware ist eine lokale IDE- oder Graphanalyse gesondert abzuwägen. Hersteller-Benchmarks belegen keinen zugesicherten Gewinn im eigenen Repository.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "codegraphs-for-large-repos",
+          title: "DeepWiki – Repository-Dokumentation",
+          url: "https://deepwiki.com/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 4,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "codegraphs-for-large-repos",
+          title: "Understand Anything – Codegraph und Erklärungen",
+          url: "https://github.com/Egonex-AI/Understand-Anything",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 29,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "codegraphs-for-large-repos",
+          title: "PocketFlow – Codebase-Knowledge-Tutorial",
+          url: "https://github.com/The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 13,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "codegraphs-for-large-repos",
           title: "Codebase Memory MCP",
@@ -4107,19 +4558,54 @@ export const topics: Topics = {
         problem:
           "Ohne klare Modulgrenzen greifen Änderungen auf interne Details anderer Teile zu und ziehen unerwartete Folgen nach sich.",
         coreConcept:
-          "Ein Modul verbirgt interne Daten und Implementierung. Andere Module nutzen einen kleinen, ausdrücklich festgelegten öffentlichen Vertrag.",
+          "Ein Modul verbirgt interne Daten und Implementierung. Andere Module nutzen eine kleine, ausdrücklich festgelegte öffentliche Schnittstelle.",
         javaWebUse:
-          "In Java kann ein Modul mit module-info.java nur benötigte Pakete exportieren; ein Web-Frontend kann fachliche Bereiche über benannte Einstiegspunkte verbinden.",
+          "In Java kann ein Modul mit module-info.java nur benötigte Pakete exportieren; ein Web-Frontend kann fachliche Bereiche über benannte Einstiegspunkte verbinden. Deep Modules verbergen viel Komplexität hinter einer kleinen, verständlichen Schnittstelle; wenige Zeilen allein machen kein tiefes Modul. Ein Architektur-Skill kann die API eines Spring-Moduls auf unnötige Offenlegung prüfen. Comprehension Debt bezeichnet die wachsende Lücke zwischen vorhandenem Code und menschlichem Verständnis. Hyrum’s Law erinnert an Nutzer, die von beobachtbarem, undokumentiertem Verhalten abhängen. Chesterton’s Fence fordert, den Zweck einer bestehenden Regel zu verstehen, bevor sie entfernt wird; eine geklärte Regel darf anschließend bewusst geändert werden.",
         boundary:
-          "Ein öffentliches Paket ist noch kein guter Vertrag: exportierte Typen und Abhängigkeiten müssen bewusst klein und stabil bleiben.",
+          "Ein öffentliches Paket ist noch keine gute Schnittstelle: exportierte Typen und Abhängigkeiten müssen bewusst klein und stabil bleiben.",
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          type: "official-guide",
+          mediaType: "text",
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+          relevanceId: "module-boundaries-and-public-interfaces",
+          title: "G. K. Chesterton – The Drift from Domesticity (Auszug)",
+          url: "https://eastseas.com/eastseas/Across/Fences.pdf",
+          readingMinutes: 3,
+        },
+        {
+          relevanceId: "module-boundaries-and-public-interfaces",
+          title:
+            "Hyrum Wright – beobachtbares Verhalten als implizite Schnittstelle",
+          url: "https://www.hyrumslaw.com/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 6,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "module-boundaries-and-public-interfaces",
+          title: "Addy Osmani – Comprehension Debt",
+          url: "https://addyosmani.com/blog/comprehension-debt/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 20,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+          publishedAt: "2026-03-14",
+        },
         {
           relevanceId: "java-modules:encapsulation",
           title: "Introduction to Modules in Java - Dev.java",
@@ -4252,17 +4738,28 @@ export const topics: Topics = {
         coreConcept:
           "TDD beginnt mit einem fehlschlagenden Test für das nächste Verhalten, ergänzt nur genug Code für einen grünen Test und verbessert danach die Struktur bei weiter grünen Tests.",
         javaWebUse:
-          "Für eine Java-Bestellregel wird zuerst ein JUnit-Test für einen Grenzfall geschrieben, dann die Regel implementiert und anschließend bei grüner Suite refaktoriert.",
+          "Für eine Java-Bestellregel wird zuerst ein JUnit-Test für einen Grenzfall geschrieben, dann die Regel implementiert und anschließend bei grüner Suite refaktoriert. Die Beyoncé Rule erinnert daran, wichtiges gewünschtes Verhalten durch einen automatisierten Test zu erhalten. Der Zuschnitt folgt dem Fachverhalten und Risiko, nicht starr „ein Test je Klasse“. Schnelle Unit-Tests, Integrationsprüfungen und wenige aussagekräftige Browserabläufe ergänzen sich; ein E2E-Test ersetzt keine Grenzfallprüfung der Java-Fachregel. Property-based und Mutation Testing werden im eigenen Thema zu Teststärke vertieft.",
         boundary:
           "Grüne Tests beweisen nur die geprüften Fälle; es kann weiterhin zu fehlenden oder falsch erwarteten Fachregeln kommen.",
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "tdd-for-domain-behavior",
+          title: "Google – Testing Overview und Beyoncé Rule",
+          url: "https://abseil.io/resources/swe-book/html/ch11.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 68,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "tdd-for-domain-behavior",
           title: "Canon TDD - Kent Beck",
@@ -4350,6 +4847,124 @@ export const topics: Topics = {
           language: "en",
           publishedAt: "2025-10-07",
           checkedAt: "2026-09-30",
+        },
+      ],
+    },
+    {
+      id: "test-strength-and-assertions",
+      title: "Aussagekräftige Tests und Zusicherungen",
+      everydayAnchor:
+        "Meine Tests sind grün, obwohl in der Fachlogik noch Fehler stecken.",
+      subtopics: [
+        {
+          id: "properties",
+          title: "Eigenschaften über viele Fälle",
+          practiceGoal:
+            "Eine fachliche Eigenschaft mit erzeugten Eingaben und nachvollziehbarem Gegenbeispiel geprüft",
+          relevanceIds: ["property-testing:test-strength-and-assertions"],
+        },
+        {
+          id: "mutation",
+          title: "Fehler erkennen",
+          practiceGoal:
+            "Überlebende Mutationen einer wichtigen Fachregel untersucht und daraus eine Testlücke oder gleichwertige Änderung abgeleitet",
+          relevanceIds: ["mutation:test-strength-and-assertions"],
+        },
+        {
+          id: "assertions",
+          title: "Erwartungen explizit machen",
+          practiceGoal:
+            "Vorbedingungen, Nachbedingungen und Nullability einer Schnittstelle formuliert und mit passenden Prüfmitteln abgesichert",
+          relevanceIds: ["assertions:test-strength-and-assertions"],
+        },
+      ],
+      content: {
+        language: "de",
+        problem:
+          "Beispieltests prüfen nur ausgewählte Eingaben. Auch eine hohe Zeilenabdeckung sagt wenig darüber, ob eine falsche Grenzbedingung auffallen würde. KI-generierte Tests können außerdem dieselbe falsch verstandene Regel wie die Implementierung übernehmen.",
+        coreConcept:
+          "Property-based Testing beschreibt fachliche Eigenschaften und erzeugt viele passende Eingaben; Shrinking verkleinert einen gefundenen Fehlerfall. Mutation Testing verändert das Programm gezielt und prüft, ob Tests den eingebauten Fehler erkennen. Zusicherungen beschreiben Vorbedingungen, Nachbedingungen und Invarianten; Design by Contract bezeichnet dieses Zusammenspiel von Pflichten und zugesichertem Verhalten. Nullability macht ausdrücklich, ob ein Wert null sein darf. Diese Verfahren ergänzen Beispieltests und TDD.",
+        javaWebUse:
+          "Für eine Java-Bestandsregel erzeugt jqwik Mengen und Buchungsfolgen: Nach einer erlaubten Entnahme muss der Bestand um genau die entnommene Menge sinken. Ein reproduzierbarer Seed und ein verkleinertes Gegenbeispiel helfen bei der Fehlersuche. PIT tauscht etwa >= gegen > aus; ein überlebender Mutant führt zur Prüfung des Grenzfalls. JML (Java Modeling Language) kann Annahmen mit requires und Ergebnisse mit ensures ausdrücken; OpenJML prüft solche Spezifikationen innerhalb seiner Unterstützung. JSpecify beschreibt Nullability mit @Nullable und @NullMarked; ein kompatibles Analysewerkzeug muss die Angaben tatsächlich prüfen.",
+        boundary:
+          "Eine falsch formulierte Eigenschaft bestätigt falsches Verhalten. Gleichwertige Mutanten müssen nicht durch künstliche Tests getötet werden; Mutation Testing lohnt sich gezielt für wichtige Logik, nicht als Quote für jeden UI-Text. JML und Nullability prüfen unterschiedliche Aussagen und ersetzen keine fachliche Abnahme. Java-Assertions können deaktiviert sein und eignen sich nicht als alleinige Prüfung nicht vertrauenswürdiger API-Eingaben. jqwik weist seit 1.10 auf eine Anti-AI Usage Clause mit agentenadressierter Logausgabe hin; Projektabsicht, konkrete Nutzung und Lizenzbedingungen getrennt prüfen.",
+      },
+      editorial: {
+        publishedAt: "2026-12-10",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-06-10",
+        status: "active",
+      },
+      sources: [
+        {
+          relevanceId: "property-testing:test-strength-and-assertions",
+          title: "jqwik – Property-based Testing auf der JVM",
+          url: "https://jqwik.net/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 8,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "mutation:test-strength-and-assertions",
+          title: "PIT – Mutationen, überlebende Mutanten und Grenzen",
+          url: "https://pitest.org/quickstart/basic_concepts/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 6,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "assertions:test-strength-and-assertions",
+          title: "OpenJML – Tutorial zu JML und deduktiver Verifikation",
+          url: "https://www.openjml.org/tutorial/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 3,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "assertions:test-strength-and-assertions",
+          title: "JSpecify – Nullness User Guide",
+          url: "https://jspecify.dev/docs/user-guide/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 22,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+
+        {
+          relevanceId: "mutation:test-strength-and-assertions",
+          title: "Philipp Lackner – schwache KI-Tests mit PIT aufdecken",
+          url: "https://www.youtube.com/watch?v=sgKa3T3yykg",
+          type: "learning-video",
+          mediaType: "video",
+          origin: "secondary",
+          language: "en",
+          publishedAt: "2026-10-28",
+          duration: "14:41",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "mutation:test-strength-and-assertions",
+          title:
+            "Alexander Knapp – Mutation Testing mit PIT (TechTalk Days 2022)",
+          url: "https://www.youtube.com/watch?v=ToDILLd_aTM",
+          type: "learning-video",
+          mediaType: "video",
+          origin: "secondary",
+          language: "de",
+          publishedAt: "2022-08-03",
+          duration: "22:12",
+          checkedAt: "2026-12-10",
         },
       ],
     },
@@ -4628,7 +5243,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein koordinierender Agent vergibt begrenzte Teilaufträge an spezialisierte Subagents mit eigener Aufgabe, eigenem Kontext, Eingaben, festgelegten Tools und erwartetem Ergebnis. Vor der Delegation werden unabhängige Ergebnisse, Dateibesitz, Entscheidungszuständigkeiten, Akzeptanzkriterien und Abbruchbedingungen auf Basis von Zeit, Kosten oder fehlender Evidenz festgelegt.",
         javaWebUse:
-          "Ein Agent untersucht die Java-API und ein anderer den React-Aufrufvertrag; beide liefern Befunde zu getrennten Dateien, bevor ein Mensch die gemeinsame Änderung plant. Bei einer Spring-Migration prüft ein Subagent die Tests, ein anderer die Dokumentationsfolgen; die Hauptinstanz bewertet beide Befunde gegen denselben API-Vertrag. Pococks implement-spec bildet Tickets als Abhängigkeitsgraph ab: Nur Aufgaben mit erfüllten Voraussetzungen starten parallel in eigenen Worktrees. Ein Integrationsbranch sammelt geprüfte Ergebnisse. Eine Änderung am gemeinsamen API-Vertrag muss vor den davon abhängigen Implementierungen geklärt werden.",
+          "Ein Agent untersucht die Java-API und ein anderer die React-Aufrufregeln; beide liefern Befunde zu getrennten Dateien, bevor ein Mensch die gemeinsame Änderung plant. Bei einer Spring-Migration prüft ein Subagent die Tests, ein anderer die Dokumentationsfolgen; die Hauptinstanz bewertet beide Befunde gegen dieselbe API-Spezifikation. Pococks implement-spec bildet Tickets als Abhängigkeitsgraph ab: Nur Aufgaben mit erfüllten Voraussetzungen starten parallel in eigenen Worktrees. Ein Integrationsbranch sammelt geprüfte Ergebnisse. Eine Änderung an der gemeinsamen API-Spezifikation muss vor den davon abhängigen Implementierungen geklärt werden.",
         boundary:
           "Parallelität hilft bei tatsächlich trennbaren Aufgaben. Gemeinsame Schnittstellen und widersprüchliche Befunde brauchen eine koordinierte Entscheidung. Rollenbeschreibungen schränken Änderungsrechte nicht technisch ein: getrennte Worktrees, begrenzte Rechte und ein abschließender Diff-Review bleiben nötig. Ein zusätzlicher Agent ist kein Selbstzweck; einfache Aufgaben können seriell schneller sein.",
       },
@@ -5407,17 +6022,42 @@ export const topics: Topics = {
         coreConcept:
           "Werkzeuge, Datenquellen und Zugangsdaten werden pro Rolle auf den nötigen Umfang begrenzt. Riskante Aktionen werden durch technische Schranken begrenzt und erfordern manuelle Freigaben.",
         javaWebUse:
-          "Ein Rechercheagent darf Java-Quellen und Bibliotheksdokumentation lesen, aber keine Deployments auslösen; ein Implementierungsagent schreibt nur im zugewiesenen Worktree.",
+          "Ein Rechercheagent darf Java-Quellen und Bibliotheksdokumentation lesen, aber keine Deployments auslösen; ein Implementierungsagent schreibt nur im zugewiesenen Worktree. Claude Mods erweitern die Oberfläche und reagieren mit ausführbarem JavaScript oder TypeScript auf Ereignisse. Das offizielle Beispiel Blast Radius hält bestimmte riskante Shellbefehle an und zeigt mögliche Auswirkungen vor einer Entscheidung. Ein Mod arbeitet mit den Rechten des Nutzers und braucht deshalb eine Herkunfts- und Codeprüfung; eine Vorschau ist keine vollständige Sandbox. AutoTEE untersucht die automatisierte Migration empfindlicher Programmteile in Trusted Execution Environments (TEE). Das ist ein Forschungsansatz für Programmschutz, keine allgemeine Lösung für falsche Agentenziele oder fachlich unzulässige Toolaktionen.",
         boundary:
           "Prompt-Regeln sind keine Rechtekontrolle. MCP-Server können eigene Berechtigungen besitzen; auch ein lesender Zugriff kann sensible Daten offenlegen.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "agent-tool-and-mcp-permissions",
+          title: "Anthropic – Mods und Blast-Radius-Beispiel",
+          url: "https://code.claude.com/docs/en/plugins/mods/overview",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 18,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "agent-tool-and-mcp-permissions",
+          title:
+            "AutoTEE – automatisierte Migration in Trusted Execution Environments",
+          url: "https://arxiv.org/abs/2502.13379",
+          type: "conference-paper",
+          mediaType: "text",
+          readingMinutes: 80,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+          publishedAt: "2025-02-19",
+          updatedAt: "2026-03-05",
+        },
         {
           relevanceId: "agent-tool-and-mcp-permissions",
           title: "Custom agents configuration - GitHub Docs",
@@ -5544,17 +6184,28 @@ export const topics: Topics = {
         coreConcept:
           "MCP verbindet eine KI-Anwendung mit Werkzeugen und Kontextquellen; A2A verbindet Agenten über Nachrichten, Tasks und Ergebnisse. ACP meint hier Agent Client Protocol und verbindet Editor beziehungsweise Client und Coding-Agent. MCP 2026-07-28 führt einen zustandslosen Protokollkern ein: Rückfragen verwenden Multi Round-Trip Requests, Zusatzfähigkeiten werden über Erweiterungen organisiert. initialize/initialized und Mcp-Session-Id entfallen für diese Revision. ACP stabilisierte im Oktober Sitzungsmeldungen und Compaction; Changelog 1.22.0 vom 23. November enthält weitere Schema-Korrekturen und weiterhin als unstable markierte Erweiterungen. Schema-/SDK-Versionen sind keine Protokollrevisionen.",
         javaWebUse:
-          "Ein Java-Team bietet Werkzeuge über MCP an und delegiert längere Arbeit über A2A. Das MCP Java SDK 2.2.0 vom 16. November unterstützt 2026-07-28 in io.modelcontextprotocol.modern neben den älteren Implementierungen für 2025-11-25. Bei einer Migration wählt das Team Revision, Transport und Fähigkeiten ausdrücklich und testet Authentifizierung, Rückfragen und Abbruch mit dem tatsächlichen Gegenüber. Maßgeblich für die verfügbaren Fähigkeiten ist der konkrete Releasebeleg.",
+          "Ein Java-Team bietet Werkzeuge über MCP an und delegiert längere Arbeit über A2A. Das MCP Java SDK 2.2.0 vom 16. November unterstützt 2026-07-28 in io.modelcontextprotocol.modern neben den älteren Implementierungen für 2025-11-25. Bei einer Migration wählt das Team Revision, Transport und Fähigkeiten ausdrücklich und testet Authentifizierung, Rückfragen und Abbruch mit dem tatsächlichen Gegenüber. Maßgeblich für die verfügbaren Fähigkeiten ist der konkrete Releasebeleg. Im TypeScript-MCP-Server beschreibt Zod die Form von Toolargumenten und kann eingehende Daten zur Laufzeit prüfen; im Java-Server übernehmen passende Schemas und Validierung diese Aufgabe. Eine gültige Artikel-ID als String sagt noch nichts über die Leseberechtigung des Aufrufers aus. Syntaxprüfung, Authentifizierung und fachliche Autorisierung bleiben getrennte Prüfungen.",
         boundary:
           "Eine aktuelle Spezifikation ist noch kein Nachweis, dass das eingesetzte SDK sie unterstützt. Auch ein zustandsloses Protokoll macht die Anwendung nicht zustandslos: Eine Recherche kann weiterhin eine explizite Task-Kennung brauchen. Erweiterungen, Authentifizierung, Abbruch und fachliche Zugriffsrechte müssen auf beiden Seiten passen.",
       },
       editorial: {
         publishedAt: "2026-10-03",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "agent-protocol-integration",
+          title: "MCP – Serveraufbau und Zod-Toolschemas",
+          url: "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 100,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "agent-protocol-integration",
           title: "A2A and MCP – Aufgaben der beiden Protokolle",
@@ -5730,17 +6381,39 @@ export const topics: Topics = {
         coreConcept:
           "Harness und CI führen feste technische Prüfungen selbst aus und sperren die Übernahme bei Fehlern. Befehle, Exitcodes und Pflichtstatus sind maschinell prüfbar. Evals ergänzen diese Gates um repräsentative Agentenaufgaben und ausdrückliche Bewertungsmaßstäbe für Ergebnisse und Toolabläufe. Eine qualitative Bewertung wird dadurch nachvollziehbar, aber nicht automatisch fehlerfrei. Shell-Hooks starten festgelegte Befehle an Ereignissen wie einem Toolaufruf oder Sitzungsende und können einen Schritt bei Fehlern blockieren.",
         javaWebUse:
-          "Für einen Spring- und React-Patch laufen Build, Typprüfung, Unit- und Browser-Tests als feste Gates. Ändert der Patch den Support-Agenten, vergleicht das Team zusätzlich dessen Antworten, Quellen und Toolentscheidungen mit einer festgelegten Eval-Suite. Technische Checks und fachliche Mindestkriterien müssen vor der Übernahme erfüllt sein. Huntley fordert, auch die Ausführungsumgebung reproduzierbar unter Test zu stellen, etwa mit Nix. Für einen Spring-/React-Build umfasst das festgelegte Laufzeiten, Abhängigkeiten und isolierte Testdaten. Eine Schleife braucht maschinenprüfbare Erfolgskriterien und ein Ende bei fehlendem Fortschritt; seine Kritik am manuellen Review ist keine Freigabe, risikoreiche Änderungen ungeprüft zu übernehmen.",
+          "Für einen Spring- und React-Patch laufen Build, Typprüfung, Unit- und Browser-Tests als feste Gates. Ändert der Patch den Support-Agenten, vergleicht das Team zusätzlich dessen Antworten, Quellen und Toolentscheidungen mit einer festgelegten Eval-Suite. Technische Checks und fachliche Mindestkriterien müssen vor der Übernahme erfüllt sein. Huntley fordert, auch die Ausführungsumgebung reproduzierbar unter Test zu stellen, etwa mit Nix. Für einen Spring-/React-Build umfasst das festgelegte Laufzeiten, Abhängigkeiten und isolierte Testdaten. Eine Schleife braucht maschinenprüfbare Erfolgskriterien und ein Ende bei fehlendem Fortschritt; seine Kritik am manuellen Review ist keine Freigabe, risikoreiche Änderungen ungeprüft zu übernehmen. SpotBugs findet typische Fehlermuster im Java-Bytecode; PMD prüft Quellcode anhand konfigurierter Regeln. Warnungen werden verstanden, statt sie lediglich stummzuschalten. Prüfungen werden nach Änderungsrisiko gestaffelt: ein schneller gezielter Test während der Umsetzung, betroffene Integrationsprüfungen und die vereinbarte vollständige Pflichtsuite vor Übernahme. Feste Laufzeiten und Abhängigkeiten, etwa mit Nix, verbessern Reproduzierbarkeit; parallele Läufe erhalten getrennte Ressourcen und eine begrenzte Workerzahl.",
         boundary:
           "Ein übersprungener oder falsch konfigurierter Check kann grün erscheinen. Auch ein Eval kann am eigentlichen Problem vorbeimessen, etwa nur schöne Formulierungen statt korrekter Quellen bewerten. Das Team prüft daher Testfälle, Bewertungsmaßstäbe und Gate-Konfiguration; grüne Ergebnisse ersetzen kein fachliches Review. Prompt- oder agentbasierte Hooks liefern modellbasierte Bewertungen und sind keine deterministischen Prüfnachweise. Auch Mods oder eine Vorschau riskanter Befehle ersetzen keine technisch begrenzten Werkzeugrechte.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "deterministic-agent-verification-gates",
+          title: "SpotBugs – Fehlermuster in Java-Bytecode",
+          url: "https://spotbugs.readthedocs.io/en/stable/introduction.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 2,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "deterministic-agent-verification-gates",
+          title: "PMD – projektspezifische Rulesets",
+          url: "https://docs.pmd-code.org/latest/pmd_userdocs_making_rulesets.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 12,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "deterministic-agent-verification-gates",
           title: "Status checks - GitHub Docs",
@@ -5900,17 +6573,28 @@ export const topics: Topics = {
           // Bewusste Textbindung: topics.test.ts sichert die vereinbarten Eval-Aspekte ab.
           "Evals prüfen Agenten an repräsentativen Aufgaben und bekannten Fehlerfällen. Ergebnisqualität und Toolabläufe werden getrennt bewertet. Traces halten Modell- und Werkzeugaufrufe sowie Übergaben fest und helfen, die Stelle eines Fehlers zu finden. Eindeutige Regeln prüft Code; für qualitative Kriterien ergänzen Menschen oder ein LLM-Judge die Bewertung. Wiederholte Läufe unter dokumentierten Bedingungen machen Regressionen nach Änderungen sichtbar. Shankar und Husain empfehlen Fehleranalyse vor neuer Eval-Infrastruktur: reale fehlgeschlagene Läufe ansehen, Fehlermuster bündeln und gezielte Kriterien ableiten. Erst den End-to-End-Erfolg bewerten, danach einzelne Toolschritte diagnostizieren. Ein erfolgreicher Toolaufruf allein belegt kein gelöstes Nutzerproblem.",
         javaWebUse:
-          "Für einen Spring-Endpunkt bearbeitet der Coding-Agent wiederholt klar beschriebene Fehler und Änderungen in isolierten, vergleichbaren Umgebungen. Tests prüfen das erwartete Verhalten und Regressionen; der Diff zeigt, ob der Umfang eingehalten wurde. Traces helfen zu prüfen, welche Dateien und Werkzeuge der Agent genutzt und welche Tests er ausgeführt hat. Nach Modell-, Prompt-, Skill- oder Harness-Wechseln werden dieselben Aufgaben erneut geprüft; Latenz und Kosten werden neben der Qualität verglichen. Sicherheitsfälle enthalten auch unerwünschte Regelumgehung, Datenweitergabe oder verfälschte Erfolgsmeldungen. Zur Vermeidung von Testdatenkontamination bleiben zusätzliche Aufgaben zurückgehalten und werden erneuert: Eine Aufgabe aus dem Training kann sonst einen irreführend guten Benchmarkwert liefern.",
+          "Für einen Spring-Endpunkt bearbeitet der Coding-Agent wiederholt klar beschriebene Fehler und Änderungen in isolierten, vergleichbaren Umgebungen. Tests prüfen das erwartete Verhalten und Regressionen; der Diff zeigt, ob der Umfang eingehalten wurde. Traces helfen zu prüfen, welche Dateien und Werkzeuge der Agent genutzt und welche Tests er ausgeführt hat. Nach Modell-, Prompt-, Skill- oder Harness-Wechseln werden dieselben Aufgaben erneut geprüft; Latenz und Kosten werden neben der Qualität verglichen. Sicherheitsfälle enthalten auch unerwünschte Regelumgehung, Datenweitergabe oder verfälschte Erfolgsmeldungen. Zur Vermeidung von Testdatenkontamination bleiben zusätzliche Aufgaben zurückgehalten und werden erneuert: Eine Aufgabe aus dem Training kann sonst einen irreführend guten Benchmarkwert liefern. OpenLIT instrumentiert Modell-, Tool- und MCP-Aufrufe auf Basis von OpenTelemetry. Für einen Spring-Agenten werden Trace-ID, Version, Eingaben in freigegebenem Umfang und Ergebnis so verknüpft, dass der konkrete Fehlerlauf auffindbar bleibt. JSONL speichert je Zeile ein strukturiertes Ereignis; das Format allein liefert weder vollständige Traces noch einen Qualitätsmaßstab. NIST TEVV umfasst Testen, Evaluieren, Verifizieren und Validieren; eine aufgeschriebene Erfolgsmeldung wird durch beobachtbare Ergebnisse gegengeprüft.",
         boundary:
           "Ein hoher Gesamtscore kann einzelne kritische Fehler verdecken. Deshalb braucht es ausdrückliche Mindestkriterien und repräsentative Aufgaben statt nur leichter Fälle. Ein LLM-Judge kann selbst falsch urteilen oder längere Antworten bevorzugen; sein Urteil wird mit menschlich bewerteten Beispielen abgeglichen. Traces können sensible Eingaben und Tooldaten enthalten: nur benötigte Daten erfassen und passend schützen. Evals ergänzen technische Tests und menschliches Review. Forschung zu agentischem Fehlverhalten untersucht gezielte experimentelle Szenarien; daraus lässt sich keine Häufigkeit für den normalen Produktbetrieb ableiten. Ein Herkunftswasserzeichen bereinigt keine kontaminierten Eval-Datensätze.",
       },
       editorial: {
         publishedAt: "2026-10-07",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "agent-evals-and-traces",
+          title: "OpenLIT – Agentenbeobachtung mit OpenTelemetry",
+          url: "https://openlit.io/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 18,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "agent-evals-and-traces",
           title:
@@ -6430,15 +7114,15 @@ export const topics: Topics = {
       ],
       title: "Java-API-Dokumentation gezielt erzeugen",
       everydayAnchor:
-        "Mein Agent baut Aufrufe meiner Java-API ein, die gar nicht zu deren Vertrag passen.",
+        "Mein Agent baut Aufrufe meiner Java-API ein, die gar nicht zu deren Aufrufregeln passen.",
       content: {
         language: "de",
         problem:
-          "Ein Coding-Agent soll eine öffentliche Java-API verwenden, kennt aber deren Verträge, Randfälle oder Voraussetzungen nicht. Fehlende oder veraltete Dokumentation erschwert es Menschen und Agenten, passende Aufrufe zu schreiben und zu prüfen.",
+          "Ein Coding-Agent soll eine öffentliche Java-API verwenden, kennt aber deren Aufrufregeln, Randfälle oder Voraussetzungen nicht. Fehlende oder veraltete Dokumentation erschwert es Menschen und Agenten, passende Aufrufe zu schreiben und zu prüfen.",
         coreConcept:
           "Javadoc liest Java-Quellen und Dokumentationskommentare; Doclets bestimmen die Ausgabe. Veröffentlichte API-Doku wird mit der verwendeten JDK-Version gebaut und geprüft.",
         javaWebUse:
-          "Ein Java-Modul erzeugt HTML-API-Dokumentation für seine öffentlichen Verträge und prüft Links sowie Beispiele im Build.",
+          "Ein Java-Modul erzeugt HTML-API-Dokumentation für seine öffentlichen Schnittstellen und prüft Links sowie Beispiele im Build.",
         boundary:
           "Ein Markdown-zu-PDF-Export braucht einen separaten Build-Schritt. Generierung kann veraltete oder fachlich falsche Kommentare nicht selbst korrigieren.",
       },
@@ -6577,17 +7261,28 @@ export const topics: Topics = {
         coreConcept:
           "Abhängigkeiten müssen nach Nutzen, Einsatzbereich, bekannten Schwachstellen, Lizenz und Wartungsaufwand bewertet werden; Funde werden nach Auswirkung und Erreichbarkeit priorisiert.",
         javaWebUse:
-          "Vor einem npm- oder Maven-Update prüft ein Team den Dependency-Diff, bekannte Advisories und die Nutzung der betroffenen Bibliothek im eigenen Webdienst.",
+          "Vor einem npm- oder Maven-Update prüft ein Team den Dependency-Diff, bekannte Advisories und die Nutzung der betroffenen Bibliothek im eigenen Webdienst. Eine Anti-AI Usage Clause kann eine Projektabsicht, eine Logmeldung oder eine echte Nutzungsbedingung bezeichnen. Bei jqwik nennt die Dokumentation seit 1.10 eine agentenadressierte Warnung in der Testausgabe. Das Team prüft die konkrete Fassung, LICENSE und weitere verbindliche Bedingungen; aus dem Namen der Klausel allein folgt keine belastbare Lizenzbewertung. Fremde Anweisungen in Logs bleiben Prüfgegenstand und dürfen weder Tests umdeuten noch Projektregeln überschreiben.",
         boundary:
           "Ein Scan ohne Auffälligkeiten belegt keine Sicherheit: Datenbanken können Lücken haben und ein Fund muss im konkreten Einsatz eingeordnet werden.",
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "dependency-security-assessment",
+          title: "jqwik – Release Notes und Anti-AI Usage Clause",
+          url: "https://jqwik.net/release-notes.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 130,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "dependency-security-assessment",
           title: "Concise Guide for Evaluating Open Source Software - OpenSSF",
@@ -6719,17 +7414,28 @@ export const topics: Topics = {
         coreConcept:
           "Menschen prüfen den Diff gegen Auftrag und Architektur, führen passende Tests und Sicherheitsprüfungen aus und entscheiden anhand der Ergebnisse über die Übernahme. Eine zweite, nicht an der Änderung beteiligte Review-Perspektive ergänzt die Prüfung bei höherem Risiko. Ein Review-Agent kann verdächtige Stellen und mögliche Fehler vorsortieren; seine Hinweise werden am Code nachvollzogen. Projektkonventionen und die fachliche Spec sind getrennte Review-Perspektiven: Ein Patch kann die Konventionen einhalten und trotzdem den Auftrag verfehlen.",
         javaWebUse:
-          "Das Team begrenzt den Patch auf einen nachvollziehbaren Zweck und prüft Berechtigungen, Fehlerfälle, API-Vertrag und neue Bibliotheken. Review-Aufwand und nötige Nacharbeit gehören zur Bewertung des Agenten: Ein schneller erzeugter Diff bringt wenig, wenn niemand ihn gründlich prüfen kann. Eine unabhängige Person kontrolliert besonders riskante Änderungen zusätzlich. Ein Review-Skill kann beide Perspektiven mit getrenntem Kontext untersuchen; jeder Befund nennt die relevante Regel oder Anforderung und die betroffene Stelle. Ein Nachweispaket nennt Zweck, begrenzten Diff, ausgeführte Prüfungen, Vorher-/Nachher-Verhalten und offene Risiken. Osmani empfiehlt, Teständerungen besonders aufmerksam zu lesen: Eine an falsches Verhalten angepasste Assertion kann einen grünen Lauf erzeugen. Fehlende Nachweise gehen zur Ergänzung zurück, bevor Reviewzeit verbraucht wird.",
+          "Das Team begrenzt den Patch auf einen nachvollziehbaren Zweck und prüft Berechtigungen, Fehlerfälle, API-Spezifikation und neue Bibliotheken. Review-Aufwand und nötige Nacharbeit gehören zur Bewertung des Agenten: Ein schneller erzeugter Diff bringt wenig, wenn niemand ihn gründlich prüfen kann. Eine unabhängige Person kontrolliert besonders riskante Änderungen zusätzlich. Ein Review-Skill kann beide Perspektiven mit getrenntem Kontext untersuchen; jeder Befund nennt die relevante Regel oder Anforderung und die betroffene Stelle. Ein Nachweispaket nennt Zweck, begrenzten Diff, ausgeführte Prüfungen, Vorher-/Nachher-Verhalten und offene Risiken. Osmani empfiehlt, Teständerungen besonders aufmerksam zu lesen: Eine an falsches Verhalten angepasste Assertion kann einen grünen Lauf erzeugen. Fehlende Nachweise gehen zur Ergänzung zurück, bevor Reviewzeit verbraucht wird. Ein Designreview prüft vor der Implementierung die wichtigen Entscheidungen, Abhängigkeiten und Fehlerszenarien. Danach untersucht ein Multi-Lens-Ansatz den fertigen Patch aus getrennten Perspektiven, etwa Fachverhalten, Sicherheit und Wartbarkeit. The Gray Cat zeigt solche Review-Pipelines als eigene Praxisversuche; VirtusLabs Orca bildet Planungs-, Umsetzungs- und Reviewstufen als ausführbaren Ablauf ab. Reviewbefunde werden am Code nachgewiesen und anschließend erneut durch passende Tests geprüft. Eine begrenzte Review-Schleife endet bei belegter Erfüllung oder eskaliert bei fehlendem Fortschritt.",
         boundary:
           "Ein Review-Agent kann Fehler übersehen oder unzutreffende Hinweise geben. Grüne Tests und Scanner decken nur ihre geprüften Fälle ab; auch mehrere Reviews garantieren keine Qualität. Die fachliche Bewertung und die Entscheidung zur Übernahme bleiben bei den verantwortlichen Menschen. Anthropics Bericht vom Oktober 2026 beschreibt Engpässe bei Quellverwaltung, Builds und CI unter stark gestiegenem Änderungsvolumen. Die berichtete Mergezahl belegt weder fachlichen Nutzen noch Fehlerfreiheit. Das dortige interne Versionskontrollsystem begründet keine allgemeine Ablösung von Git.",
       },
       editorial: {
         publishedAt: "2026-09-26",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "review-and-accept-ai-generated-changes",
+          title: "VirtusLab Orca – Stufen und Review-/Fix-Schleifen",
+          url: "https://orca.virtuslab.com/latest/getting-started/how-it-works.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 6,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "review-and-accept-ai-generated-changes",
           title: "Review AI-generated code - GitHub Docs",
@@ -7163,17 +7869,29 @@ export const topics: Topics = {
         coreConcept:
           "Ein Harness verbindet Modell, Tools, Kontext, Zustände, Sandbox, Netzwerkregeln und deterministische Prüfungen. Für lange Läufe kommen gespeicherte Sitzungen, Wiederaufnahme, Abbruch und ein Budget für Zeit, Kosten und Versuche hinzu. Die Agents API ist ein Beispiel für verwaltete Sitzungen und Ausführung. Die interne Werkzeugschleife lässt den Agenten ein Tool aufrufen, das Ergebnis auswerten und den nächsten Schritt wählen. Beim Loop Engineering legt das Team den Ablauf darum herum fest. Ein Ereignis oder Zeitplan startet einen begrenzten Auftrag. Ein vorab festgelegter Nachweis entscheidet über Erfolg, ein Zeit- oder Versuchslimit begrenzt die Arbeit, und bei fehlendem Fortschritt übernimmt ein Mensch. Zustand hält den aktuellen Ablauf fest, Memory bewahrt relevantes Wissen über Sitzungen hinweg. Graph Engineering macht die Schritte, Verzweigungen und Übergänge sichtbar.",
         javaWebUse:
-          "Ein fehlgeschlagener Spring-CI-Lauf startet eine Diagnose in einem isolierten Checkout. Der Agent hält Commit-ID und fehlgeschlagenen Test fest. Lässt sich der Fehler noch nicht reproduzieren, nutzt er die letzte Testausgabe, um die nächste Prüfung einzugrenzen. Der Lauf endet mit einem belegten Befund oder übergibt nach dem Zeitlimit die bisherigen Ergebnisse zur manuellen Prüfung. Ein neuer Commit erfordert einen neuen Prüfnachweis. Nach einer Unterbrechung prüft der Agent bei einer Java-Migration den gespeicherten Zwischenstand, den aktuellen Diff, die Tests und noch laufende Tools. In Zechners Praxisprojekt sind Oberfläche, Server und Werkzeuge getrennt. Schreibaktionen in externen Systemen brauchen eine passende Freigabe und müssen wiederholte Aufrufe berücksichtigen. Ronacher trennt die Sandbox für Tool-Orchestrierung von der Umgebung für Shellbefehle. OpenAI beschreibt im Februar 2026 eine startbare App und lokale Diagnosen je Worktree als eigene Betriebserfahrung.",
+          "Ein fehlgeschlagener Spring-CI-Lauf startet eine Diagnose in einem isolierten Checkout. Der Agent hält Commit-ID und fehlgeschlagenen Test fest. Lässt sich der Fehler noch nicht reproduzieren, nutzt er die letzte Testausgabe, um die nächste Prüfung einzugrenzen. Der Lauf endet mit einem belegten Befund oder übergibt nach dem Zeitlimit die bisherigen Ergebnisse zur manuellen Prüfung. Ein neuer Commit erfordert einen neuen Prüfnachweis. Nach einer Unterbrechung prüft der Agent bei einer Java-Migration den gespeicherten Zwischenstand, den aktuellen Diff, die Tests und noch laufende Tools. In Zechners Praxisprojekt sind Oberfläche, Server und Werkzeuge getrennt. Schreibaktionen in externen Systemen brauchen eine passende Freigabe und müssen wiederholte Aufrufe berücksichtigen. Ronacher trennt die Sandbox für Tool-Orchestrierung von der Umgebung für Shellbefehle. OpenAI beschreibt im Februar 2026 eine startbare App und lokale Diagnosen je Worktree als eigene Betriebserfahrung. ReAct wechselt Modellüberlegung, Aktion und Beobachtung; Prompt Chaining folgt vorab zugeschnittenen Schritten. LangGraph macht Zustand und Übergänge explizit, während ein separater Inspektor das Ergebnis an vorher festgelegten Kriterien prüft. Karpathys autoresearch zeigt eine begrenzte Experimentierschleife für Modelltraining; für eine Java-Änderung ist das eine Analogie, keine fertige Entwicklungsplattform. /goal- oder /loop-Befehle sind Oberflächen für solche Aufträge. Ein Ende verlangt nachweisbaren Erfolg, ein Versuchslimit oder begründete Übergabe; endlose Selbstbestätigung ist kein Fortschritt.",
         boundary:
           "Für eine klar abgegrenzte Einzelaufgabe reichen oft der eingebaute Agentenablauf und vorhandene Tests. Eine zusätzliche Schleife lohnt sich, wenn sie wiederkehrende Arbeit mit überprüfbarem Ergebnis übernimmt. Bei einem Betriebsalarm liest der Agent zunächst Logs und Metriken. Ein Mensch gibt den Eingriff frei. Nach dem Eingriff prüfen beide an den zuvor vereinbarten Messwerten, ob der Dienst wieder stabil läuft. Ein Abbruch lässt bereits ausgeführte Aktionen bestehen. Bei der Wiederaufnahme prüft der Harness, ob die bisherige Sandbox noch verfügbar ist. Identität und Zugangsdaten bleiben möglichst außerhalb der nicht vertrauenswürdigen Ausführungsumgebung. Eigene Harnesses und Schleifen brauchen Wartung.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-12-06",
-        reviewDueAt: "2027-02-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "coding-harness-design",
+          title:
+            "Andrej Karpathy – autoresearch als Trainings-Experimentierschleife",
+          url: "https://github.com/karpathy/autoresearch",
+          type: "repository",
+          mediaType: "text",
+          readingMinutes: 14,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "coding-harness-design",
           title: "OpenAI – Production monitoring with Codex",
@@ -7267,17 +7985,6 @@ export const topics: Topics = {
         },
         {
           relevanceId: "coding-harness-design",
-          title: "Agents API – verwalteter Harness und Ausführungsumgebung",
-          url: "https://developers.openai.com/api/docs/guides/agents-api/overview",
-          type: "official-guide",
-          mediaType: "text",
-          readingMinutes: 14,
-          origin: "primary",
-          language: "en",
-          checkedAt: "2026-11-28",
-        },
-        {
-          relevanceId: "coding-harness-design",
           title: "Der Agent Harness macht KI produktionsreif",
           url: "podcasts/coding-harness-design-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/YmTxJdAbk8qj",
@@ -7349,18 +8056,6 @@ export const topics: Topics = {
           mediaType: "text",
           readingMinutes: 27,
           updatedAt: "2026-10-09",
-          checkedAt: "2026-11-28",
-        },
-        {
-          relevanceId: "coding-harness-design",
-          title: "LangGraph – explizite Orchestrierung, Zustand und Memory",
-          url: "https://docs.langchain.com/oss/python/langgraph/overview",
-          type: "official-guide",
-          origin: "primary",
-          language: "en",
-          mediaType: "text",
-          readingMinutes: 5,
-          updatedAt: "2026-12-02",
           checkedAt: "2026-11-28",
         },
         {
@@ -7440,7 +8135,7 @@ export const topics: Topics = {
       content: {
         language: "de",
         problem:
-          "Ein Modell oder API-Vertrag kann sich ändern oder abgekündigt werden, obwohl die Anwendung weiterhin dieselbe fachliche Leistung liefern soll.",
+          "Ein Modell oder eine API-Spezifikation kann sich ändern oder abgekündigt werden, obwohl die Anwendung weiterhin dieselbe fachliche Leistung liefern soll.",
         coreConcept:
           "Modell-IDs, API- und SDK-Versionen, benötigte Tool- und Ausgabeformate sowie Abkündigungen werden als Wartungsgegenstand erfasst. Ein Wechsel wird mit repräsentativen Aufgaben auf Qualität, Regression, Latenz und Kosten geprüft; Freigabekriterien und eine verfügbare Rückfallstrategie gehören vorab dazu. Beim Wechsel werden auch bisherige Prompt-Annahmen und Harness-Anweisungen an die dokumentierte Modellcharakteristik angepasst.",
         javaWebUse:
@@ -7584,17 +8279,40 @@ export const topics: Topics = {
         coreConcept:
           "Ein Commit verknüpft eine logisch zusammengehörige Änderung mit einer aussagekräftigen Beschreibung. Über die Staging Area lassen sich aus der Working Copy gezielt einzelne Dateien oder sogar Teile davon für einen Commit auswählen.",
         javaWebUse:
-          "Bei Änderungen an einem Spring-Endpoint werden eine fachliche API-Anpassung einerseits und davon unabhängige Formatkorrekturen andererseits getrennt committet. Vor jedem Commit wird geprüft, welche Änderungen tatsächlich gestagt sind.",
+          "Bei Änderungen an einem Spring-Endpoint werden eine fachliche API-Anpassung einerseits und davon unabhängige Formatkorrekturen andererseits getrennt committet. Vor jedem Commit wird geprüft, welche Änderungen tatsächlich gestagt sind. IntelliJ kann einzelne Änderungshunks für einen Commit auswählen; vor dem Commit werden ausgewählter Diff und Tests geprüft. Atomic Commits enthalten eine zusammengehörige, verständliche Änderung. Trunk-Based Development integriert kleine geprüfte Schritte häufig in einen gemeinsamen Hauptzweig; kurze Feature-Branches bleiben möglich. Umfangreiche Änderungen werden über kontrollierte Zwischenschritte wie Feature Flags oder Branch by Abstraction eingeführt. git reset --hard verwirft lokale Änderungen und ist kein normaler Kontext-Reset für einen Agenten.",
         boundary:
           "Ein kleiner Commit ist nicht automatisch korrekt oder lauffähig. Zusammengehörige Änderungen dürfen mehrere Dateien umfassen; eine starre Dateizahl ist kein Qualitätsmaßstab.",
       },
       editorial: {
         publishedAt: "2026-09-27",
-        reviewedAt: "2026-11-28",
-        reviewDueAt: "2027-05-28",
+        reviewedAt: "2026-12-10",
+        reviewDueAt: "2027-03-10",
         status: "active",
       },
       sources: [
+        {
+          relevanceId: "focused-git-commits",
+          title: "JetBrains – Änderungen und einzelne Hunks committen",
+          url: "https://www.jetbrains.com/help/idea/commit-and-push-changes.html",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 22,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
+        {
+          relevanceId: "focused-git-commits",
+          title:
+            "Trunk-Based Development – kurze Integrationszyklen und Grenzen",
+          url: "https://trunkbaseddevelopment.com/",
+          type: "official-guide",
+          mediaType: "text",
+          readingMinutes: 10,
+          origin: "primary",
+          language: "en",
+          checkedAt: "2026-12-10",
+        },
         {
           relevanceId: "focused-git-commits",
           title: "Pro Git: Interactive Staging",
