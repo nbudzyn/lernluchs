@@ -1,10 +1,18 @@
-import type { Choice, Learning, Story, Chapter } from "./contracts";
+import type {
+  Chapter,
+  Choice,
+  Learning,
+  Story,
+  TopicReference,
+} from "./contracts";
 export type { Choice, Learning, Story, Chapter } from "./contracts";
 export { chapters } from "./chapters";
-import { adventureForStory } from "./adventures";
+import { editionForStory, stepsOf } from "./editions";
+import { isPublished, requirementKey } from "./requirementLabels";
 
 export function chaptersForStory(story: Story): readonly Chapter[] {
-  return adventureForStory(story).versions[story.contentVersion ?? 1] ?? [];
+  const edition = editionForStory(story);
+  return edition ? stepsOf(edition) : [];
 }
 
 export function visitedChapters(story: Story): readonly Chapter[] {
@@ -72,15 +80,44 @@ export function isAvailable(choice: Choice, learning: Learning): boolean {
     )
   );
 }
+
+export type ChoiceAvailability = "available" | "locked" | "retired";
+
+// Keys der Voraussetzungen aus diesem Schrittmaterial, deren Thema oder
+// Praxisziel es im lebenden Katalog nicht mehr gibt. Sie sperren gespeicherte
+// Fassungen nicht mehr, sonst endete ein alter Weg ohne eigene choice.
+export function retiredRequirementKeys(
+  content: readonly Chapter[],
+  topicReferences: readonly TopicReference[],
+): ReadonlySet<string> {
+  return new Set(
+    content
+      .flatMap((chapter) => chapter.choices)
+      .filter((choice) => !isPublished(choice.requirement, topicReferences))
+      .map((choice) => requirementKey(choice.requirement)),
+  );
+}
+
+export function choiceAvailability(
+  choice: Choice,
+  learning: Learning,
+  retired: ReadonlySet<string>,
+): ChoiceAvailability {
+  if (retired.has(requirementKey(choice.requirement))) return "retired";
+  return isAvailable(choice, learning) ? "available" : "locked";
+}
+
 export function decide(
   story: Story,
   chapterId: string,
   choiceId: string,
   learning: Learning,
+  retired: ReadonlySet<string>,
 ): Story | null {
   const current = visitedChapters(story).at(-1);
   if (!current || current.id !== chapterId) return null;
   const choice = current.choices.find((item) => item.id === choiceId);
-  if (!choice || !isAvailable(choice, learning)) return null;
+  if (!choice || choiceAvailability(choice, learning, retired) === "locked")
+    return null;
   return { ...story, decisions: [...story.decisions, choice.id] };
 }

@@ -2,7 +2,11 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "../../src/app/App";
 import { topicReferences } from "../../src/verticals/topics/data";
-import { adventureRequirements } from "../../src/verticals/architecture-adventure/data";
+import {
+  adventureRequirements,
+  publishedEditionRequirements,
+  retiredRequirementLabels,
+} from "../../src/verticals/architecture-adventure/data";
 beforeEach(() => {
   localStorage.clear();
   window.history.replaceState(null, "");
@@ -58,6 +62,53 @@ describe("adventure composition", () => {
       ).toEqual([]);
     },
   );
+  const livesInCatalog = (requirement: {
+    topicId: string;
+    subtopicId: string;
+  }) =>
+    topicReferences.some(
+      (topic) =>
+        topic.id === requirement.topicId &&
+        topic.subtopics.some(
+          (subtopic) => subtopic.id === requirement.subtopicId,
+        ),
+    );
+  it("labels every requirement of every published edition from the catalog or a frozen entry", () => {
+    expect(
+      publishedEditionRequirements.map(
+        (edition) => `${edition.adventureId}@${edition.contentVersion}`,
+      ),
+    ).toEqual([
+      "support@1",
+      "support@2",
+      "support@3",
+      "warehouse@1",
+      "steampunk@1",
+      "steampunk@2",
+    ]);
+    const unlabelled = publishedEditionRequirements.flatMap((edition) =>
+      edition.requirements
+        .filter((requirement) => {
+          const living = livesInCatalog(requirement);
+          const frozen =
+            retiredRequirementLabels[
+              `${requirement.topicId}/${requirement.subtopicId}`
+            ];
+          return (
+            !living &&
+            !(frozen?.topicTitle && frozen.subtopicTitle && frozen.practiceGoal)
+          );
+        })
+        .map(
+          (requirement) =>
+            `${edition.adventureId}@${edition.contentVersion}: ${requirement.topicId}/${requirement.subtopicId}`,
+        ),
+    );
+    expect(
+      unlabelled,
+      "Jede Voraussetzung einer veröffentlichten Fassung braucht das lebende Praxisziel oder eine eingefrorene Bezeichnung.",
+    ).toEqual([]);
+  });
   it("opens the linked topic through active filters and unlocks the choice after marking its goal", () => {
     render(<App />);
     fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {

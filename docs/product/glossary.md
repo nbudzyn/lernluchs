@@ -106,6 +106,26 @@ Wahl eines nächsten Schrittes mit ausdrücklichem Bezug zu einem Teilthema und
 Praxisziel. Sie ist verfügbar, wenn dieses Praxisziel abgehakt oder das zugehörige
 Thema gelernt ist. Gesperrte Möglichkeiten bleiben mit Themenzugang sichtbar.
 Später entfernte Lernmarkierungen ändern bereits getroffene Entscheidungen nicht.
+Fehlt die Voraussetzung im aktuellen Themenbestand, bleibt die Wahl mit Hinweis
+spielbar.
+
+## Abenteuerfassung
+
+**Englisch:** Adventure edition
+
+Veröffentlichter Stand der Schritte, Voraussetzungen und Übergänge eines Abenteuers.
+Eine Geschichte behält die beim Start zugeordnete Fassung; neue Geschichten beginnen
+mit der aktuellen. Unveränderte Bausteine bleiben in mehreren Fassungen identisch,
+geänderte Materialblöcke erhalten eine eigene Fassung.
+
+## Entfallene Voraussetzung
+
+**Englisch:** Retired requirement
+
+Praxisziel oder Thema, das im aktuellen Themenbestand nicht mehr enthalten ist, das
+eine veröffentlichte Abenteuerfassung aber referenziert. Die zugehörige Wahl bleibt
+mit eingefrorener Bezeichnung spielbar, erzeugt keine Sackgasse und verändert keine
+Lernmarkierung.
 
 ## Landkarte
 

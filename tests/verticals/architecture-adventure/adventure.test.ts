@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   chapters,
   decide,
-  continueStory,
   isAvailable,
   visitedChapters,
   storyLengthRange,
@@ -19,95 +18,9 @@ const story: Story = {
   decisions: [],
 };
 const empty: Learning = { learnedTopicIds: [], completedPracticeGoals: [] };
+const noRetired = new Set<string>();
 
 describe("architecture adventure", () => {
-  it.each([
-    {
-      adventureId: "support",
-      contentVersion: 3,
-      decisions: [
-        "clarify-behavior",
-        "keep-small",
-        "evaluate-small",
-        "small-ending-read",
-      ],
-      chapterIds: [
-        "one-shot",
-        "requirements",
-        "small-workflow",
-        "small-ending",
-        "small-ending-arrival",
-      ],
-    },
-    {
-      adventureId: "warehouse",
-      contentVersion: 1,
-      decisions: [
-        "warehouse-define-receipt",
-        "warehouse-limit-scope",
-        "warehouse-evaluate-intake",
-        "warehouse-count-read",
-      ],
-      chapterIds: [
-        "warehouse-start",
-        "warehouse-requirements",
-        "warehouse-small",
-        "warehouse-count",
-        "warehouse-count-arrival",
-      ],
-    },
-    {
-      adventureId: "steampunk",
-      contentVersion: 1,
-      decisions: [
-        "steampunk-follow-ada",
-        "steampunk-lock-gates",
-        "steampunk-gates-read",
-        "steampunk-gates-arrival-read",
-      ],
-      chapterIds: [
-        "steampunk-start",
-        "steampunk-sluices",
-        "steampunk-gates",
-        "steampunk-gates-arrival",
-        "steampunk-gates-barge-scene-1",
-      ],
-    },
-  ] as const)(
-    "preserves saved steps 4 and 5 and allows continuing $adventureId after content additions",
-    ({ adventureId, contentVersion, decisions, chapterIds }) => {
-      // Vor der Content-Ergänzung veröffentlichte Lesewege bewusst einfrieren.
-      for (const step of [4, 5]) {
-        const saved: Story = {
-          id: `${adventureId}-${step}`,
-          name: "Gespeicherter Weg",
-          adventureId,
-          contentVersion,
-          decisions: decisions.slice(0, step - 1),
-        };
-        const restored: Story = JSON.parse(JSON.stringify(saved));
-        const path = visitedChapters(restored);
-        expect
-          .soft(
-            path.map((chapter) => chapter.id),
-            `${adventureId}: bisheriger Leseweg ${step}`,
-          )
-          .toEqual(chapterIds.slice(0, step));
-        const current = path.at(-1)!;
-        const next = continueStory(restored, current.id);
-        expect
-          .soft(next, `${adventureId}: Schritt ${step} weiterlesen`)
-          .not.toBeNull();
-        if (next) {
-          expect.soft(visitedChapters(next)).toHaveLength(step + 1);
-          expect
-            .soft(next.decisions.slice(0, saved.decisions.length))
-            .toEqual(saved.decisions);
-        }
-      }
-    },
-  );
-
   it("narrows the total possible length using committed decisions without counting only visited pages", () => {
     expect(storyLengthRange({ ...story, contentVersion: 2 })).toEqual({
       min: 14,
@@ -201,8 +114,8 @@ describe("architecture adventure", () => {
       ...empty,
       learnedTopicIds: [choice.requirement.topicId],
     };
-    expect(decide(story, first.id, choice.id, empty)).toBeNull();
-    const next = decide(story, first.id, choice.id, learning);
+    expect(decide(story, first.id, choice.id, empty, noRetired)).toBeNull();
+    const next = decide(story, first.id, choice.id, learning, noRetired);
     expect(next?.decisions).toEqual([choice.id]);
     expect(story.decisions).toEqual([]);
     if (!next) return;
@@ -210,9 +123,11 @@ describe("architecture adventure", () => {
       "one-shot",
       choice.next,
     ]);
-    expect(decide(next, first.id, first.choices[1].id, learning)).toBeNull();
+    expect(
+      decide(next, first.id, first.choices[1].id, learning, noRetired),
+    ).toBeNull();
     expect(visitedChapters(next)).toHaveLength(2);
-    expect(decide(next, "unknown", choice.id, learning)).toBeNull();
-    expect(decide(story, first.id, "unknown", learning)).toBeNull();
+    expect(decide(next, "unknown", choice.id, learning, noRetired)).toBeNull();
+    expect(decide(story, first.id, "unknown", learning, noRetired)).toBeNull();
   });
 });

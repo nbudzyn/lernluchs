@@ -5,3 +5,4 @@ playwright-report/
 .env.local
 .env.*.local
 public/ai-search/
+.qwen/

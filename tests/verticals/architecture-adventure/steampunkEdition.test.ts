@@ -1,12 +1,16 @@
 import { expect, it } from "vitest";
 import { adventures } from "../../../src/verticals/architecture-adventure/adventures";
-import type { Chapter } from "../../../src/verticals/architecture-adventure/contracts";
+import {
+  currentEdition,
+  stepsOf,
+} from "../../../src/verticals/architecture-adventure/editions";
+import type {
+  AdventureId,
+  Chapter,
+} from "../../../src/verticals/architecture-adventure/contracts";
 
 it("distributes learning choices through its own plot instead of copying either existing adventure", () => {
-  const current = (id: string) => {
-    const adventure = adventures.find((item) => item.id === id)!;
-    return adventure.versions[adventure.currentVersion]!;
-  };
+  const current = (id: AdventureId) => stepsOf(currentEdition(id));
   const decisions = (chapters: readonly Chapter[]) =>
     chapters
       .filter((chapter) => chapter.choices.length)
@@ -21,7 +25,7 @@ it("distributes learning choices through its own plot instead of copying either 
       );
   const steampunk = current("steampunk");
   const alternatives = decisions(steampunk);
-  for (const other of ["support", "warehouse"]) {
+  for (const other of ["support", "warehouse"] as const) {
     const existing = new Set(decisions(current(other)));
     const copied = alternatives.filter((choice) => existing.has(choice));
     expect(
@@ -39,8 +43,7 @@ it("distributes learning choices through its own plot instead of copying either 
 it("offers a complete steampunk journey with distinct returns and substantial scenes", () => {
   const adventure = adventures.find((item) => item.id === "steampunk");
   expect(adventure, "third adventure").toBeDefined();
-  if (!adventure) return;
-  const chapters = adventure.versions[adventure.currentVersion]!;
+  const chapters = stepsOf(currentEdition("steampunk"));
   const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]));
   expect(byId.size).toBe(chapters.length);
   const seen = new Set<string>();

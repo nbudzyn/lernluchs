@@ -1,11 +1,9 @@
-import { withContentUpdates, warehouseContentUpdates } from "./contentUpdates";
 import type { Chapter } from "./contracts";
 import { goal } from "./chapterArc";
-import { warehouseFoundationArcs } from "./warehouseFoundations";
-import { warehouseOperationArcs } from "./warehouseOperations";
 
-// Die acht Wege bauen auf Entscheidungen aus derselben ersten Frühschicht auf.
-const baseChapters: readonly Chapter[] = [
+// Eröffnender Baustein des Lagerabenteuers; die Fassung verknüpft ihn mit den
+// weiteren Bausteinen derselben Frühschicht.
+export const warehouseOpeningChapters: readonly Chapter[] = [
   {
     id: "warehouse-start",
     level: 0,
@@ -208,11 +206,4 @@ const baseChapters: readonly Chapter[] = [
       },
     ],
   },
-  ...warehouseFoundationArcs.flat(),
-  ...warehouseOperationArcs.flat(),
 ];
-
-export const warehouseChapters = withContentUpdates(
-  baseChapters,
-  warehouseContentUpdates,
-);

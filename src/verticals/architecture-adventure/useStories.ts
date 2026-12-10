@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import type { Story } from "./adventure";
-import { readStories, resetStories, saveStories } from "./storyStorage";
+import {
+  adventureStorageKey,
+  readStories,
+  resetStories,
+  saveStories,
+} from "./storyStorage";
 
 export function useStories() {
   const [snapshot, setSnapshot] = useState(readStories);
   const [notice, setNotice] = useState<string | null>(null);
   useEffect(() => {
     const refresh = (event: StorageEvent) => {
-      if (
-        event.key === null ||
-        event.key === "lernluchs.architecture-adventure.v1"
-      )
+      if (event.key === null || event.key === adventureStorageKey)
         setSnapshot(readStories());
     };
     window.addEventListener("storage", refresh);
@@ -26,7 +28,11 @@ export function useStories() {
       );
       return false;
     }
-    setSnapshot({ status: "ready", stories: next });
+    setSnapshot({
+      status: "ready",
+      stories: next,
+      unassigned: current.unassigned,
+    });
     setNotice(null);
     return true;
   }

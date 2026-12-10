@@ -1,7 +1,14 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { continueStory, decide, visitedChapters } from "./adventure";
+import {
+  chaptersForStory,
+  continueStory,
+  decide,
+  retiredRequirementKeys,
+  visitedChapters,
+} from "./adventure";
 import type { Learning } from "./adventure";
+import { currentEdition } from "./editions";
 import { useStories } from "./useStories";
 import { StoryLibrary } from "./StoryLibrary";
 import { ChapterReader } from "./ChapterReader";
@@ -52,6 +59,10 @@ export function AdventureStudio({
     library.stories.find((story) => story.id === navigation.storyId) ??
     library.stories[0];
   const learning = { learnedTopicIds, completedPracticeGoals };
+  const retired = retiredRequirementKeys(
+    selected ? chaptersForStory(selected) : [],
+    topicReferences,
+  );
   const adventure = selected
     ? adventureForStory(selected)
     : adventures.find((item) => item.id === newAdventureId)!;
@@ -66,7 +77,7 @@ export function AdventureStudio({
           id,
           name: `${definition.title} ${stories.length + 1}`,
           decisions: [],
-          contentVersion: definition.currentVersion,
+          contentVersion: currentEdition(adventureId).version,
           adventureId,
         },
       ])
@@ -77,7 +88,8 @@ export function AdventureStudio({
     if (!selected) return false;
     return library.update((stories) => {
       const current = stories.find((story) => story.id === selected.id);
-      const next = current && decide(current, chapterId, choiceId, learning);
+      const next =
+        current && decide(current, chapterId, choiceId, learning, retired);
       return next
         ? stories.map((story) => (story.id === selected.id ? next : story))
         : null;
@@ -149,6 +161,7 @@ export function AdventureStudio({
         <StoryStorageNotice
           status={library.status}
           notice={library.notice}
+          unassigned={library.unassigned.length}
           onReset={library.reset}
         />
         <div className="adventure-layout">
@@ -186,6 +199,7 @@ export function AdventureStudio({
               story={selected}
               learning={learning}
               topicReferences={topicReferences}
+              retired={retired}
               onChoose={choose}
               onContinue={continueReading}
               page={navigation.page}

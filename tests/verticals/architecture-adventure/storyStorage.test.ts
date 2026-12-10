@@ -13,6 +13,8 @@ import {
 import type { Story } from "../../../src/verticals/architecture-adventure/contracts";
 const key = "lernluchs.architecture-adventure.v1";
 const story = { id: "one", name: "Support", decisions: ["clarify-behavior"] };
+const storedStories = () =>
+  (JSON.parse(localStorage.getItem(key)!) as { stories: unknown[] }).stories;
 beforeEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
@@ -35,7 +37,11 @@ describe("local adventure stories", () => {
     };
     const all = [story, warehouse, steampunk];
     expect(saveStories(all)).toBe(true);
-    expect(readStories()).toEqual({ status: "ready", stories: all });
+    expect(readStories()).toEqual({
+      status: "ready",
+      stories: all,
+      unassigned: [],
+    });
     const saved = localStorage.getItem(key);
     expect(
       saveStories([
@@ -82,7 +88,13 @@ describe("local adventure stories", () => {
           completed.push({ ...current, id: `long-${completed.length}` });
         } else {
           for (const choice of chapter.choices) {
-            const next = decide(current, chapter.id, choice.id, learning);
+            const next = decide(
+              current,
+              chapter.id,
+              choice.id,
+              learning,
+              new Set<string>(),
+            );
             expect(next).not.toBeNull();
             finish(next!);
           }
@@ -98,10 +110,20 @@ describe("local adventure stories", () => {
       expect(visitedChapters(legacy).at(-1)?.choices).toHaveLength(0);
       const all = [legacy, ...completed];
       expect(saveStories(all)).toBe(true);
-      expect(readStories()).toEqual({ status: "ready", stories: all });
+      expect(readStories()).toEqual({
+        status: "ready",
+        stories: all,
+        unassigned: [],
+      });
       for (const complete of completed) {
         expect(
-          decide(complete, "one-shot", "reproduce-failure", learning),
+          decide(
+            complete,
+            "one-shot",
+            "reproduce-failure",
+            learning,
+            new Set(),
+          ),
         ).toBeNull();
       }
     },
@@ -115,32 +137,125 @@ describe("local adventure stories", () => {
     expect(localStorage.getItem(key)).toBe(raw);
   });
   it("round-trips multiple independent stories and preserves immutable paths", () => {
-    expect(readStories()).toEqual({ status: "ready", stories: [] });
+    expect(readStories()).toEqual({
+      status: "ready",
+      stories: [],
+      unassigned: [],
+    });
     expect(
       saveStories([story, { id: "two", name: "Anderer Weg", decisions: [] }]),
     ).toBe(true);
     expect(readStories()).toEqual({
       status: "ready",
       stories: [story, { id: "two", name: "Anderer Weg", decisions: [] }],
+      unassigned: [],
     });
   });
-  it("refuses damaged, incompatible and impossible histories without overwriting other or original data", () => {
+  it("assigns every story on its own and names the reason for each unassignable entry", () => {
+    const unassignable = [
+      {
+        id: "desert",
+        name: "Wüste",
+        adventureId: "desert",
+        contentVersion: 1,
+        decisions: [],
+      },
+      {
+        id: "later",
+        name: "Später",
+        adventureId: "warehouse",
+        contentVersion: 3,
+        decisions: [],
+      },
+      {
+        id: "foreign",
+        name: "Fremder Weg",
+        decisions: ["clarify-behavior", "reproduce-failure"],
+      },
+      { ...story, id: "twice" },
+      { ...story, id: "twice" },
+      { id: "blank", name: " ", decisions: [] },
+    ];
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [story, ...unassignable],
+      }),
+    );
+    const snapshot = readStories();
+    expect(snapshot.status).toBe("ready");
+    expect(snapshot.stories.map((item) => item.id)).toEqual(["one", "twice"]);
+    expect(snapshot.unassigned.map((entry) => entry.reason)).toEqual([
+      "unknown-adventure",
+      "unknown-edition",
+      "unresolved-path",
+      "duplicate-id",
+      "malformed",
+    ]);
+    expect(
+      snapshot.unassigned.map((entry) => (entry.data as { id: string }).id),
+    ).toEqual(["desert", "later", "foreign", "twice", "blank"]);
+  });
+
+  it("keeps an unassignable story untouched while other stories are renamed or deleted", () => {
+    const unassignable = {
+      id: "desert",
+      name: "Wüste",
+      adventureId: "desert",
+      contentVersion: 1,
+      decisions: [],
+      anlage: "ursprünglicher Eintrag",
+    };
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [story, unassignable],
+      }),
+    );
+    const quarantined = { reason: "unknown-adventure", data: unassignable };
+    expect(readStories()).toEqual({
+      status: "ready",
+      stories: [story],
+      unassigned: [quarantined],
+    });
+    expect(saveStories([{ ...story, name: "Umbenannt" }])).toBe(true);
+    expect(storedStories()).toEqual([
+      { ...story, name: "Umbenannt" },
+      unassignable,
+    ]);
+    expect(readStories().stories.map((item) => item.name)).toEqual([
+      "Umbenannt",
+    ]);
+    expect(saveStories([])).toBe(true);
+    expect(storedStories()).toEqual([unassignable]);
+    expect(saveStories([story])).toBe(true);
+    expect(readStories()).toEqual({
+      status: "ready",
+      stories: [story],
+      unassigned: [quarantined],
+    });
+  });
+  it("refuses structurally unreadable payloads and unknown main versions without overwriting them", () => {
     localStorage.setItem("unrelated", "keep");
     for (const raw of [
       "{",
+      "null",
       JSON.stringify({ version: 2, stories: [] }),
-      ...[
-        [{ ...story, decisions: ["unknown"] }],
-        [{ ...story, decisions: ["clarify-behavior", "reproduce-failure"] }],
-        [story, story],
-        [{ ...story, name: " " }],
-      ].map((stories) =>
-        JSON.stringify({ version: 1, treeVersion: 1, stories }),
-      ),
+      JSON.stringify({ version: 1, stories: [] }),
+      JSON.stringify({ version: 1, treeVersion: 2, stories: [] }),
+      JSON.stringify({ version: 1, treeVersion: 1, stories: {} }),
     ]) {
       localStorage.setItem(key, raw);
-      expect.soft(readStories().status).toBe("damaged");
-      expect.soft(saveStories([])).toBe(false);
+      expect.soft(readStories()).toEqual({
+        status: "damaged",
+        stories: [],
+        unassigned: [],
+      });
+      expect.soft(saveStories([story])).toBe(false);
       expect.soft(localStorage.getItem(key)).toBe(raw);
     }
     expect(resetStories()).toBe(true);
@@ -151,7 +266,11 @@ describe("local adventure stories", () => {
       throw new Error("quota");
     });
     expect(saveStories([story])).toBe(false);
-    expect(readStories()).toEqual({ status: "ready", stories: [] });
+    expect(readStories()).toEqual({
+      status: "ready",
+      stories: [],
+      unassigned: [],
+    });
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");
     });

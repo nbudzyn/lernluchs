@@ -31,7 +31,11 @@ it("keeps warehouse and support histories separate without migrating old stories
   expect(first.id).toBe("warehouse-start");
   const next = { ...warehouse, decisions: [first.choices[0].id] };
   expect(saveStories([support, next])).toBe(true);
-  expect(readStories()).toEqual({ status: "ready", stories: [support, next] });
+  expect(readStories()).toEqual({
+    status: "ready",
+    stories: [support, next],
+    unassigned: [],
+  });
   expect(visitedChapters(support)[0].id).toBe("one-shot");
   expect(saveStories([{ ...warehouse, decisions: ["clarify-behavior"] }])).toBe(
     false,
@@ -40,7 +44,11 @@ it("keeps warehouse and support histories separate without migrating old stories
     saveStories([{ ...warehouse, adventureId: "unknown" } as unknown as Story]),
   ).toBe(false);
   expect(saveStories([{ ...warehouse, contentVersion: 3 }])).toBe(false);
-  expect(readStories()).toEqual({ status: "ready", stories: [support, next] });
+  expect(readStories()).toEqual({
+    status: "ready",
+    stories: [support, next],
+    unassigned: [],
+  });
 });
 
 it("has a complete warehouse tree with meaningful choices and comparable story lengths", () => {

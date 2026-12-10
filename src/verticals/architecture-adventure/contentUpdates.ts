@@ -1,6 +1,6 @@
 import type { Chapter } from "./contracts";
 
-type AdditionalBranch = {
+export type AdditionalBranch = {
   chapterId: string;
   topicId: string;
   subtopicId: string;

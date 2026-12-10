@@ -9,8 +9,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdventureStudio } from "../../../src/verticals/architecture-adventure/AdventureStudio";
 import { chapters } from "../../../src/verticals/architecture-adventure/adventure";
 import { readStories } from "../../../src/verticals/architecture-adventure/storyStorage";
+import type { TopicReference } from "../../../src/verticals/architecture-adventure/contracts";
 const first = chapters[0].choices[0];
-const references = [
+const second = chapters[0].choices[1];
+// Der lebende Katalog kennt beide Voraussetzungen des ersten Schritts. Tests,
+// die einen Entfall prüfen, lassen ihn gezielt weg.
+const references: TopicReference[] = [
   {
     id: first.requirement.topicId,
     title: "Prüfbare Anforderungen",
@@ -19,6 +23,17 @@ const references = [
         id: first.requirement.subtopicId,
         title: "Anforderungen",
         practiceGoal: "Erwartetes Verhalten beschrieben",
+      },
+    ],
+  },
+  {
+    id: second.requirement.topicId,
+    title: "Verhalten mit Tests ändern",
+    subtopics: [
+      {
+        id: second.requirement.subtopicId,
+        title: "Rot-Grün-Zyklus",
+        practiceGoal: "Den Fehler als Test gehalten",
       },
     ],
   },
@@ -296,6 +311,76 @@ describe("reading studio", () => {
       screen.getByRole("heading", { name: chapters[0].title }),
     ).toBeTruthy();
   });
+
+  it("hints at an unassignable story without blocking the readable ones", () => {
+    const unassignable = {
+      id: "desert",
+      name: "Wüste",
+      adventureId: "desert",
+      contentVersion: 1,
+      decisions: [],
+    };
+    localStorage.setItem(
+      "lernluchs.architecture-adventure.v1",
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [
+          { id: "one", name: "Support", decisions: ["clarify-behavior"] },
+          unassignable,
+        ],
+      }),
+    );
+    render(<AdventureStudio {...props} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    expect(screen.getByRole("status").textContent).toMatch(
+      /nicht mehr zuordnen/,
+    );
+    expect(screen.getByRole("button", { name: "Support" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Wüste" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    const saved = readStories();
+    expect(saved.status).toBe("ready");
+    expect(saved.stories).toHaveLength(2);
+    expect(saved.unassigned).toEqual([
+      { reason: "unknown-adventure", data: unassignable },
+    ]);
+  });
+
+  it("plays a choice whose practice goal was removed and says the goal is retired", () => {
+    render(
+      <AdventureStudio
+        {...props}
+        topicReferences={references.map((topic) =>
+          topic.id === second.requirement.topicId
+            ? { ...topic, subtopics: [] }
+            : topic,
+        )}
+      />,
+    );
+    begin();
+    const select = screen.getByRole("button", { name: second.title });
+    expect(select.hasAttribute("disabled")).toBe(false);
+    expect(screen.getAllByText(/Praxisziel entfallen/)).toHaveLength(1);
+    fireEvent.click(select);
+    const next = chapters.find((chapter) => chapter.id === second.next)!;
+    expect(screen.getByRole("heading", { name: next.title })).toBeTruthy();
+  });
+
+  it("keeps every retired path playable without a topic action to nowhere", () => {
+    render(
+      <AdventureStudio {...props} learnedTopicIds={[]} topicReferences={[]} />,
+    );
+    begin();
+    expect(screen.queryByRole("button", { name: /^Zum Thema/ })).toBeNull();
+    expect(screen.getAllByText(/Praxisziel entfallen/)).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: first.title }));
+    expect(
+      screen.getByRole("heading", { name: chapters[1].title }),
+    ).toBeTruthy();
+  });
 });
 
 it.each([
@@ -304,16 +389,18 @@ it.each([
     title: "Lagerverwaltung",
     first: "Elf Kartons auf der Palette.",
     heading: "Dein Lager. Dein Weg.",
+    contentVersion: 1,
   },
   {
     id: "steampunk",
     title: "Der Messingautomat",
     first: "Die dreizehnte Glocke",
     heading: "Der Messingautomat von Grauhafen",
+    contentVersion: 2,
   },
 ])(
   "creates $id alongside support and restores its setting on selection",
-  ({ id, title, first, heading }) => {
+  ({ id, title, first, heading, contentVersion }) => {
     render(
       <AdventureStudio
         topicsView={<p>Themen</p>}
@@ -335,7 +422,7 @@ it.each([
     expect(saved.status).toBe("ready");
     expect(saved.stories[0]).toMatchObject({
       adventureId: id,
-      contentVersion: 1,
+      contentVersion,
     });
     fireEvent.change(screen.getByRole("combobox", { name: "Abenteuer" }), {
       target: { value: "support" },

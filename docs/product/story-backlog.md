@@ -8,45 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Alte Abenteuer dauerhaft lesen und halbfertige Geschichten weiterspielen
-
-Als Lernender möchte ich meine abgeschlossenen Geschichten später von Anfang
-bis Ende in ihrer bisherigen Fassung wieder lesen und durchgehen können.
-Halbfertige alte Geschichten möchte ich jederzeit auf derselben Grundlage
-bis zum Ende weiterspielen können, auch wenn Lernluchs inzwischen neue
-Abenteuerschritte anbietet oder Themen und Praxisziele entfernt wurden.
-
-**Akzeptanz:**
-- Abgeschlossene Geschichten erhalten ihre Texte, gewählten Entscheidungen,
-  Konsequenzen und ihr Ende. Inhaltsupdates verändern den gespeicherten Weg nicht.
-- Laufende Geschichten behalten die beim Start zugeordnete vollständige
-  Abenteuerfassung einschließlich aller noch möglichen Wege. Neue Geschichten
-  verwenden den aktuellen Stand; bestehende wechseln nicht automatisch dorthin.
-- Eingefügte, geänderte oder entfernte Schritte in einer neuen Fassung verhindern
-  weder das Wiederlesen noch das Fortsetzen einer alten Geschichte.
-- Entfallen ein Praxisziel oder ein ganzes Thema, bleiben alte Geschichten
-  lesbar und sämtliche damaligen Wege bis zum Ende spielbar. Damalige Bezeichnungen
-  bleiben verständlich; fehlende Themenverweise oder Voraussetzungen erzeugen
-  keine Sackgasse und verändern keine aktuellen Lernmarkierungen.
-- Bestehende Spielstände mit bisherigen IDs werden verlustfrei zugeordnet.
-  Ein einzelner nicht zuordenbarer Spielstand blockiert keine anderen Geschichten;
-  Originaldaten werden nicht stillschweigend gelöscht.
-
-**Speicher und Inhaltsaufbau:** Unveränderte Schritte stehen nur einmal im
-Quellcode. Abenteuerfassungen verknüpfen gemeinsame, stabile Bausteine;
-nur tatsächlich geänderte Bausteine erhalten zusätzliche Fassungen.
-Veröffentlichte Texte, Voraussetzungen und Übergänge bleiben über die zugehörige
-Abenteuerfassung reproduzierbar und werden weiter mit der App bereitgestellt.
-Der persönliche Browserspeicher enthält nur die Fassungskennung, Entscheidungen
-und nötige Metadaten, keine vollständigen Textkopien je Geschichte.
-Keine Versionierung der Themeninhalte, keine Cloud-Synchronisation.
-
-**Nachweis:** Schnelle Unit-Tests ohne Browserstart für Spielstände an Schritt 4
-und 5 nach Einfügungen vor und hinter dem bisherigen Fortschritt, für das
-vollständige Wiederlesen abgeschlossener Geschichten und für das Weiterspielen
-bis zum Ende nach Entfernung eines Praxisziels beziehungsweise Themas.
-Gezielte Browserabnahme für Wiederöffnen, Neuladen und Fortsetzen.
-
 ## Drei beauftragte Aktualisierungspodcasts übernehmen
 
 Die bereits beauftragten Folgen zu RAG-Pipelines, Tests/Zusicherungen und

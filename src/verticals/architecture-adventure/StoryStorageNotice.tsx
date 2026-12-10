@@ -2,10 +2,12 @@ import { useState } from "react";
 export function StoryStorageNotice({
   status,
   notice,
+  unassigned,
   onReset,
 }: {
   status: "ready" | "damaged" | "unavailable";
   notice: string | null;
+  unassigned: number;
   onReset: () => void;
 }) {
   const [confirm, setConfirm] = useState(false);
@@ -14,6 +16,13 @@ export function StoryStorageNotice({
       {notice && (
         <p className="adventure-notice" role="alert">
           {notice}
+        </p>
+      )}
+      {unassigned > 0 && (
+        <p className="adventure-notice" role="status">
+          {unassigned === 1
+            ? "Eine gespeicherte Geschichte gehört zu einem Inhalt, den Lernluchs nicht mehr zuordnen kann. Ihre Daten bleiben unverändert erhalten; alle anderen Geschichten kannst du wie gewohnt weiterlesen."
+            : `${unassigned} gespeicherte Geschichten gehören zu Inhalten, die Lernluchs nicht mehr zuordnen kann. Ihre Daten bleiben unverändert erhalten; alle anderen Geschichten kannst du wie gewohnt weiterlesen.`}
         </p>
       )}
       {status !== "ready" && (

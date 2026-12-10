@@ -1,0 +1,28 @@
+{
+  "blocks": {
+    "support-opening@1": "cac2880540472fd1c3c029fa9618ab6103abfc6af806e1af87acff0ec2b22266",
+    "support-foundations@2": "e33e37be05c14ad4ec011c883c9878aec629066992ebf44c9c2dc91ee43b8075",
+    "support-operations@2": "dff6c1d2b32cfbdce9dc343c98e40cff597edb180d3b79720d596cd8ca93c315",
+    "support-foundations@3": "7352a07b2ed0f08f9c871f381864582efda1c46dc83088618a6a4c44864aaa05",
+    "support-operations@3": "3219ce96bb4183459b849212ab8e6cf5bbcaa37f11658cea67448b0329028fc1",
+    "support-new-goals@3": "c935a6a7f3f99741f96704a2cc1f417975ed33404604cd04b5584746175bed5a",
+    "warehouse-opening@1": "6578d1f9e9eab094cb51b6790ba319e198b17ca66f9ea8fd472293017d6d1418",
+    "warehouse-foundations@1": "4d2843c6d8e37d6f73a9bba1d05191be716cc579515b7c555c342a0e97cc53a1",
+    "warehouse-operations@1": "cad0c59b2d60d53941b88ce769ed10404122e5d583d5d6152575a59bf0a8e4e5",
+    "warehouse-new-goals@1": "530a94c8ecd4dfcd5392dab6e726a15e486e153043f6cd90118a5f2f24ccd08e",
+    "steampunk-opening@1": "4d16f23848e1418073165e7ca987cade8b031b2a73ed7b3af4dbb881de3196f6",
+    "steampunk-foundations@1": "a94a5cf656bd31facb1f8f0d1e0b1437c6e6d44f50cbfd5d42ad3287ba6fbdc5",
+    "steampunk-foundations@2": "54015887e004db9798f452b4049f0849a2877e15f88cdcc3a6646e84ac2a7df6",
+    "steampunk-operations@1": "15f4ed0a10181538a606b9ce2674df9ce34f7333de3d13b7cf00e770ad08c68b",
+    "steampunk-operations@2": "76a59d82a54513da84a058ba02c6f5bd3f9a6c5735053c52cac2041baf6ba688",
+    "steampunk-new-goals@1": "f9b7b4c8e93358a02afe07134ed8994185fdb208db8842099e9ffdc2f7c792b6"
+  },
+  "editions": {
+    "support@1": "cac2880540472fd1c3c029fa9618ab6103abfc6af806e1af87acff0ec2b22266",
+    "support@2": "8fb1213802ce8d325a24717485d9bb7cdfe6b0707bd4db9af1c0cf0f919a0ef1",
+    "support@3": "85e554596a98fcccb897a8a2a9b6bccd4f188aba321deb11f151904085ab2fce",
+    "warehouse@1": "294d0c56fbc6a5d36efc66bc05c60e7af789bb274b62136ea6dc0da44932e5ac",
+    "steampunk@1": "5c28624e0c60fd617482709f8bcca4258c76d266757712ae7e9ed998cfe3c7b2",
+    "steampunk@2": "f3c77ffbeff5e29dd66283f04b1824abcbf2bf4be592caf78470366aa5e317f8"
+  }
+}

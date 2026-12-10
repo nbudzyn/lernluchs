@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { revisedChapters } from "../../../src/verticals/architecture-adventure/revisedChapters";
+import {
+  editionFor,
+  stepsOf,
+} from "../../../src/verticals/architecture-adventure/editions";
+
+const revisedChapters = stepsOf(editionFor("support", 3)!);
 
 it("limits chapters with a single option to at most 20 percent of decision chapters", () => {
   const decisions = revisedChapters.filter(

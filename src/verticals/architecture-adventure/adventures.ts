@@ -1,9 +1,4 @@
-import type { AdventureId, Chapter, Story } from "./contracts";
-import { chapters } from "./chapters";
-import { expandedChapters } from "./expandedChapters";
-import { revisedChapters } from "./revisedChapters";
-import { warehouseChapters } from "./warehouseChapters";
-import { steampunkChapters } from "./steampunkChapters";
+import type { AdventureId, Story } from "./contracts";
 import { publication } from "./publication";
 
 type Publication = {
@@ -20,10 +15,6 @@ type Adventure = {
   introduction: string;
   emptyTitle: string;
   emptyText: string;
-  currentVersion: NonNullable<Story["contentVersion"]>;
-  versions: Partial<
-    Record<NonNullable<Story["contentVersion"]>, readonly Chapter[]>
-  >;
   publication: Publication;
 };
 
@@ -38,8 +29,6 @@ export const adventures: readonly Adventure[] = [
     emptyTitle: "„Das lasse ich mir schnell bauen.“",
     emptyText:
       "Du startest mit einer per KI erzeugten Support-App. Der erste Versuch beeindruckt. Dann kommt die erste Anfrage, auf die er keine gute Antwort hat.",
-    currentVersion: 3,
-    versions: { 1: chapters, 2: expandedChapters, 3: revisedChapters },
     publication,
   },
   {
@@ -52,8 +41,6 @@ export const adventures: readonly Adventure[] = [
     emptyTitle: "Die Palette stimmt nicht.",
     emptyText:
       "Zwischen Rampe, Packtisch und Versand entscheidet sich, ob deine KI-App im Lager hilft. Du entwickelst sie mit Mira, Cem und Jana – und trägst die Folgen deiner Entscheidungen.",
-    currentVersion: 1,
-    versions: { 1: warehouseChapters },
     publication: {
       publishedAt: "2026-12-09",
       reviewedAt: "2026-12-09",
@@ -104,8 +91,6 @@ export const adventures: readonly Adventure[] = [
     emptyTitle: "Ein Arbeitsbrief für eine ganze Stadt",
     emptyText:
       "Am Morgen hob dein kupferner Gefährte Wasser aus einem Probebassin. Am Abend soll er Grauhafen retten. Meister Severin reicht dir seinen Prüfzirkel; an der Werkstatttür wartet die Schleusenwärterin.",
-    currentVersion: 1,
-    versions: { 1: steampunkChapters },
     publication: {
       publishedAt: "2026-12-10",
       reviewedAt: "2026-12-10",

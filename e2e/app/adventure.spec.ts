@@ -600,3 +600,91 @@ test("reads a complete longer path and preserves its history through a setback a
     await expect(page.locator(".adventure-select")).toHaveCount(0);
   }
 });
+
+test("reopens, reloads and continues an old edition beside an unassignable story", async ({
+  page,
+}) => {
+  const stored = {
+    id: "old",
+    name: "Frühe Fassung",
+    decisions: ["clarify-behavior"],
+  };
+  const unassignable = {
+    id: "desert",
+    name: "Vergessene Geschichte",
+    adventureId: "desert",
+    contentVersion: 1,
+    decisions: [],
+  };
+  await page.goto("/");
+  await page.evaluate(
+    ({ ids, legacy, orphan }) => {
+      localStorage.setItem(
+        "lernluchs.learning-progress.v1",
+        JSON.stringify({ version: 1, learnedTopicIds: ids }),
+      );
+      localStorage.setItem(
+        "lernluchs.architecture-adventure.v1",
+        JSON.stringify({
+          version: 1,
+          treeVersion: 1,
+          stories: [legacy, orphan],
+        }),
+      );
+    },
+    {
+      ids: topicReferences.map((topic) => topic.id),
+      legacy: stored,
+      orphan: unassignable,
+    },
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Architektur-Abenteuer" }).click();
+  await expect(page.getByText(/nicht mehr zuordnen/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Vergessene Geschichte", exact: true }),
+  ).toHaveCount(0);
+  const reader = page.getByRole("article");
+  const heading = reader.getByRole("heading", { level: 2 });
+  const titles: string[] = [];
+  for (let step = 0; step < 30; step++) {
+    titles.push(await heading.innerText());
+    if (
+      await reader
+        .getByRole("heading", { name: "Diese Geschichte ist abgeschlossen." })
+        .count()
+    )
+      break;
+    await reader.locator(".adventure-select").first().click();
+  }
+  // Die gespeicherte Fassung endet nach vier Schritten, läuft also von Schritt
+  // zwei in drei Schritten aus. Die aktuelle Fassung wäre mit ihren eingefügten
+  // Schritten deutlich länger.
+  expect(titles).toHaveLength(3);
+  await expect(
+    page.getByRole("heading", { name: "Diese Geschichte ist abgeschlossen." }),
+  ).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Architektur-Abenteuer" }).click();
+  await expect(heading).toHaveText(titles.at(-1)!);
+  await expect(
+    page.getByRole("heading", { name: "Diese Geschichte ist abgeschlossen." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Vorheriger Schritt" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Deine Entscheidung" }),
+  ).toBeVisible();
+  await expect(page.locator(".adventure-select")).toHaveCount(0);
+  const saved = await page.evaluate(() =>
+    localStorage.getItem("lernluchs.architecture-adventure.v1")!,
+  );
+  const stories = (
+    JSON.parse(saved) as {
+      stories: { id: string; name: string; decisions: string[] }[];
+    }
+  ).stories;
+  expect(stories.at(-1)).toEqual(unassignable);
+  expect(
+    stories.find((story) => story.id === "old")?.decisions.length,
+  ).toBeGreaterThan(1);
+});

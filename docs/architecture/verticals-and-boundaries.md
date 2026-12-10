@@ -131,14 +131,32 @@ Support; Lagergeschichten verwenden `adventureId: "warehouse"`, Steampunk-Geschi
 Inhaltsfassungen gelten je Abenteuer. Alte Daten brauchen keine Migration.
 Neue Support-Geschichten verwenden `contentVersion: 3`;
 fehlend oder `1` verwendet die bisherigen kurzen Inhalte. Die Inhaltsfassungen
-1 und 2 bleiben mit ihrem bestehenden Verlauf fortsetzbar. Unbekannte Inhaltsversionen werden
-wie andere inkompatible Daten abgewiesen. Fassung 3 unterscheidet mehrere echte
+1 und 2 bleiben mit ihrem bestehenden Verlauf fortsetzbar. `contentBlocks.ts`
+hält Kapitel- und Ergänzungsbausteine mit Kennung und Revision, `editions.ts`
+ordnet jedem Abenteuer append-only Fassungen aus diesen Bausteinrevisionen zu;
+unveränderte Bausteine behalten dabei ihre Revision. Eine Digest-Wacht unter
+`tests/verticals/architecture-adventure` vergleicht jede veröffentlichte
+Bausteinrevision und jede Fassung mit der Prüfvorlage
+`publishedContentDigests.json`; neue Inhalte brauchen eine eigene Revision und
+Fassung. Bei Abweichung nennt die Wacht je Bausteinrevision und Fassung den
+erwarteten und den berechneten Wert; die berechneten Werte werden bei einer
+geplanten Veröffentlichung in die Prüfvorlage übernommen. Fassung 3 unterscheidet mehrere echte
 Optionen, lineare Erzählereignisse und Abschlüsse. Ein Ereignis hat eine explizite
 Fortsetzung mit eigener stabiler ID; sein Besuch wird im bestehenden Verlaufsfeld
 `decisions` gespeichert und braucht keine Lernmarkierung. Zukünftige Praxisziele fallen in der vollständigen
 Deckungsprüfung gegen die öffentlichen Themenreferenzen als redaktionelle Lücke auf.
-Nur gültige Wege werden geladen. Beschädigte/inkompatible Daten werden nicht
+Jede Geschichte wird einzeln zugeordnet. Einträge mit unbekanntem Abenteuer,
+unbekannter Fassung, nicht auflösbarem Weg, doppelter ID oder ungültiger Struktur
+bleiben mit Grund als Rohdaten erhalten, werden sichtbar beschrieben und sperren
+die übrigen Geschichten nicht; `saveStories` schreibt sie unverändert zurück.
+`tests/app` verlangt deshalb zu jeder Voraussetzung jeder veröffentlichten Fassung
+das lebende Praxisziel oder eine eingefrorene Bezeichnung. Strukturiert unlesbare
+Ablagen und unbekannte Hauptversionen bleiben abgewiesen und werden nicht
 überschrieben; ausdrücklich bestätigtes Zurücksetzen betrifft nur diesen Eintrag.
+Fehlt Thema oder Praxisziel einer Wahl im aktuellen Themenbestand, bleibt die Wahl
+spielbar und weist auf das entfallene Praxisziel hin; `retiredRequirementLabels`
+friert für diesen Fall die damalige Bezeichnung ein. Aktuelle Lernmarkierungen
+bleiben unverändert.
 Speicherfehler übernehmen keine ungespeicherten Änderungen in die Anzeige.
 Ein gespeicherter Weg bleibt bei später entfernten Lernmarkierungen erhalten.
 Frühere Entscheidungen und zukünftige Kapitel sind nicht neu auswählbar.

@@ -1,10 +1,9 @@
-import { withContentUpdates, steampunkContentUpdates } from "./contentUpdates";
 import type { Chapter } from "./contracts";
 import { goal } from "./chapterArc";
-import { steampunkFoundationArcs } from "./steampunkFoundations";
-import { steampunkOperationArcs } from "./steampunkOperations";
 
-const baseChapters: readonly Chapter[] = [
+// Eröffnender Baustein des Steampunk-Abenteuers; die Fassung verknüpft ihn mit
+// den weiteren Bausteinen desselben Abends.
+export const steampunkOpeningChapters: readonly Chapter[] = [
   {
     id: "steampunk-start",
     level: 0,
@@ -137,11 +136,4 @@ const baseChapters: readonly Chapter[] = [
       },
     ],
   },
-  ...steampunkFoundationArcs.flat(),
-  ...steampunkOperationArcs.flat(),
 ];
-
-export const steampunkChapters = withContentUpdates(
-  baseChapters,
-  steampunkContentUpdates,
-);

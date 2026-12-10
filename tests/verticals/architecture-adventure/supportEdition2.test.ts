@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { expandedChapters } from "../../../src/verticals/architecture-adventure/expandedChapters";
+import {
+  editionFor,
+  stepsOf,
+} from "../../../src/verticals/architecture-adventure/editions";
+
+const expandedChapters = stepsOf(editionFor("support", 2)!);
 
 describe("expanded support-assistant story", () => {
   it("offers all 96 current practice goals as decisions", () => {

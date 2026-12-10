@@ -18,11 +18,13 @@ export type Chapter = ChapterContent &
     | { choices: readonly []; continuation: { id: string; next: string } }
   );
 export type AdventureId = "support" | "warehouse" | "steampunk";
+// Veröffentlichte Abenteuerfassungen; neue Fassung ergänzt diese Kennungen.
+export type AdventureVersion = 1 | 2 | 3;
 export type Story = {
   id: string;
   name: string;
   decisions: string[];
-  contentVersion?: 1 | 2 | 3;
+  contentVersion?: AdventureVersion;
   adventureId?: AdventureId;
 };
 export type Learning = {
@@ -37,4 +39,11 @@ export type TopicReference = {
     readonly title: string;
     readonly practiceGoal: string;
   }[];
+};
+// Eingefrorene Bezeichnung einer entfallenen Voraussetzung, damit alte
+// Geschichten verständlich bleiben, obwohl der lebende Katalog sie nicht mehr kennt.
+export type RequirementLabel = {
+  readonly topicTitle: string;
+  readonly subtopicTitle: string;
+  readonly practiceGoal: string;
 };

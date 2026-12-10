@@ -1,13 +1,19 @@
 import { useEffect, useRef } from "react";
-import { isAvailable, storyLengthRange, visitedChapters } from "./adventure";
+import {
+  choiceAvailability,
+  storyLengthRange,
+  visitedChapters,
+} from "./adventure";
 import type { Learning, Story } from "./adventure";
 import type { TopicReference } from "./contracts";
 import { adventureForStory } from "./adventures";
+import { resolveRequirement } from "./requirementLabels";
 
 export function ChapterReader({
   story,
   learning,
   topicReferences,
+  retired,
   onChoose,
   onOpenTopic,
   page,
@@ -17,6 +23,7 @@ export function ChapterReader({
   story: Story;
   learning: Learning;
   topicReferences: readonly TopicReference[];
+  retired: ReadonlySet<string>;
   onChoose: (chapterId: string, choiceId: string) => boolean;
   onOpenTopic: (id: string) => void;
   page: number;
@@ -96,42 +103,61 @@ export function ChapterReader({
           </h3>
           <div className="adventure-choice-grid">
             {chapter.choices.map((choice) => {
-              const available = isAvailable(choice, learning);
+              const availability = choiceAvailability(
+                choice,
+                learning,
+                retired,
+              );
               const topic = topicReferences.find(
                 (item) => item.id === choice.requirement.topicId,
               );
-              const goal = topic?.subtopics.find(
-                (item) => item.id === choice.requirement.subtopicId,
+              const label = resolveRequirement(
+                choice.requirement,
+                topicReferences,
               );
               return (
                 <section className="adventure-choice" key={choice.id}>
                   <p className="adventure-choice-state">
-                    {available ? "✓ Verfügbar" : "Gesperrt"}
+                    {availability === "locked" ? "Gesperrt" : "✓ Verfügbar"}
                   </p>
                   <h4>{choice.title}</h4>
                   <p>{choice.consequence}</p>
                   <p className="adventure-goal">
                     Praxisziel:{" "}
-                    {goal?.practiceGoal ??
+                    {label?.practiceGoal ??
                       "Das zugehörige Praxisziel im Thema anwenden."}
                   </p>
-                  {!available && (
+                  {availability === "locked" && (
                     <p className="adventure-requirement">
                       Thema gelernt oder dieses Praxisziel abgehakt – dann geht
                       es hier weiter.
                     </p>
                   )}
-                  <button
-                    className="adventure-topic-link"
-                    type="button"
-                    onClick={() => onOpenTopic(choice.requirement.topicId)}
-                  >
-                    Zum Thema: {topic?.title ?? "Wissen für diesen Schritt"}
-                  </button>
+                  {availability === "retired" && (
+                    <p className="adventure-requirement">
+                      Praxisziel entfallen – diesen Weg deiner Geschichte kannst
+                      du bis zum Ende weiterspielen.
+                    </p>
+                  )}
+                  {topic ? (
+                    <button
+                      className="adventure-topic-link"
+                      type="button"
+                      onClick={() => onOpenTopic(topic.id)}
+                    >
+                      Zum Thema: {topic.title}
+                    </button>
+                  ) : (
+                    <p className="adventure-requirement">
+                      {label
+                        ? `Thema „${label.topicTitle}“ dieser Fassung gehört nicht mehr zum aktuellen Themenbestand.`
+                        : "Das zugehörige Thema dieser Fassung gehört nicht mehr zum aktuellen Themenbestand."}
+                    </p>
+                  )}
                   <button
                     className="adventure-select"
                     type="button"
-                    disabled={!available}
+                    disabled={availability === "locked"}
                     aria-label={choice.title}
                     onClick={() => {
                       if (onChoose(chapter.id, choice.id))
