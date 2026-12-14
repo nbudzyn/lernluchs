@@ -1,9 +1,16 @@
 import { statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { TopicSource } from "../../../src/verticals/topics/topicContract";
 import { topics } from "../../../src/verticals/topics/topics";
 
 import { validateTopics } from "../../../src/verticals/topics/validateTopics";
+
+// Markierungsschlüssel einer Folge im Sinne des Podcast-Ablaufs: die URL, unter
+// der die App das Gehört vor der Übernahme der mitgelieferten Datei gemerkt hat.
+function completionKey(source: TopicSource) {
+  return source.previousCompletionUrl ?? source.url;
+}
 
 // Redaktionelle Abnahme der freigegebenen Ergänzungen aus forContentUpdates.md.
 it("represents the three approved additions with distinct applied goals and learning paths", () => {
@@ -127,10 +134,11 @@ it("offers the December OpenSpec update as the newest bundled podcast", () => {
   expect(
     topic?.sources.find((source) => source.type === "audio-summary"),
   ).toMatchObject({
-    title: "So diszipliniert OpenSpec 2.3.0 KI-Agenten",
-    url: "podcasts/spec-driven-development-openspec-4.m4a",
-    publishedAt: "2026-12-06",
-    duration: "19:12",
+    title:
+      "Aktualisierung Dezember 2026: KI-Agenten zähmen mit OpenSpec und GSD Core",
+    url: "podcasts/spec-driven-development-openspec-update-2026-12.m4a",
+    publishedAt: "2026-12-14",
+    duration: "23:01",
     origin: "secondary",
     language: "de",
   });
@@ -844,24 +852,27 @@ describe("public content topics", () => {
     const notebookUrl =
       /^https:\/\/(?:notebook\.google\.com|notebooklm\.link\.google|notebooklm\.google\.com)\//;
     const notebookSources = topics.items.flatMap((topic) =>
-      topic.sources.filter(
-        (source) =>
-          source.type === "audio-summary" &&
-          notebookUrl.test(source.previousCompletionUrl ?? source.url),
-      ),
+      topic.sources
+        .filter(
+          (source) =>
+            source.type === "audio-summary" &&
+            notebookUrl.test(completionKey(source)),
+        )
+        .map((source) => ({ topicId: topic.id, source })),
     );
-    // 80 migrierte Folgen plus sechs Aktualisierungen vom Dezember
-    // (je drei vom 06.12. und 10.12.2026).
-    expect(notebookSources).toHaveLength(86);
-    expect(new Set(notebookSources.map((source) => source.url)).size).toBe(
+    // 80 migrierte Folgen plus fünfzehn Aktualisierungsfolgen vom Dezember
+    // (sechs vom 10.12., drei vom 11.12. und sechs vom 14.12.2026).
+    expect(notebookSources).toHaveLength(95);
+    expect(new Set(notebookSources.map(({ source }) => source.url)).size).toBe(
       notebookSources.length,
     );
     expect(
-      notebookSources.filter((source) => notebookUrl.test(source.url)).length,
+      notebookSources.filter(({ source }) => notebookUrl.test(source.url))
+        .length,
       "NotebookLM-Folgen, die noch über den externen Link abgespielt werden",
     ).toBe(0);
-    for (const source of notebookSources.filter(
-      (entry) => !notebookUrl.test(entry.url),
+    for (const { topicId, source } of notebookSources.filter(
+      ({ source }) => !notebookUrl.test(source.url),
     )) {
       expect
         .soft(source.previousCompletionUrl, source.title)
@@ -872,6 +883,22 @@ describe("public content topics", () => {
       expect
         .soft(source.publishedAt, source.title)
         .toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const update = source.url.match(
+        /^podcasts\/[a-z0-9-]+-update-(\d{4}-\d{2})\.m4a$/,
+      );
+      if (update) {
+        // Übernahme nach Podcast-Ablauf: Dateiname beim Thema, Titel mit
+        // Aktualisierungsmonat, Veröffentlichung im selben Monat.
+        expect
+          .soft(source.url.startsWith(`podcasts/${topicId}-`), source.url)
+          .toBe(true);
+        expect
+          .soft(source.title, source.title)
+          .toMatch(/^Aktualisierung \p{L}+ \d{4}: .+/u);
+        expect
+          .soft((source.publishedAt ?? "").slice(0, 7), source.title)
+          .toBe(update[1]);
+      }
       const file = statSync(resolve("public", source.url), {
         throwIfNoEntry: false,
       });
@@ -880,7 +907,8 @@ describe("public content topics", () => {
   });
   it("places each adopted update podcast first and retains the earlier audio", () => {
     // Bewusste redaktionelle Abnahme: je Thema die geprüfte Laufzeit, der
-    // Markierungsschlüssel der übernommenen Folge und alle bisherigen Folgen.
+    // Markierungsschlüssel der übernommenen Folge und alle bisherigen
+    // Sekundärquellen.
     const cases = [
       {
         topicId: "agent-skills-and-commands",
@@ -913,11 +941,12 @@ describe("public content topics", () => {
       },
       {
         topicId: "spec-driven-development-openspec",
-        duration: "19:12",
-        checkedAt: "2026-12-06",
+        duration: "23:01",
+        checkedAt: "2026-12-14",
         completionUrl:
-          "https://notebook.google.com/notebook/f2b52aa6-b183-418f-9ccd-4704b4215e03/artifact/e80d0eaf-1012-486f-8987-e9ae47e3aaa6",
+          "https://notebook.google.com/notebook/d8b4ab5b-d42d-481c-8fc6-f87c46644aa4/artifact/d0eb12a0-f536-4e73-a0b5-c5f488d71c0d",
         earlier: [
+          "https://notebook.google.com/notebook/f2b52aa6-b183-418f-9ccd-4704b4215e03/artifact/e80d0eaf-1012-486f-8987-e9ae47e3aaa6",
           "https://notebook.google.com/notebook/e3f5dc74-c796-45e0-bd67-c188051843ab/artifact/a1c155d2-5eab-487b-bf11-f5cdbd5c260d",
           "https://notebook.google.com/notebook/b660f74e-9aa5-422a-bfca-f4b5935c11c0/artifact/fe6aa068-4945-4013-a02f-52cc1db8b771",
           "https://notebooklm.link.google/wZfxiPXJMLxP",
@@ -927,6 +956,20 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=fsVX9OfkFi0",
           "https://www.youtube.com/watch?v=z6MWGIa-bos",
           "https://www.youtube.com/watch?v=qQZENQkraT4",
+        ],
+      },
+      {
+        topicId: "review-and-accept-ai-generated-changes",
+        duration: "22:12",
+        checkedAt: "2026-12-14",
+        completionUrl:
+          "https://notebook.google.com/notebook/1ce24fc9-14d0-4e79-a424-777a67b7c345/artifact/3ef17aff-d4ca-49f1-8c64-7aea35804e49",
+        earlier: [
+          "https://notebook.google.com/notebook/2200aa61-91d2-4de3-9aab-8b25c22404af/artifact/706621fe-3e55-41b7-9329-2c35c63d6068",
+          "https://www.youtube.com/watch?v=b35FvjoUqUs",
+          "https://www.youtube.com/watch?v=As2xy_cSx00",
+          "https://www.youtube.com/watch?v=X0UI0O8YzJM",
+          "https://www.youtube.com/watch?v=c57vAe-mMLo",
         ],
       },
       {
@@ -1035,11 +1078,12 @@ describe("public content topics", () => {
       },
       {
         topicId: "coding-agent-context-and-trust-boundaries",
-        duration: "23:45",
-        checkedAt: "2026-11-03",
+        duration: "21:15",
+        checkedAt: "2026-12-11",
         completionUrl:
-          "https://notebook.google.com/notebook/abd9c365-49cd-42c2-b847-0e628eaf9f3d/artifact/374d1ad8-f7a8-4fa0-af3c-87f76e92ad4d",
+          "https://notebook.google.com/notebook/d61caa5a-e1c8-40a5-9209-7590fe1406ea/artifact/5ca6409f-b16b-4d67-a4c2-28cc90823a4b",
         earlier: [
+          "https://notebook.google.com/notebook/abd9c365-49cd-42c2-b847-0e628eaf9f3d/artifact/374d1ad8-f7a8-4fa0-af3c-87f76e92ad4d",
           "https://notebook.google.com/notebook/b48701c3-1b7f-47f7-9725-242e0a8f22e8/artifact/eb2c1bae-2423-483a-b5ad-2289bd1afca4",
           "https://www.youtube.com/watch?v=sPQfn_nGr30",
           "https://www.youtube.com/watch?v=5ZA1lTxTH3c",
@@ -1063,11 +1107,12 @@ describe("public content topics", () => {
       },
       {
         topicId: "module-boundaries-and-public-interfaces",
-        duration: "25:06",
-        checkedAt: "2026-11-03",
+        duration: "15:34",
+        checkedAt: "2026-12-14",
         completionUrl:
-          "https://notebook.google.com/notebook/98fbbd83-2a48-45f4-94b0-9bd075155d3c/artifact/c9fe67f9-c3f3-4e84-9435-8064fc4c77d6",
+          "https://notebook.google.com/notebook/779e6442-9464-41b9-97bd-329f3b586503/artifact/184ac698-1038-4354-9c54-4180d733e14b",
         earlier: [
+          "https://notebook.google.com/notebook/98fbbd83-2a48-45f4-94b0-9bd075155d3c/artifact/c9fe67f9-c3f3-4e84-9435-8064fc4c77d6",
           "https://notebooklm.link.google/3gLdqqbwL36m",
           "https://www.youtube.com/watch?v=6PuLzd5rvAc",
           "https://www.youtube.com/watch?v=3KP5YiKLkeo",
@@ -1077,11 +1122,12 @@ describe("public content topics", () => {
       },
       {
         topicId: "web-security-baseline",
-        duration: "18:44",
-        checkedAt: "2026-11-03",
+        duration: "22:18",
+        checkedAt: "2026-12-11",
         completionUrl:
-          "https://notebook.google.com/notebook/02ced92f-9fe2-4d16-a43e-a138710f57a8/artifact/12778ed9-d818-4571-87cb-84b49cbd328e",
+          "https://notebook.google.com/notebook/6a29a120-dc04-449a-bbf3-972a298350a2/artifact/3080bda7-4c2f-44b8-a936-6a1445ab79d1",
         earlier: [
+          "https://notebook.google.com/notebook/02ced92f-9fe2-4d16-a43e-a138710f57a8/artifact/12778ed9-d818-4571-87cb-84b49cbd328e",
           "https://notebooklm.link.google/XF3Q0l2PVblq",
           "https://www.youtube.com/watch?v=R1KSXSd_lmk",
           "https://www.youtube.com/watch?v=qzvfKXynk-I",
@@ -1105,11 +1151,12 @@ describe("public content topics", () => {
       },
       {
         topicId: "local-model-stack-evaluation",
-        duration: "19:06",
-        checkedAt: "2026-11-03",
+        duration: "23:13",
+        checkedAt: "2026-12-14",
         completionUrl:
-          "https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1502e464",
+          "https://notebook.google.com/notebook/a0547c09-2cd1-41ba-becb-657b9bfd4204/artifact/77a6798b-8138-4f2b-be98-0b6d4ac6d1ce",
         earlier: [
+          "https://notebook.google.com/notebook/ccc77b9c-48ac-4ee7-bb75-fe264f6228b7/artifact/4245dcff-163b-4952-8567-c07a1502e464",
           "https://notebooklm.link.google/ecxzpX9FMo7r",
           "https://www.youtube.com/watch?v=M1j_uRqKMKI",
           "https://www.youtube.com/watch?v=i96JY0zzEZg",
@@ -1119,11 +1166,12 @@ describe("public content topics", () => {
       },
       {
         topicId: "dependency-security-assessment",
-        duration: "19:17",
-        checkedAt: "2026-11-03",
+        duration: "17:14",
+        checkedAt: "2026-12-14",
         completionUrl:
-          "https://notebook.google.com/notebook/57153066-87f3-4699-b975-8c4e0f307656/artifact/06d1d220-3c64-4a3d-82ae-1cf47587f972",
+          "https://notebook.google.com/notebook/b806d9d6-2eaa-407a-a824-558f0cac4001/artifact/db278586-114a-4d63-81db-456921d9b249",
         earlier: [
+          "https://notebook.google.com/notebook/57153066-87f3-4699-b975-8c4e0f307656/artifact/06d1d220-3c64-4a3d-82ae-1cf47587f972",
           "https://notebooklm.link.google/HEqpUp9TtMsa",
           "https://www.youtube.com/watch?v=2cEKEEJraDk",
           "https://www.youtube.com/watch?v=7IoXciSucw4",
@@ -1196,6 +1244,34 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=ToDILLd_aTM",
         ],
       },
+      {
+        topicId: "java-ai-applications",
+        duration: "19:54",
+        checkedAt: "2026-12-11",
+        completionUrl:
+          "https://notebook.google.com/notebook/9b059b53-29ad-48bf-9cc5-7a5e8d495680/artifact/7d8ba5b0-37a7-435b-a287-cd5e1bbc857c",
+        earlier: [
+          "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
+          "https://notebook.google.com/notebook/8368ac08-ebf1-4e4f-bb7d-2063f7e10c92/artifact/b17a5156-1692-4b44-9a6c-b8e0fca7283b",
+          "https://notebook.google.com/notebook/8b4f2ac5-db68-4076-a9a4-b70c3cc7e1b8/artifact/b9b8a784-e8a6-4fd3-9e5c-d34260c529f9",
+          "https://notebooklm.link.google/u0T0goRCcnks",
+        ],
+      },
+      {
+        topicId: "tdd-for-domain-behavior",
+        duration: "24:19",
+        checkedAt: "2026-12-14",
+        completionUrl:
+          "https://notebook.google.com/notebook/d6a61090-f95e-4af1-9fde-5fab2db5dbc8/artifact/ca554c27-5678-4044-98fc-0efda914bc27",
+        earlier: [
+          "https://notebook.google.com/notebook/86d98751-a331-480c-9e9e-41a66f3b0d0a/artifact/76d53329-bc1e-4184-8e4c-e52e581703ce",
+          "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+          "https://www.youtube.com/watch?v=71nLhdZuMk0",
+          "https://www.youtube.com/watch?v=zFJdQYn9u_8",
+          "https://www.youtube.com/watch?v=eMU_hninZAs",
+          "https://www.youtube.com/watch?v=ZEpIYARW6Us",
+        ],
+      },
     ];
     for (const {
       topicId,
@@ -1205,7 +1281,7 @@ describe("public content topics", () => {
       earlier: expectedEarlier,
     } of cases) {
       const topic = topics.items.find((item) => item.id === topicId);
-      const [newest, ...earlier] =
+      const [newest, ...earlierSecondary] =
         topic?.sources.filter((source) => source.origin === "secondary") ?? [];
 
       expect.soft(newest, topicId + ": erster Sekundärpodcast").toMatchObject({
@@ -1218,7 +1294,7 @@ describe("public content topics", () => {
       });
       expect
         .soft(
-          newest?.previousCompletionUrl ?? newest?.url,
+          newest === undefined ? undefined : completionKey(newest),
           topicId + ": Markierungsschlüssel",
         )
         .toBe(completionUrl);
@@ -1227,45 +1303,58 @@ describe("public content topics", () => {
         .toMatch(/^(?:\d+:)?\d{1,2}:[0-5]\d$/);
       expect
         .soft(
-          earlier.map((source) => source.previousCompletionUrl ?? source.url),
-          topicId + ": bisherige Folgen in Reihenfolge",
+          earlierSecondary.map(completionKey),
+          topicId + ": bisherige Sekundärquellen in Reihenfolge",
         )
         .toEqual([...expectedEarlier]);
     }
   });
-  it("offers the Spring update before architecture and earlier Java podcasts", () => {
+  it("keeps all five Java podcast episodes with their earlier content", () => {
     const topic = topics.items.find(
       (item) => item.id === "java-ai-applications",
     );
-    const secondary =
-      topic?.sources.filter((source) => source.origin === "secondary") ?? [];
-    const audio = secondary.filter((source) => source.mediaType === "audio");
-    expect.soft(audio).toHaveLength(4);
+    const audio =
+      topic?.sources.filter(
+        (source) =>
+          source.origin === "secondary" && source.mediaType === "audio",
+      ) ?? [];
+    const byCompletionKey = (completionUrl: string) =>
+      audio.find((source) => completionKey(source) === completionUrl);
+    // Reihenfolge und vollständiger Erhalt je Thema stehen in
+    // "places each adopted update podcast first"; hier bleibt der Inhalt der
+    // bisherigen Folgen über ihren Markierungsschlüssel geprüft.
+    expect.soft(audio).toHaveLength(5);
     expect
-      .soft(secondary[3]?.previousCompletionUrl ?? secondary[3]?.url)
-      .toBe("https://notebooklm.link.google/u0T0goRCcnks");
-    expect.soft(secondary[0]).toMatchObject({
-      type: "audio-summary",
-      mediaType: "audio",
-      origin: "secondary",
-      title: "Spring AI 2.1 Upgrade und Breaking Changes",
-      language: "de",
-      duration: "25:12",
-      checkedAt: "2026-11-28",
-    });
-    expect
-      .soft(secondary[0]?.previousCompletionUrl ?? secondary[0]?.url)
-      .toBe(
-        "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
-      );
+      .soft(
+        byCompletionKey(
+          "https://notebook.google.com/notebook/ee75ad0f-61d0-4895-a97d-d1cd5deb36a7/artifact/416e4209-b5f3-4fff-a57c-b8cbd604faf3",
+        ),
+        "Spring AI 2.1 Upgrade",
+      )
+      .toMatchObject({
+        type: "audio-summary",
+        mediaType: "audio",
+        origin: "secondary",
+        title: "Spring AI 2.1 Upgrade und Breaking Changes",
+        language: "de",
+        duration: "25:12",
+        checkedAt: "2026-11-28",
+      });
     // Redaktionelle Abnahme der früheren Zweiteilung; die inhaltliche Abgrenzung wird
     // zusätzlich am erzeugten Audio/Transkript geprüft, nicht durch Netzaufrufe.
-    for (const [index, title] of [
-      /Architektur|Konzepte/i,
-      /Spring AI/i,
-    ].entries()) {
-      const source = secondary[index + 1];
-      expect.soft(source, `Java-KI-Podcast ${index + 1}`).toMatchObject({
+    for (const { title, completionUrl } of [
+      {
+        title: /Architektur|Konzepte/i,
+        completionUrl:
+          "https://notebook.google.com/notebook/8368ac08-ebf1-4e4f-bb7d-2063f7e10c92/artifact/b17a5156-1692-4b44-9a6c-b8e0fca7283b",
+      },
+      {
+        title: /Spring AI/i,
+        completionUrl:
+          "https://notebook.google.com/notebook/8b4f2ac5-db68-4076-a9a4-b70c3cc7e1b8/artifact/b9b8a784-e8a6-4fd3-9e5c-d34260c529f9",
+      },
+    ]) {
+      expect.soft(byCompletionKey(completionUrl), String(title)).toMatchObject({
         title: expect.stringMatching(title),
         type: "audio-summary",
         mediaType: "audio",
@@ -1275,7 +1364,6 @@ describe("public content topics", () => {
         duration: expect.stringMatching(/^(?:\d+:)?\d{1,2}:[0-5]\d$/),
       });
     }
-    expect.soft(new Set(audio.map((source) => source.url)).size).toBe(4);
   });
   it("includes an independent research and planning practice as a textual primary source", () => {
     const topic = topics.items.find(

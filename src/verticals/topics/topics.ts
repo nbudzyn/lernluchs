@@ -2119,6 +2119,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Sichere Enterprise KI mit Spring AI 2.1",
+          url: "podcasts/java-ai-applications-update-2026-12.m4a",
+          relevanceId: "java-ai-applications",
+          duration: "19:54",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-11",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/9b059b53-29ad-48bf-9cc5-7a5e8d495680/artifact/7d8ba5b0-37a7-435b-a287-cd5e1bbc857c",
+          publishedAt: "2026-12-11",
+        },
+        {
           relevanceId: "spring-ai:java-ai-applications",
           type: "audio-summary",
           mediaType: "audio",
@@ -2171,18 +2186,6 @@ export const topics: Topics = {
           duration: "24:16",
           origin: "secondary",
           language: "de",
-          checkedAt: "2026-10-03",
-        },
-        {
-          relevanceId: "java-ai-applications",
-          title: "Emerging Patterns in Building GenAI Products",
-          url: "https://martinfowler.com/articles/gen-ai-patterns/",
-          type: "reference-site",
-          mediaType: "text",
-          readingMinutes: 79,
-          origin: "secondary",
-          language: "en",
-          publishedAt: "2025-02-25",
           checkedAt: "2026-10-03",
         },
       ],
@@ -2714,6 +2717,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Absicherung von Java-Backends gegen Prompt Injection",
+          url: "podcasts/web-security-baseline-update-2026-12.m4a",
+          relevanceId: "web-security-baseline",
+          duration: "22:18",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-11",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/6a29a120-dc04-449a-bbf3-972a298350a2/artifact/3080bda7-4c2f-44b8-a936-6a1445ab79d1",
+          publishedAt: "2026-12-11",
+        },
+        {
           relevanceId: "web-security-baseline",
           title: "Sichere Java Architektur für KI Agenten",
           url: "podcasts/web-security-baseline-1.m4a",
@@ -2866,6 +2884,21 @@ export const topics: Topics = {
           mediaType: "text",
           readingMinutes: 12,
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Wie isolierte KI-Agenten ein Wiki kaperten",
+          url: "podcasts/coding-agent-context-and-trust-boundaries-update-2026-12.m4a",
+          relevanceId: "coding-agent-context-and-trust-boundaries",
+          duration: "21:15",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-11",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/d61caa5a-e1c8-40a5-9209-7590fe1406ea/artifact/5ca6409f-b16b-4d67-a4c2-28cc90823a4b",
+          publishedAt: "2026-12-11",
         },
         {
           relevanceId: "coding-agent-context-and-trust-boundaries",
@@ -3196,6 +3229,21 @@ export const topics: Topics = {
           language: "en",
           updatedAt: "2026-10-06",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Lokaler KI-Fallback mit Bionic-GPT und Gemma-cpp",
+          url: "podcasts/local-model-stack-evaluation-update-2026-12.m4a",
+          relevanceId: "local-model-stack-evaluation",
+          duration: "23:13",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-14",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/a0547c09-2cd1-41ba-becb-657b9bfd4204/artifact/77a6798b-8138-4f2b-be98-0b6d4ac6d1ce",
+          publishedAt: "2026-12-14",
         },
         {
           relevanceId: "local-model-stack-evaluation",
@@ -3804,6 +3852,21 @@ export const topics: Topics = {
           language: "en",
           updatedAt: "2026-11-03",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: KI-Agenten zähmen mit OpenSpec und GSD Core",
+          url: "podcasts/spec-driven-development-openspec-update-2026-12.m4a",
+          relevanceId: "spec-driven-development-openspec",
+          duration: "23:01",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-14",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/d8b4ab5b-d42d-481c-8fc6-f87c46644aa4/artifact/d0eb12a0-f536-4e73-a0b5-c5f488d71c0d",
+          publishedAt: "2026-12-14",
         },
         {
           relevanceId: "openspec:spec-driven-development-openspec",
@@ -4672,6 +4735,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Deep Modules gegen KI-generierte Verständnisschulden",
+          url: "podcasts/module-boundaries-and-public-interfaces-update-2026-12.m4a",
+          relevanceId: "module-boundaries-and-public-interfaces",
+          duration: "15:34",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-14",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/779e6442-9464-41b9-97bd-329f3b586503/artifact/184ac698-1038-4354-9c54-4180d733e14b",
+          publishedAt: "2026-12-14",
+        },
+        {
           relevanceId: "java-typescript-modules:encapsulation",
           title: "Modulsysteme in Java und TypeScript",
           url: "podcasts/module-boundaries-and-public-interfaces-1.m4a",
@@ -4801,6 +4879,21 @@ export const topics: Topics = {
           readingMinutes: 12,
           updatedAt: "2026-06-04",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Canon TDD und Googles Testregeln für Java",
+          url: "podcasts/tdd-for-domain-behavior-update-2026-12.m4a",
+          relevanceId: "tdd-for-domain-behavior",
+          duration: "24:19",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-14",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/d6a61090-f95e-4af1-9fde-5fab2db5dbc8/artifact/ca554c27-5678-4044-98fc-0efda914bc27",
+          publishedAt: "2026-12-14",
         },
         {
           relevanceId: "tdd-for-domain-behavior",
@@ -7352,6 +7445,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Anti-KI-Klauseln bedrohen moderne Software-Pipelines",
+          url: "podcasts/dependency-security-assessment-update-2026-12.m4a",
+          relevanceId: "dependency-security-assessment",
+          duration: "17:14",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-14",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/b806d9d6-2eaa-407a-a824-558f0cac4001/artifact/db278586-114a-4d63-81db-456921d9b249",
+          publishedAt: "2026-12-14",
+        },
+        {
           relevanceId: "dependency-security-assessment",
           title: "Sichere Open-Source-Abhängigkeiten mit OpenSSF und GitHub",
           url: "podcasts/dependency-security-assessment-1.m4a",
@@ -7514,6 +7622,21 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: So bändigst du die KI-Code-Schwemme",
+          url: "podcasts/review-and-accept-ai-generated-changes-update-2026-12.m4a",
+          relevanceId: "review-and-accept-ai-generated-changes",
+          duration: "22:12",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-14",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/1ce24fc9-14d0-4e79-a424-777a67b7c345/artifact/3ef17aff-d4ca-49f1-8c64-7aea35804e49",
+          publishedAt: "2026-12-14",
         },
         {
           relevanceId: "review-and-accept-ai-generated-changes",

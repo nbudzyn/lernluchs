@@ -22,7 +22,8 @@ test("explains relevance with keyboard and touch without loading external eviden
     "Relevanz: Grundlagenwissen – Test-Driven Development",
     { exact: true },
   );
-  await expect(indicators).toHaveCount(8);
+  // Ein Relevanzsymbol je Quelle des Themas „Fachverhalten mit TDD absichern“.
+  await expect(indicators).toHaveCount(9);
   const first = indicators.first();
   const details = first.locator("..");
   const explanation = details.getByText(
