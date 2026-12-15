@@ -860,9 +860,8 @@ describe("public content topics", () => {
         )
         .map((source) => ({ topicId: topic.id, source })),
     );
-    // 80 migrierte Folgen plus fünfzehn Aktualisierungsfolgen vom Dezember
-    // (sechs vom 10.12., drei vom 11.12. und sechs vom 14.12.2026).
-    expect(notebookSources).toHaveLength(95);
+    // 80 migrierte Folgen plus 18 Aktualisierungsfolgen vom Dezember 2026.
+    expect(notebookSources).toHaveLength(98);
     expect(new Set(notebookSources.map(({ source }) => source.url)).size).toBe(
       notebookSources.length,
     );
@@ -984,12 +983,27 @@ describe("public content topics", () => {
         ],
       },
       {
-        topicId: "agent-protocol-integration",
-        duration: "20:12",
-        checkedAt: "2026-11-29",
+        topicId: "agent-tool-and-mcp-permissions",
+        duration: "26:02",
+        checkedAt: "2026-12-15",
         completionUrl:
-          "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
+          "https://notebook.google.com/notebook/a6e77e9b-9cd3-4248-8296-3a967955317a/artifact/155c8b9d-e872-4d64-8051-92b202842848",
         earlier: [
+          "https://notebooklm.link.google/LJGcfxbqoCLN",
+          "https://www.youtube.com/watch?v=n9OiWOeyU-E&t=600s",
+          "https://www.youtube.com/watch?v=pGce9T4E5Yw",
+          "https://www.youtube.com/watch?v=NH0plIdqDMk",
+          "https://www.youtube.com/watch?v=xHJ0_Vm7lK8",
+        ],
+      },
+      {
+        topicId: "agent-protocol-integration",
+        duration: "17:25",
+        checkedAt: "2026-12-15",
+        completionUrl:
+          "https://notebook.google.com/notebook/ca6c4816-af09-4da1-8f38-afaaec60bfb0/artifact/6447778c-e9df-46b6-976e-38f392fc641d",
+        earlier: [
+          "https://notebook.google.com/notebook/e9f155a3-f255-4421-8bf3-d5e76ce25f6c/artifact/2b130ae9-f16f-49ed-9ec0-5a945604250c",
           "https://notebook.google.com/notebook/eaa1e619-f45e-4055-bb61-5bab8de704bf/artifact/dadbcad1-8cc5-4279-8474-199ff40295a1",
           "https://notebooklm.link.google/fmEZjflpZjTm",
           "https://www.infoq.com/news/2026/08/mcp-stateless-gateway/",
@@ -1270,6 +1284,20 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=zFJdQYn9u_8",
           "https://www.youtube.com/watch?v=eMU_hninZAs",
           "https://www.youtube.com/watch?v=ZEpIYARW6Us",
+        ],
+      },
+      {
+        topicId: "focused-git-commits",
+        duration: "26:55",
+        checkedAt: "2026-12-15",
+        completionUrl:
+          "https://notebook.google.com/notebook/77ff0069-608c-4060-8bfc-24c1e0cd9764/artifact/8d91c32f-044c-4ee9-8a1d-aa4a0ce4ae61",
+        earlier: [
+          "https://notebooklm.link.google/oiA9K16a7yuI",
+          "https://www.youtube.com/watch?v=Tl9PV3Kso_k",
+          "https://www.youtube.com/watch?v=zzh7cRpTNS4",
+          "https://www.youtube.com/watch?v=zH0mn7gktsQ",
+          "https://www.youtube.com/watch?v=16xT6BYoVr4",
         ],
       },
     ];

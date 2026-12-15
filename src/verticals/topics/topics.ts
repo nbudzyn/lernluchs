@@ -6220,6 +6220,21 @@ export const topics: Topics = {
         },
         {
           relevanceId: "agent-tool-and-mcp-permissions",
+          title:
+            "Aktualisierung Dezember 2026: KI-Agenten im Backend sicher isolieren",
+          url: "podcasts/agent-tool-and-mcp-permissions-update-2026-12.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/a6e77e9b-9cd3-4248-8296-3a967955317a/artifact/155c8b9d-e872-4d64-8051-92b202842848",
+          publishedAt: "2026-12-15",
+          type: "audio-summary",
+          mediaType: "audio",
+          duration: "26:02",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-15",
+        },
+        {
+          relevanceId: "agent-tool-and-mcp-permissions",
           title: "Sichere Architekturen für KI-Coding-Agenten",
           url: "podcasts/agent-tool-and-mcp-permissions-1.m4a",
           previousCompletionUrl: "https://notebooklm.link.google/LJGcfxbqoCLN",
@@ -6401,6 +6416,21 @@ export const topics: Topics = {
           language: "en",
           updatedAt: "2026-07-28",
           checkedAt: "2026-11-28",
+        },
+        {
+          relevanceId: "agent-protocol-integration",
+          title:
+            "Aktualisierung Dezember 2026: Zustandslose KI-Agenten mit MCP und ACP",
+          url: "podcasts/agent-protocol-integration-update-2026-12.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/ca6c4816-af09-4da1-8f38-afaaec60bfb0/artifact/6447778c-e9df-46b6-976e-38f392fc641d",
+          publishedAt: "2026-12-15",
+          type: "audio-summary",
+          mediaType: "audio",
+          duration: "17:25",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-15",
         },
         {
           relevanceId: "agent-protocol-integration",
@@ -8503,6 +8533,21 @@ export const topics: Topics = {
           readingMinutes: 48,
           updatedAt: "2026-06-29",
           checkedAt: "2026-11-28",
+        },
+        {
+          relevanceId: "focused-git-commits",
+          title:
+            "Aktualisierung Dezember 2026: Atomare Git Commits für Trunk Based Development",
+          url: "podcasts/focused-git-commits-update-2026-12.m4a",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/77ff0069-608c-4060-8bfc-24c1e0cd9764/artifact/8d91c32f-044c-4ee9-8a1d-aa4a0ce4ae61",
+          publishedAt: "2026-12-15",
+          type: "audio-summary",
+          mediaType: "audio",
+          duration: "26:55",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-15",
         },
         {
           relevanceId: "focused-git-commits",

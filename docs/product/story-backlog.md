@@ -8,23 +8,32 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Restliche Aktualisierungspodcasts des Dezembers beauftragen und übernehmen
+## Sechs offene Aktualisierungspodcasts für Dezember 2026 abschließen
 
-Neun von achtzehn Themen haben ihre Dezemberfolge schon; `focused-git-commits` ist
-beauftragt und erzeugt noch, acht Themen stecken im Quellenimport fest und haben nie
-einen Auftrag erhalten. Je ausstehendem Thema die fertige Folge prüfen oder beauftragen,
-sobald die Oberfläche einen der beiden kostenlosen Wege anbietet, dann nach
-[Podcast-Ablauf](../content/notebooklm-podcasts.md) übernehmen: M4A unter
-`public/podcasts/<topicId>-update-2026-12.m4a`, Titel
-`Aktualisierung Dezember 2026: <generierter Folgentitel>`, eigene
-`publishedAt`/`checkedAt`, `previousCompletionUrl` als Markierungsschlüssel, jeweils
-erster Eintrag vor den bisherigen Sekundärquellen. Bestandszahl der NotebookLM-Folgen
-von 95 je eingebundener Folge erhöhen, Ziel ist 104. Der
-Auftrags-Key aus Themen-ID, Monat und sortierten Primärquellen schließt Doppelaufträge
-aus. Fehlt der lokale Auftragsstand, ergibt `plan` dieselben Keys erneut. Arbeitsnotebooks
-erst nach gesicherter Einbindung und geprüfter Wiedergabe löschen. Kein Abo, kein
-Upgrade, keine bezahlte API, kein Warten auf eine Kontingentrücksetzung; weiterhin
-ausstehende Themen einzeln mit Grund melden.
+Zwölf der achtzehn Dezemberfolgen sind eingebunden. Für die sechs übrigen Themen
+die vorhandenen Arbeitsnotebooks und den lokalen Auftragsstand abgleichen.
+
+- Zuerst die vier beauftragten Folgen prüfen und fertige Folgen übernehmen.
+  Das betrifft `coding-agent-interface-selection`, `agent-skills-and-commands`,
+  `codegraphs-for-large-repos` und `deterministic-agent-verification-gates`.
+- Für `agent-evals-and-traces` und `coding-harness-design` die vorbereiteten
+  Notebooks nutzen und die deutsche Dezemberfolge kostenlos sofort oder für später
+  beauftragen, sofern noch kein Auftrag vorliegt. Kein Abo, Upgrade oder
+  kostenpflichtiger Dienst. Nicht auf eine Kontingentrücksetzung warten.
+
+Fehlerhafte Importe bei der Erzeugung auslassen. Nur erfolgreich importierte,
+geprüfte Primärquellen verwenden. Der Auftragsschlüssel bleibt aus Themen-ID,
+Dezember 2026 und sämtlichen ursprünglichen, sortierten Primärquellen-URLs
+gebildet. Keine Doppelaufträge und keine Änderungen an den bisherigen Quellen.
+
+Nach dem [Podcast-Ablauf](../content/notebooklm-podcasts.md) jede fertige Folge
+unter `public/podcasts/<topicId>-update-2026-12.m4a` einbinden. Als erste
+Sekundärquelle mit dem Titel `Aktualisierung Dezember 2026: <generierter Folgentitel>`,
+eigener Laufzeit, `publishedAt`, `checkedAt` und `previousCompletionUrl` aufnehmen.
+Den getesteten Bestand von 98 je übernommener Folge um eins erhöhen. Ziel sind 104.
+Reihenfolge, Datum und Wiedergabe im Browser prüfen. Erst nach Dateiabgleich und
+erfolgreicher Wiedergabe das zugehörige Arbeitsnotebook löschen. Jede noch offene
+Folge einzeln mit Grund melden.
 
 ## Mehrdeutiges „Vertrag“ in übrigen Vertikalen präzisieren
 
