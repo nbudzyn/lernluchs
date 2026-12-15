@@ -8,6 +8,24 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Restliche Aktualisierungspodcasts des Dezembers beauftragen und übernehmen
+
+Neun von achtzehn Themen haben ihre Dezemberfolge schon; `focused-git-commits` ist
+beauftragt und erzeugt noch, acht Themen stecken im Quellenimport fest und haben nie
+einen Auftrag erhalten. Je ausstehendem Thema die fertige Folge prüfen oder beauftragen,
+sobald die Oberfläche einen der beiden kostenlosen Wege anbietet, dann nach
+[Podcast-Ablauf](../content/notebooklm-podcasts.md) übernehmen: M4A unter
+`public/podcasts/<topicId>-update-2026-12.m4a`, Titel
+`Aktualisierung Dezember 2026: <generierter Folgentitel>`, eigene
+`publishedAt`/`checkedAt`, `previousCompletionUrl` als Markierungsschlüssel, jeweils
+erster Eintrag vor den bisherigen Sekundärquellen. Bestandszahl der NotebookLM-Folgen
+von 95 je eingebundener Folge erhöhen, Ziel ist 104. Der
+Auftrags-Key aus Themen-ID, Monat und sortierten Primärquellen schließt Doppelaufträge
+aus. Fehlt der lokale Auftragsstand, ergibt `plan` dieselben Keys erneut. Arbeitsnotebooks
+erst nach gesicherter Einbindung und geprüfter Wiedergabe löschen. Kein Abo, kein
+Upgrade, keine bezahlte API, kein Warten auf eine Kontingentrücksetzung; weiterhin
+ausstehende Themen einzeln mit Grund melden.
+
 ## Mehrdeutiges „Vertrag“ in übrigen Vertikalen präzisieren
 
 Neun bekannte Vorkommen in `learning-checks/questions.json` nach Glossarregel
@@ -23,25 +41,6 @@ bei 72 erwarteten Treffern und durchschnittlich 12,95 zusätzliche Themen je
 positiver Anfrage. Mit unabhängig erstellten, vorab eingefrorenen Fragen
 bessere fachliche Auswahl nachweisen; keine bekannte Fehlfrage durch angepasste
 Erwartungen grün machen. Bestehende Datenschutz- und Modellgrenzen erhalten.
-
-## Restliche Aktualisierungspodcasts des Dezembers beauftragen und übernehmen
-
-Neun von achtzehn Themen haben ihre Dezemberfolge schon; `focused-git-commits` ist
-beauftragt und erzeugt noch, acht Themen stecken im Quellenimport fest und haben nie
-einen Auftrag erhalten. Je ausstehendem Thema die fertige Folge prüfen oder beauftragen,
-sobald die Oberfläche einen der beiden kostenlosen Wege anbietet, dann nach
-[Podcast-Ablauf](../content/notebooklm-podcasts.md) übernehmen: M4A unter
-`public/podcasts/<topicId>-update-2026-12.m4a`, Titel
-`Aktualisierung Dezember 2026: <generierter Folgentitel>`, eigene
-`publishedAt`/`checkedAt`, `previousCompletionUrl` als Markierungsschlüssel, jeweils
-erster Eintrag vor den bisherigen Sekundärquellen. Bestandszahl der NotebookLM-Folgen
-von 95 je eingebundener Folge erhöhen, Ziel ist 104. Themen mit bereits eingebundener
-Folge bleiben aus der Beauftragungsliste, weil ihr Arbeitsnotebook entfällt; der
-Auftrags-Key aus Themen-ID, Monat und sortierten Primärquellen schließt Doppelaufträge
-aus. Fehlt der lokale Auftragsstand, ergibt `plan` dieselben Keys erneut. Arbeitsnotebooks
-erst nach gesicherter Einbindung und geprüfter Wiedergabe löschen. Kein Abo, kein
-Upgrade, keine bezahlte API, kein Warten auf eine Kontingentrücksetzung; weiterhin
-ausstehende Themen einzeln mit Grund melden.
 
 ## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
 20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
