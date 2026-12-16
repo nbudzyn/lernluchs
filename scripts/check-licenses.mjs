@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const permitted = new Set([
+  "0BSD",
   "Apache-2.0",
   "Apache-2.0 AND MIT",
   "BSD-2-Clause",

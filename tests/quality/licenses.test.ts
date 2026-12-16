@@ -28,6 +28,7 @@ describe("license gate", () => {
     expect(checkLicenses(lock("MPL-2.0", "lightningcss"))).toEqual([]);
   });
   it("accepts known permissive licenses", () => {
+    expect(checkLicenses(lock("0BSD"))).toEqual([]);
     expect(checkLicenses(lock("MIT"))).toEqual([]);
     expect(checkLicenses(lock("Apache-2.0 AND MIT"))).toEqual([]);
   });
