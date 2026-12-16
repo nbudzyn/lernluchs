@@ -860,8 +860,8 @@ describe("public content topics", () => {
         )
         .map((source) => ({ topicId: topic.id, source })),
     );
-    // 80 migrierte Folgen plus 18 Aktualisierungsfolgen vom Dezember 2026.
-    expect(notebookSources).toHaveLength(98);
+    // 80 migrierte Folgen plus 24 Aktualisierungsfolgen vom Dezember 2026.
+    expect(notebookSources).toHaveLength(104);
     expect(new Set(notebookSources.map(({ source }) => source.url)).size).toBe(
       notebookSources.length,
     );
@@ -904,25 +904,11 @@ describe("public content topics", () => {
       expect.soft(file?.isFile() && file.size > 0, source.title).toBe(true);
     }
   });
-  it("places each adopted update podcast first and retains the earlier audio", () => {
+  it("places each adopted update podcast first and retains earlier secondary sources", () => {
     // Bewusste redaktionelle Abnahme: je Thema die geprüfte Laufzeit, der
     // Markierungsschlüssel der übernommenen Folge und alle bisherigen
     // Sekundärquellen.
     const cases = [
-      {
-        topicId: "agent-skills-and-commands",
-        duration: "22:33",
-        checkedAt: "2026-10-21",
-        completionUrl:
-          "https://notebook.google.com/notebook/ae71e380-e0d3-4e72-b918-7d0640e22297/artifact/e2cbd97e-5cb1-4bff-9573-bd9a94f36f8c",
-        earlier: [
-          "https://notebooklm.link.google/3r54pMvsIYVd",
-          "https://www.youtube.com/watch?v=-qwEBmCo2f8",
-          "https://www.youtube.com/watch?v=fOxC44g8vig",
-          "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
-          "https://www.youtube.com/watch?v=qYNs80FKIVc",
-        ],
-      },
       {
         topicId: "research-plan-tasks",
         duration: "20:31",
@@ -969,17 +955,6 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=As2xy_cSx00",
           "https://www.youtube.com/watch?v=X0UI0O8YzJM",
           "https://www.youtube.com/watch?v=c57vAe-mMLo",
-        ],
-      },
-      {
-        topicId: "agent-evals-and-traces",
-        duration: "23:00",
-        checkedAt: "2026-10-24",
-        completionUrl:
-          "https://notebook.google.com/notebook/e5136ac5-e0b6-4e20-95b4-4bbc839ddc35/artifact/06446223-ae06-41f8-ad1e-74530716cb61",
-        earlier: [
-          "https://notebooklm.link.google/LxibEYMXuVso",
-          "https://www.testmuai.com/blog/build-trustworthy-ai-agents/",
         ],
       },
       {
@@ -1074,20 +1049,6 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=2q5PdGdlL8Y",
           "https://www.youtube.com/watch?v=P_6eDL1aqtA&t=411s",
           "https://www.youtube.com/watch?v=UiU6khrBuV8",
-        ],
-      },
-      {
-        topicId: "codegraphs-for-large-repos",
-        duration: "13:32",
-        checkedAt: "2026-11-03",
-        completionUrl:
-          "https://notebook.google.com/notebook/f2fc9664-9a43-4b1a-8410-ec877e1c9bba/artifact/443597d6-9964-492d-9f73-8f7de5d9ec22",
-        earlier: [
-          "https://notebooklm.link.google/he847C693xb5",
-          "https://www.youtube.com/watch?v=3GuP8gdE2Fk",
-          "https://www.youtube.com/watch?v=5kAJ7CA7ZB4",
-          "https://www.youtube.com/watch?v=Xr2MjfirjqA",
-          "https://www.dsebastien.net/jetbrains-context/",
         ],
       },
       {
@@ -1300,10 +1261,100 @@ describe("public content topics", () => {
           "https://www.youtube.com/watch?v=16xT6BYoVr4",
         ],
       },
+      {
+        topicId: "coding-agent-interface-selection",
+        publishedAt: "2026-12-15",
+        duration: "21:45",
+        checkedAt: "2026-12-16",
+        completionUrl:
+          "https://notebook.google.com/notebook/b9574885-1b95-493e-982c-dba2756c77ca/artifact/f612f5e0-6e33-4911-8128-9a96795d9e34",
+        earlier: [
+          "https://notebooklm.link.google/oEQqgl4NOu6r",
+          "https://www.youtube.com/watch?v=oQgAytGUXLc",
+          "https://www.youtube.com/watch?v=ncNG21JfYws",
+          "https://www.youtube.com/watch?v=dMSZ0WcK1oI",
+          "https://www.youtube.com/watch?v=7_F2rGhK0iE",
+        ],
+      },
+      {
+        topicId: "agent-skills-and-commands",
+        publishedAt: "2026-12-15",
+        duration: "21:55",
+        checkedAt: "2026-12-16",
+        completionUrl:
+          "https://notebook.google.com/notebook/92e0bb75-7394-49fb-a01d-6e91a65eda7a/artifact/f323d8fd-62e6-4214-a85a-89a547fcdc95",
+        earlier: [
+          "https://notebook.google.com/notebook/ae71e380-e0d3-4e72-b918-7d0640e22297/artifact/e2cbd97e-5cb1-4bff-9573-bd9a94f36f8c",
+          "https://notebooklm.link.google/3r54pMvsIYVd",
+          "https://www.youtube.com/watch?v=-qwEBmCo2f8",
+          "https://www.youtube.com/watch?v=fOxC44g8vig",
+          "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
+          "https://www.youtube.com/watch?v=qYNs80FKIVc",
+        ],
+      },
+      {
+        topicId: "codegraphs-for-large-repos",
+        publishedAt: "2026-12-15",
+        duration: "22:29",
+        checkedAt: "2026-12-16",
+        completionUrl:
+          "https://notebook.google.com/notebook/9281f8b7-4930-4ebf-882b-b92df8b1cf17/artifact/ade1906a-6cee-40fb-9b9b-bff0d3eaf4da",
+        earlier: [
+          "https://notebook.google.com/notebook/f2fc9664-9a43-4b1a-8410-ec877e1c9bba/artifact/443597d6-9964-492d-9f73-8f7de5d9ec22",
+          "https://notebooklm.link.google/he847C693xb5",
+          "https://www.youtube.com/watch?v=3GuP8gdE2Fk",
+          "https://www.youtube.com/watch?v=5kAJ7CA7ZB4",
+          "https://www.youtube.com/watch?v=Xr2MjfirjqA",
+          "https://www.dsebastien.net/jetbrains-context/",
+        ],
+      },
+      {
+        topicId: "deterministic-agent-verification-gates",
+        publishedAt: "2026-12-15",
+        duration: "16:39",
+        checkedAt: "2026-12-16",
+        completionUrl:
+          "https://notebook.google.com/notebook/41d12428-b00f-4ef7-9bb8-a9559dadca34/artifact/4d78610f-ea54-4955-a6c9-e4fda57dfe0b",
+        earlier: [
+          "https://notebooklm.link.google/e2cgy0vqbC3h",
+          "https://www.youtube.com/watch?v=DAVJ1OGNi4o",
+          "https://www.youtube.com/watch?v=LGY1jPUso5I",
+          "https://www.youtube.com/watch?v=uFcXrWT4f80",
+        ],
+      },
+      {
+        topicId: "agent-evals-and-traces",
+        publishedAt: "2026-12-16",
+        duration: "20:17",
+        checkedAt: "2026-12-16",
+        completionUrl:
+          "https://notebook.google.com/notebook/738f4ecf-a3ba-413e-82b7-2f9b2a8c223e/artifact/bfff2b55-4973-46af-82e4-a166004fed08",
+        earlier: [
+          "https://notebook.google.com/notebook/e5136ac5-e0b6-4e20-95b4-4bbc839ddc35/artifact/06446223-ae06-41f8-ad1e-74530716cb61",
+          "https://notebooklm.link.google/LxibEYMXuVso",
+          "https://www.testmuai.com/blog/build-trustworthy-ai-agents/",
+        ],
+      },
+      {
+        topicId: "coding-harness-design",
+        publishedAt: "2026-12-16",
+        duration: "15:11",
+        checkedAt: "2026-12-16",
+        completionUrl:
+          "https://notebook.google.com/notebook/d3bda75a-8ef2-4511-a843-a8410dcf9b82/artifact/a054cf2b-6e30-468f-86a3-912bb2ca0558",
+        earlier: [
+          "https://notebooklm.link.google/YmTxJdAbk8qj",
+          "https://www.youtube.com/watch?v=7_F2rGhK0iE",
+          "https://www.youtube.com/watch?v=UmZytjgs2eo",
+          "https://www.youtube.com/watch?v=gxVZ_1tuuq4",
+          "https://www.youtube.com/watch?v=pGce9T4E5Yw",
+        ],
+      },
     ];
     for (const {
       topicId,
       duration,
+      publishedAt,
       checkedAt,
       completionUrl,
       earlier: expectedEarlier,
@@ -1312,6 +1363,11 @@ describe("public content topics", () => {
       const [newest, ...earlierSecondary] =
         topic?.sources.filter((source) => source.origin === "secondary") ?? [];
 
+      if (publishedAt !== undefined) {
+        expect
+          .soft(newest?.publishedAt, topicId + ": Veröffentlichung")
+          .toBe(publishedAt);
+      }
       expect.soft(newest, topicId + ": erster Sekundärpodcast").toMatchObject({
         type: "audio-summary",
         mediaType: "audio",

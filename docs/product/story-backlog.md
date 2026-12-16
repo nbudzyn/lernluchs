@@ -8,33 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Sechs offene Aktualisierungspodcasts für Dezember 2026 abschließen
-
-Zwölf der achtzehn Dezemberfolgen sind eingebunden. Für die sechs übrigen Themen
-die vorhandenen Arbeitsnotebooks und den lokalen Auftragsstand abgleichen.
-
-- Zuerst die vier beauftragten Folgen prüfen und fertige Folgen übernehmen.
-  Das betrifft `coding-agent-interface-selection`, `agent-skills-and-commands`,
-  `codegraphs-for-large-repos` und `deterministic-agent-verification-gates`.
-- Für `agent-evals-and-traces` und `coding-harness-design` die vorbereiteten
-  Notebooks nutzen und die deutsche Dezemberfolge kostenlos sofort oder für später
-  beauftragen, sofern noch kein Auftrag vorliegt. Kein Abo, Upgrade oder
-  kostenpflichtiger Dienst. Nicht auf eine Kontingentrücksetzung warten.
-
-Fehlerhafte Importe bei der Erzeugung auslassen. Nur erfolgreich importierte,
-geprüfte Primärquellen verwenden. Der Auftragsschlüssel bleibt aus Themen-ID,
-Dezember 2026 und sämtlichen ursprünglichen, sortierten Primärquellen-URLs
-gebildet. Keine Doppelaufträge und keine Änderungen an den bisherigen Quellen.
-
-Nach dem [Podcast-Ablauf](../content/notebooklm-podcasts.md) jede fertige Folge
-unter `public/podcasts/<topicId>-update-2026-12.m4a` einbinden. Als erste
-Sekundärquelle mit dem Titel `Aktualisierung Dezember 2026: <generierter Folgentitel>`,
-eigener Laufzeit, `publishedAt`, `checkedAt` und `previousCompletionUrl` aufnehmen.
-Den getesteten Bestand von 98 je übernommener Folge um eins erhöhen. Ziel sind 104.
-Reihenfolge, Datum und Wiedergabe im Browser prüfen. Erst nach Dateiabgleich und
-erfolgreicher Wiedergabe das zugehörige Arbeitsnotebook löschen. Jede noch offene
-Folge einzeln mit Grund melden.
-
 ## Mehrdeutiges „Vertrag“ in übrigen Vertikalen präzisieren
 
 Neun bekannte Vorkommen in `learning-checks/questions.json` nach Glossarregel

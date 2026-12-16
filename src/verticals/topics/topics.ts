@@ -3613,6 +3613,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Sicherheitsarchitektur für OpenCode Pi und Kiro",
+          url: "podcasts/coding-agent-interface-selection-update-2026-12.m4a",
+          relevanceId: "coding-agent-interface-selection",
+          duration: "21:45",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-16",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/b9574885-1b95-493e-982c-dba2756c77ca/artifact/f612f5e0-6e33-4911-8128-9a96795d9e34",
+          publishedAt: "2026-12-15",
+        },
+        {
           relevanceId: "kiro:coding-agent-interface-selection",
           title: "Claude Code Copilot und Kiro im Vergleich",
           url: "podcasts/coding-agent-interface-selection-1.m4a",
@@ -4130,6 +4145,21 @@ export const topics: Topics = {
           checkedAt: "2026-11-28",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Vom Entwickler zum Orchestrierer autonomer KI-Agenten",
+          url: "podcasts/agent-skills-and-commands-update-2026-12.m4a",
+          relevanceId: "agent-skills-and-commands",
+          duration: "21:55",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-16",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/92e0bb75-7394-49fb-a01d-6e91a65eda7a/artifact/f323d8fd-62e6-4214-a85a-89a547fcdc95",
+          publishedAt: "2026-12-15",
+        },
+        {
           relevanceId: "agent-skills-and-commands",
           title: "Agent Skills und Evals für verlässlichen Code",
           url: "podcasts/agent-skills-and-commands-1.m4a",
@@ -4350,6 +4380,21 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Typensichere Code-Graphen für große Repositories",
+          url: "podcasts/codegraphs-for-large-repos-update-2026-12.m4a",
+          relevanceId: "codegraphs-for-large-repos",
+          duration: "22:29",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-16",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/9281f8b7-4930-4ebf-882b-b92df8b1cf17/artifact/ade1906a-6cee-40fb-9b9b-bff0d3eaf4da",
+          publishedAt: "2026-12-15",
         },
         {
           relevanceId: "codegraphs-for-large-repos",
@@ -6617,6 +6662,21 @@ export const topics: Topics = {
           checkedAt: "2026-09-30",
         },
         {
+          title:
+            "Aktualisierung Dezember 2026: Luftschleuse für KI-generierten Java-Code",
+          url: "podcasts/deterministic-agent-verification-gates-update-2026-12.m4a",
+          relevanceId: "deterministic-agent-verification-gates",
+          duration: "16:39",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-16",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/41d12428-b00f-4ef7-9bb8-a9559dadca34/artifact/4d78610f-ea54-4955-a6c9-e4fda57dfe0b",
+          publishedAt: "2026-12-15",
+        },
+        {
           relevanceId: "deterministic-agent-verification-gates",
           title: "So zähmt Harness Engineering KI Agenten",
           url: "podcasts/deterministic-agent-verification-gates-1.m4a",
@@ -6810,6 +6870,21 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: KI-Agenten im Java-Backend richtig evaluieren",
+          url: "podcasts/agent-evals-and-traces-update-2026-12.m4a",
+          relevanceId: "agent-evals-and-traces",
+          duration: "20:17",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-16",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/738f4ecf-a3ba-413e-82b7-2f9b2a8c223e/artifact/bfff2b55-4973-46af-82e4-a166004fed08",
+          publishedAt: "2026-12-16",
         },
         {
           relevanceId: "agent-evals-and-traces",
@@ -8180,6 +8255,21 @@ export const topics: Topics = {
           origin: "primary",
           language: "en",
           checkedAt: "2026-11-28",
+        },
+        {
+          title:
+            "Aktualisierung Dezember 2026: Loop Engineering für autonome Coding-Agenten",
+          url: "podcasts/coding-harness-design-update-2026-12.m4a",
+          relevanceId: "coding-harness-design",
+          duration: "15:11",
+          type: "audio-summary",
+          mediaType: "audio",
+          origin: "secondary",
+          language: "de",
+          checkedAt: "2026-12-16",
+          previousCompletionUrl:
+            "https://notebook.google.com/notebook/d3bda75a-8ef2-4511-a843-a8410dcf9b82/artifact/a054cf2b-6e30-468f-86a3-912bb2ca0558",
+          publishedAt: "2026-12-16",
         },
         {
           relevanceId: "coding-harness-design",
