@@ -16,21 +16,6 @@ richtige Antwort und Quellenbindung bewahren, nach Fragenregeln abnehmen.
 Originaltitel und rechtliche Begriffe erhalten. Ausdrücklicher Folgeauftrag:
 separat von der Content-Story und mit eigenem Commit, keine neuen Podcasts.
 
-## Semantische Themensuche gezielter machen
-
-Die dokumentierten Suchgrenzen untersuchen: drei verfehlte Pflichtzuordnungen
-bei 72 erwarteten Treffern und durchschnittlich 12,95 zusätzliche Themen je
-positiver Anfrage. Mit unabhängig erstellten, vorab eingefrorenen Fragen
-bessere fachliche Auswahl nachweisen; keine bekannte Fehlfrage durch angepasste
-Erwartungen grün machen. Bestehende Datenschutz- und Modellgrenzen erhalten.
-
-## Gamification Patterns auflisten, dann jeweils vorschläge für LL, dann Stories
-20 Gängige Gamification Patterns auflisten priorisiert nach Häufigkeit der Verwendung und Erfolgsaussichten
-
-Dann jeweils für jedes Pattern Vorschläge an den Entwikckler, wie es in Lernluchs integriert werden könnte
-
-Nach Abstimmung mit dem Entwickler konkrete Stories anlegen, priorisiert nach Erfolgsaussichten für erhöhte Leselust und erhöhten Lernerfolg
-
 ## Kreativitätstechnik Bisoziation
 Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
 
@@ -47,7 +32,7 @@ Entwickler wählt aus, neue User Stories.
 Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
 
 ## Podcast Lokale KI einbinden
-Den fertigen Podcast für lokale KI als Sekundärquelle einbinden:
+Den fertigen Podcast für lokale KI als Sekundärquelle einbinden, falls noch nicht enthalten.:
 https://notebooklm.link.google/MeSnZ81GDllW
 
 ## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
