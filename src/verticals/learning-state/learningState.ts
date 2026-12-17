@@ -1,7 +1,7 @@
 import { readLocalProgress, removeLocalProgress } from "./localProgressStorage";
 import { useCallback, useEffect, useState } from "react";
 
-// Bestehender Speichervertrag: Der neue Vertikalenname verändert gespeicherten Lernstand nicht.
+// Der bisherige Speicherschlüssel hält den Lernstand nach der Umbenennung der Vertikale lesbar.
 const storageKey = "lernluchs.learning-progress.v1";
 
 export type Snapshot =

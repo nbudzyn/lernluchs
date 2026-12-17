@@ -56,7 +56,76 @@ const weakExamples: Record<string, string[]> = {
   ],
 };
 
+const reviewedTerminology: Record<string, string[]> = {
+  "problem-understanding-and-change-boundaries": ["P14"],
+  "spec-driven-development-openspec": ["S11", "S13", "SF10"],
+  "domain-language-and-complexity": ["DL15"],
+  "project-documentation-and-checklists": ["PD08", "PD16"],
+};
+
 describe("questionPools", () => {
+  it("names the applicable workflow in each reviewed question prompt", () => {
+    // Pool titles are absent when learners see a question in isolation.
+    const prompts: [string, string[], string][] = [
+      [
+        "spec-driven-development-openspec",
+        [
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S07",
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S18",
+        ],
+        "OpenSpec",
+      ],
+      [
+        "spec-driven-development-openspec",
+        ["SF12", "SF14", "SF16"],
+        "Spec Kit",
+      ],
+      ["spec-driven-development-openspec", ["SF20"], "Kiro"],
+      ["project-documentation-and-checklists", ["PD08"], "Diátaxis"],
+    ];
+    const missing: string[] = [];
+    for (const [topicId, ids, name] of prompts) {
+      const pool = questionsForTopic(topicId)!;
+      for (const id of ids) {
+        if (
+          !pool
+            .find((question) => question.id === id)
+            ?.prompt.replace("Spec-Kit", "Spec Kit")
+            .includes(name)
+        )
+          missing.push(`${topicId}/${id}: ${name}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+  it("uses concrete technical terms in the reviewed questions", () => {
+    // Limit this wording check to technical uses, preserving legal terms elsewhere.
+    const violations: string[] = [];
+    for (const [topicId, ids] of Object.entries(reviewedTerminology)) {
+      const pool = questionsForTopic(topicId)!;
+      for (const id of ids) {
+        const question = pool.find((item) => item.id === id);
+        expect(question, `${topicId}/${id}`).toBeDefined();
+        for (const option of question!.options) {
+          if (/vertr[aä]g/i.test(`${option.text} ${option.explanation}`))
+            violations.push(`${topicId}/${id}/${option.id}`);
+        }
+      }
+    }
+    expect(violations).toEqual([]);
+  });
   it("removes reviewed questions that require an unstated context", () => {
     const remaining = [];
     for (const [topicId, removedIds] of Object.entries(
@@ -100,6 +169,7 @@ describe("questionPools", () => {
   it("keeps reviewed distractors plausible and removes unrelated examples", () => {
     for (const topicId of new Set([
       ...reviewedDistractorPools,
+      ...Object.keys(reviewedTerminology),
       ...Object.keys(weakExamples),
     ])) {
       const questions = questionsForTopic(topicId);
@@ -123,11 +193,12 @@ describe("questionPools", () => {
           .not.toContain(option.text);
         // Preserve the extra review scope of each original pool after consolidation.
         if (
-          reviewedDistractorPools.has(topicId) &&
-          (topicId !== "spec-driven-development-openspec" ||
-            question.id.startsWith("SF")) &&
-          (topicId !== "parallel-agent-task-boundaries" ||
-            question.id.startsWith("subagent-ownership-"))
+          reviewedTerminology[topicId]?.includes(question.id) ||
+          (reviewedDistractorPools.has(topicId) &&
+            (topicId !== "spec-driven-development-openspec" ||
+              question.id.startsWith("SF")) &&
+            (topicId !== "parallel-agent-task-boundaries" ||
+              question.id.startsWith("subagent-ownership-")))
         ) {
           expect
             .soft(option.text, `${context}: giveaway absolute`)
@@ -168,13 +239,13 @@ describe("questionPools", () => {
     }
   });
 
-  it("preserves every retained question after removing context-dependent questions", async () => {
+  it("preserves the reviewed question pool contents", async () => {
     const questions = availableLearningCheckTopicIds
       .flatMap((id) => questionsForTopic(id)!)
       .sort((a, b) => a.id.localeCompare(b.id));
     expect(availableLearningCheckTopicIds).toHaveLength(42);
     expect(await fingerprint(questions)).toBe(
-      "992cc53a113b95b055ea26cca14f8129dc7a5e2299d7cb8db5a5f1f8fbf3d483",
+      "766638d5c2dbb5b391539a9b3dd6fb40375f37a75a7183b02bc44e88201ea84a",
     );
   });
 });

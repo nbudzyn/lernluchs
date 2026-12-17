@@ -8,13 +8,39 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Mehrdeutiges „Vertrag“ in übrigen Vertikalen präzisieren
+## Persönliche Dateisystempfade entfernen und dauerhaft verhindern
 
-Neun bekannte Vorkommen in `learning-checks/questions.json` nach Glossarregel
-präzisieren; weitere betroffene Vertikalen gezielt prüfen. Fachliche Aussage,
-richtige Antwort und Quellenbindung bewahren, nach Fragenregeln abnehmen.
-Originaltitel und rechtliche Begriffe erhalten. Ausdrücklicher Folgeauftrag:
-separat von der Content-Story und mit eigenem Commit, keine neuen Podcasts.
+Lernluchs soll sich unter unterschiedlichen Benutzerkonten und Projektpfaden
+einrichten lassen. Persönliche Pfade in versionierten Dateien erfassen und
+durch portable Angaben ersetzen. Für archivierte Specs vor der Bereinigung
+eine ausdrückliche Ausnahme klären. Änderungen an der Git-Historie sind
+gesondert zu entscheiden.
+
+Lokale Konfiguration außerhalb von Git halten. Vor dem Commit die tatsächlich
+gestagten Inhalte und Dateinamen prüfen, dieselbe Regel in CI durchsetzen.
+Windows-, macOS- und Linux-Profilpfade auch mit gemischten Trennzeichen und
+JSON-Escaping erkennen, ohne Benutzernamen einzubauen oder Treffer im Log
+offenzulegen. Teilweise gestagte Dateien, neue Dateien und Umbenennungen
+testen. Öffentliche URLs und portable Platzhalter müssen gültig bleiben.
+
+## Worktree-Guard portabel und manipulationsgeschützt installieren
+
+Nach einmaliger Einrichtung sollen neue Sessions Stories ohne erneute Freigabe
+starten können. Pro Benutzer die zulässigen Repositories lokal registrieren.
+Installation, Laufzeiten und Projektpfade auf dem Zielrechner ermitteln.
+Den geprüften Guard samt Hilfsdateien und Konfiguration außerhalb beschreibbarer
+Worktrees schützen. Die lokale Codex-Regel auf den absoluten, geschützten
+Startaufruf begrenzen und mit dem tatsächlichen Windows-Aufruf prüfen.
+
+Schreibbesitz, Wiederaufnahme und Schutz des Entwickler-Checkouts erhalten.
+Fremde Repositories, ausgetauschte Skripte, manipulierte Argumente, Suchpfade,
+Umgebungsvariablen und ausführbare Git-Konfiguration als Angriffswege testen.
+Zwei Benutzer mit unterschiedlichen Ablageorten und neue Sessions abdecken.
+
+KI-Änderungen im Repository bleiben prüfbar. Erst nach ausdrücklicher Freigabe
+der geprüften Version darf ein geschütztes Update-Werkzeug sie administrativ
+installieren. Freigabe an SHA-256 des vollständigen Pakets binden, Austausch
+nach der Prüfung erkennen und Rückkehr zur vorherigen Version ermöglichen.
 
 ## Kreativitätstechnik Bisoziation
 Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern

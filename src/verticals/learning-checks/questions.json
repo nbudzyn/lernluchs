@@ -2033,27 +2033,27 @@
     },
     {
       "id": "P06",
-      "prompt": "Welche Änderung nennt GitHub als Beispiel für eine geeignete Agentenaufgabe?",
+      "prompt": "Ein Team erprobt den GitHub Copilot Cloud Agent. Für den ersten Auftrag sucht es eine kleine Änderung mit klaren Prüfkriterien und geringem Sicherheitsrisiko. Welche Aufgabe passt am besten?",
       "options": [
         {
           "id": "a",
-          "text": "Verbesserte Testabdeckung",
+          "text": "Tests für drei dokumentierte Randfälle einer Formatierungsfunktion ergänzen",
           "correct": true,
-          "explanation": "Testabdeckung steht in der Liste einfacher Aufgaben.",
+          "explanation": "Die erwarteten Ergebnisse stehen fest. Das Team kann die zusätzlichen Tests gezielt prüfen.",
           "sourceUrl": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results"
         },
         {
           "id": "b",
-          "text": "Eine neue Authentifizierungsarchitektur",
+          "text": "Die Anmeldung auf ein neues Verfahren zur Identitätsprüfung umstellen",
           "correct": false,
-          "explanation": "Tests können Teil davon sein, doch eine sicherheitskritische Architekturänderung ist kein einfaches Beispiel für erste Einsätze.",
+          "explanation": "Eine Umstellung der Anmeldung betrifft die Sicherheit und erfordert eine sorgfältige Prüfung der Zugriffsregeln.",
           "sourceUrl": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results"
         },
         {
           "id": "c",
-          "text": "Eine Migration mit unbekannten Modulabhängigkeiten",
+          "text": "Ein Modul mit ungeklärten Abhängigkeiten auf eine neue Datenbank migrieren",
           "correct": false,
-          "explanation": "Migrationen können Agenten helfen, aber unbekannte Grenzen machen sie komplexer als gezielte Testabdeckung.",
+          "explanation": "Eine Migration lässt sich aufteilen, sobald die Abhängigkeiten geklärt sind. Hier ist der Umfang noch offen.",
           "sourceUrl": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results"
         }
       ]
@@ -2195,7 +2195,7 @@
     },
     {
       "id": "P14",
-      "prompt": "Was hilft, die Auswirkung einer API-Änderung zu verstehen?",
+      "prompt": "Mehrere Anwendungen nutzen dieselbe API. Wie lässt sich nachvollziehen, welche weiteren Systemteile von einer Änderung betroffen sein können?",
       "options": [
         {
           "id": "a",
@@ -2206,14 +2206,14 @@
         },
         {
           "id": "b",
-          "text": "Nur die Signatur des geänderten Endpunkts lesen",
+          "text": "Die Signatur des geänderten Endpunkts auswerten",
           "correct": false,
-          "explanation": "Die Signatur zeigt den lokalen Vertrag, aber nicht die Beziehungen zwischen Diensten und Modulen.",
+          "explanation": "Die Signatur beschreibt den Aufruf des Endpunkts. Welche Dienste ihn nutzen, bleibt offen.",
           "sourceUrl": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
         },
         {
           "id": "c",
-          "text": "Nur die unmittelbar aufrufende UI-Komponente finden",
+          "text": "Die aufrufende UI-Komponente einer Anwendung untersuchen",
           "correct": false,
           "explanation": "Ein Aufrufer ist relevant; weitere Verbraucher und Abhängigkeiten bleiben dabei offen.",
           "sourceUrl": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
@@ -2222,27 +2222,27 @@
     },
     {
       "id": "P15",
-      "prompt": "Welche Untersuchung hilft bei einem Spring-Webdienst vor einer Änderung des Endpunkts?",
+      "prompt": "Ein Webdienst liest Daten ein, verarbeitet sie in mehreren Schichten und sendet eine Antwort. Wie lässt sich vor einer Änderung klären, an welcher Stelle sich ein Wert auf diesem Weg verändert?",
       "options": [
         {
           "id": "a",
           "text": "Den Datenfluss vom Eintritt bis zur Antwort nachvollziehen",
           "correct": true,
-          "explanation": "OpenAI nennt Datenflussanalyse und ein Beispiel vom Entry-Point bis zur Antwort.",
+          "explanation": "Wer den Wert an den Übergängen zwischen den Schichten verfolgt, kann die verändernde Verarbeitung eingrenzen.",
           "sourceUrl": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
         },
         {
           "id": "b",
-          "text": "Nur die Controller-Methode isoliert lesen",
+          "text": "Die Zuordnung der Anfrageparameter im Controller prüfen",
           "correct": false,
-          "explanation": "Der Controller ist ein Einstiegspunkt; der Datenfluss umfasst auch nachgelagerte Verarbeitung und Antwort.",
+          "explanation": "Die Zuordnung zeigt den Anfangswert. Spätere Änderungen in den weiteren Schichten bleiben offen.",
           "sourceUrl": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
         },
         {
           "id": "c",
-          "text": "Nur die Datenbankabfrage hinter dem Endpunkt prüfen",
+          "text": "Die Spalten und Datentypen der Datenbankabfrage prüfen",
           "correct": false,
-          "explanation": "Die Abfrage kann wichtig sein, deckt aber Eintritt, weitere Schichten und Rückgabe nicht vollständig ab.",
+          "explanation": "Die Abfrage zeigt, welche Daten der Dienst liest. Er kann die Werte vor der Antwort weiterverarbeiten.",
           "sourceUrl": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
         }
       ]
@@ -3900,7 +3900,7 @@
     },
     {
       "id": "S02",
-      "prompt": "Welches Artefakt begründet zuerst, warum eine Änderung nötig ist?",
+      "prompt": "In welchem Artefakt des OpenSpec-Standardschemas begründet ein Team zu Beginn, warum eine Änderung nötig ist?",
       "options": [
         {
           "id": "a",
@@ -3927,7 +3927,7 @@
     },
     {
       "id": "S03",
-      "prompt": "Welches Artefakt beschreibt geändertes beobachtbares Verhalten?",
+      "prompt": "Wo legt das Team im OpenSpec-Standardschema die geänderten Anforderungen an das beobachtbare Verhalten einer Fähigkeit fest?",
       "options": [
         {
           "id": "a",
@@ -3954,7 +3954,7 @@
     },
     {
       "id": "S04",
-      "prompt": "Welches Artefakt hält die technische Umsetzungsidee fest?",
+      "prompt": "Welches Artefakt des OpenSpec-Standardschemas dokumentiert die technische Lösung und die Gründe für die gewählte Umsetzung?",
       "options": [
         {
           "id": "a",
@@ -3981,7 +3981,7 @@
     },
     {
       "id": "S05",
-      "prompt": "Welches Artefakt enthält die prüfbare Umsetzungsliste?",
+      "prompt": "In welcher Datei des OpenSpec-Standardschemas hakt ein Team die einzelnen Umsetzungsschritte ab?",
       "options": [
         {
           "id": "a",
@@ -3999,7 +3999,7 @@
         },
         {
           "id": "c",
-          "text": "Eine Delta-Spec unter specs/",
+          "text": "specs/<capability-path>/spec.md",
           "correct": false,
           "explanation": "Die Spec beschreibt Verhalten; die abhakbaren Umsetzungsschritte liegen in tasks.md.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
@@ -4008,34 +4008,34 @@
     },
     {
       "id": "S07",
-      "prompt": "In welcher Reihenfolge können Specs und Design nach dem Proposal entstehen?",
+      "prompt": "Für eine Änderung im OpenSpec-Standardschema sind Specs und Design erforderlich. Welche Reihenfolge erlaubt das Schema nach dem Proposal?",
       "options": [
         {
           "id": "a",
-          "text": "In beliebiger Reihenfolge vor Tasks",
+          "text": "Specs und Design in beliebiger Reihenfolge, danach Tasks",
           "correct": true,
           "explanation": "Beide folgen dem Proposal und gehen Tasks voraus.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "b",
-          "text": "Specs müssen immer vor Design entstehen",
+          "text": "Zuerst Specs, dann Tasks und danach Design",
           "correct": false,
-          "explanation": "Beide bauen auf dem Proposal auf und können laut Standardschema in beliebiger Reihenfolge vor Tasks folgen.",
+          "explanation": "Für die Aufgabenplanung fehlt hier noch das erforderliche Design.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "Design muss immer vor Specs entstehen",
+          "text": "Zuerst Design, dann Tasks und danach Specs",
           "correct": false,
-          "explanation": "Das Schema verlangt keine feste Reihenfolge zwischen diesen beiden Artefakten.",
+          "explanation": "Die Aufgabenplanung benötigt auch die Anforderungen aus den Specs.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S10",
-      "prompt": "Wo liegt eine Delta-Spec für eine neue Capability?",
+      "prompt": "Wo liegt im OpenSpec-Standardschema die Delta-Spec für eine neue Fähigkeit während der laufenden Änderung?",
       "options": [
         {
           "id": "a",
@@ -4046,50 +4046,50 @@
         },
         {
           "id": "b",
-          "text": "openspec/specs/<capability-path>/spec.md als direkte Änderung",
+          "text": "specs/<capability-path>/spec.md im dauerhaften Spec-Bestand",
           "correct": false,
           "explanation": "Dort liegen dauerhafte Specs; die neue Delta-Spec gehört in den Änderungsordner unter specs/.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "design/<capability-path>/spec.md im Änderungsordner",
+          "text": "specs/<capability-path>/delta.md im Änderungsordner",
           "correct": false,
-          "explanation": "Design und Specs sind getrennte Artefakte; Delta-Specs liegen unter specs/.",
+          "explanation": "Die Delta-Spec trägt im Ordner der Fähigkeit den Dateinamen spec.md.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S11",
-      "prompt": "Was sollen Specs primär beschreiben?",
+      "prompt": "Was legen die Anforderungen einer Spec im OpenSpec-Standardschema primär fest?",
       "options": [
         {
           "id": "a",
           "text": "Was Nutzer oder andere Systeme beobachten können",
           "correct": true,
-          "explanation": "Die Spec ist ein Verhaltensvertrag.",
+          "explanation": "Die Spec legt fest, wie sich das System aus Sicht seiner Nutzer und anderer Systeme verhalten soll.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "b",
-          "text": "Welche internen Klassen genau geändert werden",
+          "text": "Wie das Team die technische Lösung strukturiert",
           "correct": false,
-          "explanation": "Klassenwahl ist Umsetzung; Specs beschreiben beobachtbares Verhalten und Grenzen.",
+          "explanation": "Technische Entscheidungen und die interne Aufteilung hält das Team im Design fest.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "In welcher Reihenfolge der Agent Dateien editiert",
+          "text": "Welche Arbeitsschritte das Team in welcher Reihenfolge umsetzt",
           "correct": false,
-          "explanation": "Die Bearbeitungsfolge gehört in Tasks oder Plan, nicht in den Verhaltensvertrag.",
+          "explanation": "Die Aufgabenplanung zerlegt die Umsetzung in Schritte. Die Spec beschreibt das erwartete Ergebnis.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S12",
-      "prompt": "Welche Angabe gehört zu einem guten Spec-Szenario?",
+      "prompt": "Welche Angaben machen ein Szenario im OpenSpec-Standardschema mit WHEN und THEN überprüfbar?",
       "options": [
         {
           "id": "a",
@@ -4100,23 +4100,23 @@
         },
         {
           "id": "b",
-          "text": "Die gewählte interne Bibliothek und ihre Version",
+          "text": "Fachliches Ziel und erwarteter Nutzen",
           "correct": false,
-          "explanation": "Bibliothekswahl kann ins Design gehören; ein Spec-Szenario braucht Bedingung und beobachtetes Ergebnis.",
+          "explanation": "Ziel und Nutzen begründen die Änderung. Damit steht noch kein konkreter Auslöser für den Test fest.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "Nur den Namen des erwarteten Nutzerwunsches",
+          "text": "Geplanter Umsetzungsschritt und zugehöriger Testname",
           "correct": false,
-          "explanation": "Ein Wunsch ohne konkrete Bedingung und erwartetes Ergebnis ist nicht prüfbar genug.",
+          "explanation": "Ein Testname verweist auf eine Prüfung. Im Szenario selbst müssen Bedingung und erwartetes Ergebnis stehen.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S13",
-      "prompt": "Welcher Inhalt gehört eher ins Design als in eine Spec?",
+      "prompt": "Welche Entscheidung gehört im OpenSpec-Standardschema ins technische Design einer Änderung?",
       "options": [
         {
           "id": "a",
@@ -4134,43 +4134,43 @@
         },
         {
           "id": "c",
-          "text": "Die Berechtigungsgrenze eines API-Aufrufs",
+          "text": "Die Berechtigungen, die die API von Aufrufern verlangt",
           "correct": false,
-          "explanation": "Eine externe Sicherheitsgrenze ist beobachtbarer Vertrag und gehört in die Spec.",
+          "explanation": "Ob die API einen Aufruf erlaubt oder abweist, ist von außen erkennbar. Die Spec legt dieses Verhalten fest.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S14",
-      "prompt": "Was sollte eine Spec bei Fehlerfällen festhalten?",
+      "prompt": "Ein Dienst soll ungültige Eingaben ablehnen. Was gehört im OpenSpec-Standardschema in das Szenario für diesen Fehlerfall?",
       "options": [
         {
           "id": "a",
-          "text": "Das beobachtbare Verhalten im Fehlerfall",
+          "text": "Welche Fehlerantwort die Anwendung erhält",
           "correct": true,
-          "explanation": "OpenSpec nennt Fehlerbedingungen als Spec-Inhalt.",
+          "explanation": "Die Antwort legt fest, woran die aufrufende Anwendung die Ablehnung erkennt.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "b",
-          "text": "Die konkrete interne Exception-Klasse",
+          "text": "Wie der Dienst die Validierung auf seine Module verteilt",
           "correct": false,
-          "explanation": "Die Implementierung kann wechseln; die Spec soll das für Nutzende oder andere Systeme sichtbare Fehlerverhalten festhalten.",
+          "explanation": "Die Aufteilung kann sich bei gleicher Fehlerantwort ändern. Sie gehört ins technische Design.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "Nur die geplante Debug-Logdatei",
+          "text": "Wie das Betriebsteam die Ablehnungen intern auswertet",
           "correct": false,
-          "explanation": "Ein internes Log kann im Design relevant sein, ersetzt aber nicht das beobachtbare Verhalten im Fehlerfall.",
+          "explanation": "Die Auswertung hilft bei der Diagnose. Sie legt die Reaktion des Dienstes gegenüber der Anwendung nicht fest.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S15",
-      "prompt": "Was bedeutet ein Delta-Abschnitt ADDED Requirements?",
+      "prompt": "Welche Änderung kennzeichnet der Abschnitt ADDED Requirements in einer OpenSpec-Delta-Spec?",
       "options": [
         {
           "id": "a",
@@ -4197,7 +4197,7 @@
     },
     {
       "id": "S16",
-      "prompt": "Was erfordert ein MODIFIED-Abschnitt für eine bestehende Anforderung?",
+      "prompt": "Was muss ein Team bei einer Verhaltensänderung unter MODIFIED Requirements in die OpenSpec-Delta-Spec übernehmen?",
       "options": [
         {
           "id": "a",
@@ -4208,14 +4208,14 @@
         },
         {
           "id": "b",
-          "text": "Nur die geänderten Sätze ohne übrige Szenarien",
+          "text": "Die geänderten Sätze mit den betroffenen Szenarien",
           "correct": false,
           "explanation": "Bei MODIFIED muss der vollständige aktualisierte Anforderungsblock mit Szenarien stehen.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "Nur einen Link auf die bisherige dauerhafte Spec",
+          "text": "Einen Verweis auf die bisherige Spec mit einer Änderungsliste",
           "correct": false,
           "explanation": "Ein Verweis ersetzt den vollständigen neuen Block nicht und könnte Details beim Archivieren verlieren.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
@@ -4224,54 +4224,54 @@
     },
     {
       "id": "S17",
-      "prompt": "Was muss eine entfernte Anforderung im Delta begründen?",
+      "prompt": "Welche Angaben verlangt das OpenSpec-Standardschema unter REMOVED Requirements für eine entfallende Anforderung?",
       "options": [
         {
           "id": "a",
-          "text": "Grund und Migration",
+          "text": "Den Grund für die Entfernung und den Migrationsweg",
           "correct": true,
-          "explanation": "REMOVED fordert Reason und Migration.",
+          "explanation": "Reason erklärt die Entfernung. Migration beschreibt den Übergang für Betroffene.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "b",
-          "text": "Die Überschrift einer Nachfolgeanforderung",
+          "text": "Den bisherigen Namen und den neuen Namen",
           "correct": false,
-          "explanation": "Eine Entfernung braucht dokumentierten Grund und Migration, nicht bloß ein Nachfolgelabel.",
+          "explanation": "Diese Zuordnung beschreibt eine Umbenennung unter RENAMED.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "Die Versionsnummer der Änderung",
+          "text": "Den aktualisierten Anforderungstext und die zugehörigen Szenarien",
           "correct": false,
-          "explanation": "Eine Versionsnummer erklärt weder die Entfernung noch den Umgang mit bisherigen Nutzern.",
+          "explanation": "Ein aktualisierter Anforderungsblock gehört zu MODIFIED. Hier entfällt die Anforderung.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
     },
     {
       "id": "S18",
-      "prompt": "Was unterscheidet RENAMED von MODIFIED?",
+      "prompt": "Wann genügt in einer OpenSpec-Delta-Spec die Operation RENAMED für eine bestehende Anforderung?",
       "options": [
         {
           "id": "a",
-          "text": "RENAMED ändert nur den Namen",
+          "text": "Wenn sich bei gleichem Verhalten der Name ändert",
           "correct": true,
           "explanation": "Die Delta-Operation RENAMED ist für reine Namen.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "b",
-          "text": "RENAMED ändert Name und beobachtbares Verhalten zugleich",
+          "text": "Wenn sich mit dem Namen die erwartete Ausgabe ändert",
           "correct": false,
-          "explanation": "Verhaltensänderungen gehören zu MODIFIED; RENAMED ist nur für Namensänderungen.",
+          "explanation": "Eine andere Ausgabe ändert das Verhalten und erfordert zusätzlich MODIFIED.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
           "id": "c",
-          "text": "RENAMED ersetzt den vollständigen Anforderungsblock",
+          "text": "Wenn sich bei gleichem Namen die erlaubten Eingaben ändern",
           "correct": false,
-          "explanation": "Ein vollständiger geänderter Block ist der MODIFIED-Fall, nicht eine reine Umbenennung.",
+          "explanation": "Andere Eingaben ändern die Anforderung. Dafür ist MODIFIED vorgesehen.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         }
       ]
@@ -4345,7 +4345,7 @@
           "id": "SF10-2",
           "text": "Alle Anforderungen in design.md.",
           "correct": false,
-          "explanation": "Design beschreibt den Bauweg, nicht alle Capability-Verträge.",
+          "explanation": "design.md erklärt die technische Umsetzung. Die Anforderungen an das Verhalten stehen in der Delta-Spec der jeweiligen Fähigkeit.",
           "sourceUrl": "https://openspec.dev/docs/schemas/spec-driven"
         },
         {
@@ -4386,27 +4386,27 @@
     },
     {
       "id": "SF12",
-      "prompt": "Was entsteht in Spec Kit vor der Implementierungsphase aus dem Plan?",
+      "prompt": "Das Team hat im Standardablauf von Spec Kit die Spezifikation und den technischen Plan erstellt. Welches Ergebnis erarbeitet es in der nächsten Phase?",
       "options": [
         {
           "id": "SF12-1",
-          "text": "Eine gegliederte Aufgabenfolge.",
+          "text": "Eine gegliederte Liste der Umsetzungsaufgaben.",
           "correct": true,
-          "explanation": "Tasks baut auf Specify und Plan auf.",
+          "explanation": "In der Phase Tasks leitet das Team die Arbeitsschritte aus Spezifikation und Plan ab.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         },
         {
           "id": "SF12-2",
-          "text": "Ein automatischer Produktiv-Release.",
+          "text": "Eine Beschreibung der fachlichen Anforderungen.",
           "correct": false,
-          "explanation": "Der Ablauf setzt einen Release nicht als Folgeschritt voraus.",
+          "explanation": "Diese entsteht bereits in der Phase Specify und bildet die Grundlage für den Plan.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         },
         {
           "id": "SF12-3",
-          "text": "Eine Berechtigung für alle Agentenwerkzeuge.",
+          "text": "Eine erste Implementierung der geplanten Funktion.",
           "correct": false,
-          "explanation": "Planung erteilt keine Rechte.",
+          "explanation": "Die Implementierung folgt im Standardablauf auf die Aufgabenplanung.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         }
       ]
@@ -4440,27 +4440,27 @@
     },
     {
       "id": "SF14",
-      "prompt": "Welches Format tragen die zentralen Spec-Kit-Artefakte?",
+      "prompt": "In welchem Dateiformat hält Spec Kit im Standardablauf die Spezifikation, den Plan und die Aufgaben fest?",
       "options": [
         {
           "id": "SF14-1",
-          "text": "Markdown-Dateien für die aufeinanderfolgenden Phasen.",
+          "text": "Als Markdown-Dokumente.",
           "correct": true,
-          "explanation": "Die Dokumentation beschreibt Markdown-Artefakte.",
+          "explanation": "Jede dieser Phasen liefert ein Markdown-Dokument für die nächste Phase.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         },
         {
           "id": "SF14-2",
-          "text": "Kompilierten Java-Code.",
+          "text": "Als YAML-Dokumente.",
           "correct": false,
-          "explanation": "Das Framework organisiert Spezifikationsartefakte.",
+          "explanation": "YAML kann strukturierte Einstellungen beschreiben. Die Phasenergebnisse sind als Markdown-Dokumente vorgesehen.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         },
         {
           "id": "SF14-3",
-          "text": "Einträge in einer proprietären Datenbank.",
+          "text": "Als JSON-Dokumente.",
           "correct": false,
-          "explanation": "Die genannten Artefakte sind Dateien.",
+          "explanation": "JSON eignet sich für maschinellen Datenaustausch. Für diese drei Arbeitsdokumente sieht Spec Kit Markdown vor.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         }
       ]
@@ -4494,27 +4494,27 @@
     },
     {
       "id": "SF16",
-      "prompt": "Warum ist bei Spec Kit ein Pilot in einem bestehenden Repository sinnvoll abzugrenzen?",
+      "prompt": "Ein Team führt Spec Kit in einer laufenden Anwendung ein. Wie kann es den Ablauf an einer kleinen Erweiterung erproben und dabei die vorhandenen Projektregeln berücksichtigen?",
       "options": [
         {
           "id": "SF16-1",
-          "text": "Es gibt eine eigene Anleitung für bestehende Codebasen.",
+          "text": "Die relevanten Regeln festhalten und die nächste abgegrenzte Änderung spezifizieren.",
           "correct": true,
-          "explanation": "Der Einstieg unterscheidet bestehende Projekte.",
+          "explanation": "Der Leitfaden für bestehende Projekte empfiehlt, die maßgeblichen Regeln zu erfassen und mit einer überschaubaren Änderung zu beginnen.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         },
         {
           "id": "SF16-2",
-          "text": "Weil jede Codebasis zuerst neu erzeugt werden muss.",
+          "text": "Zunächst die gesamte Anwendung rückwirkend spezifizieren und daraus den Pilotumfang ableiten.",
           "correct": false,
-          "explanation": "Der Leitfaden sieht bestehende Projekte ausdrücklich vor.",
+          "explanation": "Eine Bestandsaufnahme kann helfen. Die vollständige Rekonstruktion würde den Pilot auf die gesamte Anwendung ausweiten.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         },
         {
           "id": "SF16-3",
-          "text": "Weil Specs dort keine Rolle mehr spielen.",
+          "text": "Die Initialisierung ausführen und die dabei abgeleiteten Verhaltensspezifikationen als Basis übernehmen.",
           "correct": false,
-          "explanation": "Der Ablauf bleibt spezifikationsgeführt.",
+          "explanation": "Die Initialisierung richtet die Werkzeuge ein. Sie leitet aus dem vorhandenen Code keine Spezifikationen ab.",
           "sourceUrl": "https://github.com/github/spec-kit/blob/main/docs/index.md"
         }
       ]
@@ -4602,7 +4602,7 @@
     },
     {
       "id": "SF20",
-      "prompt": "Was enthält in Kiro tasks.md?",
+      "prompt": "Ein Team arbeitet in Kiro mit einer Feature Spec. Welche Inhalte sind in tasks.md zur Fortschrittsverfolgung vorgesehen?",
       "options": [
         {
           "id": "SF20-1",
@@ -4613,16 +4613,16 @@
         },
         {
           "id": "SF20-2",
-          "text": "Den gesamten Originalquellcode.",
+          "text": "User Stories mit den zugehörigen Akzeptanzkriterien.",
           "correct": false,
-          "explanation": "Tasks beschreibt Arbeiten, nicht den vollständigen Code.",
+          "explanation": "Kiro hält diese fachlichen Anforderungen in requirements.md fest.",
           "sourceUrl": "https://kiro.dev/docs/specs/"
         },
         {
           "id": "SF20-3",
-          "text": "Die endgültige fachliche Abnahme.",
+          "text": "Architekturentscheidungen mit den zugehörigen Sequenzdiagrammen.",
           "correct": false,
-          "explanation": "Eine Aufgabenliste ersetzt keine Abnahme.",
+          "explanation": "Die technische Lösung und ihre Abläufe dokumentiert das Team in design.md.",
           "sourceUrl": "https://kiro.dev/docs/specs/"
         }
       ]
@@ -25078,7 +25078,7 @@
     },
     {
       "id": "DL15",
-      "prompt": "Eine Methode heißt `process()`, obwohl sie eine Bestellung fachlich bestätigt. Was verbessert ihre Schnittstelle?",
+      "prompt": "Eine Methode heißt `process()`, obwohl sie eine Bestellung fachlich bestätigt. Welche Änderung macht die Wirkung direkt am Methodenaufruf erkennbar?",
       "options": [
         {
           "id": "DL15-1",
@@ -25096,7 +25096,7 @@
         },
         {
           "id": "DL15-3",
-          "text": "Ein zusätzlicher Kommentar statt eines aussagekräftigen Vertrags.",
+          "text": "Ein Kommentar zur Wirkung der Methode über ihrer Deklaration.",
           "correct": false,
           "explanation": "Der Aufruf selbst bleibt trotz Kommentar unklar.",
           "sourceUrl": "https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=27"
@@ -25566,27 +25566,27 @@
     },
     {
       "id": "PD08",
-      "prompt": "Ein API-Nutzer sucht den genauen Typ eines Parameters. Welche Dokumentform sollte diese Angabe knapp und verlässlich liefern?",
+      "prompt": "Ein Entwickler möchte den genauen Typ eines API-Parameters nachschlagen. Welche Dokumentform ist nach Diátaxis für diesen Zweck vorgesehen?",
       "options": [
         {
           "id": "PD08-1",
-          "text": "Eine technische Referenz des API-Vertrags.",
+          "text": "Eine technische Referenz der API.",
           "correct": true,
           "explanation": "Referenzmaterial beschreibt Schnittstellen genau, geordnet und nachschlagbar.",
           "sourceUrl": "https://diataxis.fr/reference/"
         },
         {
           "id": "PD08-2",
-          "text": "Ein Erfahrungsbericht über die Projektgeschichte.",
+          "text": "Eine Anleitung zum Einrichten des API-Clients.",
           "correct": false,
-          "explanation": "Eine Erzählung garantiert keine präzise Vertragsangabe.",
+          "explanation": "Die Anleitung führt durch eine konkrete Aufgabe. Angaben zu Parametern wählt sie für diese Aufgabe aus.",
           "sourceUrl": "https://diataxis.fr/reference/"
         },
         {
           "id": "PD08-3",
-          "text": "Ein Tutorial, das den Parameter nur beiläufig verwendet.",
+          "text": "Ein Tutorial zum ersten API-Aufruf.",
           "correct": false,
-          "explanation": "Beiläufige Verwendung ersetzt eine verlässliche Referenz nicht.",
+          "explanation": "Das Tutorial kann den Typ im Beispiel nennen. Sein Ziel ist das angeleitete Lernen.",
           "sourceUrl": "https://diataxis.fr/reference/"
         }
       ]
@@ -25793,16 +25793,16 @@
         },
         {
           "id": "PD16-2",
-          "text": "Nur eine Tabelle aller API-Endpunkte.",
+          "text": "Eine Tabelle der verfügbaren API-Endpunkte.",
           "correct": false,
-          "explanation": "Eine Endpunkttabelle beschreibt Verträge, nicht die Begründung der Grenze.",
+          "explanation": "Die Tabelle zeigt, welche Aufrufe die API anbietet. Warum die Sicherheitsgrenze nötig ist, bleibt offen.",
           "sourceUrl": "https://diataxis.fr/map/"
         },
         {
           "id": "PD16-3",
-          "text": "Nur eine Liste der Klicks zum Aktivieren.",
+          "text": "Eine Schrittfolge zum Aktivieren der Schutzfunktion.",
           "correct": false,
-          "explanation": "Eine Klickfolge zeigt die Handlung, nicht den Grund.",
+          "explanation": "Die Schrittfolge erklärt die Aktivierung. Warum die Schutzfunktion nötig ist, bleibt offen.",
           "sourceUrl": "https://diataxis.fr/map/"
         }
       ]
