@@ -8,6 +8,22 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Kreativitätstechnik Bisoziation
+Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
+
+Erster Schritt:
+10 Bisoziationspartner finden (z.B. andere Anwendungstypen, andere Lernverfahren, andere Lerninstitutionen, andere Lebensbereiche)
+
+Je Partner mindestens 2 innovative Funktionen finden (Fleißbienchen für mehr, wenn sie gut sind), um die Leselust / den Lernerfolg / die Motivation zu steigern.
+
+Funktionen dem Entwickler vorstellen, priorisiert, nummeriert.
+
+Entwickler wählt aus, neue User Stories.
+
+Abgrenzung:
+Ich möchte keine neuen Arten von Tests, Testfragentypen o.Ä. - sondern ganz neue Elemente in der Anwendung. Sie sollen so unterschiedlich
+sein, wie Themenliste, Lerncheck und Architektur-Abenteuer es sind.
+
 ## Persönliche Dateisystempfade entfernen und dauerhaft verhindern
 
 Lernluchs soll sich unter unterschiedlichen Benutzerkonten und Projektpfaden
@@ -41,18 +57,6 @@ KI-Änderungen im Repository bleiben prüfbar. Erst nach ausdrücklicher Freigab
 der geprüften Version darf ein geschütztes Update-Werkzeug sie administrativ
 installieren. Freigabe an SHA-256 des vollständigen Pakets binden, Austausch
 nach der Prüfung erkennen und Rückkehr zur vorherigen Version ermöglichen.
-
-## Kreativitätstechnik Bisoziation
-Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
-
-Erster Schritt:
-10 Bisoziationspartner finden (z.B. andere Anwendungstypen, andere Lernverfahren, andere Lerninstitutionen, andere Lebensbereiche)
-
-Je Partner mindestens 2 innovative Funktionen finden (Fleißbienchen für mehr, wenn sie gut sind), um die Leselust / den Lernerfolg / die Motivation zu steigern.
-
-Funktionen dem Entwickler vorstellen, priorisiert, nummeriert.
-
-Entwickler wählt aus, neue User Stories.
 
 ## Automatische Diagonse nach fehlgeschlagenen CI-Läufen
 Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
