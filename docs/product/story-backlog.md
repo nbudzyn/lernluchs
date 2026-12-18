@@ -8,6 +8,32 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## Subthemen / Subsubthemen für Projekte vorsehen und abkreuzen
+Der Benutzer kann Projekte anlegen (neuer Tab, neue Vertikale).
+Ein Projekt hat einen Namen und eine Startdatum (Default "heute", keine Uhrzeit, Pflicht).
+Liste von Projekten, sortiert nach Startdatum.
+Man kann Projekte neu anlegen, umbenennen, bearbeiten, löschen.
+
+Subthemen-Haken (Separate Vertikale?)
+Pro Projekt kann der User "kleingliedrige Subthemen" ("Sub-Sub-Themen" o.Ä. - BESSERES WORT) vorsehen. Alle Subthemen sind praxisnah / ausführbar und knapp benannt - keine vage Prinzipien, keine Hinweise zu manueller Programmierung (sondern für den KI-Einsatz).
+- Vielleicht die Subthemen, die wir schon haben (die man schon als eingesetzt markieren kann) einfach verfeinern?
+- Ich möchte nicht mehrere parallele Hierarchien von Subthemen haben.
+- Mehrstufige Hierarchien wäre zu überlegen.
+- Prüfen, wie das mit den Architektur-Abenteuer-SChritt-Freischaltungen zusammenspielen würde.
+
+Zwei Häkchen je Projekt und "Subsubthema":
+- Für das Projekt VORGESEHEN
+- Im Projekt UMGESETZT. -> Das setzt automatisch (implizit) den Praxisthema-Haken in den Themendetails (NUR IMPLIZIT - wird der Projekt-Haken wieder gelöscht, wird der vorherige Stand des Praxisthema-Hakens wieder sichtbar). Solange es einen impliziten Haken gibt, kann er in der Themenliste nicht entfernt werden.
+  - Querbezüge sichtbar machen: In der Darstellung der Praxiziele (Themen-Details) neben dem Pauschalen Häkchen die zwei (oder, wenn man typischerweise mobil sowieso umbrechen muss, drei) jüngsten Projekte nennen, in diesen diese Praktik umgesetzt wurde
+- (Später vielleicht weitere Angaben, z.B. Zieltermin der Umsetzung oder Erfolgsbewertung)
+
+KLARE und eindeutige Begriffe prägen, andere Begriffe eliminieren; Glossar! (Auch Englisch...)
+
+ZIELE:
+- Sub-Themen für die Projektplanung greifbarmachen (Probleme und Lösungsmöglichkeiten vor Augen führen) 
+- Anreiz, für ein konkretes Projekt sich tiefer in ein Thema einzuarbeiten
+- Erfolge im Einsatz darstellen
+
 ## Kreativitätstechnik Bisoziation
 
 Wie kann Lernluchs aus seinem wachsenden, redaktionell geprüften Themenbestand
