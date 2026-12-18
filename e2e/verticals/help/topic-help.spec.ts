@@ -32,9 +32,7 @@ test("opens the same guidance as a mobile view and returns to the list", async (
   );
   await expect(help.getByText("startet einen Lerncheck")).toBeVisible();
   await expect(
-    help.getByText(
-      "Mit „Lernpfade“ am Schnellfilter wählst du einen oder mehrere Lernpfade aus",
-    ),
+    help.getByText("Unter „Filter“ kombinierst du Schwerpunkte und Lernpfade."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Zur Themenliste" }).click();
   await expect(page.getByRole("navigation")).toBeVisible();

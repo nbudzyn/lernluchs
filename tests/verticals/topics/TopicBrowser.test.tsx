@@ -1039,7 +1039,7 @@ describe("TopicBrowser", () => {
 
 function openPathPicker() {
   const trigger = screen.queryByRole("button", {
-    name: "Lernpfade",
+    name: "Filter",
   });
   if (!trigger) throw new Error("Der direkte Lernpfad-Einstieg fehlt.");
   fireEvent.click(trigger);
@@ -1094,7 +1094,9 @@ describe("Lernpfade-Auswahl", () => {
     cleanup();
     mount();
     expect(checkedNames(openPathPicker())).toEqual(["Später"]);
-    fireEvent.click(screen.getByRole("button", { name: "Zurücksetzen" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Lernpfade zurücksetzen" }),
+    );
     cleanup();
     mount();
     expect(checkedNames(openPathPicker())).toEqual([]);
@@ -1263,7 +1265,7 @@ describe("Lernpfade-Auswahl", () => {
       screen.queryByRole("group", { name: "Lernpfade auswählen" }),
     ).toBeNull();
     expect(document.activeElement).toBe(
-      screen.getByRole("button", { name: "Lernpfade" }),
+      screen.getByRole("button", { name: "Filter" }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Später" }));
     picker = openPathPicker();
@@ -1282,7 +1284,9 @@ describe("Lernpfade-Auswahl", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {
       target: { value: "Menüthema 1" },
     });
-    const reset = screen.queryByRole("button", { name: "Zurücksetzen" });
+    const reset = screen.queryByRole("button", {
+      name: "Lernpfade zurücksetzen",
+    });
     if (!reset) throw new Error("Zurücksetzen fehlt in der Lernpfadauswahl.");
     expect(
       document.querySelector(".learning-path-picker-count")?.textContent,
@@ -1626,4 +1630,39 @@ it("shows practice goals below sources and displays only current, topic-scoped p
   expect(
     screen.getByRole("img", { name: "Praxisziele: 2 von 3 erreicht" }),
   ).toBeTruthy();
+});
+it("clears the focus selection for an adventure request and keeps the legend independent", () => {
+  const items = topics.items.slice(0, 2);
+  const change = vi.fn();
+  const view = render(
+    <TopicBrowser
+      items={items}
+      paths={topics.paths}
+      onPracticeGoalCompletedChange={change}
+    />,
+  );
+  openPathPicker();
+  const choice = screen.queryByRole("checkbox", { name: "Mit KI entwickeln" });
+  if (!choice) throw new Error("Schwerpunkt fehlt");
+  fireEvent.click(choice);
+  expect(screen.queryByRole("button", { name: items[0].title })).toBeNull();
+  view.rerender(
+    <TopicBrowser
+      items={items}
+      paths={topics.paths}
+      requestedTopic={{ id: items[0].id, request: 1 }}
+      onPracticeGoalCompletedChange={change}
+    />,
+  );
+  const article = screen.getByRole("article");
+  fireEvent.click(within(article).getByText("Symbole der Schwerpunkte"));
+  expect(change).not.toHaveBeenCalled();
+  expect(
+    within(article).getAllByRole("img", {
+      name: "KI auswählen, betreiben und verantworten",
+    }),
+  ).toHaveLength(2);
+  view.unmount();
+  render(<TopicBrowser items={items} paths={topics.paths} />);
+  expect(screen.getByRole("button", { name: items[0].title })).toBeTruthy();
 });

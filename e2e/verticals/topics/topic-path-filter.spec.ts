@@ -8,7 +8,7 @@ test("opens all paths without adding list height and preserves explicit selectio
     await page.setViewportSize({ width: 320, height: 740 });
   }
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Lernpfade", exact: true });
+  const trigger = page.getByRole("button", { name: "Filter", exact: true });
   const navigation = page.getByRole("navigation", { name: "Themen" });
   const start = await navigation.boundingBox();
   await trigger.evaluate((button) => {
@@ -29,7 +29,9 @@ test("opens all paths without adding list height and preserves explicit selectio
   expect(pickerBox && pickerBox.y + pickerBox.height).toBeLessThanOrEqual(
     (page.viewportSize()?.height ?? 0) - 8,
   );
-  const choices = picker.getByRole("checkbox");
+  const choices = picker
+    .getByRole("group", { name: "Lernpfade auswählen" })
+    .getByRole("checkbox");
   await expect(choices).toHaveCount(14);
   await expect(picker.locator("input:checked")).toHaveCount(0);
   await expect(
@@ -48,7 +50,7 @@ test("opens all paths without adding list height and preserves explicit selectio
   await page
     .getByRole("textbox", { name: "Schnellfilter" })
     .fill("Verantwortung");
-  const reset = picker.getByRole("button", { name: "Zurücksetzen" });
+  const reset = picker.getByRole("button", { name: "Lernpfade zurücksetzen" });
   const close = picker.getByRole("button", { name: "Schließen" });
   const resetBox = await reset.boundingBox();
   const closeBox = await close.boundingBox();
@@ -87,7 +89,7 @@ test("opens all paths without adding list height and preserves explicit selectio
   await page.reload();
   await trigger.click();
   await expect(picker.locator("input:checked")).toHaveCount(14);
-  await picker.getByRole("button", { name: "Zurücksetzen" }).click();
+  await picker.getByRole("button", { name: "Lernpfade zurücksetzen" }).click();
   await page.reload();
   await trigger.click();
   await expect(picker.locator("input:checked")).toHaveCount(0);
@@ -385,3 +387,81 @@ function topicTitle(id: string) {
 function pathName(index: number) {
   return topics.paths![index].name;
 }
+
+test("combines practice focuses without moving the list", async ({ page }) => {
+  if ((page.viewportSize()?.width ?? 0) < 800)
+    await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Filter", exact: true });
+  await expect(trigger).toHaveCount(1);
+  const list = page.getByRole("navigation", { name: "Themen" });
+  const top = async () => list.evaluate((el) => el.getBoundingClientRect().top);
+  const initial = await top();
+  const agent = topics.items.find(
+    (item) => item.id === "coding-harness-design",
+  )!;
+  const row = (title: string) =>
+    list.getByRole("button", { name: title, exact: true });
+  const develop = page.getByRole("checkbox", { name: "Mit KI entwickeln" });
+  const build = page.getByRole("checkbox", {
+    name: "KI-Anwendungen entwickeln",
+  });
+  await trigger.click();
+  await develop.check();
+  await expect(row(agent.title)).toHaveCount(1);
+  await expect(row(topics.items[0].title)).toHaveCount(0);
+  await build.check();
+  await expect(row(agent.title)).toHaveCount(1);
+  await develop.uncheck();
+  await expect(row(agent.title)).toHaveCount(1);
+  await page.reload();
+  expect(await top()).toBeCloseTo(initial, 0);
+  await trigger.click();
+  await expect(build).toBeChecked();
+  await develop.check();
+  await page
+    .getByRole("checkbox", { name: "KI auswählen, betreiben und verantworten" })
+    .check();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  expect(await top()).toBeCloseTo(initial, 0);
+  await expect(list.locator("li")).toHaveCount(topics.items.length);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await trigger.click();
+  await page.getByRole("button", { name: "Schwerpunkte zurücksetzen" }).click();
+  await build.check();
+  await page.keyboard.press("Escape");
+  await row(agent.title).click();
+  const goals = page.locator(".practice-goals");
+  await expect(goals.locator("li")).toHaveCount(agent.subtopics.length);
+  await expect(goals.locator("input + svg + em")).toHaveCount(
+    agent.subtopics.length,
+  );
+  await expect(
+    goals.getByRole("checkbox", { name: /unterbrochenen Agentenlauf/ }),
+  ).toHaveAccessibleDescription("Mit KI entwickeln");
+  await expect(
+    goals.getByRole("checkbox", { name: /aktuellen Bearbeitungszustand/ }),
+  ).toHaveAccessibleDescription("KI-Anwendungen entwickeln");
+  await page.getByText("Symbole der Schwerpunkte").click();
+  await expect(goals.locator(":checked")).toHaveCount(0);
+});
+
+test("places the podcast medium once before relevance and playback", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: topics.items[0].title, exact: true })
+    .click();
+  const podcast = page
+    .locator(".source-description")
+    .filter({ has: page.locator(".source-play") })
+    .first();
+  await expect(podcast.locator(".source-audio-icon")).toHaveCount(1);
+  await expect(
+    podcast.locator(".source-audio-icon + .source-relevance + .source-play"),
+  ).toHaveCount(1);
+});

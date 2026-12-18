@@ -393,7 +393,7 @@
   position: sticky;
   z-index: 1;
   top: -0.9rem;
-  margin-top: -0.9rem;
+  margin-top: 0;
   padding-top: 0.9rem;
   background: var(--surface);
 }
@@ -424,6 +424,7 @@
   color: var(--ink);
 }
 
+.focus-count,
 .learning-path-picker-count {
   margin: 0.3rem 0 0.5rem;
   color: var(--muted-ink);
@@ -621,7 +622,8 @@
 }
 
 .source-play {
-  max-width: calc(100% - 2rem);
+  /* Platz für Audiosymbol und Relevanzschalter samt Abständen. */
+  max-width: calc(100% - 1.35em - 24px - 0.3rem);
   vertical-align: top;
   border: 0;
   padding: 0;
@@ -692,5 +694,33 @@
 @media (min-width: 800px) {
   .topic-browser-detail .topic-back-button {
     display: none;
+  }
+}
+.focus-badge {
+  display: inline-block;
+  min-width: 1.15em;
+  border-radius: 50%;
+  color: var(--surface);
+  background: var(--accent);
+  line-height: 1.15;
+  text-align: center;
+}
+.topic-quick-filter > .focus-clear {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 2.75rem;
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+.topic-quick-filter > input:has(+ .focus-clear) {
+  padding-right: 2.75rem;
+}
+@media (max-width: 380px) {
+  .topic-filter-links {
+    gap: 0.45rem;
+  }
+  .topic-filter-labels {
+    font-size: 0.82rem;
   }
 }

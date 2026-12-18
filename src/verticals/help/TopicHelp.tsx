@@ -14,9 +14,16 @@ export function TopicHelp() {
           Über der Liste wechselst du zwischen Themen und „Kommt mir bekannt
           vor“
         </li>
+        <li>Unter „Filter“ kombinierst du Schwerpunkte und Lernpfade.</li>
         <li>
-          Mit „Lernpfade“ am Schnellfilter wählst du einen oder mehrere
-          Lernpfade aus
+          Der Stift mit Funkeln steht für „Mit KI entwickeln“, der Chip in
+          Codeklammern für „KI-Anwendungen entwickeln“ und das Zahnrad mit
+          Schild für „KI auswählen, betreiben und verantworten“.
+        </li>
+        <li>
+          Willst du einen Agenten bauen? Wähle „KI-Anwendungen entwickeln“ und
+          gib „Agenten“ im Schnellfilter ein. Ein passendes Praxisziel genügt.
+          Im Thema siehst du weiterhin alle Ziele.
         </li>
         <li>
           „Suche mit KI“ findet passende Themen zu deiner Frage – lokal auf

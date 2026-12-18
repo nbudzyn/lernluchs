@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { FocusLegend, FocusIcon } from "./PracticeFocus";
 import type { Subtopic } from "./topicContract";
 import "./PracticeGoals.css";
 
@@ -28,16 +30,20 @@ export function PracticeGoals({
   topicId: string;
   subtopics: readonly Subtopic[];
 }) {
+  const legendId = useId();
   return (
     <section>
       <h3>Praxisziele</h3>
       <p className="practice-goals-hint">Häkchen für im Projekt angewendet</p>
+      <FocusLegend id={legendId} />
       <ul className="practice-goals" role="list">
         {subtopics.map((part) => (
           <li key={part.id}>
             <label>
               <input
                 type="checkbox"
+                aria-label={part.practiceGoal}
+                aria-describedby={legendId + part.focus}
                 checked={isCompleted(completedPracticeGoals, topicId, part.id)}
                 disabled={!onPracticeGoalCompletedChange}
                 onChange={(event) =>
@@ -48,6 +54,7 @@ export function PracticeGoals({
                   )
                 }
               />
+              <FocusIcon focus={part.focus} />
               <em>{part.practiceGoal}</em>
             </label>
           </li>

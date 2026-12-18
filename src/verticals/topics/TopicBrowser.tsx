@@ -28,6 +28,7 @@ import { useSemanticFilter } from "./useSemanticFilter";
 import { bundledAudioUrl, isBundledAudioPath } from "./bundledAudio";
 import { relevanceAssessments } from "./relevance";
 import { RelevanceIndicator, RelevanceLegend } from "./RelevanceIndicator";
+import { FocusChoices, useFocusFilter } from "./PracticeFocus";
 import { PracticeGoals, PracticeGoalIndicator } from "./PracticeGoals";
 import type { PracticeGoalCompletion } from "./PracticeGoals";
 
@@ -157,7 +158,7 @@ function SourceRow({
         </label>
       )}
       <div className="source-description">
-        {!(bundled && onPlayPodcast) && audioIcon}
+        {audioIcon}
         {source.mediaType === "video" && (
           <svg
             aria-label="Video"
@@ -181,7 +182,6 @@ function SourceRow({
               aria-label={`${title} abspielen`}
               onClick={() => onPlayPodcast(title, href)}
             >
-              {audioIcon}
               {title} abspielen
             </button>
           ) : (
@@ -269,6 +269,13 @@ export function TopicBrowser({
   learningCheck?: { status: "closed" } | { status: "open"; onExit: () => void };
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const {
+    selection,
+    change: changeFocus,
+    active: focusActive,
+    description,
+    notSaved: focusNotSaved,
+  } = useFocusFilter();
   const [filter, setFilter] = useState<PathFilter>(() => readPathFilter(paths));
   const [pathFilterNotSaved, setPathFilterNotSaved] = useState(false);
   function changePathFilter(next: PathFilter) {
@@ -391,6 +398,8 @@ export function TopicBrowser({
   );
   const visibleItems = pathItems.filter(
     (item) =>
+      (!focusActive ||
+        item.subtopics.some((part) => selection.includes(part.focus))) &&
       matchesQuickFilter(item, quickFilter) &&
       (aiFilter.state.status !== "ready" ||
         aiFilter.state.ids.includes(item.id)),
@@ -411,6 +420,7 @@ export function TopicBrowser({
     if (!items.some((item) => item.id === requestedTopic.id)) return;
     setFilter(null);
     setPathFilterNotSaved(!savePathFilter(null, paths));
+    changeFocus([]);
     setQuickFilter("");
     aiFilter.clear();
     setAiPickerOpen(false);
@@ -423,7 +433,7 @@ export function TopicBrowser({
       requestedHeading.current?.scrollIntoView?.({ block: "start" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [requestedTopic, items, paths, aiFilter.clear]);
+  }, [requestedTopic, items, paths, aiFilter.clear, changeFocus]);
   useLayoutEffect(() => {
     if (scrollToPath.current) {
       scrollToPath.current = false;
@@ -512,6 +522,7 @@ export function TopicBrowser({
         ?.focus({ preventScroll: true });
     }
     resetPathFilter();
+    changeFocus([]);
     setQuickFilter("");
     aiFilter.clear();
   }
@@ -616,7 +627,7 @@ export function TopicBrowser({
             <h2>Themen</h2>
             {!pathFilterActive && (
               <p className="topic-list-count">
-                {(quickFilter || aiFilter.state.query) &&
+                {(quickFilter || focusActive || aiFilter.state.query) &&
                   `${visibleItems.length} / `}
                 {items.length} Themen
               </p>
@@ -669,6 +680,12 @@ export function TopicBrowser({
             Kommt mir bekannt vor
           </button>
         </div>
+        {focusNotSaved && (
+          <p role="status">
+            Die Schwerpunktwahl konnte nicht gespeichert werden und gilt nur für
+            diesen Besuch.
+          </p>
+        )}
         {pathFilterNotSaved && (
           <p role="status">
             Diese Lernpfadauswahl gilt für diesen Besuch. Dein Browser konnte
@@ -717,6 +734,8 @@ export function TopicBrowser({
                   type="button"
                   className="learning-path-picker-trigger"
                   ref={pathPickerTriggerRef}
+                  title={description || undefined}
+                  aria-description={description || undefined}
                   aria-expanded={pathPickerOpen}
                   aria-controls="learning-path-picker"
                   onClick={() => {
@@ -725,7 +744,12 @@ export function TopicBrowser({
                     else setPathPickerOpen(true);
                   }}
                 >
-                  Lernpfade{" "}
+                  Filter{" "}
+                  {selection.length > 0 && (
+                    <strong className="focus-badge" aria-hidden="true">
+                      {selection.length}
+                    </strong>
+                  )}
                   <span aria-hidden="true">{pathPickerOpen ? "▴" : "▾"}</span>
                 </button>
               )}
@@ -743,6 +767,20 @@ export function TopicBrowser({
               }
             }}
           />
+          {!quickFilter &&
+            selection.length > 0 &&
+            !pathFilterActive &&
+            !aiFilter.state.query && (
+              <button
+                className="focus-clear"
+                type="button"
+                aria-label="Filter aufheben"
+                title="Filter aufheben"
+                onClick={clearFilter}
+              >
+                ×
+              </button>
+            )}
           {quickFilter && !pathFilterActive && !aiFilter.state.query && (
             <button type="button" onClick={clearFilter}>
               Filter aufheben
@@ -762,11 +800,16 @@ export function TopicBrowser({
               id="learning-path-picker"
               ref={pathPickerRef}
             >
+              <FocusChoices selection={selection} change={changeFocus} />
               <div className="learning-path-picker-header">
                 <div className="learning-path-picker-heading">
                   <h3>Lernpfade</h3>
                   <div className="learning-path-picker-actions">
-                    <button type="button" onClick={resetPathFilter}>
+                    <button
+                      type="button"
+                      aria-label="Lernpfade zurücksetzen"
+                      onClick={resetPathFilter}
+                    >
                       Zurücksetzen
                     </button>
                     <button type="button" onClick={() => closePathPicker(true)}>

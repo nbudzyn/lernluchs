@@ -39,3 +39,19 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.practice-focus-icon {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--accent);
+}
+.practice-focus-legend summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: 0.6rem;
+}
+.practice-focus-legend div {
+  display: flex;
+  gap: 0.6rem;
+  padding-block: 0.25rem;
+}

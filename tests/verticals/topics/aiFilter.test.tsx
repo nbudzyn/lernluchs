@@ -55,8 +55,15 @@ it("combines AI, quick and path filters, restores the draft and clears all filte
   fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {
     target: { value: "" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Lernpfade" }));
+  fireEvent.click(screen.getByRole("button", { name: "Filter" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Erster Pfad" }));
+  fireEvent.click(screen.getByRole("checkbox", { name: "Mit KI entwickeln" }));
+  expect(list.querySelectorAll("li").length).toBe(0);
+  fireEvent.click(
+    screen.getByRole("checkbox", {
+      name: "KI auswählen, betreiben und verantworten",
+    }),
+  );
   expect(list.querySelectorAll("li").length).toBe(1);
   fireEvent.click(screen.getByRole("button", { name: "Suche mit KI" }));
   expect(
