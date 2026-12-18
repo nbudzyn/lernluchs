@@ -9,20 +9,68 @@ brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese C
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
 ## Kreativitätstechnik Bisoziation
-Ziel: Neue Stories für (innovative) Funktionen für Lernluchs um die Leselust / den Lernerfolg / die Motivation zu steigern
 
-Erster Schritt:
-10 Bisoziationspartner finden (z.B. andere Anwendungstypen, andere Lernverfahren, andere Lerninstitutionen, andere Lebensbereiche)
+Wie kann Lernluchs aus seinem wachsenden, redaktionell geprüften Themenbestand
+immer wieder neue, persönlich relevante Lernerlebnisse ermöglichen? Gesucht
+sind eigenständige Anwendungselemente, die Leselust, Lernerfolg oder Motivation
+über Monate fördern und mit wenig zusätzlicher Pflege auskommen.
 
-Je Partner mindestens 2 innovative Funktionen finden (Fleißbienchen für mehr, wenn sie gut sind), um die Leselust / den Lernerfolg / die Motivation zu steigern.
+### Ideen entwickeln und aussortieren
 
-Funktionen dem Entwickler vorstellen, priorisiert, nummeriert.
+- Zehn Bisoziationspartner aus unterschiedlichen Lebensbereichen wählen, zu
+  denen Menschen freiwillig zurückkehren. Je Partner den konkreten Grund für
+  die wiederholte Nutzung benennen und mindestens zwei Übertragungen auf
+  Lernluchs entwerfen. Zuerst Lösungen ohne LLM suchen.
+- Nur tragfähige Ideen vorstellen. Die zwanzig Entwürfe sind keine Quote für
+  die Ergebnisliste. Auch einen Partner vollständig verwerfen, wenn seine
+  Ideen die Kriterien verfehlen. Die wichtigsten Ausschlussgründe bündeln.
+- Eigenständige Erlebnisse in der Größenordnung von Themenliste, Lerncheck
+  oder Architektur-Abenteuer suchen. Neue Testformate, Fragetypen und bloße
+  Varianten vorhandener Bedienelemente ausschließen.
+- Für kurze Pausen am Smartphone im Hochformat entwerfen. Der Kernablauf
+  muss ohne Tastatureingaben und ohne präzise Ziehbewegungen funktionieren.
 
-Entwickler wählt aus, neue User Stories.
+### Jede Idee auf ihren Nutzen prüfen
 
-Abgrenzung:
-Ich möchte keine neuen Arten von Tests, Testfragentypen o.Ä. - sondern ganz neue Elemente in der Anwendung. Sie sollen so unterschiedlich
-sein, wie Themenliste, Lerncheck und Architektur-Abenteuer es sind.
+1. **Wiederkehr** – Was tue ich beim ersten und beim zwanzigsten Besuch?
+   Was ändert sich durch meinen Lernstand, meine Arbeitssituation oder
+   neue Themen? Wie bleibt die Funktion bei unverändertem Bestand nützlich?
+2. **Lernwert** – Was kann ich danach im Entwickleralltag besser? An einem
+   konkreten Beispiel zeigen, woran sich der Nutzen erkennen ließe. Warum
+   lohnt sich Lernluchs gegenüber dem direkten Lesen oder einem KI-Chat?
+3. **Belastbarkeit** – Welche geprüften Inhalte tragen die Idee? Welcher
+   Nutzen bleibt nach einem Modellwechsel? Vermutetes Modellverhalten und
+   einzelne Aufnahmen erlauben keine allgemeinen Schlüsse. Reines Beobachten
+   weniger LLM-Läufe reicht als Lernziel nicht aus.
+4. **Aufwand** – Entwicklung, laufenden Betrieb und redaktionelle Pflege
+   getrennt grob einschätzen und begründen. Was bringt ein weiteres Thema
+   automatisch, was muss eigens erstellt werden? Ideen aussortieren, deren
+   Nutzen nach wenigen Durchläufen erschöpft ist oder den Aufwand nicht trägt.
+
+### Ergebnisse für die Auswahl
+
+Zwei getrennte, jeweils priorisierte Listen mit durchgehend eindeutigen
+Nummern vorlegen. Wiederholter Nutzen und konkreter Lernwert wiegen stärker
+als Neuheit. Für jede Idee Partner, übertragenes Prinzip, mobilen Ablauf,
+Antworten auf die vier Prüffragen und größte Unsicherheit knapp angeben.
+Erwartete Wirkungen als Hypothesen kennzeichnen.
+
+**A – Ohne LLM (bevorzugt).** Die Funktion trägt sich ohne generative
+Sprachmodelle, auch bei der laufenden Inhaltspflege. Eine etwaige Nutzung
+der vorhandenen lokalen semantischen Suche ausdrücklich nennen. Ist ein
+externes LLM nur optional, die eigenständig lohnende Variante hier bewerten.
+
+**B – Externes LLM erforderlich (Ausnahme).** Nur aufnehmen, wenn der
+wiederkehrende Nutzen den Entwicklungsaufwand erst mit einem externen LLM
+rechtfertigt. Erklären, wo es gebraucht wird (Inhaltserstellung, laufende
+Pflege oder Nutzung), warum die Variante ohne LLM nicht trägt und welche
+Kosten, Datenflüsse, Qualitätskontrollen und Modellabhängigkeiten entstehen.
+Keine externen Dienste anbinden oder persönliche Daten übertragen. Diese
+Liste darf leer bleiben.
+
+Der Entwickler wählt anhand der Nummern aus. Nur ausgewählte Ideen als
+prüfbare User Stories in Umsetzungsreihenfolge ins Backlog aufnehmen.
+Die Funktionen selbst sind nicht Teil dieses Auftrags.
 
 ## Persönliche Dateisystempfade entfernen und dauerhaft verhindern
 
