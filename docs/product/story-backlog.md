@@ -29,15 +29,15 @@ sein, wie Themenliste, Lerncheck und Architektur-Abenteuer es sind.
 Lernluchs soll sich unter unterschiedlichen Benutzerkonten und Projektpfaden
 einrichten lassen. Persönliche Pfade in versionierten Dateien erfassen und
 durch portable Angaben ersetzen. Für archivierte Specs vor der Bereinigung
-eine ausdrückliche Ausnahme klären. Änderungen an der Git-Historie sind
-gesondert zu entscheiden.
+eine ausdrückliche Ausnahme klären. Vor Änderungen an der Git-Historie gib mir eine Liste und lass mich entscheiden.
 
 Lokale Konfiguration außerhalb von Git halten. Vor dem Commit die tatsächlich
 gestagten Inhalte und Dateinamen prüfen, dieselbe Regel in CI durchsetzen.
-Windows-, macOS- und Linux-Profilpfade auch mit gemischten Trennzeichen und
-JSON-Escaping erkennen, ohne Benutzernamen einzubauen oder Treffer im Log
+Trennzeichen \ oder /, auch JSON-Escaping erkennen, ohne Benutzernamen einzubauen oder Treffer im Log
 offenzulegen. Teilweise gestagte Dateien, neue Dateien und Umbenennungen
 testen. Öffentliche URLs und portable Platzhalter müssen gültig bleiben.
+
+Möglichst statisch testen, nicht (nur) als KI-Vorgaben.
 
 ## Worktree-Guard portabel und manipulationsgeschützt installieren
 
