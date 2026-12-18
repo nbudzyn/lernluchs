@@ -13,6 +13,21 @@ Schreibbesitz und sichere Übergänge regelt der [Worktree-Ablauf](worktrees.md)
 Projektanlage und Hook-Vertrauen nimmt der Entwickler bewusst in der App vor;
 Dateisystemeinrichtung erledigt diese Schritte nicht.
 
+## Pfadprüfung
+
+Nach Prüfung von `.githooks/pre-commit` und `scripts/check-paths.mjs` je Worktree
+`git config --show-origin --get core.hooksPath` und vorhandene Hooks prüfen.
+Bei aktiver `extensions.worktreeConfig` und ohne bestehende Hooks mit
+`git config --worktree core.hooksPath .githooks` aktivieren. Andernfalls den Aufruf
+`node scripts/check-paths.mjs` in den vorhandenen lokalen Pre-Commit-Ablauf aufnehmen.
+Node 24 muss im PATH liegen. Keine gemeinsame Hook-Konfiguration überschreiben.
+
+Der Hook und CI prüfen alle Namen und von Git als Text gelesenen Inhalte im Index
+auf Laufwerkspfade und lokale Benutzer- oder Projektverzeichnisse. Bei einem
+Treffer gestagte Änderungen lokal prüfen, durch Umgebungsvariablen oder Platzhalter
+ersetzen und erneut stagen. Persönliche Werte in `.env.local` oder im lokalen
+Profil halten. Alte Commits und Binärdaten sind nicht Gegenstand der Prüfung.
+
 ## Installation und lokale Dateien
 
 Je neuem Worktree `npm ci --no-audit`; bei fehlendem Chromium `npx playwright install chromium`.

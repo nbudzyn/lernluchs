@@ -13,10 +13,15 @@ Den [Entwickler-Worktree](#feste-arbeitsorte) und dessen Branch-Referenz unverä
 
 ## Feste Arbeitsorte
 
+`git worktree list --porcelain` zeigt die tatsächlichen Pfade. Der erste Eintrag
+ist der Entwickler-Checkout. Den dauerhaften Codex-Ordner anhand der lokalen
+Projektzuordnung und der Markierung `locked` bestätigen. Platzhalter in Befehlen
+durch den geprüften lokalen Wert ersetzen.
+
 | Zweck | Ordner | Git-Branch |
 | --- | --- | --- |
-| Entwickler | `C:\projects\2026\lernluchs\workspace\lernluchs` | normalerweise `main`, eigene Arbeit auf eigenem Branch |
-| Dauerhafter Codex-Arbeitsplatz | `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs` | wechselnd `codex/<story>` |
+| Entwickler | `<ENTWICKLER_WORKTREE>` | normalerweise `main`, eigene Arbeit auf eigenem Branch |
+| Dauerhafter Codex-Arbeitsplatz | `<CODEX_WORKTREE>` | wechselnd `codex/<story>` |
 | Parallele Entwicklung | eigener temporärer Codex-Worktree; tatsächlichen Pfad nennen | eigener `codex/<story>`-Branch |
 
 Der dauerhafte Codex-Worktree ist mit `git worktree lock` gegen Entfernen und
@@ -106,7 +111,7 @@ Eigene Server/IDE schließen, Git-Status und ignorierte Dateien prüfen und sich
 `git worktree list` zeigt Pfad und Branch/detached HEAD.
 
 - **Codex-verwaltet:** Codex-Archivierung verwenden; sie sichert Git-Zustand, nicht benötigte ignorierte Dateien.
-- **Dauerhafter Codex-Arbeitsplatz:** behalten. Nur nach ausdrücklicher Entscheidung, Stilllegung und Sicherung erst `git worktree unlock 'C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs'`, dann regulär entfernen.
+- **Dauerhafter Codex-Arbeitsplatz:** behalten. Nur nach ausdrücklicher Entscheidung, Stilllegung und Sicherung erst `git worktree unlock '<CODEX_WORKTREE>'`, dann regulär entfernen.
 - **Andere manuelle Worktrees:** aus einem anderen Checkout `git worktree remove 'ABSOLUTER_WORKTREE_PFAD'`. Kein `--force` als Standard; Ablehnungsgrund klären. Branch nur gesondert und bei gesicherter Integration löschen.
 
 Nie Worktree-Ordner rekursiv löschen. `git worktree prune --dry-run` dient nur zur

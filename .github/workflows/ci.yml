@@ -82,6 +82,7 @@ jobs:
         with:
           node-version: 24.15.0
           package-manager-cache: false
+      - run: node scripts/check-paths.mjs
       - run: node scripts/verify-ci.mjs
       - run: npm ci --no-audit
       - run: npm run --silent prepare:ai

@@ -30,7 +30,7 @@ Klare Vorgabe (auch als Info an den Entwickler, wenn relevant): Workspace darf n
 
 ### Geklärtes Refinement
 
-- Standard ist ein dauerhafter Codex-Arbeitsplatz unter C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs. Der feste lokale IntelliJ-Arbeitsplatz des Entwicklers bleibt erhalten. Zusätzliche parallele Entwicklungen erhalten eigene temporäre Worktrees.
+- Standard ist ein dauerhafter Codex-Arbeitsplatz unter <CODEX_WORKTREE>. Der feste lokale IntelliJ-Arbeitsplatz des Entwicklers bleibt erhalten. Zusätzliche parallele Entwicklungen erhalten eigene temporäre Worktrees.
 - Parallele App-Starts und E2E-Läufe werden bereits unterstützt: getrennte Installationen und Ausgaben, explizit konfigurierbare Ports je Worktree, kein Wiederverwenden fremder Testserver.
 - Die Abnahme dieser Infrastruktur-Story darf ausdrücklich den Entwicklungsnutzen statt neuer Produktfachlichkeit zeigen: getrennte Arbeitsstände, App-Starts im Browser und sichere Tests.
 - Push bleibt ausschließlich Aufgabe des Entwicklers. Commit erst nach grüner Pflichtsuite und ausdrücklich positiver manueller Prüfung.
@@ -80,7 +80,7 @@ Zusätzlicher Befund: Ein frischer Windows-Worktree wurde durch core.autocrlf=tr
 
 ## Dauerhafter Codex-Arbeitsplatz und Schreibschutz
 
-Der Entwickler-Checkout bleibt unverändert auf main. Der zusätzliche permanente Git-Worktree liegt exakt unter `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs`. Er wird nicht der kurzlebigen Codex-Bereinigung überlassen. Die vorhandene Story wird ohne Commit und ohne fremde Änderungen übernommen; Patch und neue Dateien werden bytegenau verglichen. Die bisherige verwaltete Kopie erst danach kontrolliert über Codex archivieren. Eigene Installation und lokales Portpaar 5273/4273 bleiben erhalten; IntelliJ workspace.xml wird nicht kopiert.
+Der Entwickler-Checkout bleibt unverändert auf main. Der zusätzliche permanente Git-Worktree liegt exakt unter `<CODEX_WORKTREE>`. Er wird nicht der kurzlebigen Codex-Bereinigung überlassen. Die vorhandene Story wird ohne Commit und ohne fremde Änderungen übernommen; Patch und neue Dateien werden bytegenau verglichen. Die bisherige verwaltete Kopie erst danach kontrolliert über Codex archivieren. Eigene Installation und lokales Portpaar 5273/4273 bleiben erhalten; IntelliJ workspace.xml wird nicht kopiert.
 
 Neue reguläre Chats starten im separat geöffneten lokalen Codex-Projekt dieses Ordners mit New worktree AUS. Für parallele Entwicklung New worktree EIN und ein gesondertes freies Portpaar. Aufgabenbranches wechseln je Story, Ordner und IntelliJ-Projekt bleiben bestehen. Ein benannter Aufgabenbranch ist vom Git-Branch main verschieden.
 
@@ -97,7 +97,7 @@ Zusätzlich gehört die lokale Umstellung des festen Entwickler-Checkouts auf LF
 
 ## Umsetzung und Nachweise
 
-Implementiert auf Branch `codex/worktree-workflow`, zunächst im verwalteten Aufgaben-Worktree, dann bytegenau in den dauerhaften Codex-Worktree `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs` übernommen. Die temporäre Kopie ist über Codex mit wiederherstellbarem Snapshot archiviert; ihr Ordner ist entfernt. Der dauerhafte Worktree ist zusätzlich mit git worktree lock gegen versehentliches Entfernen/Pruning geschützt. Der feste lokale Checkout bleibt auf `main`; dort bleiben die Git-Inhalte unverändert; die lokale LF-Angleichung ist im eigenen Abschnitt beschrieben. Beide App-Server bleiben zunächst für die manuelle Prüfung erreichbar. Keine neuen Abhängigkeiten, kein Commit, kein Push.
+Implementiert auf Branch `codex/worktree-workflow`, zunächst im verwalteten Aufgaben-Worktree, dann bytegenau in den dauerhaften Codex-Worktree `<CODEX_WORKTREE>` übernommen. Die temporäre Kopie ist über Codex mit wiederherstellbarem Snapshot archiviert; ihr Ordner ist entfernt. Der dauerhafte Worktree ist zusätzlich mit git worktree lock gegen versehentliches Entfernen/Pruning geschützt. Der feste lokale Checkout bleibt auf `main`; dort bleiben die Git-Inhalte unverändert; die lokale LF-Angleichung ist im eigenen Abschnitt beschrieben. Beide App-Server bleiben zunächst für die manuelle Prüfung erreichbar. Keine neuen Abhängigkeiten, kein Commit, kein Push.
 
 | Teil-Feature / Schritt | Nachweis |
 | --- | --- |
@@ -127,7 +127,7 @@ Implementiert auf Branch `codex/worktree-workflow`, zunächst im verwalteten Auf
 ## Bereitstellung zur manuellen Prüfung
 
 - Fester IntelliJ-Checkout: bestehender Projektordner, Branch main; App http://127.0.0.1:5173/.
-- Dauerhafter Aufgaben-Worktree: `C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs`, Branch codex/worktree-workflow; App http://127.0.0.1:5273/. Diesen Ordner als zweites IntelliJ-Projekt öffnen. Der neue Server läuft nach der Migration nachweislich aus diesem Ordner; Browser neu geladen und Themenansicht mit 48 Themen bestätigt.
+- Dauerhafter Aufgaben-Worktree: `<CODEX_WORKTREE>`, Branch codex/worktree-workflow; App http://127.0.0.1:5273/. Diesen Ordner als zweites IntelliJ-Projekt öffnen. Der neue Server läuft nach der Migration nachweislich aus diesem Ordner; Browser neu geladen und Themenansicht mit 48 Themen bestätigt.
 - Im Aufgaben-Worktree ist .env.local mit 5273/4273 eingerichtet und ignoriert. Die feste Installation benötigt keine Änderung.
 - In beiden Browseransichten navigieren und auf nur einer Origin die Listenansicht umschalten. Die andere Origin soll ihre Auswahl behalten. In IntelliJ den getrennten Code/Diff sowie die Worktree-Anleitung ansehen.
 - Falls ein eigener E2E-Lauf gewünscht ist: aus dem Aufgaben-Worktree `npm run --silent test:e2e -- e2e/verticals/topics/learning-videos.spec.ts --project=desktop-chromium`; App-Port 5273 darf dabei weiterlaufen, Testport 4273 muss frei sein.

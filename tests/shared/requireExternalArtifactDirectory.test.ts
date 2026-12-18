@@ -13,8 +13,8 @@ it.each([
   {
     name: "Windows",
     paths: win32,
-    root: "C:\\workspace\\repo",
-    otherDrive: "D:\\reports",
+    root: win32.resolve("C:", "\\workspace", "repo"),
+    otherDrive: win32.resolve("D:", "\\reports"),
   },
 ])(
   "keeps artifacts outside the repository with $name path rules",

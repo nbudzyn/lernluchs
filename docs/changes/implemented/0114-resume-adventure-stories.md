@@ -196,9 +196,9 @@ Die Reviewkorrekturen fuhren die Pflichtsuite erneut vollständig grün (Zeile o
 
 Branch `codex/resume-adventure-stories` (Basis `main` 40c59c4), abgeschlossen
 mit Commit `85021f1`, über Fast-forward auf `origin/main`. Laufzeit: Node 24 aus
-`C:\Users\nbudzyn\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin`,
+`%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin`,
 `$env:SWC_NATIVE_BINDING_CACHE` auf `%USERPROFILE%\.swc-cache` setzen und
-`node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run --silent test:unit -- …`
+`node "%ProgramFiles%\nodejs\node_modules\npm\bin\npm-cli.js" run --silent test:unit -- …`
 verwenden.
 
 Erledigt:

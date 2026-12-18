@@ -6,10 +6,16 @@ Lies nur die verlinkten Abschnitte, die auf den Auftrag zutreffen.
 
 ## Arbeitsort
 
-Der Entwickler-Worktree `C:\projects\2026\lernluchs\workspace\lernluchs` wird von Codex nicht verändert, auch nicht bei einem Auftrag zum Merge oder Push nach `origin/main`.
+Platzhalter über `git worktree list --porcelain` auflösen. Der erste Eintrag ist der
+geschützte Hauptcheckout, der mit `git worktree lock` gesicherte Codex-Arbeitsplatz
+ist der dauerhafte Worktree. Bei unklarer Zuordnung vor Änderungen nachfragen.
+Vor jedem Commit mit Node 24 `node scripts/check-paths.mjs` ausführen.
+Die [Hook-Einrichtung](docs/quality/worktree-setup.md#pfadprüfung) gilt auch für andere Werkzeuge.
+
+Der Entwickler-Worktree `<ENTWICKLER_WORKTREE>` wird von Codex nicht verändert, auch nicht bei einem Auftrag zum Merge oder Push nach `origin/main`.
 
 Standard ist der dauerhafte Codex-Worktree
-`C:\projects\2026\lernluchs\workspace-codex-primary\lernluchs`.
+`<CODEX_WORKTREE>`.
 Vor dem ersten Edit Arbeitsort, Branch, aktive Spec und Schreibbesitz nach dem
 [Einstiegscheck](docs/quality/worktrees.md#vor-dem-ersten-edit) prüfen. Vorhandene Story-Arbeit
 erhalten und fremde Änderungen weder übernehmen noch stagen.
@@ -21,12 +27,14 @@ verwenden. Keine weitere Node-Version installieren und die globale Node-Einstell
 nicht ändern. Die Laufzeit nur für den jeweiligen Prozess auswählen und vor dem
 ersten Lauf mit `node --version` prüfen.
 
-Vorhandener Node-24-Pfad:
-`C:\Users\nbudzyn\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe`.
+Unter PowerShell `%USERPROFILE%` und `%ProgramFiles%` über `$env:USERPROFILE` und
+`$env:ProgramFiles` auflösen. Bei anderer Installation die lokalen Pfade verwenden.
+Typischer Node-24-Pfad:
+`%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe`.
 Unter PowerShell das zugehörige `bin`-Verzeichnis dem Prozess-`PATH` voranstellen.
 Das Voranstellen im `PATH` genügt hier für `npm`/`npx` nicht: Die globalen
 PowerShell-Wrapper starten ihre nebenliegende Node-Version. Deshalb immer
-`C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js` beziehungsweise
+`%ProgramFiles%\nodejs\node_modules\npm\bin\npm-cli.js` beziehungsweise
 `npx-cli.js` ausdrücklich mit der Node-24-Executable starten. Bei verschachtelten
 npm-Aufrufen einen temporären, nur im Prozess-`PATH` sichtbaren Delegator auf
 denselben JavaScript-Einstieg verwenden. Keine globalen Wrapper ändern.

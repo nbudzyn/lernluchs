@@ -14,7 +14,7 @@ Einmalige Bestandsprüfung der Vertikalen Themen. Keine neue Funktionalität, ke
 
 ## Entscheidungen und Risiken
 
-- Umsetzung auf `codex/review-topics` im separaten Worktree `C:\Users\nbudzyn\.codex\worktrees\bbcd\lernluchs`; Basis `07e2fc645f9fda59b8327935e27bcfd46acc0542`.
+- Umsetzung auf `codex/review-topics` im separaten Worktree `<STORY_WORKTREE>`; Basis `07e2fc645f9fda59b8327935e27bcfd46acc0542`.
 - Entwickler-Checkout bleibt gemäß Auftrag unverändert, einschließlich lokaler Integration.
 - Genau ein lesender Review-Subagent für Produktionscode und getrennt für Unit-/Komponenten- und E2E-Tests. Anschließend Korrekturen ohne zweite Reviewrunde.
 - Verhaltenskorrekturen benötigen RED → GREEN; Refactorings passende bestehende Prüfungen.

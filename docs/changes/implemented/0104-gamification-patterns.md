@@ -22,7 +22,7 @@ bestimmen ihre Vertikalen einzeln.
 ## Entscheidungen und Risiken
 
 - Arbeitsort: zugeordneter paralleler Codex-Worktree
-  `C:\Users\nbudzyn\.codex\worktrees\49f7\lernluchs`, Branch
+  `<STORY_WORKTREE>`, Branch
   `codex/gamification-patterns`. Einstieg geprüft: sauber, keine aktive Spec,
   kein fremder Schreibbesitz; nach Remote-Aktualisierung lokales `main` und
   `origin/main` identisch. Schreibbesitz für diese Sitzung bestätigt.

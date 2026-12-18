@@ -32,6 +32,9 @@ Lokal muss der passende Browser bereits installiert sein; bei Bedarf
 in CI zusätzlich Firefox. Pages baut ohne
 Browser-E2E und benötigt nur Chromium für die Unit-Suite.
 
+Vor der Installation prüft CI den ausgecheckten Index mit `node scripts/check-paths.mjs`
+auf lokale Dateisystempfade. [Lokale Einrichtung](worktree-setup.md#pfadprüfung).
+
 1. Prettier für Code, Tests und Konfiguration einschließlich YAML; Markdown ist ausgenommen.
 2. Type-Aware-Oxlint; Warnungen lassen das Gate scheitern.
 3. TypeScript-Typprüfung.

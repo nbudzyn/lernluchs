@@ -18,7 +18,7 @@ Keine Downloads, Audioübernahme, App-Änderungen, Abos oder automatische Fortse
 
 Keine Änderung einer fachlichen Vertikale; im Repository werden nur diese Spec
 und das Backlog bearbeitet. Arbeitsort ist der zugeordnete temporäre Worktree
-`C:\Users\nbudzyn\.codex\worktrees\e156\lernluchs`, Branch
+`<STORY_WORKTREE>`, Branch
 `codex/commission-pending-primary-podcasts`.
 Themenauswahl, Quellenprüfung, Notebook-Zuordnungen, Bestätigungen und Kontingentnachweise
 bleiben lokal außerhalb von Git. Neue Aufträge erhalten Deutsch, Detaillierte

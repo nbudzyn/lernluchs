@@ -20,6 +20,7 @@ for (const requiredSnippet of [
   "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
   "sha256sum --check",
   "scan source --offline -L package-lock.json",
+  "node scripts/check-paths.mjs",
   "npm run typecheck",
   "npm run format:check",
   "npm run lint",
