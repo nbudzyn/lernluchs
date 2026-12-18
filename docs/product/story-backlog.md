@@ -198,6 +198,15 @@ Lernstand und Abenteuer unverändert in ihrer bisherigen Fortschrittslogik.
 Zieltermine, Erfolgsbewertungen, eigene Zielkataloge und Synchronisation sind
 außerhalb dieser Story.
 
+### GUI
+Die GUI soll die professionelle Designsprache von Lernluchs konsequent fortführen. Besonderen Wert lege ich auf visuelle Konsistenz, klare Informationshierarchie, ausgewogene Proportionen, typografische Präzision, harmonisches Spacing und eine durchgängige Ikonografie. Die Oberfläche soll hochwertig, intuitiv bedienbar und platzsparend sein. Desktop- und Mobilansicht sollen wie aus einem Guss wirken.
+
+Lass vor der Implementierung drei unabhängige Subagenten jeweils einen eigenständigen Designvorschlag als realistische High-Fidelity-Mockups (Fake-Screenshots) erstellen. Die Entwürfe sollen sich konzeptionell unterscheiden und jeweils nahtlos in die bestehende Anwendung einfügen.
+
+Präsentiere die drei Varianten zum direkten Vergleich mit einer kurzen Bewertung und deiner Empfehlung.
+
+Erst nach meiner ausdrücklichen Designfreigabe implementieren.
+
 ## Projektumsetzungen in Themen und Architektur-Abenteuer berücksichtigen
 
 Als Lernender möchte ich meine Projektanwendungen im Thema wiederfinden und
@@ -267,6 +276,15 @@ löst das Löschen eines Projekts keinen Schreibvorgang im Lernstand aus.
    prüfen. Auf Speichergrenzen prüfen, indem eine Projektänderung ausschließlich
    den Projektspeicher und eine manuelle Änderung nur den Lernstand verändert.
 
+### GUI
+Die GUI soll die professionelle Designsprache von Lernluchs konsequent fortführen. Besonderen Wert lege ich auf visuelle Konsistenz, klare Informationshierarchie, ausgewogene Proportionen, typografische Präzision, harmonisches Spacing und eine durchgängige Ikonografie. Die Oberfläche soll hochwertig, intuitiv bedienbar und platzsparend sein. Desktop- und Mobilansicht sollen wie aus einem Guss wirken.
+
+Lass vor der Implementierung drei unabhängige Subagenten jeweils einen eigenständigen Designvorschlag als realistische High-Fidelity-Mockups (Fake-Screenshots) erstellen. Die Entwürfe sollen sich konzeptionell unterscheiden und jeweils nahtlos in die bestehende Anwendung einfügen.
+
+Präsentiere die drei Varianten zum direkten Vergleich mit einer kurzen Bewertung und deiner Empfehlung.
+
+Erst nach meiner ausdrücklichen Designfreigabe implementieren.
+
 ## Kreativitätstechnik Bisoziation
 
 Wie kann Lernluchs aus seinem wachsenden, redaktionell geprüften Themenbestand
@@ -330,6 +348,15 @@ Liste darf leer bleiben.
 Der Entwickler wählt anhand der Nummern aus. Nur ausgewählte Ideen als
 prüfbare User Stories in Umsetzungsreihenfolge ins Backlog aufnehmen.
 Die Funktionen selbst sind nicht Teil dieses Auftrags.
+
+### GUI
+Die GUI soll die professionelle Designsprache von Lernluchs konsequent fortführen. Besonderen Wert lege ich auf visuelle Konsistenz, klare Informationshierarchie, ausgewogene Proportionen, typografische Präzision, harmonisches Spacing und eine durchgängige Ikonografie. Die Oberfläche soll hochwertig, intuitiv bedienbar und platzsparend sein. Desktop- und Mobilansicht sollen wie aus einem Guss wirken.
+
+Lass vor der Implementierung drei unabhängige Subagenten jeweils einen eigenständigen Designvorschlag als realistische High-Fidelity-Mockups (Fake-Screenshots) erstellen. Die Entwürfe sollen sich konzeptionell unterscheiden und jeweils nahtlos in die bestehende Anwendung einfügen.
+
+Präsentiere die drei Varianten zum direkten Vergleich mit einer kurzen Bewertung und deiner Empfehlung.
+
+Erst nach meiner ausdrücklichen Designfreigabe implementieren.
 
 ## Worktree-Guard portabel und manipulationsgeschützt installieren
 
