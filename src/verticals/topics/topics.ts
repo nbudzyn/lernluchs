@@ -1,3 +1,4 @@
+import { PracticeGoalFocus } from "./topicContract";
 import { learningPaths } from "./learningPaths";
 import type { Topics } from "./topicContract";
 
@@ -5,7 +6,7 @@ import type { Topics } from "./topicContract";
 // Quellen: Die exakte URL identifiziert lokale Gelesen/Gehört/Gesehen-Markierungen.
 // Andere Inhalte brauchen eine neue URL, sonst übernehmen sie vorhandene Markierungen.
 export const topics: Topics = {
-  version: "18",
+  version: "19",
   items: [
     {
       id: "human-ai-responsibility",
@@ -15,6 +16,8 @@ export const topics: Topics = {
           title: "Zweck und Verantwortung",
           practiceGoal:
             "Zweck, Grenzen und Verantwortlichkeiten für den KI-Einsatz geklärt",
+          rank: 19,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["human-ai-responsibility"],
         },
         {
@@ -22,6 +25,8 @@ export const topics: Topics = {
           title: "Menschliche Kontrolle",
           practiceGoal:
             "Prüfkriterien und menschliche Kontrolle für KI-Ergebnisse festgelegt",
+          rank: 24,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["human-ai-responsibility"],
         },
       ],
@@ -139,17 +144,21 @@ export const topics: Topics = {
       id: "problem-understanding-and-change-boundaries",
       subtopics: [
         {
-          id: "discovery",
-          title: "Ziel und Nutzen",
+          id: "agent-scope",
+          title: "Umfang und Abnahme",
           practiceGoal:
-            "Zielgruppe, Bedarf und gewünschtes Ergebnis vor dem Coding geklärt",
+            "Umfang, Nicht-Ziele und prüfbare Abnahme mit der KI geklärt",
+          rank: 1,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["problem-understanding-and-change-boundaries"],
         },
         {
-          id: "scope-and-acceptance",
-          title: "Umfang und Abnahme",
+          id: "agent-brief",
+          title: "Ziel und Nutzen",
           practiceGoal:
-            "Änderungsumfang, Nicht-Ziele und prüfbare Abnahme vereinbart",
+            "Vor dem KI-Auftrag Zielgruppe, Bedarf und gewünschtes Ergebnis geklärt",
+          rank: 8,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["problem-understanding-and-change-boundaries"],
         },
       ],
@@ -163,7 +172,7 @@ export const topics: Topics = {
         coreConcept:
           "Vor dem Coding klärt ein gezieltes Gespräch Zielgruppe, Nutzen, gewünschtes Ergebnis, Beispiele und bekannte Fakten sowie erlaubten Umfang, Nicht-Ziele, prüfbare Akzeptanzkriterien und ein überprüfbares Ende. Bei Unsicherheit werden die entscheidungsrelevanten Fragen zuerst gestellt; fehlender Nutzen kann zum Abbruch führen.",
         javaWebUse:
-          "Vor einer neuen oder geänderten Spring-API werden betroffene Aufrufer, erlaubte Antworten, Fehlerfälle und Abnahme mit dem Auftraggeber besprochen. API-Spezifikation, betroffene fachliche Module, Sicherheitsgrenzen und Regressionstests halten den Änderungsumfang fest. Ein Interview-Skill wie grill-with-docs kann das Gespräch führen und gemeinsam verwendete Fachbegriffe sowie Entscheidungen in Glossar und ADRs festhalten; wayfinder zerlegt größere Vorhaben in voneinander abhängige Entscheidungen. Vincents Superpowers-Ansatz vom Oktober 2026 ergänzt das Interview: den Bedarf zuerst zurückspiegeln und den Prozess danach bemessen. Für einen kleinen API-Fix reicht eine kurze Vereinbarung; eine neue Bestellfunktion braucht geklärte Fachregeln und ein Design.",
+          "Vor einer neuen oder geänderten Spring-API werden betroffene Aufrufer, erlaubte Antworten, Fehlerfälle und Abnahme mit dem Auftraggeber besprochen. API-Spezifikation, betroffene fachliche Module, Sicherheitsgrenzen und Regressionstests halten den Änderungsumfang fest. Ein Interview-Skill wie grill-with-docs kann das Gespräch führen und gemeinsam verwendete Fachbegriffe sowie Entscheidungen in Glossar und ADRs festhalten; wayfinder zerlegt größere Vorhaben in voneinander abhängige Entscheidungen. Vincents Superpowers-Ansatz vom Oktober 2026 ergänzt das Interview: den Bedarf zuerst zurückspiegeln und den Prozess danach bemessen. Für einen kleinen API-Fix reicht eine kurze Vereinbarung; eine neue Bestellfunktion braucht geklärte Fachregeln und ein Design. Vor dem KI-Auftrag benennt das Team den betroffenen Nutzer, sein Problem und ein beobachtbares Ergebnis. Der Agent soll den Umfang und ausdrücklich ausgeschlossene Änderungen wiedergeben.",
         boundary:
           "Diese Klärung ist kein schwerer Prozess für jeden Tippfehler und keine verpflichtende lange Brainstorming-Runde. Bei kleinen, eindeutig isolierten Korrekturen reicht eine entsprechend kleine Prüfung; ungeklärte Fachregeln dürfen nicht geraten werden.",
       },
@@ -365,17 +374,21 @@ export const topics: Topics = {
       id: "domain-language-and-complexity",
       subtopics: [
         {
-          id: "domain-language",
+          id: "agent-vocabulary",
           title: "Gemeinsame Fachsprache",
           practiceGoal:
-            "Fachbegriffe in Gespräch, Spec, Code und Tests vereinheitlicht",
+            "Begriffe im KI-Auftrag mit Fachgespräch, Spec, Code und Tests abgeglichen",
+          rank: 15,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["domain-language-and-complexity"],
         },
         {
-          id: "simple-responsibilities",
-          title: "Begrenzte Komplexität",
+          id: "module-scope",
+          title: "Modulzuständigkeiten im Auftrag",
           practiceGoal:
-            "Verantwortlichkeiten abgegrenzt und vorhandene Funktionen gezielt wiederverwendet",
+            "Den KI-Änderungsauftrag auf klar abgegrenzte Modulzuständigkeiten beschränkt",
+          rank: 34,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["domain-language-and-complexity"],
         },
       ],
@@ -389,7 +402,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein Team klärt Begriffe im abgegrenzten Fachkontext und nutzt dieselben Namen in Gespräch, Spec, Code und Tests. Verantwortlichkeiten werden so geschnitten, dass die wichtigen Entscheidungen nachvollziehbar bleiben. Wiederverwendung vorhandener Funktionen und Schnittstellen hält die Lösung klein. Neue Abstraktionen oder Abhängigkeiten entstehen für einen konkreten Bedarf, nicht vorsorglich.",
         javaWebUse:
-          "In einer Java-Bestellstrecke heißen Status und Aktionen in Controller, Service, Tests und Glossar gleich; ein zu großes Modul wird entlang fachlicher Verantwortungen geteilt. Bei einem Datumsfeld verwendet das Team eine passende vorhandene Browserfunktion, bevor es eine zusätzliche Bibliothek einführt. Ponytail bündelt solche Regeln als Agentenanweisung.",
+          "In einer Java-Bestellstrecke heißen Status und Aktionen in Controller, Service, Tests und Glossar gleich; ein zu großes Modul wird entlang fachlicher Verantwortungen geteilt. Bei einem Datumsfeld verwendet das Team eine passende vorhandene Browserfunktion, bevor es eine zusätzliche Bibliothek einführt. Ponytail bündelt solche Regeln als Agentenanweisung. Im Auftrag an die KI steht, welches Modul den Begriff definiert. Ein Blick in den Diff zeigt, ob die neue Regel dort geblieben ist.",
         boundary:
           "Eine feste Zahl von Klassen, Methoden oder Begriffen ist kein Architekturgesetz. Unterschiedliche Kontexte dürfen denselben Ausdruck verschieden definieren, wenn die Grenze sichtbar ist.",
       },
@@ -494,17 +507,21 @@ export const topics: Topics = {
       id: "design-and-legacy-specification",
       subtopics: [
         {
-          id: "observed-behavior",
+          id: "verify-ai-claims",
           title: "Beobachtetes Verhalten",
           practiceGoal:
-            "Bestehendes Verhalten untersucht und von Annahmen getrennt",
+            "Behauptungen der KI über bestehendes Verhalten am laufenden System oder an Tests geprüft",
+          rank: 2,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["design-and-legacy-specification"],
         },
         {
-          id: "design-sketch",
+          id: "ai-sketch",
           title: "Lösungsskizze",
           practiceGoal:
-            "Datenstrukturen, Pseudocode und Gegenbeispiele skizziert",
+            "Mit der KI Datenstrukturen, Pseudocode und Gegenbeispiele skizziert",
+          rank: 31,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["design-and-legacy-specification"],
         },
       ],
@@ -519,7 +536,7 @@ export const topics: Topics = {
         coreConcept:
           "Beobachtungen aus Code, Tests, Anwenderbeobachtung und Fachgespräch werden getrennt von Annahmen festgehalten. Für riskante Änderungen skizzieren Datenstrukturen, Pseudocode und Gegenbeispiele die beabsichtigte Lösung.",
         javaWebUse:
-          "Vor dem Ersatz einer Java-Berechnungsroutine werden repräsentative Ein- und Ausgaben aufgenommen und als Regressionstests festgehalten; erst danach wird die neue Struktur entworfen. Majors betont beobachtetes Verhalten als zusätzliche Grundlage: Charakterisierungstests und Capture/Replay können vorhandene Erwartungen vor einer Migration sichtbar machen. Für einen Spring-Dienst lassen sich bereinigte Beispielanfragen gegen alte und neue Implementierung vergleichen. Das ist eine redaktionelle Übertragung ihrer Betriebsperspektive; Beobachtung beweist nicht, dass das Altverhalten fachlich richtig ist. Nik Malykhin beschreibt im Juli 2026 die Wiederherstellung alter Java-Bestandssoftware: zunächst einen reproduzierbaren Ausgangszustand schaffen und prüfen, ob Tests den echten Netzwerkpfad abdecken. Danach folgen begrenzte Änderungen an Build, Tests und Code. Das ergänzt sowohl die Weiterentwicklung als auch eine Technologiemigration.",
+          "Vor dem Ersatz einer Java-Berechnungsroutine werden repräsentative Ein- und Ausgaben aufgenommen und als Regressionstests festgehalten; erst danach wird die neue Struktur entworfen. Majors betont beobachtetes Verhalten als zusätzliche Grundlage: Charakterisierungstests und Capture/Replay können vorhandene Erwartungen vor einer Migration sichtbar machen. Für einen Spring-Dienst lassen sich bereinigte Beispielanfragen gegen alte und neue Implementierung vergleichen. Das ist eine redaktionelle Übertragung ihrer Betriebsperspektive; Beobachtung beweist nicht, dass das Altverhalten fachlich richtig ist. Nik Malykhin beschreibt im Juli 2026 die Wiederherstellung alter Java-Bestandssoftware: zunächst einen reproduzierbaren Ausgangszustand schaffen und prüfen, ob Tests den echten Netzwerkpfad abdecken. Danach folgen begrenzte Änderungen an Build, Tests und Code. Das ergänzt sowohl die Weiterentwicklung als auch eine Technologiemigration. Behauptet die KI, leere Trefferlisten seien Fehler, prüft das Team diese Annahme mit einem bestehenden Test. Erst dann skizziert es mit der KI die neue Fallunterscheidung.",
         boundary:
           "Eine von KI erzeugte Spezifikation bleibt eine Hypothese, bis sie gegen Systemverhalten und Fachwissen geprüft wurde. Beobachtetes Altverhalten kann Fehler enthalten; Fachleute entscheiden, was erhalten bleiben soll. Ein einzelner Restaurierungsbericht belegt keine allgemeine Beschleunigung. GOAP ist ein Planungsmodell, kein Standard für jede Webänderung.",
       },
@@ -668,17 +685,21 @@ export const topics: Topics = {
       id: "standards-and-constraint-rationale",
       subtopics: [
         {
-          id: "applicable-rules",
+          id: "agent-guidance",
           title: "Geltende Regeln",
           practiceGoal:
-            "Standards und Projektregeln mit Zweck, Geltungsbereich und Fundstelle festgehalten",
+            "Für den Agenten Zweck, Geltungsbereich und Fundstelle der Projektregeln dokumentiert",
+          rank: 20,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["standards-and-constraint-rationale"],
         },
         {
-          id: "enforced-constraints",
+          id: "agent-rule-check",
           title: "Prüfbare Einschränkungen",
           practiceGoal:
-            "Technisch ausdrückbare Einschränkungen durch automatisierte Prüfungen abgesichert",
+            "Automatisch geprüft, ob der Agent die technischen Projektregeln eingehalten hat",
+          rank: 28,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["standards-and-constraint-rationale"],
         },
       ],
@@ -692,7 +713,7 @@ export const topics: Topics = {
         coreConcept:
           "Für den konkreten Einsatz werden passende Anforderungen ausgewählt und mit Zweck, Geltungsbereich und prüfbarem Verhalten verbunden. Einschränkungen nennen die Gefahr, die sie verhindern sollen. Auch projektspezifische Konventionen sind Referenzen: Das Team benennt ihre verbindliche Fundstelle und den Grund der Regel. Technisch ausdrückbare Regeln werden automatisiert abgesichert.",
         javaWebUse:
-          "Für einen öffentlichen Spring-Endpunkt wird eine passende ASVS-Anforderung zu Zugriffsschutz gewählt und durch einen Integrationstest geprüft. Ein ArchUnit-Test sichert die vereinbarte Modulgrenze: Fachliche vertikale Module greifen nur über freigegebene Schnittstellen aufeinander zu. Ein Format- oder Typcheck sichert weitere festgeschriebene Konventionen.",
+          "Für einen öffentlichen Spring-Endpunkt wird eine passende ASVS-Anforderung zu Zugriffsschutz gewählt und durch einen Integrationstest geprüft. Ein ArchUnit-Test sichert die vereinbarte Modulgrenze: Fachliche vertikale Module greifen nur über freigegebene Schnittstellen aufeinander zu. Ein Format- oder Typcheck sichert weitere festgeschriebene Konventionen. Der Agent erhält die Fundstelle und den Grund jeder einschlägigen Regel. Nach seiner Änderung prüft der Build die technisch messbaren Grenzen.",
         boundary:
           "ASVS ist ein Anforderungskatalog, kein Nachweis, dass ein System sicher ist. Version und der gewählte Prüfumfang müssen zum Projekt passen.",
       },
@@ -833,7 +854,9 @@ export const topics: Topics = {
           id: "counterchecks",
           title: "Unabhängige Gegenprüfung",
           practiceGoal:
-            "KI-Aussagen risikogerecht an Originalquellen, Tests und Gegenbeispielen geprüft",
+            "KI-Aussagen je nach Risiko an Originalquellen, Tests und Gegenbeispielen geprüft",
+          rank: 9,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["llm-fallibility-and-counterchecks"],
         },
       ],
@@ -990,17 +1013,21 @@ export const topics: Topics = {
       id: "project-documentation-and-checklists",
       subtopics: [
         {
-          id: "linked-knowledge",
-          title: "Gezielte Dokumentation",
+          id: "agent-done",
+          title: "Fertigkriterien",
           practiceGoal:
-            "Anleitung, Referenz und Erklärung in kurzen verlinkten Dokumenten getrennt",
+            "Eine Definition of Done mit Pflichtprüfungen für den KI-Auftrag genutzt",
+          rank: 14,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["project-documentation-and-checklists"],
         },
         {
-          id: "definition-of-done",
-          title: "Fertigkriterien",
+          id: "linked-knowledge",
+          title: "Gezielte Dokumentation",
           practiceGoal:
-            "Eine konkrete Definition of Done mit erforderlichen Prüfungen verwendet",
+            "Anleitung, Referenz und Erklärung getrennt verlinkt, damit der Agent gezielt nachschlagen kann",
+          rank: 40,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["project-documentation-and-checklists"],
         },
       ],
@@ -1014,7 +1041,7 @@ export const topics: Topics = {
         coreConcept:
           "Kurze, verlinkte Dokumente trennen Anleitung, Referenz und Erklärung. Eine konkrete Definition of Done nennt die nötigen Prüfungen; flüchtige Arbeitsnotizen werden nicht ungeprüft zu dauerhaften Regeln.",
         javaWebUse:
-          "Ein Java-/Web-Team verlinkt aus AGENTS.md auf Build- und Architekturhinweise und hält für eine Änderung Abnahme, Tests und Review in einer kleinen Spec fest. Ein privater Zettelkasten hält je Notiz eine verständliche Erkenntnis mit eigener Überschrift und verlinkten Belegen fest. Ein Index erschließt Zusammenhänge; eine Zettel-App ist dafür austauschbar. Das Devlog hält dagegen zeitlich geordnet Versuche und Entscheidungen fest. Für die gültige Projektregel gibt es eine maßgebliche Fundstelle; Kopien und automatisch erzeugte Wikis verweisen darauf. Persönliche Lernnotizen werden nicht ungefragt zu öffentlicher Projektdokumentation.",
+          "Ein Java-/Web-Team verlinkt aus AGENTS.md auf Build- und Architekturhinweise und hält für eine Änderung Abnahme, Tests und Review in einer kleinen Spec fest. Ein privater Zettelkasten hält je Notiz eine verständliche Erkenntnis mit eigener Überschrift und verlinkten Belegen fest. Ein Index erschließt Zusammenhänge; eine Zettel-App ist dafür austauschbar. Das Devlog hält dagegen zeitlich geordnet Versuche und Entscheidungen fest. Für die gültige Projektregel gibt es eine maßgebliche Fundstelle; Kopien und automatisch erzeugte Wikis verweisen darauf. Persönliche Lernnotizen werden nicht ungefragt zu öffentlicher Projektdokumentation. Der Auftrag verweist auf die passende Anleitung und nennt die Prüfungen, deren Ergebnisse der Agent vor der Übergabe vorlegen soll.",
         boundary:
           "Eine Checkliste ersetzt weder fachliche Entscheidung noch Test. Eine automatische Wiki-Zusammenfassung braucht einen verantwortlichen Besitzer, um aktuell zu bleiben.",
       },
@@ -1197,10 +1224,12 @@ export const topics: Topics = {
       id: "open-knowledge-format",
       subtopics: [
         {
-          id: "knowledge-bundle",
+          id: "agent-bundle",
           title: "Versioniertes Fachwissen",
           practiceGoal:
-            "Fachwissen mit Quellen und Metadaten als versioniertes OKF-Bundle strukturiert",
+            "Dem Agenten versioniertes Fachwissen mit Quellen und Metadaten als OKF-Bundle bereitgestellt",
+          rank: 109,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["open-knowledge-format"],
         },
       ],
@@ -1214,7 +1243,7 @@ export const topics: Topics = {
         coreConcept:
           "Open Knowledge Format beschreibt Wissenseinheiten als Markdown mit YAML-Metadaten und Quellenverweisen. Die aktuelle Spec 0.3 wird im Repository open-knowledge-format/open-knowledge-format gepflegt; das frühere GoogleCloudPlatform-Repository ist abgekündigt. Ein Bundle lässt sich versionieren und von Menschen sowie Werkzeugen lesen.",
         javaWebUse:
-          "Für einen bestehenden Java-Webdienst hält ein Bundle API-Begriffe, Herkunft und Gültigkeit fachlicher Aussagen fest. Bei der Migration von 0.2 auf 0.3 werden relative Links von der jeweiligen Datei aus aufgelöst; Prüfereignisse zählen nur, wenn sie mindestens so neu wie generated.at sind. Ändert ein Agent den Inhalt nach der menschlichen Prüfung, gilt diese Prüfung nicht für die neue Fassung.",
+          "Für einen bestehenden Java-Webdienst hält ein Bundle API-Begriffe, Herkunft und Gültigkeit fachlicher Aussagen fest. Bei der Migration von 0.2 auf 0.3 werden relative Links von der jeweiligen Datei aus aufgelöst; Prüfereignisse zählen nur, wenn sie mindestens so neu wie generated.at sind. Ändert ein Agent den Inhalt nach der menschlichen Prüfung, gilt diese Prüfung nicht für die neue Fassung. Das Team stellt dem Agenten das freigegebene Bundle bereit und prüft, auf welche Fassung sich seine Antwort stützt.",
         boundary:
           "OKF ist nur bei wirklichem Pflegebedarf sinnvoll. Es ersetzt weder ausführbare Tests noch API-Schemata. Vertrauensmetadaten sind Hinweise, keine Zugriffskontrolle; ein abgelaufener Prüftermin beweist keinen fachlichen Fehler.",
       },
@@ -1321,13 +1350,18 @@ export const topics: Topics = {
         {
           id: "project-instructions",
           title: "Dauerhafte Projektanweisungen",
-          practiceGoal: "AGENTS.md in einem Projekt verwendet",
+          practiceGoal: "AGENTS.md für einen konkreten Agentenauftrag genutzt",
+          rank: 10,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["agents-md"],
         },
         {
           id: "linked-rules",
           title: "Bedarfsgerecht geladene Regeln",
-          practiceGoal: "Projektregeln gezielt aus AGENTS.md ausgelagert",
+          practiceGoal:
+            "Projektregeln aus AGENTS.md in gezielt verlinkte Dokumente ausgelagert",
+          rank: 35,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["agents-md"],
         },
       ],
@@ -1442,10 +1476,12 @@ export const topics: Topics = {
       id: "ears-requirements",
       subtopics: [
         {
-          id: "requirement-patterns",
+          id: "agent-ears",
           title: "Prüfbare Anforderungen",
           practiceGoal:
-            "Anforderungen mit passenden EARS-Satzmustern präzisiert",
+            "Anforderungen für den Agenten mit passenden EARS-Satzmustern präzisiert",
+          rank: 68,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["ears-requirements"],
         },
       ],
@@ -1459,7 +1495,7 @@ export const topics: Topics = {
         coreConcept:
           "EARS (Easy Approach to Requirements Syntax) nutzt wenige Satzmuster, etwa „When <Auslöser>, the system shall <Verhalten>“, um Bedingungen und erwartetes Verhalten klarzumachen.",
         javaWebUse:
-          "Für eine Web-API kann ein Kriterium lauten: „When a request lacks authorization, the system shall return HTTP 401“; daraus ergibt sich ein konkreter Integrationstest.",
+          "Für eine Web-API kann ein Kriterium lauten: „When a request lacks authorization, the system shall return HTTP 401“; daraus ergibt sich ein konkreter Integrationstest. Der Agent erhält den EARS-Satz als Abnahmekriterium. Sein Test muss Auslöser und erwartete Reaktion zeigen.",
         boundary:
           "Ein Satzmuster entdeckt keine fehlenden Fachregeln und ersetzt weder gemeinsame Begriffsarbeit noch Tests für alle Randfälle.",
       },
@@ -1538,17 +1574,21 @@ export const topics: Topics = {
       id: "research-plan-tasks",
       subtopics: [
         {
-          id: "research",
-          title: "Fakten und offene Fragen",
+          id: "agent-tasks",
+          title: "Plan und Umsetzungsschritte",
           practiceGoal:
-            "Rechercheergebnisse mit geprüften Fakten und offenen Fragen festgehalten",
+            "Entscheidungen und Prüfungen in überprüfbare Agentenaufgaben übersetzt",
+          rank: 11,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["research-plan-tasks"],
         },
         {
-          id: "plan-and-tasks",
-          title: "Plan und Umsetzungsschritte",
+          id: "research",
+          title: "Fakten und offene Fragen",
           practiceGoal:
-            "Entscheidungen und Prüfnachweise geplant und in überprüfbare Tasks zerlegt",
+            "Bei der KI-Recherche geprüfte Fakten und offene Fragen festgehalten",
+          rank: 18,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["research-plan-tasks"],
         },
       ],
@@ -1562,7 +1602,7 @@ export const topics: Topics = {
         coreConcept:
           "In der Recherche werden überprüfte Fakten und offene Fragen gesammelt; ein Plan dokumentiert Entscheidungen und Prüfnachweise; Tasks zerlegen die Umsetzung in überprüfbare Schritte.",
         javaWebUse:
-          "Vor einem Umbau eines React-Frontends werden vorhandene Datenflüsse untersucht, der erlaubte Komponentenumbau geplant und anschließend Tests sowie kleine Implementierungsschritte als Tasks notiert. Boris Tane beschreibt research.md, einen schriftlichen Plan und einen wiederholten Annotation Loop: Menschen kommentieren Annahmen und Entscheidungen, bevor die Umsetzung beginnt. Functional Intent nennt das beabsichtigte Fachverhalten; Traceability verbindet dessen Anforderungen mit Planpunkten, Änderungen und Prüfnachweisen. Prompt Coaching macht Ergebnis, Verwendung und Abbruchkriterium explizit, statt eine Prozentzahl für vermeintliche Sicherheit zu verlangen. Ein Tracer Bullet setzt einen schmalen Ablauf vom HTTP-Aufruf bis zum beobachtbaren Ergebnis um; das prüft den Lösungsweg früh und ist kein Vorab-Bau aller technischen Schichten.",
+          "Vor einem Umbau eines React-Frontends werden vorhandene Datenflüsse untersucht, der erlaubte Komponentenumbau geplant und anschließend Tests sowie kleine Implementierungsschritte als Tasks notiert. Boris Tane beschreibt research.md, einen schriftlichen Plan und einen wiederholten Annotation Loop: Menschen kommentieren Annahmen und Entscheidungen, bevor die Umsetzung beginnt. Functional Intent nennt das beabsichtigte Fachverhalten; Traceability verbindet dessen Anforderungen mit Planpunkten, Änderungen und Prüfnachweisen. Prompt Coaching macht Ergebnis, Verwendung und Abbruchkriterium explizit, statt eine Prozentzahl für vermeintliche Sicherheit zu verlangen. Ein Tracer Bullet setzt einen schmalen Ablauf vom HTTP-Aufruf bis zum beobachtbaren Ergebnis um; das prüft den Lösungsweg früh und ist kein Vorab-Bau aller technischen Schichten. Jede Aufgabe für den Agenten nennt die betroffene Stelle, die Entscheidung und den erwarteten Prüfnachweis.",
         boundary:
           "Die Reihenfolge ist eine anpassbare Arbeitshilfe, kein Wasserfallgesetz: Neue Erkenntnisse dürfen Rechercheergebnisse und Plan aktualisieren, bevor weiter implementiert wird.",
       },
@@ -1721,14 +1761,27 @@ export const topics: Topics = {
           id: "focused-context",
           title: "Gezielter Kontext",
           practiceGoal:
-            "Relevante Ausschnitte gesucht und mit Fundstellen verdichtet",
+            "Relevante Ausschnitte mit Fundstellen für die KI zusammengefasst",
+          rank: 3,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["context-selection-and-reset"],
         },
         {
-          id: "context-reset",
-          title: "Neu geordneter Kontext",
+          id: "reconcile-context",
+          title: "Widersprüche im KI-Kontext",
           practiceGoal:
-            "Widersprüche geprüft und unabhängige Aufgaben in getrennten Kontexten bearbeitet",
+            "Widersprüchliche Angaben im KI-Kontext erkannt und bereinigt",
+          rank: 25,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["context-selection-and-reset"],
+        },
+        {
+          id: "fresh-task",
+          title: "Getrennter Aufgabenkontext",
+          practiceGoal:
+            "Für eine unabhängige Aufgabe einen neuen KI-Kontext begonnen",
+          rank: 26,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["context-selection-and-reset"],
         },
       ],
@@ -1742,7 +1795,7 @@ export const topics: Topics = {
         coreConcept:
           "Relevante Ausschnitte werden gezielt gesucht. Ergebnisse werden knapp mit Fundstellen verdichtet und bei Widersprüchen neu geprüft. Unabhängige Aufgaben können in getrennten Kontexten bearbeitet werden.",
         javaWebUse:
-          "Für einen Spring-Fehler werden nur Endpunkt, aufgerufener Service und passende Tests gelesen; nach einem falschen Ansatz wird der geprüfte Stand neu zusammengefasst. Horthy beschreibt bewusste Verdichtung: Recherche mit Fundstellen abschließen, einen geprüften Designstand festhalten und die Umsetzung in einem frischen Kontext darauf aufbauen. Bei einer Spring-Migration bleibt so die entschiedene API-Regel erhalten, während verworfene Ansätze nicht den nächsten Lauf bestimmen. Seine Token-Grenzwerte sind Erfahrungswerte, keine allgemeine technische Grenze.",
+          "Für einen Spring-Fehler werden nur Endpunkt, aufgerufener Service und passende Tests gelesen; nach einem falschen Ansatz wird der geprüfte Stand neu zusammengefasst. Horthy beschreibt bewusste Verdichtung: Recherche mit Fundstellen abschließen, einen geprüften Designstand festhalten und die Umsetzung in einem frischen Kontext darauf aufbauen. Bei einer Spring-Migration bleibt so die entschiedene API-Regel erhalten, während verworfene Ansätze nicht den nächsten Lauf bestimmen. Seine Token-Grenzwerte sind Erfahrungswerte, keine allgemeine technische Grenze. Widersprechen sich zwei Angaben zur API, ersetzt das Team die veraltete Aussage durch den geprüften Befund. Für eine unabhängige Aufgabe eröffnet es einen neuen Chat.",
         boundary:
           "Durch Compaction können Details verloren gehen. Ein Kontext-Reset ersetzt weder Quellprüfung noch technische Isolation von Dateien, Rechten und Diensten. Prompting ist außerdem modellabhängig: Die Leitfäden für Claude Fable 5 und Opus 5 unterscheiden sich etwa bei langen Aufgaben und zusätzlicher Überprüfung. Umfang und gewünschte Antwortlänge passend zum verwendeten Modell formulieren; vereinbarte Pflichtprüfungen bleiben verbindlich.",
       },
@@ -1882,10 +1935,30 @@ export const topics: Topics = {
       id: "java-ai-applications",
       subtopics: [
         {
+          id: "validated-output",
+          title: "Validierte Ausgabe",
+          practiceGoal:
+            "KI-Antworten in einem vorgegebenen Datenformat entgegengenommen und automatisch validiert",
+          rank: 75,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["java-ai-applications"],
+        },
+        {
+          id: "provider-sdk",
+          title: "Direkter Modellzugriff",
+          practiceGoal:
+            "Eine begrenzte Modellanbindung über ein Anbieter-SDK umgesetzt",
+          rank: 99,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["java-ai-applications"],
+        },
+        {
           id: "spring-ai",
           title: "Spring-AI-Integration",
           practiceGoal:
             "Modellzugriff, Tools und Kontext mit Spring AI integriert",
+          rank: 100,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["spring-ai:java-ai-applications"],
         },
         {
@@ -1893,31 +1966,40 @@ export const topics: Topics = {
           title: "LangChain4j-Integration",
           practiceGoal:
             "Modellzugriff, Tools und Kontext mit LangChain4j integriert",
+          rank: 101,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["langchain4j:java-ai-applications"],
         },
         {
-          id: "provider-sdk",
-          title: "Direkter Modellzugriff",
+          id: "conversation-context",
+          title: "Gesprächskontext",
           practiceGoal:
-            "Eine begrenzte Modellanbindung mit einem Anbieter-SDK umgesetzt",
+            "Im eigenen Agentensystem den Gesprächskontext über mehrere KI-Anfragen hinweg erhalten",
+          rank: 102,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["java-ai-applications"],
+        },
+        {
+          id: "retrieve-passages",
+          title: "Dokumentstellen bereitstellen",
+          practiceGoal:
+            "Im eigenen Agentensystem relevante Dokumentenausschnitte für die Beantwortung einer Anfrage bereitgestellt",
+          rank: 103,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["java-ai-applications"],
         },
         {
           id: "spring-ai-alibaba",
           title: "Spring-AI-Alibaba-Integration",
-          practiceGoal: "Einen Agentenablauf mit Spring AI Alibaba integriert",
-          relevanceIds: ["java-ai-applications"],
-        },
-        {
-          id: "structured-memory-retrieval",
-          title: "Strukturierte Ausgabe, Memory und RAG",
           practiceGoal:
-            "Strukturierte Ausgabe, Memory und Retrieval passend zur KI-Funktion eingebunden",
+            "Einen konkreten Agentenablauf mit Spring AI Alibaba integriert",
+          rank: 116,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["java-ai-applications"],
         },
       ],
       subtopicCountReason:
-        "Alternative Java-Integrationen werden unabhängig angewendet; Ausgabe, Memory und RAG bilden den gemeinsamen Funktionsumfang.",
+        "Die Java-Integrationen sind Alternativen. Je nach Anwendung werden strukturierte Ausgabe, Gesprächskontext und Dokumentzugriff unabhängig davon benötigt.",
       title: "KI-Funktionen in Java-Webanwendungen bauen",
       everydayAnchor: "Mein Java-Dienst soll mit KI unsere Dokumente nutzen.",
       content: {
@@ -1927,7 +2009,7 @@ export const topics: Topics = {
         coreConcept:
           "Spring AI und LangChain4j verbinden Modellzugriff mit Tools, strukturierter Ausgabe, Memory und Retrieval-Augmented Generation (RAG). Spring AI organisiert Toolschleifen über Advisors und integriert MCP-Server und -Clients. LangChain4j bietet AI Services und eine Quarkus-Integration. Ein direktes Anbieter-SDK passt für begrenzte API-Nutzung; Spring AI Alibaba ist eine weitere Integrationsoption für Agentenabläufe.",
         javaWebUse:
-          "Ein Support-Endpunkt sucht berechtigte Dokumentabschnitte, erzeugt eine Antwort mit Quellenbezug und validiert die Ausgabe. Seit 20. November 2026 ist Spring AI 2.1.0 stabil; 2.0.3 enthält Sicherheitskorrekturen für die vorherige Linie. Die Migration auf 2.1 erfolgt zusammen mit Spring Boot 4.2. Session Memory ersetzt die abgekündigte ChatMemory-API; bestehende Anwendungen prüfen Speicheradapter, Toolschleifen und Gesprächsverlauf mit eigenen Regressionstests. Streaming gibt erste Antwortteile über einen reaktiven Ablauf an die Weboberfläche weiter; Abbruch, Fehleranzeige und Abschluss werden ausdrücklich behandelt. Gesprächshistorie wird pro Nutzer beziehungsweise Sitzung isoliert und nur nach geklärter Speicherregel aufbewahrt. Prompt Chaining zerlegt einen bekannten Ablauf in feste Schritte; ein ReAct-artiger Agent wechselt dagegen zwischen Modellentscheidung, Toolaufruf und Beobachtung. Für aktualisierte Dokumente kann Change Data Capture (CDC) Änderungsereignisse an die Indexpflege liefern; Wiederholung, Löschung und Berechtigungsänderung müssen berücksichtigt werden. Aufbereitung, Hybrid Retrieval, Reranking und GraphRAG werden im eigenen RAG-Thema vertieft.",
+          "Ein Support-Endpunkt sucht berechtigte Dokumentabschnitte, erzeugt eine Antwort mit Quellenbezug und validiert die Ausgabe. Seit 20. November 2026 ist Spring AI 2.1.0 stabil; 2.0.3 enthält Sicherheitskorrekturen für die vorherige Linie. Die Migration auf 2.1 erfolgt zusammen mit Spring Boot 4.2. Session Memory ersetzt die abgekündigte ChatMemory-API; bestehende Anwendungen prüfen Speicheradapter, Toolschleifen und Gesprächsverlauf mit eigenen Regressionstests. Streaming gibt erste Antwortteile über einen reaktiven Ablauf an die Weboberfläche weiter; Abbruch, Fehleranzeige und Abschluss werden ausdrücklich behandelt. Gesprächshistorie wird pro Nutzer beziehungsweise Sitzung isoliert und nur nach geklärter Speicherregel aufbewahrt. Prompt Chaining zerlegt einen bekannten Ablauf in feste Schritte; ein ReAct-artiger Agent wechselt dagegen zwischen Modellentscheidung, Toolaufruf und Beobachtung. Für aktualisierte Dokumente kann Change Data Capture (CDC) Änderungsereignisse an die Indexpflege liefern; Wiederholung, Löschung und Berechtigungsänderung müssen berücksichtigt werden. Aufbereitung, Hybrid Retrieval, Reranking und GraphRAG werden im eigenen RAG-Thema vertieft. Für eine Rückfrage erhält das Modell den bisherigen Gesprächskontext und die passenden Dokumentstellen. Der Dienst prüft die Antwort vor der Weiterverarbeitung automatisch gegen das erwartete Datenformat.",
         boundary:
           "Strukturierte Ausgabe kann formal gültig und fachlich falsch sein; RAG braucht Berechtigungsfilter, Tools brauchen fachliche Kontrolle. ChatMemory wird erst in 3.0 entfernt; noch fehlende Session-Speicheradapter sind eine Migrationsgrenze. Das separate Spring AI Agent-Projekt ist für Anfang Dezember 2026 angekündigt. Verfügbare ChatClient-Toolschleifen sind davon zu unterscheiden; Frameworks und direkte SDKs sind keine vollständig austauschbaren Bausteine.",
       },
@@ -2200,31 +2282,58 @@ export const topics: Topics = {
           id: "document-preparation",
           title: "Dokumente aufbereiten",
           practiceGoal:
-            "Dokumente mit Struktur, Herkunft und passenden Abschnitten für die Suche aufbereitet",
+            "Dokumente mit Struktur, Herkunft und passenden Abschnitten für die KI-Suche aufbereitet",
+          rank: 83,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["rag-pipelines"],
+        },
+        {
+          id: "document-access",
+          title: "Dokumentzugriff",
+          practiceGoal:
+            "Geprüft, dass die KI nur Dokumente nutzt, auf die der Nutzer zugreifen darf",
+          rank: 84,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["rag-pipelines"],
+        },
+        {
+          id: "document-freshness",
+          title: "Änderungen und Löschungen",
+          practiceGoal:
+            "Geprüft, dass geänderte oder gelöschte Dokumente korrekt berücksichtigt werden",
+          rank: 85,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["rag-pipelines"],
+        },
+        {
+          id: "missing-evidence",
+          title: "Fehlende Belege",
+          practiceGoal: "Geprüft, dass die KI fehlende Belege kenntlich macht",
+          rank: 86,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["rag-pipelines"],
         },
         {
           id: "hybrid-retrieval",
           title: "Treffer auswählen",
           practiceGoal:
-            "Hybride Suche und Reranking anhand repräsentativer Dokumentenfragen verglichen",
+            "Hybride Suche und Reranking mit typischen Dokumentenfragen verglichen",
+          rank: 87,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["rag-pipelines"],
         },
         {
           id: "graph-retrieval",
           title: "Beziehungen erschließen",
           practiceGoal:
-            "Graphbasierte Suche für eine Frage über mehrere Dokumentbeziehungen gegen eine einfachere Suche abgewogen",
+            "Graphsuche für eine Beziehungsfrage mit einfacherer Suche verglichen",
+          rank: 110,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["graphrag:rag-pipelines"],
         },
-        {
-          id: "grounded-access",
-          title: "Berechtigte Belege",
-          practiceGoal:
-            "Quellenzugriff, Aktualisierung und Antworten ohne ausreichende Belege anhand konkreter Fälle geprüft",
-          relevanceIds: ["rag-pipelines"],
-        },
       ],
+      subtopicCountReason:
+        "Je nach Fehlerbild prüft das Team Zugriff, Aktualität oder fehlende Belege. Für die Suche stehen alternative Verfahren bis hin zur Graphsuche zur Wahl.",
       content: {
         language: "de",
         problem:
@@ -2232,7 +2341,7 @@ export const topics: Topics = {
         coreConcept:
           "Retrieval-Augmented Generation (RAG) ergänzt eine Modellanfrage um gezielt gefundene Belege. Die Pipeline bereitet Dokumente auf, bildet durch Chunking geeignete Abschnitte mit Herkunft und Metadaten, sucht Kandidaten und wählt den Kontext für die Antwort. Hybride Suche kombiniert lexikalische und semantische Treffer; Reranking bewertet die Kandidaten anschließend genauer. Ein Knowledge Graph beschreibt Entitäten und Beziehungen. GraphRAG kann solche Beziehungen und zusammengefasste Gruppen für übergreifende Fragen nutzen.",
         javaWebUse:
-          "Eine Spring-Anwendung lässt PDFs etwa mit Docling strukturiert aufbereiten und übernimmt Abschnitte mit Dokument-ID, Fassung, Seite und Zugriffsmerkmalen. Spring AI bindet Retrieval über Advisors ein; die Framework-Anbindung bleibt im Java-KI-Thema. Artikelnummern und natürlich formulierte Fragen prüfen unterschiedliche Suchfälle. Das Team vergleicht lexikalische, Vektor- und hybride Suche sowie Reranking am selben Fragensatz. Änderungen und Löschungen der maßgeblichen Quelldaten werden in den Index übernommen; ein veralteter Chunk darf keine aktuelle Regel ersetzen.",
+          "Eine Spring-Anwendung lässt PDFs etwa mit Docling strukturiert aufbereiten und übernimmt Abschnitte mit Dokument-ID, Fassung, Seite und Zugriffsmerkmalen. Spring AI bindet Retrieval über Advisors ein; die Framework-Anbindung bleibt im Java-KI-Thema. Artikelnummern und natürlich formulierte Fragen prüfen unterschiedliche Suchfälle. Das Team vergleicht lexikalische, Vektor- und hybride Suche sowie Reranking am selben Fragensatz. Änderungen und Löschungen der maßgeblichen Quelldaten werden in den Index übernommen; ein veralteter Chunk darf keine aktuelle Regel ersetzen. Das Team stellt dieselbe Frage mit und ohne Leserecht, wiederholt sie nach einer Löschung und prüft gesondert, ob die KI eine Beleglücke offen benennt.",
         boundary:
           "Doclings HybridChunker ist eine Methode zur Abschnittsbildung und keine hybride Suche. GraphRAG erfordert zusätzliche Extraktion, Indexpflege und Prüfungen; für einfache Nachschlagefragen kann eine gewöhnliche Suche genügen. Berechtigungen müssen vor der Weitergabe von Treffern und Kontext gelten. Eine zitierte Quelle beweist weder richtige Auslegung noch Aktualität. Fehlende Belege führen zu einer begrenzten Antwort oder Rückfrage; Suchqualität und Antwortqualität werden getrennt gemessen.",
       },
@@ -2338,14 +2447,18 @@ export const topics: Topics = {
           id: "routing-policy",
           title: "Routing und Rückfallroute",
           practiceGoal:
-            "Anfragen anhand von Fähigkeiten, Qualität, Latenz und Kosten passenden Modellen zugeordnet und eine Rückfallroute festgelegt",
+            "Modelle nach Fähigkeiten, Qualität, Latenz und Kosten zugeordnet und eine Rückfallroute festgelegt",
+          rank: 88,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["task-based-model-routing"],
         },
         {
           id: "decision-output",
           title: "Strukturierte Entscheidungen",
           practiceGoal:
-            "Eine strukturierte Modellauswahl aus vorgegebenen Optionen in der Anwendung verarbeitet",
+            "Eine strukturierte Auswahl aus vorgegebenen Modelloptionen verarbeitet",
+          rank: 89,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["task-based-model-routing"],
         },
       ],
@@ -2485,17 +2598,28 @@ export const topics: Topics = {
       id: "ai-content-provenance-and-disclosure",
       subtopics: [
         {
-          id: "provenance",
-          title: "Nachvollziehbare Herkunft",
-          practiceGoal:
-            "Herkunft und Bearbeitung digitaler Inhalte mit Content Credentials nachvollzogen",
+          id: "visible-disclosure",
+          title: "Sichtbarer KI-Hinweis",
+          practiceGoal: "KI-Beteiligung für die Nutzer sichtbar gekennzeichnet",
+          rank: 90,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["ai-content-provenance-and-disclosure"],
         },
         {
-          id: "disclosure",
-          title: "Erkennbare KI-Beteiligung",
+          id: "machine-marking",
+          title: "Maschinenlesbare KI-Markierung",
+          practiceGoal: "KI-generierte Inhalte maschinenlesbar gekennzeichnet",
+          rank: 107,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
+          relevanceIds: ["ai-content-provenance-and-disclosure"],
+        },
+        {
+          id: "provenance",
+          title: "Nachvollziehbare Herkunft",
           practiceGoal:
-            "Maschinenlesbare Markierung und sichtbare Offenlegung passend zum KI-Einsatz umgesetzt",
+            "Herkunft und Bearbeitung KI-generierter Inhalte mit Content Credentials nachvollzogen",
+          rank: 108,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["ai-content-provenance-and-disclosure"],
         },
       ],
@@ -2510,7 +2634,7 @@ export const topics: Topics = {
         coreConcept:
           "Content Credentials nach C2PA verknüpfen digitale Inhalte kryptografisch mit signierten Angaben zu Herkunft und Bearbeitung. Wasserzeichen oder Fingerprints können helfen, zugehörige Herkunftsdaten nach entfernten Metadaten wiederzufinden. Eine sichtbare Kennzeichnung erklärt die KI-Beteiligung für Menschen; maschinenlesbare Markierung und sichtbare Offenlegung erfüllen unterschiedliche Aufgaben. Der EU AI Act unterscheidet Anbieter generativer Systeme, die synthetische Ausgaben grundsätzlich maschinenlesbar erkennbar machen müssen, und Betreiber, die etwa Deepfakes und bestimmte Texte zu Angelegenheiten von öffentlichem Interesse offenlegen müssen. Auch die KI-Interaktion, etwa mit einem Chatbot, muss in den einschlägigen Fällen erkennbar sein.",
         javaWebUse:
-          "Ein Spring-/React-Publikationsablauf bewahrt Herkunftsdaten bei Upload, Bildverarbeitung und Download. Die Redaktion zeigt einen verständlichen Hinweis am betroffenen Inhalt und dokumentiert, wo KI eingesetzt wurde. Ein Support-Chat macht die KI-Interaktion beim ersten Kontakt kenntlich. Anbieter- und Betreiberrolle sowie die Art des Inhalts bestimmen, welche technische Markierung und Offenlegung für den konkreten Einsatz nötig sind.",
+          "Ein Spring-/React-Publikationsablauf bewahrt Herkunftsdaten bei Upload, Bildverarbeitung und Download. Die Redaktion zeigt einen verständlichen Hinweis am betroffenen Inhalt und dokumentiert, wo KI eingesetzt wurde. Ein Support-Chat macht die KI-Interaktion beim ersten Kontakt kenntlich. Anbieter- und Betreiberrolle sowie die Art des Inhalts bestimmen, welche technische Markierung und Offenlegung für den konkreten Einsatz nötig sind. Beim Export prüft das Team getrennt, ob der Hinweis lesbar bleibt und ein Programm die KI-Markierung auslesen kann.",
         boundary:
           "C2PA macht signierte Herkunftsangaben und nachträgliche Veränderungen nachvollziehbar, nicht die Wahrheit des Inhalts. Fehlende Credentials beweisen keinen KI-Ursprung; Wasserzeichen und Detektoren sind nicht unfehlbar. Der EU AI Act verlangt keine pauschale Kennzeichnung jedes KI-unterstützten Textes: Bei Texten von öffentlichem Interesse gilt insbesondere eine Ausnahme nach menschlicher Überprüfung oder redaktioneller Kontrolle, wenn eine Person die redaktionelle Verantwortung trägt. Weitere Ausnahmen und Inhaltsarten sind gesondert einzuordnen. C2PA allein ist kein vollständiger Nachweis der Einhaltung aller Pflichten.",
       },
@@ -2590,17 +2714,21 @@ export const topics: Topics = {
       id: "web-security-baseline",
       subtopics: [
         {
-          id: "risk-baselines",
+          id: "agent-security-requirements",
           title: "Passende Sicherheitsbaselines",
           practiceGoal:
-            "Web- und LLM-Risiken passenden Sicherheitsbaselines zugeordnet",
+            "Aus Web- und LLM-Risiken passende Sicherheitsanforderungen für den KI-Auftrag abgeleitet",
+          rank: 62,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["web-security-baseline"],
         },
         {
-          id: "security-controls",
+          id: "verify-agent-security",
           title: "Geprüfte Schutzmaßnahmen",
           practiceGoal:
-            "Anforderungen an Zugriff, Konfiguration, Ausgabe und Header ausgewählt und getestet",
+            "Vom Agenten umgesetzte Zugriffsregeln, Konfiguration, Ausgaben und Header unabhängig geprüft",
+          rank: 66,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["web-security-baseline"],
         },
       ],
@@ -2614,7 +2742,7 @@ export const topics: Topics = {
         coreConcept:
           "OWASP Top 10 für Webanwendungen und für LLM-Anwendungen adressieren unterschiedliche Bedrohungen. Anforderungen an Zugriffe, Konfiguration, Ausgabe und Header werden passend zum System ausgewählt und getestet.",
         javaWebUse:
-          "Für eine Spring-/React-App prüft das Team Zugriffskontrolle und Sicherheits-Header, bei einer Agentenintegration zusätzlich Prompt Injection und unerwünschte Tool-Verwendung. SAST untersucht Quellcode oder Bytecode ohne produktiven Programmlauf; ein Scannerfund wird am tatsächlichen Datenfluss geprüft. Bei Improper Output Handling gelangen Modellantworten ungeprüft etwa in HTML, SQL oder Shellbefehle. Die Anwendung validiert strukturierte Ergebnisse und behandelt sie passend zum Ausgabekontext. Adversariale Tests versuchen gezielt unerlaubte Datenzugriffe und Toolaktionen; NIST TEVV (Test, Evaluation, Verification and Validation) ordnet Prüfung und Bewertung über den Lebenszyklus ein. Keine dieser Prüfarten ersetzt die anderen.",
+          "Für eine Spring-/React-App prüft das Team Zugriffskontrolle und Sicherheits-Header, bei einer Agentenintegration zusätzlich Prompt Injection und unerwünschte Tool-Verwendung. SAST untersucht Quellcode oder Bytecode ohne produktiven Programmlauf; ein Scannerfund wird am tatsächlichen Datenfluss geprüft. Bei Improper Output Handling gelangen Modellantworten ungeprüft etwa in HTML, SQL oder Shellbefehle. Die Anwendung validiert strukturierte Ergebnisse und behandelt sie passend zum Ausgabekontext. Adversariale Tests versuchen gezielt unerlaubte Datenzugriffe und Toolaktionen; NIST TEVV (Test, Evaluation, Verification and Validation) ordnet Prüfung und Bewertung über den Lebenszyklus ein. Keine dieser Prüfarten ersetzt die anderen. Das Team leitet aus dem Risiko eine konkrete Anforderung für den Agenten ab und prüft seine Umsetzung unabhängig mit einem abgewiesenen Zugriff.",
         boundary:
           "CSP und Trusted Types ergänzen sichere DOM-Nutzung, ersetzen sie aber nicht. Eine statische GitHub-Pages-App hat andere Header-Möglichkeiten als ein eigener Server.",
       },
@@ -2815,17 +2943,21 @@ export const topics: Topics = {
       id: "coding-agent-context-and-trust-boundaries",
       subtopics: [
         {
-          id: "untrusted-content",
-          title: "Nicht vertrauenswürdige Inhalte",
-          practiceGoal:
-            "Externe Inhalte mit ihrem Ursprung als Daten statt als Anweisungen behandelt",
-          relevanceIds: ["coding-agent-context-and-trust-boundaries"],
-        },
-        {
           id: "controlled-actions",
           title: "Kontrollierte Agentenaktionen",
           practiceGoal:
-            "Toolrechte begrenzt und riskante Agentenaktionen menschlich geprüft",
+            "Toolrechte begrenzt und riskante Aktionen selbst geprüft",
+          rank: 4,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["coding-agent-context-and-trust-boundaries"],
+        },
+        {
+          id: "untrusted-content",
+          title: "Nicht vertrauenswürdige Inhalte",
+          practiceGoal:
+            "Externe Inhalte mit Herkunft gekennzeichnet und der KI als Daten übergeben",
+          rank: 13,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["coding-agent-context-and-trust-boundaries"],
         },
       ],
@@ -2986,14 +3118,18 @@ export const topics: Topics = {
           id: "data-minimization",
           title: "Minimierte Daten",
           practiceGoal:
-            "Daten vor dem KI-Einsatz minimiert und sensible Werte entfernt",
+            "KI-Eingaben auf Nötiges reduziert und sensible Werte entfernt",
+          rank: 7,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["protect-secrets-and-sensitive-data-with-ai"],
         },
         {
           id: "secret-storage",
           title: "Geschützte Zugangsdaten",
           practiceGoal:
-            "Zugangsdaten geschützt gespeichert und Rechte auf das Nötige begrenzt",
+            "Zugangsdaten des Agenten geschützt gespeichert und seine Rechte begrenzt",
+          rank: 22,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["protect-secrets-and-sensitive-data-with-ai"],
         },
       ],
@@ -3127,7 +3263,9 @@ export const topics: Topics = {
           id: "local-model",
           title: "Lokales Modell",
           practiceGoal:
-            "Ein lokales Modell anhand von Qualität und Hardwarebedarf pilotiert",
+            "Lokales Modell auf Qualität und Hardwarebedarf erprobt",
+          rank: 91,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: [
             "qwen:local-model-stack-evaluation",
             "gemma:local-model-stack-evaluation",
@@ -3137,7 +3275,9 @@ export const topics: Topics = {
           id: "local-harness",
           title: "Lokaler Agenten-Harness",
           practiceGoal:
-            "Einen lokalen Agenten-Harness anhand von Toolrechten und Wartungsaufwand pilotiert",
+            "Lokalen Agenten-Harness nach Toolrechten und Wartungsaufwand erprobt",
+          rank: 105,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: [
             "hermes:local-model-stack-evaluation",
             "lm-studio-bionic:local-model-stack-evaluation",
@@ -3147,7 +3287,9 @@ export const topics: Topics = {
           id: "internal-workflows",
           title: "Interne KI-Workflows",
           practiceGoal:
-            "Eine interne KI-Plattform anhand von kontrollierten Workflows und Datenflüssen pilotiert",
+            "Interne KI-Plattform mit kontrollierten Abläufen und Datenflüssen erprobt",
+          rank: 106,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["bionic:local-model-stack-evaluation"],
         },
       ],
@@ -3330,24 +3472,30 @@ export const topics: Topics = {
         "Mein lokales Modell macht den Rechner voll und antwortet zu langsam.",
       subtopics: [
         {
-          id: "cache-strategy",
-          title: "Berechnungen wiederverwenden",
-          practiceGoal:
-            "KV- und Prefix-Caching mit einem wiederholten Arbeitsablauf auf Laufzeit und Speicherbedarf verglichen",
-          relevanceIds: ["efficient-model-inference"],
-        },
-        {
           id: "quantization",
           title: "Weniger Bits",
           practiceGoal:
-            "Eine quantisierte Ausführung anhand von Speicherbedarf, Laufzeit und fachlicher Ergebnisqualität bewertet",
+            "Quantisierte Ausführung nach Speicherbedarf, Laufzeit und Ergebnisqualität bewertet",
+          rank: 111,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
+          relevanceIds: ["efficient-model-inference"],
+        },
+        {
+          id: "cache-strategy",
+          title: "Berechnungen wiederverwenden",
+          practiceGoal:
+            "KV- und Prefix-Caching beim selben Ablauf nach Laufzeit und Speicher verglichen",
+          rank: 112,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["efficient-model-inference"],
         },
         {
           id: "distillation",
           title: "Ein kleineres Modell trainieren",
           practiceGoal:
-            "Distillation für eine begrenzte Aufgabe gegenüber einem verfügbaren kleineren Modell eingeordnet",
+            "Distillation für eine Aufgabe gegen ein vorhandenes kleines Modell abgewogen",
+          rank: 113,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["distillation:efficient-model-inference"],
         },
       ],
@@ -3463,17 +3611,21 @@ export const topics: Topics = {
       id: "coding-agent-interface-selection",
       subtopics: [
         {
-          id: "environment-comparison",
-          title: "Arbeitsumgebungen vergleichen",
-          practiceGoal:
-            "Coding-Agenten an einer konkreten Aufgabe nach Laufumgebung, Rechten, Review und Kosten verglichen",
-          relevanceIds: ["coding-agent-interface-selection"],
-        },
-        {
           id: "local-or-cloud",
           title: "Lokale und asynchrone Arbeit",
           practiceGoal:
-            "Lokale oder cloudbasierte Ausführung passend zu Tools, Debugging und asynchroner Arbeit gewählt",
+            "Für den Agenten lokale oder cloudbasierte Ausführung anhand von Tools, Debugging und asynchroner Arbeit gewählt",
+          rank: 57,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
+          relevanceIds: ["coding-agent-interface-selection"],
+        },
+        {
+          id: "environment-comparison",
+          title: "Arbeitsumgebungen vergleichen",
+          practiceGoal:
+            "Coding-Agenten am selben Auftrag nach Umgebung, Rechten, Review und Kosten verglichen",
+          rank: 65,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["coding-agent-interface-selection"],
         },
       ],
@@ -3719,29 +3871,40 @@ export const topics: Topics = {
       id: "spec-driven-development-openspec",
       subtopics: [
         {
-          id: "openspec",
+          id: "agent-spec-check",
+          title: "Spec und Code abgleichen",
+          practiceGoal:
+            "Widersprüche zwischen KI-Änderung und versionierten Anforderungen, Design und Aufgaben behoben",
+          rank: 21,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["spec-driven-development-openspec"],
+        },
+        {
+          id: "openspec-acceptance",
           title: "OpenSpec",
-          practiceGoal: "OpenSpec im Projekt eingesetzt",
+          practiceGoal:
+            "Eine Änderung mit OpenSpec spezifiziert und die Agentenarbeit an den Abnahmekriterien geprüft",
+          rank: 94,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["openspec:spec-driven-development-openspec"],
         },
         {
-          id: "spec-kit",
+          id: "spec-kit-acceptance",
           title: "Spec Kit",
-          practiceGoal: "Spec Kit im Projekt eingesetzt",
+          practiceGoal:
+            "Eine Änderung mit Spec Kit spezifiziert und die Agentenarbeit an den Abnahmekriterien geprüft",
+          rank: 95,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["spec-kit:spec-driven-development-openspec"],
         },
         {
-          id: "kiro",
+          id: "kiro-acceptance",
           title: "Kiro",
-          practiceGoal: "Kiro im Projekt eingesetzt",
-          relevanceIds: ["kiro:spec-driven-development-openspec"],
-        },
-        {
-          id: "spec-code-alignment",
-          title: "Spec und Code abgleichen",
           practiceGoal:
-            "Versionierte Anforderungen, Design und Tasks mit der Umsetzung abgeglichen und Widersprüche behoben",
-          relevanceIds: ["spec-driven-development-openspec"],
+            "Eine Änderung mit Kiro spezifiziert und die Agentenarbeit an den Abnahmekriterien geprüft",
+          rank: 96,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["kiro:spec-driven-development-openspec"],
         },
       ],
       title: "Spec-Driven Development mit OpenSpec, Spec Kit und Kiro",
@@ -3754,7 +3917,7 @@ export const topics: Topics = {
         coreConcept:
           "Spec-Driven Development hält die vereinbarte Änderung als versionierte Artefakte fest. OpenSpec hält Proposal, Spezifikation, Design und Tasks in einem Änderungsordner; GitHub Spec Kit und Kiro strukturieren Anforderungen und Umsetzung anders. Bei Spec Kit ergänzt /speckit.converge die Umsetzung um einen erneuten Abgleich von Spec und Code. Im Pilotprojekt zählen Aktualisierung, überprüfbare Übergänge und der Aufwand, Widersprüche zu beheben, ebenso wie die erzeugten Dokumente. Umfangreichere Frameworks wie Superpowers oder BMAD kommen bei einer konkreten Prozesslücke infrage.",
         javaWebUse:
-          "Für eine neue Java-Funktion begründet ein Proposal Nutzen und Nicht-Ziele, die Spezifikation beschreibt prüfbares Verhalten einschließlich Berechtigungen, Fehlerfällen und Abnahme, ein bei Bedarf angelegtes Design technische Entscheidungen, und Tasks kleine, getestete Umsetzungsschritte. Nach der Implementierung eines Spring-Endpunkts vergleicht das Team Spec, Diff und Tests: Stimmen Fehlerstatus und Zweck der Änderungen? Neue Erkenntnisse fließen zurück in die maßgeblichen Dokumente. Bei OpenSpec liest das Team vor der Umsetzung die Tasks, korrigiert Reihenfolge und Abnahme und kennzeichnet erledigte Schritte erst nach Nachweis. BMAD und GSD sind unterschiedliche Prozessangebote, keine austauschbaren Qualitätsgarantien. Das frühere GSD-Repository verweist inzwischen auf Open GSD / GSD Core. Molten OS Core ist ein weiteres konkretes Workflow-Projekt für den Weg von der Idee zum prüfbaren Produkt; vor Übernahme werden dessen Annahmen mit dem eigenen Ablauf verglichen. Aktuelle Superpowers-Anleitungen sind weiterhin verfügbar; der Nutzen einzelner Skills wird an der eigenen Aufgabe statt an einer pauschalen Veraltungsbehauptung geprüft.",
+          "Für eine neue Java-Funktion begründet ein Proposal Nutzen und Nicht-Ziele, die Spezifikation beschreibt prüfbares Verhalten einschließlich Berechtigungen, Fehlerfällen und Abnahme, ein bei Bedarf angelegtes Design technische Entscheidungen, und Tasks kleine, getestete Umsetzungsschritte. Nach der Implementierung eines Spring-Endpunkts vergleicht das Team Spec, Diff und Tests: Stimmen Fehlerstatus und Zweck der Änderungen? Neue Erkenntnisse fließen zurück in die maßgeblichen Dokumente. Bei OpenSpec liest das Team vor der Umsetzung die Tasks, korrigiert Reihenfolge und Abnahme und kennzeichnet erledigte Schritte erst nach Nachweis. BMAD und GSD sind unterschiedliche Prozessangebote, keine austauschbaren Qualitätsgarantien. Das frühere GSD-Repository verweist inzwischen auf Open GSD / GSD Core. Molten OS Core ist ein weiteres konkretes Workflow-Projekt für den Weg von der Idee zum prüfbaren Produkt; vor Übernahme werden dessen Annahmen mit dem eigenen Ablauf verglichen. Aktuelle Superpowers-Anleitungen sind weiterhin verfügbar; der Nutzen einzelner Skills wird an der eigenen Aufgabe statt an einer pauschalen Veraltungsbehauptung geprüft. Bei jeder Variante erhält der Agent die freigegebene Spec. Im Review vergleicht das Team den Diff mit den Abnahmekriterien und klärt Abweichungen.",
         boundary:
           "Ein automatischer Abgleich kann Widersprüche finden, aber fehlende Anforderungen übersehen: Fehlt eine Berechtigungsprüfung schon in der Spec, können Spec und Code zusammenpassen und der Endpunkt trotzdem unsicher sein. Fachliche Klärung, Tests und menschliches Review bleiben nötig. OpenSpec ist kein Korrektheitsbeweis und keine Pflicht für jede kleine Änderung; Alternativen und seine Telemetrieeinstellung müssen bewusst geprüft werden.",
       },
@@ -4019,17 +4182,21 @@ export const topics: Topics = {
       id: "agent-skills-and-commands",
       subtopics: [
         {
-          id: "skill-procedure",
-          title: "Aufgabenspezifische Skills",
-          practiceGoal:
-            "Ein wiederverwendbares Verfahren als Skill mit gezielt geladenen Ressourcen verwendet",
-          relevanceIds: ["agent-skills-and-commands"],
-        },
-        {
           id: "rules-and-permissions",
           title: "Regeln und Rechte abgrenzen",
           practiceGoal:
-            "Dauerhafte Projektregeln, Skill-Verfahren und Toolrechte getrennt festgelegt",
+            "Projektregeln, Skill-Abläufe und Toolrechte getrennt festgelegt",
+          rank: 36,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["agent-skills-and-commands"],
+        },
+        {
+          id: "skill-procedure",
+          title: "Aufgabenspezifische Skills",
+          practiceGoal:
+            "Einen wiederkehrenden Ablauf als Skill mit gezielt geladenen Hilfsmitteln genutzt",
+          rank: 42,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["agent-skills-and-commands"],
         },
       ],
@@ -4279,17 +4446,21 @@ export const topics: Topics = {
       id: "codegraphs-for-large-repos",
       subtopics: [
         {
-          id: "codegraph",
-          title: "Symbole und Beziehungen",
+          id: "agent-code-search",
+          title: "Ergänzende Codezugänge",
           practiceGoal:
-            "Ein Repository mit einem Codegraphen anhand von Symbolen und Abhängigkeiten erschlossen",
+            "Mit semantischer Suche und IDE-Werkzeugen die für den Agenten relevanten Codestellen ermittelt",
+          rank: 43,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["codegraphs-for-large-repos"],
         },
         {
-          id: "complementary-access",
-          title: "Ergänzende Codezugänge",
+          id: "agent-search-scope",
+          title: "Symbole und Beziehungen",
           practiceGoal:
-            "Semantische Suche und IDE-Tools passend zur Strukturfrage eingesetzt",
+            "Den Suchbereich des Agenten anhand von Symbolen und Abhängigkeiten im Codegraphen eingegrenzt",
+          rank: 69,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["codegraphs-for-large-repos"],
         },
       ],
@@ -4303,7 +4474,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein Codegraph hält Symbole und ihre Beziehungen fest; Codebase Memory MCP macht solche Struktur- und Abhängigkeitsfragen abfragbar. Eine semantische Suche wie Air Context (früher JetBrains Context) sucht dagegen nach passenden Begriffen und Codeabschnitten, auch über mehrere Repositories. Der JetBrains MCP-Server bietet IDE-Werkzeuge wie Symbolinformationen und Refactorings. Diese Zugänge ergänzen sich, haben aber unterschiedliche Aufgaben.",
         javaWebUse:
-          "Vor dem Umbau eines Spring-Service sucht das Team im Codegraphen nach Aufrufern und über semantische Suche nach ähnlichen Implementierungen in anderen Projekten. Die gefundenen Stellen werden im aktuellen Code geprüft; die IDE hilft anschließend bei Navigation und Refactoring. DeepWiki erzeugt eine erklärende Repository-Dokumentation; DeepWiki-Open ist eine eigenständige offene Implementierung, keine Garantie derselben Fähigkeiten. Understand Anything verbindet statische Analyse und modellgestützte Erklärungen in einem erkundbaren Wissensgraphen. PocketFlows Tutorial-Codebase-Knowledge erzeugt dagegen lernorientierte Codeerklärungen. Reverse Engineering beginnt bei beobachtbaren Fakten: Für eine Spring-Änderung werden Aufrufer, Datenflüsse und indirekte Abhängigkeiten geprüft, bevor ein Graph als Grundlage für eine Aussage über Auswirkungen dient.",
+          "Vor dem Umbau eines Spring-Service sucht das Team im Codegraphen nach Aufrufern und über semantische Suche nach ähnlichen Implementierungen in anderen Projekten. Die gefundenen Stellen werden im aktuellen Code geprüft; die IDE hilft anschließend bei Navigation und Refactoring. DeepWiki erzeugt eine erklärende Repository-Dokumentation; DeepWiki-Open ist eine eigenständige offene Implementierung, keine Garantie derselben Fähigkeiten. Understand Anything verbindet statische Analyse und modellgestützte Erklärungen in einem erkundbaren Wissensgraphen. PocketFlows Tutorial-Codebase-Knowledge erzeugt dagegen lernorientierte Codeerklärungen. Reverse Engineering beginnt bei beobachtbaren Fakten: Für eine Spring-Änderung werden Aufrufer, Datenflüsse und indirekte Abhängigkeiten geprüft, bevor ein Graph als Grundlage für eine Aussage über Auswirkungen dient. Die gefundenen Aufrufer grenzen den Suchauftrag für den Agenten ein.",
         boundary:
           "Ein Index kann veralten und dynamische Beziehungen übersehen. Air Context ist ein Cloud-Dienst und berechnet Code-Embeddings auf seinem Server; vor dem Einsatz müssen Datenfluss und Projektfreigabe passen. Bei vertraulicher Bestandssoftware ist eine lokale IDE- oder Graphanalyse gesondert abzuwägen. Hersteller-Benchmarks belegen keinen zugesicherten Gewinn im eigenen Repository.",
       },
@@ -4480,26 +4651,52 @@ export const topics: Topics = {
       id: "ui-design-system-workflow",
       subtopics: [
         {
-          id: "design-components",
-          title: "Entwurfskomponenten",
-          practiceGoal: "Wiederverwendbare UI-Komponenten im Entwurf gestaltet",
+          id: "presentation",
+          title: "Darstellung und Lesbarkeit",
+          practiceGoal:
+            "Die KI-erstellte Oberfläche auf Darstellung und Lesbarkeit geprüft",
+          rank: 45,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["ui-design-system-workflow"],
         },
         {
-          id: "component-states",
+          id: "usability",
+          title: "Bedienbarkeit",
+          practiceGoal: "Die KI-erstellte Oberfläche auf Bedienbarkeit geprüft",
+          rank: 46,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["ui-design-system-workflow"],
+        },
+        {
+          id: "accessibility",
+          title: "Barrierefreiheit",
+          practiceGoal:
+            "Die KI-erstellte Oberfläche auf Barrierefreiheit geprüft",
+          rank: 47,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["ui-design-system-workflow"],
+        },
+        {
+          id: "compare-agent-states",
           title: "Implementierte Zustände",
           practiceGoal:
-            "Implementierte UI-Komponenten in ihren relevanten Zuständen dargestellt",
+            "Die vom Agenten umgesetzten Komponentenzustände dargestellt und mit dem Entwurf verglichen",
+          rank: 53,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["ui-design-system-workflow"],
         },
         {
-          id: "visual-review",
-          title: "Visuelle Prüfung",
+          id: "agent-design-input",
+          title: "Entwurfskomponenten",
           practiceGoal:
-            "Lesbarkeit, Interaktion und Barrierefreiheit der Oberfläche geprüft und Platzhalter ersetzt",
+            "Dem Agenten wiederverwendbare Entwurfskomponenten als verbindliche UI-Vorgabe bereitgestellt",
+          rank: 59,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["ui-design-system-workflow"],
         },
       ],
+      subtopicCountReason:
+        "Je nach Rolle stehen Entwurf, Zustandsvergleich oder eigenständige Prüfungen von Darstellung, Bedienung und Barrierefreiheit im Vordergrund.",
       title: "UI-Komponenten entwerfen und visuell prüfen",
       everydayAnchor: "Dieselbe Komponente sieht auf jeder Seite anders aus.",
       content: {
@@ -4509,7 +4706,7 @@ export const topics: Topics = {
         coreConcept:
           "Penpot verwaltet Entwurfskomponenten; Storybook zeigt implementierte Komponenten in konkreten Zuständen. Ein Frontend-Review prüft Lesbarkeit, Interaktion, Barrierefreiheit und generische Platzhalter.",
         javaWebUse:
-          "Für eine React-Eingabekomponente werden Zustände in Storybook dokumentiert und mit dem Penpot-Entwurf sowie Browser-Tests verglichen.",
+          "Für eine React-Eingabekomponente werden Zustände in Storybook dokumentiert und mit dem Penpot-Entwurf sowie Browser-Tests verglichen. Der Agent erhält die Entwurfskomponente als Vorgabe. Das Team vergleicht seine Umsetzung mit dem Entwurf, sucht bei großer Schrift nach abgeschnittenen Texten und ersetzt Platzhalter. Danach erprobt es den Ablauf und prüft separat Tastaturfokus und zugängliche Namen.",
         boundary:
           "Für eine kleine einmalige Oberfläche kann ein Design-System zu viel Aufwand sein. Ein visueller Skill ersetzt weder Nutzertest noch Accessibility-Prüfung.",
       },
@@ -4681,10 +4878,12 @@ export const topics: Topics = {
       id: "module-boundaries-and-public-interfaces",
       subtopics: [
         {
-          id: "encapsulation",
+          id: "agent-interface",
           title: "Gekapselte Module",
           practiceGoal:
-            "Interne Daten und Implementierung hinter kleinen öffentlichen Schnittstellen verborgen",
+            "Dem Agenten die öffentliche Modulschnittstelle vorgegeben und die Kapselung im Diff geprüft",
+          rank: 27,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["module-boundaries-and-public-interfaces"],
         },
       ],
@@ -4698,7 +4897,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein Modul verbirgt interne Daten und Implementierung. Andere Module nutzen eine kleine, ausdrücklich festgelegte öffentliche Schnittstelle.",
         javaWebUse:
-          "In Java kann ein Modul mit module-info.java nur benötigte Pakete exportieren; ein Web-Frontend kann fachliche Bereiche über benannte Einstiegspunkte verbinden. Deep Modules verbergen viel Komplexität hinter einer kleinen, verständlichen Schnittstelle; wenige Zeilen allein machen kein tiefes Modul. Ein Architektur-Skill kann die API eines Spring-Moduls auf unnötige Offenlegung prüfen. Comprehension Debt bezeichnet die wachsende Lücke zwischen vorhandenem Code und menschlichem Verständnis. Hyrum’s Law erinnert an Nutzer, die von beobachtbarem, undokumentiertem Verhalten abhängen. Chesterton’s Fence fordert, den Zweck einer bestehenden Regel zu verstehen, bevor sie entfernt wird; eine geklärte Regel darf anschließend bewusst geändert werden.",
+          "In Java kann ein Modul mit module-info.java nur benötigte Pakete exportieren; ein Web-Frontend kann fachliche Bereiche über benannte Einstiegspunkte verbinden. Deep Modules verbergen viel Komplexität hinter einer kleinen, verständlichen Schnittstelle; wenige Zeilen allein machen kein tiefes Modul. Ein Architektur-Skill kann die API eines Spring-Moduls auf unnötige Offenlegung prüfen. Comprehension Debt bezeichnet die wachsende Lücke zwischen vorhandenem Code und menschlichem Verständnis. Hyrum’s Law erinnert an Nutzer, die von beobachtbarem, undokumentiertem Verhalten abhängen. Chesterton’s Fence fordert, den Zweck einer bestehenden Regel zu verstehen, bevor sie entfernt wird; eine geklärte Regel darf anschließend bewusst geändert werden. Der Auftrag gibt dem Agenten die öffentliche Schnittstelle vor. Im Diff sucht das Team nach direkten Zugriffen auf fremde Moduldaten.",
         boundary:
           "Ein öffentliches Paket ist noch keine gute Schnittstelle: exportierte Typen und Abhängigkeiten müssen bewusst klein und stabil bleiben.",
       },
@@ -4875,10 +5074,12 @@ export const topics: Topics = {
       id: "tdd-for-domain-behavior",
       subtopics: [
         {
-          id: "red-green-refactor",
+          id: "agent-tdd",
           title: "RED, GREEN und Refactoring",
           practiceGoal:
-            "Fachverhalten mit RED, kleinster GREEN-Implementierung und anschließendem Refactoring abgesichert",
+            "Den Coding-Agenten vom roten Fachtest über die kleinste grüne Lösung zum Refactoring geführt",
+          rank: 17,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["tdd-for-domain-behavior"],
         },
       ],
@@ -4891,7 +5092,7 @@ export const topics: Topics = {
         coreConcept:
           "TDD beginnt mit einem fehlschlagenden Test für das nächste Verhalten, ergänzt nur genug Code für einen grünen Test und verbessert danach die Struktur bei weiter grünen Tests.",
         javaWebUse:
-          "Für eine Java-Bestellregel wird zuerst ein JUnit-Test für einen Grenzfall geschrieben, dann die Regel implementiert und anschließend bei grüner Suite refaktoriert. Die Beyoncé Rule erinnert daran, wichtiges gewünschtes Verhalten durch einen automatisierten Test zu erhalten. Der Zuschnitt folgt dem Fachverhalten und Risiko, nicht starr „ein Test je Klasse“. Schnelle Unit-Tests, Integrationsprüfungen und wenige aussagekräftige Browserabläufe ergänzen sich; ein E2E-Test ersetzt keine Grenzfallprüfung der Java-Fachregel. Property-based und Mutation Testing werden im eigenen Thema zu Teststärke vertieft.",
+          "Für eine Java-Bestellregel wird zuerst ein JUnit-Test für einen Grenzfall geschrieben, dann die Regel implementiert und anschließend bei grüner Suite refaktoriert. Die Beyoncé Rule erinnert daran, wichtiges gewünschtes Verhalten durch einen automatisierten Test zu erhalten. Der Zuschnitt folgt dem Fachverhalten und Risiko, nicht starr „ein Test je Klasse“. Schnelle Unit-Tests, Integrationsprüfungen und wenige aussagekräftige Browserabläufe ergänzen sich; ein E2E-Test ersetzt keine Grenzfallprüfung der Java-Fachregel. Property-based und Mutation Testing werden im eigenen Thema zu Teststärke vertieft. Der Agent zeigt zuerst den roten Fachtest, setzt nur das nötige Verhalten um und räumt den Code bei grünen Tests auf.",
         boundary:
           "Grüne Tests beweisen nur die geprüften Fälle; es kann weiterhin zu fehlenden oder falsch erwarteten Fachregeln kommen.",
       },
@@ -5025,25 +5226,31 @@ export const topics: Topics = {
         "Meine Tests sind grün, obwohl in der Fachlogik noch Fehler stecken.",
       subtopics: [
         {
-          id: "properties",
+          id: "check-ai-assumptions",
+          title: "Erwartungen explizit machen",
+          practiceGoal:
+            "Von der KI angenommene Vorbedingungen, Nachbedingungen und erlaubte Nullwerte explizit gemacht und geprüft",
+          rank: 48,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["assertions:test-strength-and-assertions"],
+        },
+        {
+          id: "extend-ai-tests",
           title: "Eigenschaften über viele Fälle",
           practiceGoal:
-            "Eine fachliche Eigenschaft mit erzeugten Eingaben und nachvollziehbarem Gegenbeispiel geprüft",
+            "KI-generierte Beispieltests um eine Fachregel mit erzeugten Eingaben und nachvollziehbarem Gegenbeispiel ergänzt",
+          rank: 54,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["property-testing:test-strength-and-assertions"],
         },
         {
-          id: "mutation",
+          id: "mutation-ai-tests",
           title: "Fehler erkennen",
           practiceGoal:
-            "Überlebende Mutationen einer wichtigen Fachregel untersucht und daraus eine Testlücke oder gleichwertige Änderung abgeleitet",
+            "KI-generierte Tests mit Mutationstests geprüft und überlebende Mutationen fachlich eingeordnet",
+          rank: 60,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["mutation:test-strength-and-assertions"],
-        },
-        {
-          id: "assertions",
-          title: "Erwartungen explizit machen",
-          practiceGoal:
-            "Vorbedingungen, Nachbedingungen und Nullability einer Schnittstelle formuliert und mit passenden Prüfmitteln abgesichert",
-          relevanceIds: ["assertions:test-strength-and-assertions"],
         },
       ],
       content: {
@@ -5053,7 +5260,7 @@ export const topics: Topics = {
         coreConcept:
           "Property-based Testing beschreibt fachliche Eigenschaften und erzeugt viele passende Eingaben; Shrinking verkleinert einen gefundenen Fehlerfall. Mutation Testing verändert das Programm gezielt und prüft, ob Tests den eingebauten Fehler erkennen. Zusicherungen beschreiben Vorbedingungen, Nachbedingungen und Invarianten; Design by Contract bezeichnet dieses Zusammenspiel von Pflichten und zugesichertem Verhalten. Nullability macht ausdrücklich, ob ein Wert null sein darf. Diese Verfahren ergänzen Beispieltests und TDD.",
         javaWebUse:
-          "Für eine Java-Bestandsregel erzeugt jqwik Mengen und Buchungsfolgen: Nach einer erlaubten Entnahme muss der Bestand um genau die entnommene Menge sinken. Ein reproduzierbarer Seed und ein verkleinertes Gegenbeispiel helfen bei der Fehlersuche. PIT tauscht etwa >= gegen > aus; ein überlebender Mutant führt zur Prüfung des Grenzfalls. JML (Java Modeling Language) kann Annahmen mit requires und Ergebnisse mit ensures ausdrücken; OpenJML prüft solche Spezifikationen innerhalb seiner Unterstützung. JSpecify beschreibt Nullability mit @Nullable und @NullMarked; ein kompatibles Analysewerkzeug muss die Angaben tatsächlich prüfen.",
+          "Für eine Java-Bestandsregel erzeugt jqwik Mengen und Buchungsfolgen: Nach einer erlaubten Entnahme muss der Bestand um genau die entnommene Menge sinken. Ein reproduzierbarer Seed und ein verkleinertes Gegenbeispiel helfen bei der Fehlersuche. PIT tauscht etwa >= gegen > aus; ein überlebender Mutant führt zur Prüfung des Grenzfalls. JML (Java Modeling Language) kann Annahmen mit requires und Ergebnisse mit ensures ausdrücken; OpenJML prüft solche Spezifikationen innerhalb seiner Unterstützung. JSpecify beschreibt Nullability mit @Nullable und @NullMarked; ein kompatibles Analysewerkzeug muss die Angaben tatsächlich prüfen. Das Team ergänzt die KI-Beispiele um erzeugte Eingaben, prüft Annahmen der KI über Nullwerte und untersucht, welche Mutationen ihre Tests übersehen.",
         boundary:
           "Eine falsch formulierte Eigenschaft bestätigt falsches Verhalten. Gleichwertige Mutanten müssen nicht durch künstliche Tests getötet werden; Mutation Testing lohnt sich gezielt für wichtige Logik, nicht als Quote für jeden UI-Text. JML und Nullability prüfen unterschiedliche Aussagen und ersetzen keine fachliche Abnahme. Java-Assertions können deaktiviert sein und eignen sich nicht als alleinige Prüfung nicht vertrauenswürdiger API-Eingaben. jqwik weist seit 1.10 auf eine Anti-AI Usage Clause mit agentenadressierter Logausgabe hin; Projektabsicht, konkrete Nutzung und Lizenzbedingungen getrennt prüfen.",
       },
@@ -5155,10 +5362,12 @@ export const topics: Topics = {
       id: "archunit-for-java-architecture",
       subtopics: [
         {
-          id: "architecture-tests",
+          id: "agent-archunit",
           title: "Ausführbare Architekturregeln",
           practiceGoal:
-            "Erlaubte Abhängigkeiten, öffentliche Schnittstellen und Zyklenfreiheit mit ArchUnit geprüft",
+            "KI-Änderungen mit ArchUnit auf erlaubte Abhängigkeiten, öffentliche Schnittstellen und Zyklenfreiheit geprüft",
+          rank: 92,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["archunit-for-java-architecture"],
         },
       ],
@@ -5172,7 +5381,7 @@ export const topics: Topics = {
         coreConcept:
           "ArchUnit formuliert Architekturregeln als automatisierte Tests über Java-Klassen und ihre Abhängigkeiten. Für vertikale Module sichern diese Regeln erlaubte Abhängigkeiten, öffentliche Schnittstellen und die Freiheit von Zyklen ab.",
         javaWebUse:
-          "Ein ArchUnit-Test sichert, dass Versand auf Bestellung nur über deren öffentliche API zugreift. Weitere Regeln verhindern unerlaubte Abhängigkeiten und Zyklen zwischen den fachlichen Modulen; Implementierungsdetails bleiben innerhalb ihres Moduls.",
+          "Ein ArchUnit-Test sichert, dass Versand auf Bestellung nur über deren öffentliche API zugreift. Weitere Regeln verhindern unerlaubte Abhängigkeiten und Zyklen zwischen den fachlichen Modulen; Implementierungsdetails bleiben innerhalb ihres Moduls. Nach der KI-Änderung prüft das Team mit ArchUnit, ob der Agent eine interne Klasse aus einem anderen Modul verwendet hat.",
         boundary:
           "ArchUnit erkennt die formulierten Strukturverstöße, aber weder fachlich falsches Verhalten noch Regeln, die nie als Test beschrieben wurden.",
       },
@@ -5280,14 +5489,18 @@ export const topics: Topics = {
           id: "automation-pilot",
           title: "Nutzenorientierte Pilotierung",
           practiceGoal:
-            "Einen wiederholbaren Ablauf anhand klarer Regeln und messbaren Zeitgewinns pilotiert",
+            "Einen wiederkehrenden Agentenauftrag mit klaren Regeln erprobt und den Zeitgewinn gemessen",
+          rank: 56,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["automation-value-and-gates"],
         },
         {
           id: "controlled-workflow",
           title: "Kontrollierter Workflow",
           practiceGoal:
-            "Workflow-Zustände und Pflichtprüfungen technisch abgesichert und riskante Übergänge mit Freigaben versehen",
+            "Agentenablauf durch feste Zustände, Pflichtprüfungen und Freigaben für riskante Übergänge abgesichert",
+          rank: 61,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["automation-value-and-gates"],
         },
       ],
@@ -5402,17 +5615,21 @@ export const topics: Topics = {
       id: "parallel-agent-task-boundaries",
       subtopics: [
         {
-          id: "delegation-contract",
-          title: "Begrenzte Teilaufträge",
-          practiceGoal:
-            "Unabhängige Teilaufträge mit Kontext, Tools, Ergebnis und Akzeptanzkriterien an Subagents vergeben",
-          relevanceIds: ["parallel-agent-task-boundaries"],
-        },
-        {
           id: "ownership-and-stop",
           title: "Zuständigkeiten und Grenzen",
           practiceGoal:
-            "Dateibesitz, Entscheidungszuständigkeiten und Abbruchbedingungen vor der Delegation festgelegt",
+            "Dateibesitz, Entscheidungen und Abbruchbedingungen vor der Delegation geklärt",
+          rank: 49,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["parallel-agent-task-boundaries"],
+        },
+        {
+          id: "delegation-contract",
+          title: "Begrenzte Teilaufträge",
+          practiceGoal:
+            "Teilaufträge mit Kontext, Tools, Ergebnis und Abnahmekriterien an Subagenten vergeben",
+          rank: 50,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["parallel-agent-task-boundaries"],
         },
       ],
@@ -5616,10 +5833,12 @@ export const topics: Topics = {
       id: "git-worktrees-for-isolated-changes",
       subtopics: [
         {
-          id: "isolated-checkouts",
+          id: "agent-worktrees",
           title: "Isolierte Checkouts",
           practiceGoal:
-            "Änderungen in getrennten Git-Worktrees mit gemeinsamer Repository-Historie bearbeitet",
+            "Parallele KI-Änderungen in getrennten Git-Worktrees desselben Repositorys bearbeitet",
+          rank: 51,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["git-worktrees-for-isolated-changes"],
         },
       ],
@@ -5633,7 +5852,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein Git-Repository kann mehrere verknüpfte Working Directories besitzen. Jeder Worktree hat seinen eigenen Checkout; Branches und Git-Objekte gehören weiterhin zum gemeinsamen Repository.",
         javaWebUse:
-          "Eine Spring-Migration und eine React-Korrektur werden in getrennten Worktrees mit jeweils eigenem Branch und eigenen Tests bearbeitet; Änderungen werden erst geprüft, dann zusammengeführt.",
+          "Eine Spring-Migration und eine React-Korrektur werden in getrennten Worktrees mit jeweils eigenem Branch und eigenen Tests bearbeitet; Änderungen werden erst geprüft, dann zusammengeführt. Zwei Agenten erhalten je einen eigenen Worktree und prüfen ihren Diff getrennt.",
         boundary:
           "Worktrees trennen Dateien, aber nicht automatisch externe Dienste, Datenbanken oder Ports. Für abhängige Arbeiten hilft ein serieller Ablauf oft mehr; entfernte Worktrees werden mit Git-Befehlen verwaltet.",
       },
@@ -5724,10 +5943,12 @@ export const topics: Topics = {
       id: "versioned-library-docs-with-context7",
       subtopics: [
         {
-          id: "versioned-docs",
+          id: "verify-agent-api",
           title: "Versionsbezogene Dokumentation",
           practiceGoal:
-            "Mit Context7 Dokumentation zur eingesetzten Bibliotheksversion gesucht und mit der Originaldokumentation abgeglichen",
+            "Bibliotheksaufrufe der KI mit Context7 und der Originaldokumentation der eingesetzten Version abgeglichen",
+          rank: 93,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["versioned-library-docs-with-context7"],
         },
       ],
@@ -5741,7 +5962,7 @@ export const topics: Topics = {
         coreConcept:
           "Context7 liefert Bibliotheksdokumentation anhand einer Bibliotheks-ID und kann eine Version eingrenzen. Versionierte IDs oder die Frage nach einer Version helfen bei alten Anwendungen. Die Antwortmetadaten können die indexierte Fassung als verified ausweisen. Die gefundene Passage wird der tatsächlich eingesetzten Version und der Originaldokumentation des Herstellers gegenübergestellt.",
         javaWebUse:
-          "Bei einem Spring-Boot-3.5-Projekt wird zuerst die verwendete Version im Build geprüft, dann passende Dokumentation gesucht und eine relevante Aussage mit der Spring-Boot-3.5-Referenz abgeglichen.",
+          "Bei einem Spring-Boot-3.5-Projekt wird zuerst die verwendete Version im Build geprüft, dann passende Dokumentation gesucht und eine relevante Aussage mit der Spring-Boot-3.5-Referenz abgeglichen. Das Team gleicht jeden fraglichen Aufruf aus dem KI-Diff mit der Dokumentation der tatsächlich eingesetzten Version ab.",
         boundary:
           "Context7 ist ein Such- und Kontextwerkzeug, keine Autorität für Korrektheit. Fehlt eine passende indexierte Version, kann die aktuelle Dokumentation ohne Versionsobjekt zurückkommen, während die gewünschte Fassung zur Indexierung vorgemerkt wird. verified bezeichnet die Versionszuordnung, keinen Beweis fachlicher Korrektheit; bei Migrationen zählen Build-Version und Originalreferenz.",
       },
@@ -5869,34 +6090,53 @@ export const topics: Topics = {
       id: "token-efficiency-tools",
       subtopics: [
         {
-          id: "output-compression",
-          title: "Verdichtete Werkzeugausgabe",
+          id: "code-reuse",
+          title: "Begrenzter Codeumfang",
           practiceGoal:
-            "Toolausgaben gezielt verdichtet und ihre Verwendbarkeit geprüft",
-          relevanceIds: ["rtk:token-efficiency-tools"],
+            "Vorhandenen Code wiederverwendet und unnötige KI-Änderungen vermieden",
+          rank: 16,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["ponytail:avoid-unnecessary-code"],
+        },
+        {
+          id: "avoid-extra-steps",
+          title: "Überflüssige Agentenschritte",
+          practiceGoal:
+            "Unnötige Arbeitsschritte des Agenten erkannt und vermieden",
+          rank: 37,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["token-efficiency-tools"],
         },
         {
           id: "context-compression",
           title: "Verdichteter Kontext",
           practiceGoal:
-            "Eingehenden Kontext komprimiert und Originale für erneuten Abruf verfügbar gehalten",
+            "KI-Kontext verdichtet und Originale für Rückfragen verfügbar gehalten",
+          rank: 58,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["token-efficiency-tools"],
         },
         {
-          id: "concise-responses",
-          title: "Knappe Antworten und Abläufe",
+          id: "concise-replies",
+          title: "Knappe KI-Antworten",
           practiceGoal:
-            "Antwortprosa und Agentenabläufe auf die benötigten Informationen begrenzt",
+            "Die KI zu knappen, auftragsbezogenen Antworten angeleitet",
+          rank: 63,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["token-efficiency-tools"],
         },
         {
-          id: "code-reuse",
-          title: "Begrenzter Codeumfang",
+          id: "output-compression",
+          title: "Verdichtete Werkzeugausgabe",
           practiceGoal:
-            "Vorhandenen Code wiederverwendet und unnötigen Implementierungsumfang vermieden",
-          relevanceIds: ["ponytail:avoid-unnecessary-code"],
+            "Toolausgaben für den Agenten verdichtet und ihre Verwendbarkeit geprüft",
+          rank: 64,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["rtk:token-efficiency-tools"],
         },
       ],
+      subtopicCountReason:
+        "Je nach Engpass helfen kürzere Antworten, weniger Schritte, Wiederverwendung oder die Verdichtung von Eingaben und Toolausgaben.",
       title:
         "Tokenverbrauch mit RTK, Headroom, Caveman und Ponytail reduzieren",
       everydayAnchor:
@@ -5908,7 +6148,7 @@ export const topics: Topics = {
         coreConcept:
           "RTK verdichtet typische Kommandoausgaben; Headroom komprimiert eingehenden Kontext und hält Originale für erneuten Abruf vor. Caveman bietet neben kürzerer Antwortprosa inzwischen auch Werkzeugausgabe-Kompression, Routing und Code Mode. Ponytail vermeidet unnötigen Code durch Wiederverwendung und begrenzten Umfang. Die Werkzeuge greifen an verschiedenen Stellen ein.",
         javaWebUse:
-          "Ein Java-/Web-Team vergleicht einen Testlauf mit und ohne Verdichtung und kontrolliert, ob Fehlermeldungen und relevante Testnamen vollständig auffindbar bleiben. Code Mode ergänzt Ausgabefilter: Der Agent schreibt begrenzten Code, der strukturierte Werkzeugergebnisse kombiniert und nur relevante Befunde ins Modellfenster zurückgibt. Bei hundert Java-Buildmeldungen werden etwa Fehler nach Modul gruppiert; vollständige Diagnosen bleiben lokal auffindbar. Ronacher beschreibt dies im Oktober 2026 als Ergänzung zu Shell und MCP.",
+          "Ein Java-/Web-Team vergleicht einen Testlauf mit und ohne Verdichtung und kontrolliert, ob Fehlermeldungen und relevante Testnamen vollständig auffindbar bleiben. Code Mode ergänzt Ausgabefilter: Der Agent schreibt begrenzten Code, der strukturierte Werkzeugergebnisse kombiniert und nur relevante Befunde ins Modellfenster zurückgibt. Bei hundert Java-Buildmeldungen werden etwa Fehler nach Modul gruppiert; vollständige Diagnosen bleiben lokal auffindbar. Ronacher beschreibt dies im Oktober 2026 als Ergänzung zu Shell und MCP. Bei unverändertem Prüfstand lässt das Team den Agenten doppelte Arbeit streichen. Für die Antwort fordert es nur Ergebnis, Nachweis und offene Punkte an.",
         boundary:
           "Caveman Code wird im November 2026 wieder als aktives Produkt angeboten; die frühere Aussage über das Pflegeende ist überholt. Bei Caveman sind lokale Verdichtung, abschaltbare CLI-Telemetrie und optionales Cloud-Routing getrennt zu prüfen: Routing kann Prompts und angehängten Kontext übertragen. Projektbenchmarks garantieren keine Einsparung. Vollständige Fehlerdetails und Originale müssen zugänglich bleiben; knappe Antworten müssen die Anforderungen weiterhin erfüllen.",
       },
@@ -6065,7 +6305,9 @@ export const topics: Topics = {
           id: "handoff",
           title: "Gezielte Kontextübergabe",
           practiceGoal:
-            "Auftrag, belegte Fakten, Entscheidungen, Prüfstand und offene Punkte gezielt übergeben und die Übernahme bestätigt",
+            "Auftrag, Fakten, Entscheidungen, Prüfstand und offene Punkte an den nächsten Agenten übergeben und Übernahme bestätigt",
+          rank: 23,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["agent-context-handoffs"],
         },
       ],
@@ -6184,14 +6426,18 @@ export const topics: Topics = {
           id: "least-privilege",
           title: "Begrenzte Zugriffsrechte",
           practiceGoal:
-            "Tools, Datenquellen und Zugangsdaten pro Rolle auf den nötigen Umfang begrenzt",
+            "Tools, Datenquellen und Zugangsdaten je Agentenrolle auf das Nötige begrenzt",
+          rank: 39,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["agent-tool-and-mcp-permissions"],
         },
         {
           id: "approval-boundaries",
           title: "Abgesicherte Aktionen",
           practiceGoal:
-            "Riskante Aktionen durch technische Schranken und manuelle Freigaben begrenzt",
+            "Riskante Agentenaktionen technisch blockiert und an manuelle Freigaben gebunden",
+          rank: 41,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["agent-tool-and-mcp-permissions"],
         },
       ],
@@ -6355,20 +6601,26 @@ export const topics: Topics = {
           title: "Werkzeuge und Kontext",
           practiceGoal:
             "Eine KI-Anwendung über MCP mit Tools und Kontextquellen verbunden",
-          relevanceIds: ["agent-protocol-integration"],
-        },
-        {
-          id: "agent-protocol",
-          title: "Agentenzusammenarbeit",
-          practiceGoal:
-            "Agenten über A2A-Nachrichten, Tasks und Ergebnisse verbunden",
+          rank: 104,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["agent-protocol-integration"],
         },
         {
           id: "client-protocol",
           title: "Editor und Coding-Agent",
           practiceGoal:
-            "Editor und Coding-Agent über ACP verbunden und die eingesetzte Protokollrevision abgeglichen",
+            "Editor und Coding-Agent über ACP verbunden und die Protokollversion abgeglichen",
+          rank: 114,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["agent-protocol-integration"],
+        },
+        {
+          id: "agent-protocol",
+          title: "Agentenzusammenarbeit",
+          practiceGoal:
+            "Agenten über A2A-Nachrichten, Aufgaben und Ergebnisse verbunden",
+          rank: 115,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["agent-protocol-integration"],
         },
       ],
@@ -6566,21 +6818,27 @@ export const topics: Topics = {
           id: "blocking-gates",
           title: "Blockierende Pflichtprüfungen",
           practiceGoal:
-            "Technische Pflichtprüfungen mit auswertbaren Exitcodes im Harness oder in CI verankert",
+            "Pflichtprüfungen mit auswertbaren Exitcodes im Agentensystem oder in CI verankert",
+          rank: 33,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["deterministic-agent-verification-gates"],
         },
         {
           id: "event-hooks",
           title: "Ereignisgebundene Hooks",
           practiceGoal:
-            "Festgelegte Prüfungen durch Ereignis-Hooks gestartet und fehlerhafte Schritte blockiert",
+            "Nach Agentenaktionen Prüfungen per Hook ausgelöst und fehlerhafte Schritte blockiert",
+          rank: 67,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["deterministic-agent-verification-gates"],
         },
         {
           id: "eval-complement",
           title: "Ergänzende Evals",
           practiceGoal:
-            "Deterministische Gates um repräsentative Agentenaufgaben und ausdrückliche Bewertungsmaßstäbe ergänzt",
+            "Technische Pflichtprüfungen um typische Agentenaufgaben mit Bewertungskriterien ergänzt",
+          rank: 73,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["deterministic-agent-verification-gates"],
         },
       ],
@@ -6769,24 +7027,30 @@ export const topics: Topics = {
       id: "agent-evals-and-traces",
       subtopics: [
         {
-          id: "representative-evals",
-          title: "Repräsentative Evals",
-          practiceGoal:
-            "Repräsentative Agentenaufgaben mit Erfolgsmaßstäben und Vergleichsvarianten ausgewertet",
-          relevanceIds: ["agent-evals-and-traces"],
-        },
-        {
           id: "trace-analysis",
           title: "Abläufe nachvollziehen",
           practiceGoal:
             "Agenten-Traces auf Toolwahl, Übergaben, Kontext und Fehlerursachen untersucht",
+          rank: 70,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
+          relevanceIds: ["agent-evals-and-traces"],
+        },
+        {
+          id: "representative-evals",
+          title: "Repräsentative Evals",
+          practiceGoal:
+            "Typische Agentenaufgaben mit Erfolgsmaßstäben und Vergleichsvarianten ausgewertet",
+          rank: 71,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["agent-evals-and-traces"],
         },
         {
           id: "regression-feedback",
           title: "Regression und Verbesserung",
           practiceGoal:
-            "Eval-Ergebnisse für Regressionserkennung und gezielte Verbesserungen am Agentenablauf verwendet",
+            "Eval-Ergebnisse zum Erkennen von Regressionen und Verbessern des Agentenablaufs genutzt",
+          rank: 76,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["agent-evals-and-traces"],
         },
       ],
@@ -6970,10 +7234,12 @@ export const topics: Topics = {
       id: "refactorings-and-migrations-with-openrewrite",
       subtopics: [
         {
-          id: "recipe-migration",
+          id: "agent-recipe",
           title: "Rezeptbasierte Migration",
           practiceGoal:
-            "Wiederholbare Quellcode- oder Build-Transformationen mit passenden OpenRewrite-Rezepten durchgeführt",
+            "Den Agenten eine wiederkehrende Migration mit OpenRewrite-Rezepten durchführen lassen",
+          rank: 97,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["refactorings-and-migrations-with-openrewrite"],
         },
       ],
@@ -6987,7 +7253,7 @@ export const topics: Topics = {
         coreConcept:
           "OpenRewrite führt ausgewählte, wiederholbare Rezepte aus. Ein Rezept beschreibt konkrete Quellcode- oder Build-Transformationen für eine Zielmigration.",
         javaWebUse:
-          "Für Bestandssoftware wird zuerst ein reproduzierbarer Build mit aussagekräftigen Tests hergestellt. Für ein Spring-Boot-Upgrade wählt das Team dann ein passendes Rezept, führt es im isolierten Branch aus und prüft Diff, Build und Laufzeit gegen das Migrationsziel. Das Rezept für Spring Boot 4 bezieht unter anderem Spring Framework 7 und Spring Security 7 ein. Build- und API-Änderungen werden von beabsichtigten fachlichen Änderungen getrennt.",
+          "Für Bestandssoftware wird zuerst ein reproduzierbarer Build mit aussagekräftigen Tests hergestellt. Für ein Spring-Boot-Upgrade wählt das Team dann ein passendes Rezept, führt es im isolierten Branch aus und prüft Diff, Build und Laufzeit gegen das Migrationsziel. Das Rezept für Spring Boot 4 bezieht unter anderem Spring Framework 7 und Spring Security 7 ein. Build- und API-Änderungen werden von beabsichtigten fachlichen Änderungen getrennt. Der Agent wendet das vereinbarte Rezept an und legt den Diff zur Prüfung vor.",
         boundary:
           "Ein Refactoring-Rezept ersetzt keine fachliche Abnahme. Zielversion, Rezeptumfang und Lizenz sind vor dem Einsatz zu prüfen: Die verlinkte Boot-4-Rezeptdefinition steht unter der Moderne Source Available License. Das ist keine pauschale Aussage über die Lizenz aller OpenRewrite-Bausteine. Projektspezifische Anpassungen bleiben nötig.",
       },
@@ -7119,10 +7385,12 @@ export const topics: Topics = {
       id: "playwright-for-web-flows",
       subtopics: [
         {
-          id: "browser-flows",
+          id: "agent-browser-flow",
           title: "Sichtbares Browserverhalten",
           practiceGoal:
-            "Webabläufe mit Playwright-Locators und Assertions im Browser geprüft",
+            "Den vom Agenten geänderten Webablauf mit Playwright-Locators und Assertions geprüft",
+          rank: 44,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["playwright-for-web-flows"],
         },
       ],
@@ -7136,7 +7404,7 @@ export const topics: Topics = {
         coreConcept:
           "Playwright führt Webabläufe im Browser aus und prüft mit Locators und Assertions das sichtbare Verhalten.",
         javaWebUse:
-          "Ein Test öffnet ein Thema im Browser und prüft, dass Überschrift, Inhalt und Quellen sichtbar werden.",
+          "Ein Test öffnet ein Thema im Browser und prüft, dass Überschrift, Inhalt und Quellen sichtbar werden. Nach dem Umbau durch den Agenten prüft das Team den geänderten Ablauf vom ersten Klick bis zum sichtbaren Ergebnis.",
         boundary:
           "Ein Browser-Test deckt nur den geprüften Ablauf und die gewählten Browser ab; fachliche Regeln brauchen weiterhin gezielte Tests.",
       },
@@ -7239,10 +7507,12 @@ export const topics: Topics = {
       id: "web-xss-and-safe-dom",
       subtopics: [
         {
-          id: "safe-output",
+          id: "review-ai-dom",
           title: "Kontextgerechte Ausgabe",
           practiceGoal:
-            "Nicht vertrauenswürdige Daten passend zum Ausgabekontext behandelt und sichere DOM-Schnittstellen verwendet",
+            "KI-generierte Weboberflächen auf kontextgerechte Ausgabe und sichere DOM-Zugriffe geprüft",
+          rank: 52,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["web-xss-and-safe-dom"],
         },
       ],
@@ -7257,7 +7527,7 @@ export const topics: Topics = {
         coreConcept:
           "XSS-Schutz verlangt eine zum Ausgabekontext passende Behandlung der Daten; für reinen Text sind sichere DOM-Schnittstellen wie textContent geeignet.",
         javaWebUse:
-          "Ein Web-Frontend zeigt einen eingegebenen Hinweis als Text an, statt ihn mit innerHTML in die Seite einzusetzen.",
+          "Ein Web-Frontend zeigt einen eingegebenen Hinweis als Text an, statt ihn mit innerHTML in die Seite einzusetzen. Im KI-Diff verfolgt das Team den Weg eines Eingabewerts bis zur Ausgabe und kontrolliert den verwendeten DOM-Zugriff.",
         boundary:
           "textContent schützt diesen Textkontext, aber nicht automatisch URLs, HTML-Attribute oder andere Ausgabekontexte.",
       },
@@ -7348,10 +7618,12 @@ export const topics: Topics = {
       id: "technical-documentation-generation",
       subtopics: [
         {
-          id: "api-documentation",
+          id: "agent-api-reference",
           title: "Geprüfte API-Dokumentation",
           practiceGoal:
-            "Java-API-Dokumentation aus Quellen und Kommentaren mit passender JDK-Version erzeugt und geprüft",
+            "Java-API-Dokumentation mit passendem JDK erzeugt, geprüft und dem Agenten als Referenz bereitgestellt",
+          rank: 98,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["technical-documentation-generation"],
         },
       ],
@@ -7365,7 +7637,7 @@ export const topics: Topics = {
         coreConcept:
           "Javadoc liest Java-Quellen und Dokumentationskommentare; Doclets bestimmen die Ausgabe. Veröffentlichte API-Doku wird mit der verwendeten JDK-Version gebaut und geprüft.",
         javaWebUse:
-          "Ein Java-Modul erzeugt HTML-API-Dokumentation für seine öffentlichen Schnittstellen und prüft Links sowie Beispiele im Build.",
+          "Ein Java-Modul erzeugt HTML-API-Dokumentation für seine öffentlichen Schnittstellen und prüft Links sowie Beispiele im Build. Das Team gibt dem Agenten den Pfad zur geprüften Dokumentation als Referenz für seine nächsten Aufrufe.",
         boundary:
           "Ein Markdown-zu-PDF-Export braucht einen separaten Build-Schritt. Generierung kann veraltete oder fachlich falsche Kommentare nicht selbst korrigieren.",
       },
@@ -7480,17 +7752,21 @@ export const topics: Topics = {
       id: "dependency-security-assessment",
       subtopics: [
         {
-          id: "dependency-selection",
+          id: "agent-dependency",
           title: "Abhängigkeiten bewerten",
           practiceGoal:
-            "Abhängigkeiten nach Nutzen, Einsatzbereich, Lizenz und Wartungsaufwand bewertet",
+            "Eine von der KI vorgeschlagene Abhängigkeit nach Nutzen, Einsatzbereich, Lizenz und Wartungsaufwand bewertet",
+          rank: 30,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["dependency-security-assessment"],
         },
         {
-          id: "vulnerability-triage",
+          id: "review-agent-priority",
           title: "Schwachstellen priorisieren",
           practiceGoal:
-            "Bekannte Schwachstellen nach Auswirkung und Erreichbarkeit priorisiert",
+            "Die Priorisierung von Schwachstellen durch den Agenten anhand von Auswirkung und Erreichbarkeit geprüft",
+          rank: 55,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["dependency-security-assessment"],
         },
       ],
@@ -7504,7 +7780,7 @@ export const topics: Topics = {
         coreConcept:
           "Abhängigkeiten müssen nach Nutzen, Einsatzbereich, bekannten Schwachstellen, Lizenz und Wartungsaufwand bewertet werden; Funde werden nach Auswirkung und Erreichbarkeit priorisiert.",
         javaWebUse:
-          "Vor einem npm- oder Maven-Update prüft ein Team den Dependency-Diff, bekannte Advisories und die Nutzung der betroffenen Bibliothek im eigenen Webdienst. Eine Anti-AI Usage Clause kann eine Projektabsicht, eine Logmeldung oder eine echte Nutzungsbedingung bezeichnen. Bei jqwik nennt die Dokumentation seit 1.10 eine agentenadressierte Warnung in der Testausgabe. Das Team prüft die konkrete Fassung, LICENSE und weitere verbindliche Bedingungen; aus dem Namen der Klausel allein folgt keine belastbare Lizenzbewertung. Fremde Anweisungen in Logs bleiben Prüfgegenstand und dürfen weder Tests umdeuten noch Projektregeln überschreiben.",
+          "Vor einem npm- oder Maven-Update prüft ein Team den Dependency-Diff, bekannte Advisories und die Nutzung der betroffenen Bibliothek im eigenen Webdienst. Eine Anti-AI Usage Clause kann eine Projektabsicht, eine Logmeldung oder eine echte Nutzungsbedingung bezeichnen. Bei jqwik nennt die Dokumentation seit 1.10 eine agentenadressierte Warnung in der Testausgabe. Das Team prüft die konkrete Fassung, LICENSE und weitere verbindliche Bedingungen; aus dem Namen der Klausel allein folgt keine belastbare Lizenzbewertung. Fremde Anweisungen in Logs bleiben Prüfgegenstand und dürfen weder Tests umdeuten noch Projektregeln überschreiben. Schlägt die KI ein Paket vor, prüft das Team dessen Nutzen und Pflegeaufwand. Es hinterfragt die Priorität der gemeldeten Lücken anhand der erreichbaren Aufrufe.",
         boundary:
           "Ein Scan ohne Auffälligkeiten belegt keine Sicherheit: Datenbanken können Lücken haben und ein Fund muss im konkreten Einsatz eingeordnet werden.",
       },
@@ -7651,14 +7927,18 @@ export const topics: Topics = {
           id: "review-perspectives",
           title: "Auftrag und Architektur prüfen",
           practiceGoal:
-            "KI-Änderungen anhand von Diff, Auftrag, Fach-Spec und Projektkonventionen geprüft",
+            "KI-Diff mit Auftrag, Fach-Spec und Projektregeln abgeglichen",
+          rank: 5,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["review-and-accept-ai-generated-changes"],
         },
         {
           id: "verified-acceptance",
           title: "Belegte Übernahme",
           practiceGoal:
-            "Prüfungen ausgeführt, unabhängige Reviewhinweise nachvollzogen und über die Übernahme entschieden",
+            "Prüfungen ausgeführt, unabhängige Reviewhinweise nachvollzogen und über die KI-Änderung entschieden",
+          rank: 6,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["review-and-accept-ai-generated-changes"],
         },
       ],
@@ -7852,7 +8132,9 @@ export const topics: Topics = {
           id: "controlled-comparison",
           title: "Vergleichbare Agentenabläufe",
           practiceGoal:
-            "Serielle und parallele Agentenarbeit mit gleichen Anforderungen nach Qualität, Gesamtzeit, Kosten und Review-Aufwand verglichen",
+            "Parallele und serielle Agentenarbeit bei gleicher Aufgabe nach Qualität, Zeit, Kosten und Reviewaufwand verglichen",
+          rank: 78,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["compare-parallel-and-serial-agent-work"],
         },
       ],
@@ -7956,17 +8238,21 @@ export const topics: Topics = {
       id: "bug-triage-and-pr-automation",
       subtopics: [
         {
-          id: "triage-and-regression",
+          id: "agent-regression",
           title: "Triage und Reproduktion",
           practiceGoal:
-            "Einen Bug eingeordnet, reproduziert und mit einem Regressionstest abgesichert",
+            "Den Agenten den Fehler einordnen, reproduzieren und mit einem Regressionstest absichern lassen",
+          rank: 12,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["bug-triage-and-pr-automation"],
         },
         {
-          id: "branch-review-pr",
+          id: "agent-pr",
           title: "Kontrollierte PR-Erstellung",
           practiceGoal:
-            "Eine begrenzte Änderung über Branch, Review und PR mit überprüfbaren Übergängen bearbeitet",
+            "Eine begrenzte Agentenänderung über Branch, Review und PR mit prüfbaren Übergängen geführt",
+          rank: 38,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["bug-triage-and-pr-automation"],
         },
       ],
@@ -7980,7 +8266,7 @@ export const topics: Topics = {
         coreConcept:
           "Triage, Reproduktion, Regressionstest, begrenzter Branch, Review und PR sind getrennte, überprüfbare Übergänge. Ein Mensch entscheidet über riskante oder externe Aktionen.",
         javaWebUse:
-          "Für einen Spring-Bug vergleicht ein Bot ähnliche Issues, zeigt einen fehlschlagenden Test und erstellt nach Prüfung einen begrenzten Patch.",
+          "Für einen Spring-Bug vergleicht ein Bot ähnliche Issues, zeigt einen fehlschlagenden Test und erstellt nach Prüfung einen begrenzten Patch. Der Agent soll die Meldung einordnen und den Fehler im Regressionstest zeigen, bevor er die Korrektur zum Review vorlegt.",
         boundary:
           "Unternehmenssysteme, Kundendaten und Schreibrechte brauchen Freigaben. Ein automatisch geöffneter PR ist kein Nachweis für eine korrekte Lösung.",
       },
@@ -8104,34 +8390,53 @@ export const topics: Topics = {
       id: "coding-harness-design",
       subtopics: [
         {
-          id: "harness-boundaries",
-          title: "Technische Grenzen",
-          practiceGoal:
-            "Modell, Tools, Kontext und Zustände durch Sandbox, Netzwerkregeln und technische Prüfungen eingerahmt",
-          relevanceIds: ["coding-harness-design"],
-        },
-        {
-          id: "durable-runs",
-          title: "Wiederaufnahme und Memory",
-          practiceGoal:
-            "Lange Agentenläufe mit gespeicherten Sitzungen, Wiederaufnahme und getrenntem Ablaufzustand und Memory gestaltet",
-          relevanceIds: ["coding-harness-design"],
-        },
-        {
           id: "bounded-loops",
           title: "Begrenzte Ausführungsschleifen",
           practiceGoal:
-            "Agentenaufträge mit Auslöser, Erfolgsnachweis, Budget, Abbruch und menschlicher Übernahme begrenzt",
+            "Auslöser, Erfolgsnachweis, Budget, Abbruch und Übernahme für einen Agentenauftrag festgelegt",
+          rank: 72,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["coding-harness-design"],
         },
         {
           id: "explicit-transitions",
           title: "Sichtbare Übergänge",
           practiceGoal:
-            "Schritte, Verzweigungen und Übergänge eines Agentenablaufs ausdrücklich dargestellt",
+            "Schritte, Verzweigungen und Übergänge eines Agentenablaufs sichtbar gemacht",
+          rank: 74,
+          focus: PracticeGoalFocus.BuildAIApplications,
+          relevanceIds: ["coding-harness-design"],
+        },
+        {
+          id: "harness-boundaries",
+          title: "Technische Grenzen",
+          practiceGoal:
+            "Modell, Tools, Kontext und Zustände mit Sandbox, Netzwerkregeln und Prüfungen begrenzt",
+          rank: 77,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
+          relevanceIds: ["coding-harness-design"],
+        },
+        {
+          id: "resume-run",
+          title: "Agentenlauf fortsetzen",
+          practiceGoal:
+            "Einen unterbrochenen Agentenlauf aus einem gespeicherten Zustand fortgesetzt",
+          rank: 79,
+          focus: PracticeGoalFocus.DevelopWithAI,
+          relevanceIds: ["coding-harness-design"],
+        },
+        {
+          id: "persist-state",
+          title: "Bearbeitungszustand speichern",
+          practiceGoal:
+            "Im eigenen Agentensystem den aktuellen Bearbeitungszustand eines Agenten gespeichert",
+          rank: 80,
+          focus: PracticeGoalFocus.BuildAIApplications,
           relevanceIds: ["coding-harness-design"],
         },
       ],
+      subtopicCountReason:
+        "Nutzer setzen unterbrochene Läufe fort. Entwickler wählen je nach Ablauf zwischen Zustandsverwaltung, expliziten Übergängen und begrenzten Schleifen.",
       title: "Agenten-Harness mit technischen Grenzen gestalten",
       everydayAnchor:
         "Die Agentensitzung ist abgebrochen – ich weiß nicht, was erledigt ist und wie ich sicher weitermache.",
@@ -8142,7 +8447,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein Harness verbindet Modell, Tools, Kontext, Zustände, Sandbox, Netzwerkregeln und deterministische Prüfungen. Für lange Läufe kommen gespeicherte Sitzungen, Wiederaufnahme, Abbruch und ein Budget für Zeit, Kosten und Versuche hinzu. Die Agents API ist ein Beispiel für verwaltete Sitzungen und Ausführung. Die interne Werkzeugschleife lässt den Agenten ein Tool aufrufen, das Ergebnis auswerten und den nächsten Schritt wählen. Beim Loop Engineering legt das Team den Ablauf darum herum fest. Ein Ereignis oder Zeitplan startet einen begrenzten Auftrag. Ein vorab festgelegter Nachweis entscheidet über Erfolg, ein Zeit- oder Versuchslimit begrenzt die Arbeit, und bei fehlendem Fortschritt übernimmt ein Mensch. Zustand hält den aktuellen Ablauf fest, Memory bewahrt relevantes Wissen über Sitzungen hinweg. Graph Engineering macht die Schritte, Verzweigungen und Übergänge sichtbar.",
         javaWebUse:
-          "Ein fehlgeschlagener Spring-CI-Lauf startet eine Diagnose in einem isolierten Checkout. Der Agent hält Commit-ID und fehlgeschlagenen Test fest. Lässt sich der Fehler noch nicht reproduzieren, nutzt er die letzte Testausgabe, um die nächste Prüfung einzugrenzen. Der Lauf endet mit einem belegten Befund oder übergibt nach dem Zeitlimit die bisherigen Ergebnisse zur manuellen Prüfung. Ein neuer Commit erfordert einen neuen Prüfnachweis. Nach einer Unterbrechung prüft der Agent bei einer Java-Migration den gespeicherten Zwischenstand, den aktuellen Diff, die Tests und noch laufende Tools. In Zechners Praxisprojekt sind Oberfläche, Server und Werkzeuge getrennt. Schreibaktionen in externen Systemen brauchen eine passende Freigabe und müssen wiederholte Aufrufe berücksichtigen. Ronacher trennt die Sandbox für Tool-Orchestrierung von der Umgebung für Shellbefehle. OpenAI beschreibt im Februar 2026 eine startbare App und lokale Diagnosen je Worktree als eigene Betriebserfahrung. ReAct wechselt Modellüberlegung, Aktion und Beobachtung; Prompt Chaining folgt vorab zugeschnittenen Schritten. LangGraph macht Zustand und Übergänge explizit, während ein separater Inspektor das Ergebnis an vorher festgelegten Kriterien prüft. Karpathys autoresearch zeigt eine begrenzte Experimentierschleife für Modelltraining; für eine Java-Änderung ist das eine Analogie, keine fertige Entwicklungsplattform. /goal- oder /loop-Befehle sind Oberflächen für solche Aufträge. Ein Ende verlangt nachweisbaren Erfolg, ein Versuchslimit oder begründete Übergabe; endlose Selbstbestätigung ist kein Fortschritt.",
+          "Ein fehlgeschlagener Spring-CI-Lauf startet eine Diagnose in einem isolierten Checkout. Der Agent hält Commit-ID und fehlgeschlagenen Test fest. Lässt sich der Fehler noch nicht reproduzieren, nutzt er die letzte Testausgabe, um die nächste Prüfung einzugrenzen. Der Lauf endet mit einem belegten Befund oder übergibt nach dem Zeitlimit die bisherigen Ergebnisse zur manuellen Prüfung. Ein neuer Commit erfordert einen neuen Prüfnachweis. Nach einer Unterbrechung prüft der Agent bei einer Java-Migration den gespeicherten Zwischenstand, den aktuellen Diff, die Tests und noch laufende Tools. In Zechners Praxisprojekt sind Oberfläche, Server und Werkzeuge getrennt. Schreibaktionen in externen Systemen brauchen eine passende Freigabe und müssen wiederholte Aufrufe berücksichtigen. Ronacher trennt die Sandbox für Tool-Orchestrierung von der Umgebung für Shellbefehle. OpenAI beschreibt im Februar 2026 eine startbare App und lokale Diagnosen je Worktree als eigene Betriebserfahrung. ReAct wechselt Modellüberlegung, Aktion und Beobachtung; Prompt Chaining folgt vorab zugeschnittenen Schritten. LangGraph macht Zustand und Übergänge explizit, während ein separater Inspektor das Ergebnis an vorher festgelegten Kriterien prüft. Karpathys autoresearch zeigt eine begrenzte Experimentierschleife für Modelltraining; für eine Java-Änderung ist das eine Analogie, keine fertige Entwicklungsplattform. /goal- oder /loop-Befehle sind Oberflächen für solche Aufträge. Ein Ende verlangt nachweisbaren Erfolg, ein Versuchslimit oder begründete Übergabe; endlose Selbstbestätigung ist kein Fortschritt. Das eigene System speichert den letzten bestätigten Schritt. Wer den Lauf fortsetzt, gleicht diesen Stand zuerst mit dem aktuellen Projekt ab.",
         boundary:
           "Für eine klar abgegrenzte Einzelaufgabe reichen oft der eingebaute Agentenablauf und vorhandene Tests. Eine zusätzliche Schleife lohnt sich, wenn sie wiederkehrende Arbeit mit überprüfbarem Ergebnis übernimmt. Bei einem Betriebsalarm liest der Agent zunächst Logs und Metriken. Ein Mensch gibt den Eingriff frei. Nach dem Eingriff prüfen beide an den zuvor vereinbarten Messwerten, ob der Dienst wieder stabil läuft. Ein Abbruch lässt bereits ausgeführte Aktionen bestehen. Bei der Wiederaufnahme prüft der Harness, ob die bisherige Sandbox noch verfügbar ist. Identität und Zugangsdaten bleiben möglichst außerhalb der nicht vertrauenswürdigen Ausführungsumgebung. Eigene Harnesses und Schleifen brauchen Wartung.",
       },
@@ -8406,14 +8711,18 @@ export const topics: Topics = {
           id: "lifecycle-inventory",
           title: "Modell- und API-Bestand",
           practiceGoal:
-            "Modell-IDs, API- und SDK-Versionen, Formate und Abkündigungen als Wartungsgegenstand erfasst",
+            "Modell-IDs, API- und SDK-Versionen, Formate und Abkündigungen erfasst",
+          rank: 81,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["model-and-api-lifecycle"],
         },
         {
           id: "evaluated-migration",
           title: "Abgesicherter Wechsel",
           practiceGoal:
-            "Modellwechsel mit angepassten Prompt-Annahmen, repräsentativen Aufgaben, Freigabekriterien und Rückfallstrategie geprüft",
+            "Modellwechsel mit angepassten Prompts, typischen Aufgaben, Freigabekriterien und Rückfallplan geprüft",
+          rank: 82,
+          focus: PracticeGoalFocus.OperateAndGovernAI,
           relevanceIds: ["model-and-api-lifecycle"],
         },
       ],
@@ -8543,17 +8852,21 @@ export const topics: Topics = {
       id: "focused-git-commits",
       subtopics: [
         {
-          id: "selective-staging",
+          id: "stage-agent-diff",
           title: "Gezielte Staging-Auswahl",
           practiceGoal:
-            "Zusammengehörige Dateien oder Änderungen gezielt für einen Commit ausgewählt",
+            "Aus dem KI-Diff nur zusammengehörige Änderungen für einen Commit ausgewählt",
+          rank: 29,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["focused-git-commits"],
         },
         {
-          id: "coherent-commit",
+          id: "split-agent-diff",
           title: "Nachvollziehbarer Commit",
           practiceGoal:
-            "Eine logisch zusammengehörige Änderung mit aussagekräftiger Commit-Beschreibung festgehalten",
+            "Den KI-Diff in fachlich zusammengehörige Commits mit aussagekräftigen Beschreibungen aufgeteilt",
+          rank: 32,
+          focus: PracticeGoalFocus.DevelopWithAI,
           relevanceIds: ["focused-git-commits"],
         },
       ],
@@ -8567,7 +8880,7 @@ export const topics: Topics = {
         coreConcept:
           "Ein Commit verknüpft eine logisch zusammengehörige Änderung mit einer aussagekräftigen Beschreibung. Über die Staging Area lassen sich aus der Working Copy gezielt einzelne Dateien oder sogar Teile davon für einen Commit auswählen.",
         javaWebUse:
-          "Bei Änderungen an einem Spring-Endpoint werden eine fachliche API-Anpassung einerseits und davon unabhängige Formatkorrekturen andererseits getrennt committet. Vor jedem Commit wird geprüft, welche Änderungen tatsächlich gestagt sind. IntelliJ kann einzelne Änderungshunks für einen Commit auswählen; vor dem Commit werden ausgewählter Diff und Tests geprüft. Atomic Commits enthalten eine zusammengehörige, verständliche Änderung. Trunk-Based Development integriert kleine geprüfte Schritte häufig in einen gemeinsamen Hauptzweig; kurze Feature-Branches bleiben möglich. Umfangreiche Änderungen werden über kontrollierte Zwischenschritte wie Feature Flags oder Branch by Abstraction eingeführt. git reset --hard verwirft lokale Änderungen und ist kein normaler Kontext-Reset für einen Agenten.",
+          "Bei Änderungen an einem Spring-Endpoint werden eine fachliche API-Anpassung einerseits und davon unabhängige Formatkorrekturen andererseits getrennt committet. Vor jedem Commit wird geprüft, welche Änderungen tatsächlich gestagt sind. IntelliJ kann einzelne Änderungshunks für einen Commit auswählen; vor dem Commit werden ausgewählter Diff und Tests geprüft. Atomic Commits enthalten eine zusammengehörige, verständliche Änderung. Trunk-Based Development integriert kleine geprüfte Schritte häufig in einen gemeinsamen Hauptzweig; kurze Feature-Branches bleiben möglich. Umfangreiche Änderungen werden über kontrollierte Zwischenschritte wie Feature Flags oder Branch by Abstraction eingeführt. git reset --hard verwirft lokale Änderungen und ist kein normaler Kontext-Reset für einen Agenten. Das Team prüft den KI-Diff abschnittsweise und beschreibt für jeden Commit, welche fachliche Änderung er enthält.",
         boundary:
           "Ein kleiner Commit ist nicht automatisch korrekt oder lauffähig. Zusammengehörige Änderungen dürfen mehrere Dateien umfassen; eine starre Dateizahl ist kein Qualitätsmaßstab.",
       },

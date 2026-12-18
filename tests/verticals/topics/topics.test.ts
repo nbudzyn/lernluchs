@@ -15,7 +15,7 @@ function completionKey(source: TopicSource) {
 // Redaktionelle Abnahme der freigegebenen Ergänzungen aus forContentUpdates.md.
 it("represents the three approved additions with distinct applied goals and learning paths", () => {
   const additions = [
-    ["rag-pipelines", ["Docling", "Chunking", "Reranking", "GraphRAG"], 4],
+    ["rag-pipelines", ["Docling", "Chunking", "Reranking", "GraphRAG"], 6],
     [
       "test-strength-and-assertions",
       ["jqwik", "Mutation", "JML", "Nullability"],

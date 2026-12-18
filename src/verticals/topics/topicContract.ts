@@ -52,11 +52,19 @@ export type Topic = {
   subtopicCountReason?: string;
 };
 
+export enum PracticeGoalFocus {
+  DevelopWithAI = "DevelopWithAI",
+  BuildAIApplications = "BuildAIApplications",
+  OperateAndGovernAI = "OperateAndGovernAI",
+}
+
 export type Subtopic = {
   // Stable within its topic; never derive from title, position or relevance ID.
   id: string;
   title: string;
   practiceGoal: string;
+  rank: number;
+  focus: PracticeGoalFocus;
   relevanceIds: string[];
 };
 

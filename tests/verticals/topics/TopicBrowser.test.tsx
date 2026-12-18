@@ -1,3 +1,4 @@
+import { PracticeGoalFocus } from "../../../src/verticals/topics/topicContract";
 import {
   cleanup,
   fireEvent,
@@ -1514,12 +1515,16 @@ it("shows practice goals below sources and displays only current, topic-scoped p
       {
         id: "responsibility",
         title: "Verantwortung",
+        rank: 1,
+        focus: PracticeGoalFocus.DevelopWithAI,
         practiceGoal: "Verantwortung im Projekt geklärt",
         relevanceIds: ["human-ai-responsibility"],
       },
       {
         id: "control",
         title: "Kontrolle",
+        rank: 2,
+        focus: PracticeGoalFocus.DevelopWithAI,
         practiceGoal: "Menschliche Kontrolle eingerichtet",
         relevanceIds: ["human-ai-responsibility"],
       },
@@ -1605,6 +1610,8 @@ it("shows practice goals below sources and displays only current, topic-scoped p
             {
               ...item.subtopics[0],
               id: "new",
+              rank: 3,
+              focus: PracticeGoalFocus.DevelopWithAI,
               practiceGoal: "Weiteren Teil angewendet",
             },
           ],

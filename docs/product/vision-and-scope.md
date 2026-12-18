@@ -47,10 +47,10 @@ Tastaturfokus bleibt sichtbar, Touch erzeugt kein dauerhaftes Hover.
 
 Geplante Erweiterungen: [Story-Backlog](story-backlog.md).
 
-Das Architektur-Abenteuer bietet beim Anlegen einer Geschichte zwei Einstiege:
-einen KI-Support-Assistenten und eine KI-unterstützte Lagerverwaltung.
+Das Architektur-Abenteuer bietet beim Anlegen einer Geschichte drei Einstiege:
+einen KI-Support-Assistenten, eine KI-unterstützte Lagerverwaltung und „Der Messingautomat“.
 Im Lager Nordkai führen Mengenabweichungen, Scanprobleme, Chargensperren und
-Versanddruck durch eigenständige Entscheidungswege. Beide Abenteuer decken alle
+Versanddruck durch eigenständige Entscheidungswege. Die drei Abenteuer decken gemeinsam alle
 aktuellen Praxisziele ab und behalten ihre Geschichten getrennt.
 Im Lesestudio werden
 Entscheidungen über gelernte Themen oder erreichte Teilthemen-Praxisziele verfügbar.

@@ -14,7 +14,7 @@ beforeEach(() => {
 afterEach(cleanup);
 describe("adventure composition", () => {
   it.each(["support", "warehouse", "steampunk"])(
-    "connects every %s decision and covers every public practice goal",
+    "connects every %s decision to a current practice goal",
     (adventureId) => {
       const requirements = adventureRequirements.filter(
         (requirement) =>
@@ -42,26 +42,39 @@ describe("adventure composition", () => {
             subtopic?.practiceGoal,
             `${requirement.topicId}/${requirement.subtopicId}`,
           )
-          .not.toMatch(/vertr[aä]g|werkzeug/i);
+          .not.toMatch(/vertr[aä]g|(?<!IDE-)werkzeug/i);
       }
-      const uncovered = topicReferences.flatMap((topic) =>
-        topic.subtopics
-          .filter(
-            (subtopic) =>
-              !requirements.some(
-                (requirement) =>
-                  requirement.topicId === topic.id &&
-                  requirement.subtopicId === subtopic.id,
-              ),
-          )
-          .map((subtopic) => `${topic.id}/${subtopic.id}`),
-      );
-      expect(
-        uncovered,
-        "Redaktionelle Lücken im aktuellen Themenbestand",
-      ).toEqual([]);
     },
   );
+  it("covers every public practice goal across current editions", () => {
+    const uncovered = topicReferences.flatMap((topic) =>
+      topic.subtopics
+        .filter(
+          (subtopic) =>
+            !adventureRequirements.some(
+              (requirement) =>
+                requirement.topicId === topic.id &&
+                requirement.subtopicId === subtopic.id,
+            ),
+        )
+        .map((subtopic) => `${topic.id}/${subtopic.id}`),
+    );
+    expect(
+      uncovered,
+      "Redaktionelle Lücken im aktuellen Themenbestand",
+    ).toEqual([]);
+  });
+  it("uses separate requirements for usability, presentation and accessibility in current editions", () => {
+    const ui = adventureRequirements
+      .filter((r) => r.topicId === "ui-design-system-workflow")
+      .map((r) => r.subtopicId);
+    expect
+      .soft(ui)
+      .toEqual(
+        expect.arrayContaining(["usability", "presentation", "accessibility"]),
+      );
+    expect.soft(ui).not.toContain("visual-review");
+  });
   const livesInCatalog = (requirement: {
     topicId: string;
     subtopicId: string;
@@ -85,6 +98,9 @@ describe("adventure composition", () => {
       "warehouse@1",
       "steampunk@1",
       "steampunk@2",
+      "support@4",
+      "warehouse@2",
+      "steampunk@3",
     ]);
     const unlabelled = publishedEditionRequirements.flatMap((edition) =>
       edition.requirements
@@ -133,7 +149,7 @@ describe("adventure composition", () => {
     ).toBeTruthy();
     fireEvent.click(
       screen.getByRole("checkbox", {
-        name: "Anforderungen mit passenden EARS-Satzmustern präzisiert",
+        name: "Anforderungen für den Agenten mit passenden EARS-Satzmustern präzisiert",
       }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Zur Geschichte" }));
@@ -149,3 +165,75 @@ describe("adventure composition", () => {
     ).toBeTruthy();
   });
 });
+
+// Festgeschriebene lokale Speicherstände vor der Umstellung, auch ohne Fassungsangabe.
+it.each([
+  {
+    first: "clarify-behavior",
+    choice: "FAQ-Suche und geprüfte Antwortvorschläge zuverlässig machen",
+    next: "keep-small",
+  },
+  {
+    contentVersion: 2,
+    first: "clarify-behavior",
+    choice: "FAQ-Suche und geprüfte Antwortvorschläge zuverlässig machen",
+    next: "keep-small",
+  },
+  {
+    contentVersion: 3,
+    first: "clarify-behavior",
+    choice: "FAQ-Suche und geprüfte Antwortvorschläge zuverlässig machen",
+    next: "keep-small",
+  },
+  {
+    adventureId: "warehouse",
+    contentVersion: 1,
+    first: "warehouse-define-receipt",
+    choice: "Zuerst einen verlässlichen Wareneingang liefern",
+    next: "warehouse-limit-scope",
+  },
+  {
+    adventureId: "steampunk",
+    contentVersion: 1,
+    first: "steampunk-follow-ada",
+    choice: "Den unterbrochenen Pumpengang aus bestätigten Ständen aufnehmen",
+    next: "steampunk-recover-pumps",
+  },
+  {
+    adventureId: "steampunk",
+    contentVersion: 2,
+    first: "steampunk-follow-ada",
+    choice: "Den unterbrochenen Pumpengang aus bestätigten Ständen aufnehmen",
+    next: "steampunk-recover-pumps",
+  },
+] as const)(
+  "pages through and continues stored $first version $contentVersion without new ticks",
+  (fixture) => {
+    const { first, choice, next, ...edition } = fixture;
+    const key = "lernluchs.architecture-adventure.v1";
+    const story = {
+      ...edition,
+      id: "existing",
+      name: "Bisheriger Weg",
+      decisions: [first],
+    };
+    const saved = { version: 1, treeVersion: 1, stories: [story] };
+    localStorage.setItem(key, JSON.stringify(saved));
+    render(<App />);
+    const click = (name: string) =>
+      fireEvent.click(screen.getByRole("button", { name }));
+    click("Architektur-Abenteuer");
+    expect(screen.getByRole("button", { name: choice })).toBeTruthy();
+    click("Vorheriger Schritt");
+    expect(
+      screen.getByRole("heading", { name: "Deine Entscheidung" }),
+    ).toBeTruthy();
+    click("Nächster besuchter Schritt");
+    expect(JSON.parse(localStorage.getItem(key)!)).toEqual(saved);
+    click(choice);
+    expect(JSON.parse(localStorage.getItem(key)!)).toEqual({
+      ...saved,
+      stories: [{ ...story, decisions: [first, next] }],
+    });
+  },
+);

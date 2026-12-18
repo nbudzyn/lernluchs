@@ -93,7 +93,10 @@ function walkToEnd(
   return { endings, blocked };
 }
 
-const published = (adventureId: AdventureId, version: 1 | 2 | 3) => {
+const published = (
+  adventureId: AdventureId,
+  version: NonNullable<Story["contentVersion"]>,
+) => {
   const edition = editionFor(adventureId, version)!;
   const steps = stepsOf(edition);
   const catalog = catalogOf(steps);
@@ -122,6 +125,9 @@ const storedEditions = [
   published("warehouse", 1),
   published("steampunk", 1),
   published("steampunk", 2),
+  published("support", 4),
+  published("warehouse", 2),
+  published("steampunk", 3),
 ];
 const editionName = (stored: (typeof storedEditions)[number]) =>
   `${stored.adventureId}@${stored.version}`;
@@ -146,7 +152,7 @@ const prefixToStep = (story: Story, steps: number): Story => {
 describe("reading and resuming stored adventure editions", () => {
   it("keeps the frozen edition of a stored story while newer editions add steps", () => {
     const legacy: Story = { id: "legacy", name: "Früher Weg", decisions: [] };
-    expect(currentEdition("support").version).toBe(3);
+    expect(currentEdition("support").version).toBe(4);
     expect(editionForStory(legacy)).toBe(editionFor("support", 1));
     expect(chaptersForStory(legacy)).toBe(stepsOf(editionFor("support", 1)!));
     expect(stepsOf(currentEdition("support")).length).toBeGreaterThan(

@@ -15,7 +15,19 @@
     "steampunk-foundations@2": "54015887e004db9798f452b4049f0849a2877e15f88cdcc3a6646e84ac2a7df6",
     "steampunk-operations@1": "15f4ed0a10181538a606b9ce2674df9ce34f7333de3d13b7cf00e770ad08c68b",
     "steampunk-operations@2": "76a59d82a54513da84a058ba02c6f5bd3f9a6c5735053c52cac2041baf6ba688",
-    "steampunk-new-goals@1": "f9b7b4c8e93358a02afe07134ed8994185fdb208db8842099e9ffdc2f7c792b6"
+    "steampunk-new-goals@1": "f9b7b4c8e93358a02afe07134ed8994185fdb208db8842099e9ffdc2f7c792b6",
+    "support-opening@2": "6c454d9ecc14b56b40554a706c4ffa4d509ff03648fb395a13ca13ee787cf293",
+    "support-foundations@4": "cae8d8eb70baf9e2863ff007bebcb40bf336705fd7f63e50f8f0ff4abcc6a7e8",
+    "support-operations@4": "403a1f20b22ad175b20abc178c7012096cb5dfb53d2fc5a9978748db407224b4",
+    "support-new-goals@4": "15777dccdb01bc3d960f9c3df4b81cf8c50f2ae45ff9a80433f2f74a32d29bbe",
+    "warehouse-opening@2": "39de0be6df9c81d8e12ef4588f71b4b29a8fb84eaae2682026a4416bc08febbc",
+    "warehouse-foundations@2": "c4a4bc3ad6a7cb433fd74490357e97c904e0e899fbae8f60c5feb9386b04b748",
+    "warehouse-operations@2": "0f42bdba86456d8f58ef58c731ba6bdb7bb5e5850aad6a0107439d750845bea9",
+    "warehouse-new-goals@2": "25e4b8637d5e765ae5ddaf7f46c4ba66f923643cb016884faf8c8ed5be0274bf",
+    "steampunk-opening@2": "7fc0f3fb2bcb47611243161fe2aa2fba6c55cd91389726ac423af423939813b1",
+    "steampunk-foundations@3": "978f891810f07c93fba96878e703ec2f66e0407819f8d968fb236f7244acf465",
+    "steampunk-operations@3": "7d8cce7289f257cbe0d6c9f5887c7cabfc54537a2d9ee7aec4d11aa8b120c609",
+    "steampunk-new-goals@2": "02c7ac5d0a01b27c8f074d28a397ab73bfedea11b5fc1123ab263554b78254f3"
   },
   "editions": {
     "support@1": "cac2880540472fd1c3c029fa9618ab6103abfc6af806e1af87acff0ec2b22266",
@@ -23,6 +35,9 @@
     "support@3": "85e554596a98fcccb897a8a2a9b6bccd4f188aba321deb11f151904085ab2fce",
     "warehouse@1": "294d0c56fbc6a5d36efc66bc05c60e7af789bb274b62136ea6dc0da44932e5ac",
     "steampunk@1": "5c28624e0c60fd617482709f8bcca4258c76d266757712ae7e9ed998cfe3c7b2",
-    "steampunk@2": "f3c77ffbeff5e29dd66283f04b1824abcbf2bf4be592caf78470366aa5e317f8"
+    "steampunk@2": "f3c77ffbeff5e29dd66283f04b1824abcbf2bf4be592caf78470366aa5e317f8",
+    "support@4": "02450b35bdd078674e84a598253db01bd44f6ae247e22bac068a968cf52c923e",
+    "warehouse@2": "2da7aae951ee78aca7a848d43303f54b68f42f7296443d7640e6339eb9c3d993",
+    "steampunk@3": "258d8f48263572c94bfa5ff87a5da392f5af7b11c56bc3da11012b2218fb7449"
   }
 }

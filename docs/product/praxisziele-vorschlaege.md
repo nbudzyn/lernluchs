@@ -1,9 +1,7 @@
 # Praxisziele für Projekte – fachlicher Zielbestand
 
-Die [106 bisherigen Praxisziele](../../src/verticals/topics/topics.ts) aus 51 Themen
-(Version 18) ergeben nach dem Neuzuschnitt **116 Praxisziele**. Die Liste legt
-Wortlaut, Schwerpunkt und Reihenfolge für die Umsetzung fest. Bis zur Umsetzung
-bleibt der veröffentlichte Bestand gültig.
+Aus 106 Praxiszielen in 51 Themen (Version 18) wurden [116 Praxisziele](../../src/verticals/topics/topics.ts) in Version 19. Die Liste legt
+Wortlaut, Schwerpunkt und Reihenfolge für Version 19 fest.
 
 ## Fachliche Schwerpunkte
 
@@ -27,8 +25,7 @@ Agentensystem zu B2. Die Wahl der Betriebsumgebung gehört zu B4.
   einsetzbare Praktiken mit KI Vorrang. Situationen, in denen eine KI-Funktion
   gebaut oder betrieben wird, folgen vor spezialisierten Werkzeugen.
 - „Bezug“ nennt den bisherigen Rang und gegebenenfalls den Buchstaben des
-  Neuzuschnitts. Bis zur Umstellung gilt die bisherige Reihenfolge 1–106.
-  Danach gilt die neue Spalte „Rang“. Identität ist immer das Paar aus Themen-ID
+  Neuzuschnitts. Für den aktuellen Bestand gilt die Spalte „Rang“. Identität ist immer das Paar aus Themen-ID
   und Teilthemen-ID. Weder Nummern noch Titel sind Speicherschlüssel.
 - Der Einstieg ist eine Orientierung für die Redaktion. Die GUI nutzt weiter
   die Alltagsanker der Themen. Für die spätere Auswahl ist der Schwerpunkt
@@ -181,8 +178,7 @@ eigene System im Vordergrund, bei 78 die Prüfung der Ergebnisse.
 
 Alle 18 Ziele erhalten neue IDs und starten offen. Frühere manuelle Markierungen
 und Projektzuordnungen bleiben lokal an ihren alten IDs erhalten. Sie werden weder
-übertragen noch mitgezählt. Beide Abenteuer ordnen den neuen Zielen passende
-Entscheidungen zu. Alte Geschichten bleiben spielbar, getroffene Wahlen bestehen.
+übertragen noch mitgezählt. Jedes Ziel kommt in mindestens einem der drei Abenteuer vor. Alte Geschichten bleiben spielbar, getroffene Wahlen bestehen.
 
 Bei den übrigen 98 Zielen vor der Übernahme den Bedeutungsumfang mit dem
 bisherigen Teilthema abgleichen. Reine Umformulierungen behalten ihre ID.

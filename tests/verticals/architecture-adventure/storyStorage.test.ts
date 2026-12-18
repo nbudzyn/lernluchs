@@ -51,7 +51,7 @@ describe("local adventure stories", () => {
       ]),
     ).toBe(false);
     expect(
-      saveStories([story, warehouse, { ...steampunk, contentVersion: 3 }]),
+      saveStories([story, warehouse, { ...steampunk, contentVersion: 4 }]),
     ).toBe(false);
     expect(localStorage.getItem(key)).toBe(saved);
     expect(visitedChapters(steampunk).at(-1)?.id).toBe("steampunk-beacon");
@@ -61,6 +61,10 @@ describe("local adventure stories", () => {
     { adventureId: "support", contentVersion: 3, endings: 61 },
     { adventureId: "warehouse", contentVersion: 1, endings: 61 },
     { adventureId: "steampunk", contentVersion: 1, endings: 61 },
+    { adventureId: "support", contentVersion: 4, endings: 63 },
+    { adventureId: "warehouse", contentVersion: 2, endings: 62 },
+    { adventureId: "steampunk", contentVersion: 2, endings: 61 },
+    { adventureId: "steampunk", contentVersion: 3, endings: 62 },
   ] as const)(
     "round-trips every complete $adventureId version $contentVersion path alongside the unchanged legacy ending",
     ({ adventureId, contentVersion, endings }) => {

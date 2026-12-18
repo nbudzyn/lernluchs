@@ -1,3 +1,4 @@
+import { PracticeGoalFocus } from "./topicContract";
 import type { Topics, TopicSource, TopicValidation } from "./topicContract";
 import { isBundledAudioPath } from "./bundledAudio";
 import { relevanceAssessments } from "./relevance";
@@ -105,6 +106,11 @@ function isSourceDate(value: string): boolean {
 }
 
 export function validateTopics(candidate: Topics): TopicValidation {
+  const ranks = new Set<number>();
+  const count = candidate.items.reduce(
+    (sum, item) => sum + (item.subtopics?.length ?? 0),
+    0,
+  );
   const seenIds = new Set<string>();
   const errors: string[] = [];
 
@@ -128,6 +134,11 @@ export function validateTopics(candidate: Topics): TopicValidation {
           seenSubtopics.has(part.id) ||
           !hasText(part.title) ||
           !hasText(part.practiceGoal) ||
+          !Object.values(PracticeGoalFocus).includes(part.focus) ||
+          !Number.isInteger(part.rank) ||
+          part.rank < 1 ||
+          part.rank > count ||
+          ranks.has(part.rank) ||
           part.relevanceIds.length === 0 ||
           new Set(part.relevanceIds).size !== part.relevanceIds.length ||
           part.relevanceIds.some(
@@ -135,6 +146,7 @@ export function validateTopics(candidate: Topics): TopicValidation {
           )
         )
           errors.push(`Invalid subtopic for item: ${item.id}/${part.id}`);
+        ranks.add(part.rank);
         seenSubtopics.add(part.id);
       }
     }

@@ -86,6 +86,36 @@ export const publishedEditions: readonly Edition[] = Object.freeze([
     ]),
     branches: Object.freeze([step("steampunk-new-goals", 1)]),
   }),
+  Object.freeze({
+    adventureId: "support",
+    version: 4,
+    steps: Object.freeze([
+      continuedStep("support-opening", 2),
+      step("support-foundations", 4),
+      step("support-operations", 4),
+    ]),
+    branches: Object.freeze([step("support-new-goals", 4)]),
+  }),
+  Object.freeze({
+    adventureId: "warehouse",
+    version: 2,
+    steps: Object.freeze([
+      step("warehouse-opening", 2),
+      step("warehouse-foundations", 2),
+      step("warehouse-operations", 2),
+    ]),
+    branches: Object.freeze([step("warehouse-new-goals", 2)]),
+  }),
+  Object.freeze({
+    adventureId: "steampunk",
+    version: 3,
+    steps: Object.freeze([
+      step("steampunk-opening", 2),
+      step("steampunk-foundations", 3),
+      step("steampunk-operations", 3),
+    ]),
+    branches: Object.freeze([step("steampunk-new-goals", 2)]),
+  }),
 ]);
 
 const resolvedSteps = new Map<string, readonly Chapter[]>();

@@ -72,7 +72,7 @@ verändern.
 
 Jedes Thema enthält redaktionell geschnittene `subtopics` mit dauerhafter, innerhalb
 des Themas eindeutiger `id`, kurzem neutralem `title`, einer kurzen angewendeten
-Tätigkeit als `practiceGoal` und expliziten `relevanceIds`. Teilthemen decken gemeinsam
+Tätigkeit als `practiceGoal` und expliziten `relevanceIds`. Jedes Ziel erhält genau einen `focus` aus `PracticeGoalFocus` sowie einen eindeutigen globalen `rank` ab 1 ohne Lücken. Die Schwerpunkte eines Themas ergeben sich aus seinen Zielen. Teilthemen decken gemeinsam
 das Kernkonzept ab; Java-/Web-Beispiele müssen nicht einzeln abgebildet werden.
 Normalerweise 1–4 Ziele, keine künstliche Aufteilung gemeinsam erreichter Schritte.
 Mehr als vier nur bei alternativen Ansätzen mit `subtopicCountReason` begründen.

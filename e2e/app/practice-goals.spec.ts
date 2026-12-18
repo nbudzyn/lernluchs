@@ -107,3 +107,54 @@ test("marks practice goals with keyboard, restores them and leaves other learnin
     ),
   ).toBe(true);
 });
+
+test("keeps the retired UI tick and counts only the newly checked usability goal", async ({
+  page,
+}) => {
+  const topicId = "ui-design-system-workflow";
+  const old = { topicId, subtopicId: "visual-review" };
+  await page.goto("/");
+  await page.evaluate(
+    ({ key, old }) =>
+      localStorage.setItem(
+        key,
+        JSON.stringify({ version: 1, completedPracticeGoals: [old] }),
+      ),
+    { key, old },
+  );
+  await page.reload();
+  await page
+    .getByRole("button", {
+      name: "UI-Komponenten entwerfen und visuell prüfen",
+      exact: true,
+    })
+    .click();
+  const goals = page
+    .getByRole("article")
+    .getByRole("checkbox", { name: /Die KI-erstellte Oberfläche/ });
+  await expect(goals).toHaveCount(3);
+  for (const box of await goals.all()) await expect(box).not.toBeChecked();
+  await page
+    .getByRole("checkbox", { name: /auf Bedienbarkeit geprüft/ })
+    .check();
+  await expect(
+    page.getByRole("checkbox", {
+      name: /auf Darstellung und Lesbarkeit geprüft/,
+    }),
+  ).not.toBeChecked();
+  await expect(
+    page.getByRole("checkbox", { name: /auf Barrierefreiheit geprüft/ }),
+  ).not.toBeChecked();
+  if ((page.viewportSize()?.width ?? 0) < 800)
+    await page.getByRole("button", { name: "Zur Themenliste" }).click();
+  await expect(
+    page.getByRole("img", { name: "Praxisziele: 1 von 5 erreicht" }),
+  ).toBeVisible();
+  const saved = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key)!),
+    key,
+  );
+  expect(saved.completedPracticeGoals).toEqual(
+    expect.arrayContaining([old, { topicId, subtopicId: "usability" }]),
+  );
+});

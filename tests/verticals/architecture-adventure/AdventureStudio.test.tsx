@@ -7,11 +7,14 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdventureStudio } from "../../../src/verticals/architecture-adventure/AdventureStudio";
+import {
+  currentEdition,
+  stepsOf,
+} from "../../../src/verticals/architecture-adventure/editions";
 import { chapters } from "../../../src/verticals/architecture-adventure/adventure";
 import { readStories } from "../../../src/verticals/architecture-adventure/storyStorage";
 import type { TopicReference } from "../../../src/verticals/architecture-adventure/contracts";
-const first = chapters[0].choices[0];
-const second = chapters[0].choices[1];
+const [first, second] = stepsOf(currentEdition("support"))[0].choices;
 // Der lebende Katalog kennt beide Voraussetzungen des ersten Schritts. Tests,
 // die einen Entfall prüfen, lassen ihn gezielt weg.
 const references: TopicReference[] = [
@@ -112,6 +115,15 @@ describe("reading studio", () => {
     render(
       <AdventureStudio
         {...props}
+        topicReferences={references.map((topic, i) => ({
+          ...topic,
+          subtopics: [
+            {
+              ...topic.subtopics[0],
+              id: chapters[0].choices[i].requirement.subtopicId,
+            },
+          ],
+        }))}
         learnedTopicIds={[first.requirement.topicId]}
       />,
     );
@@ -181,7 +193,7 @@ describe("reading studio", () => {
       localStorage.getItem("lernluchs.architecture-adventure.v1")!,
     ) as { stories: { contentVersion?: number }[] };
     expect(saved.stories[0]).toEqual(old);
-    expect(saved.stories[1].contentVersion).toBe(3);
+    expect(saved.stories[1].contentVersion).toBe(4);
   });
   it("shows locked decisions and a working topic action, then unlocks the exact goal on return", () => {
     const view = render(<AdventureStudio {...props} />);
@@ -389,14 +401,14 @@ it.each([
     title: "Lagerverwaltung",
     first: "Elf Kartons auf der Palette.",
     heading: "Dein Lager. Dein Weg.",
-    contentVersion: 1,
+    contentVersion: 2,
   },
   {
     id: "steampunk",
     title: "Der Messingautomat",
     first: "Die dreizehnte Glocke",
     heading: "Der Messingautomat von Grauhafen",
-    contentVersion: 2,
+    contentVersion: 3,
   },
 ])(
   "creates $id alongside support and restores its setting on selection",

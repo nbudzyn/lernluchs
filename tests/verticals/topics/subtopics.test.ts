@@ -1,3 +1,5 @@
+import { PracticeGoalFocus } from "../../../src/verticals/topics/topicContract";
+import { readFileSync } from "node:fs";
 import type { Topic } from "../../../src/verticals/topics/topicContract";
 import { expect, it } from "vitest";
 import { topics } from "../../../src/verticals/topics/topics";
@@ -45,6 +47,8 @@ it("rejects missing, duplicate or incomplete subtopics, dangling relevance refer
   const part = {
     id: "responsibility",
     title: "Verantwortung",
+    rank: 1,
+    focus: PracticeGoalFocus.DevelopWithAI,
     practiceGoal: "Verantwortung im Projekt geklärt",
     relevanceIds: ["human-ai-responsibility"],
   };
@@ -83,6 +87,7 @@ it("rejects missing, duplicate or incomplete subtopics, dangling relevance refer
   }
   const subtopics = Array.from({ length: 5 }, (_, i) => ({
     ...part,
+    rank: i + 1,
     id: `alternative-${i}`,
   }));
   expect(
@@ -97,4 +102,55 @@ it("rejects missing, duplicate or incomplete subtopics, dangling relevance refer
       ],
     }).valid,
   ).toBe(true);
+});
+
+// Redaktioneller Abgleich mit der beschlossenen Liste, keine Laufzeitquote.
+it("matches the approved practice goals by rank, wording and focus", () => {
+  const focus = new Map([
+    ["B1", "DevelopWithAI"],
+    ["B2", "BuildAIApplications"],
+    ["B4", "OperateAndGovernAI"],
+  ]);
+  const rows = readFileSync("docs/product/praxisziele-vorschlaege.md", "utf8")
+    .split(/\r?\n/)
+    .filter((line) => /^\| \d+ \|/.test(line));
+  const goals = topics.items.flatMap((topic) => topic.subtopics);
+  expect(goals).toHaveLength(116);
+  expect(rows).toHaveLength(116);
+  for (const row of rows) {
+    const [, rank, , , key, , goal] = row.split("|").map((cell) => cell.trim());
+    expect
+      .soft(
+        goals.find((part) => part.rank === Number(rank)),
+        rank,
+      )
+      .toMatchObject({ practiceGoal: goal, focus: focus.get(key) });
+  }
+});
+it("rejects invalid focus and non-contiguous or duplicate ranks", () => {
+  const topic = topics.items[0];
+  const [first, second] = topic.subtopics;
+  for (const change of [
+    { focus: undefined },
+    { focus: "other" },
+    { focus: ["DevelopWithAI", "BuildAIApplications"] },
+    { rank: 0 },
+    { rank: 1 },
+    { rank: 3 },
+    { rank: 1.5 },
+  ]) {
+    const item = {
+      ...topic,
+      subtopics: [
+        { ...first, rank: 1 },
+        { ...second, rank: 2, ...change },
+      ],
+    } as unknown as Topic;
+    expect
+      .soft(
+        validateTopics({ version: "1", items: [item] }).valid,
+        JSON.stringify(change),
+      )
+      .toBe(false);
+  }
 });

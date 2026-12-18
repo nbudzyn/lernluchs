@@ -1,3 +1,10 @@
+import {
+  revisedSteps,
+  revisedBranches,
+  supportAlternatives,
+  warehouseAlternatives,
+  steampunkAlternatives,
+} from "./practiceGoalRevision";
 import type { AdditionalBranch } from "./contentUpdates";
 import type { Chapter } from "./contracts";
 import { chapters } from "./chapters";
@@ -76,6 +83,47 @@ export const contentBlocks: readonly ContentBlock[] = Object.freeze([
   stepBlock("steampunk-operations", 1, steampunkOperationArcs.flat()),
   stepBlock("steampunk-operations", 2, revisedSteampunkOperationArcs.flat()),
   branchBlock("steampunk-new-goals", 1, steampunkContentUpdates),
+  stepBlock("support-opening", 2, revisedSteps(chapters)),
+  stepBlock(
+    "support-foundations",
+    4,
+    revisedSteps(revisedFoundationArcs.flat()),
+  ),
+  stepBlock("support-operations", 4, revisedSteps(revisedOperationArcs.flat())),
+  branchBlock("support-new-goals", 4, [
+    ...revisedBranches(supportContentUpdates),
+    ...supportAlternatives,
+  ]),
+  stepBlock("warehouse-opening", 2, revisedSteps(warehouseOpeningChapters)),
+  stepBlock(
+    "warehouse-foundations",
+    2,
+    revisedSteps(warehouseFoundationArcs.flat()),
+  ),
+  stepBlock(
+    "warehouse-operations",
+    2,
+    revisedSteps(warehouseOperationArcs.flat()),
+  ),
+  branchBlock("warehouse-new-goals", 2, [
+    ...revisedBranches(warehouseContentUpdates),
+    ...warehouseAlternatives,
+  ]),
+  stepBlock("steampunk-opening", 2, revisedSteps(steampunkOpeningChapters)),
+  stepBlock(
+    "steampunk-foundations",
+    3,
+    revisedSteps(revisedSteampunkFoundationArcs.flat()),
+  ),
+  stepBlock(
+    "steampunk-operations",
+    3,
+    revisedSteps(revisedSteampunkOperationArcs.flat()),
+  ),
+  branchBlock("steampunk-new-goals", 2, [
+    ...revisedBranches(steampunkContentUpdates),
+    ...steampunkAlternatives,
+  ]),
 ]);
 
 const blocksByKey = new Map(

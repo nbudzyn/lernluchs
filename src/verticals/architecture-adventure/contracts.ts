@@ -19,7 +19,7 @@ export type Chapter = ChapterContent &
   );
 export type AdventureId = "support" | "warehouse" | "steampunk";
 // Veröffentlichte Abenteuerfassungen; neue Fassung ergänzt diese Kennungen.
-export type AdventureVersion = 1 | 2 | 3;
+export type AdventureVersion = 1 | 2 | 3 | 4;
 export type Story = {
   id: string;
   name: string;

@@ -45,7 +45,8 @@ for (const setting of [
     choice: "Festlegen, was bei einer Mengenabweichung passieren muss",
     topicId: "ears-requirements",
     topicTitle: "EARS: Anforderungen präzise formulieren",
-    practiceGoal: "Anforderungen mit passenden EARS-Satzmustern präzisiert",
+    practiceGoal:
+      "Anforderungen für den Agenten mit passenden EARS-Satzmustern präzisiert",
     next: "Cem zählt. Die App fragt nach.",
     heading: "Dein Lager. Dein Weg.",
   },
@@ -384,7 +385,7 @@ test("reads a support adventure, learns its exact goal, preserves decisions and 
   ).toBeVisible();
   await page
     .getByRole("checkbox", {
-      name: "Anforderungen mit passenden EARS-Satzmustern präzisiert",
+      name: "Anforderungen für den Agenten mit passenden EARS-Satzmustern präzisiert",
     })
     .check();
   await page.getByRole("button", { name: "Zur Geschichte" }).click();
@@ -675,6 +676,10 @@ test("reopens, reloads and continues an old edition beside an unassignable story
     page.getByRole("heading", { name: "Deine Entscheidung" }),
   ).toBeVisible();
   await expect(page.locator(".adventure-select")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Nächster besuchter Schritt" })
+    .click();
+  await expect(heading).toHaveText(titles.at(-1)!);
   const saved = await page.evaluate(() =>
     localStorage.getItem("lernluchs.architecture-adventure.v1")!,
   );

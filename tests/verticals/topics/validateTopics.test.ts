@@ -1,3 +1,4 @@
+import { PracticeGoalFocus } from "../../../src/verticals/topics/topicContract";
 import { describe, expect, it } from "vitest";
 
 import type {
@@ -66,6 +67,8 @@ function completeTopic(id: string): Topic {
       {
         id: "practice",
         title: "Praxis",
+        rank: 1,
+        focus: PracticeGoalFocus.DevelopWithAI,
         practiceGoal: "Im Projekt angewendet",
         relevanceIds: ["human-ai-responsibility"],
       },
@@ -240,7 +243,15 @@ describe("topic validation", () => {
     expect(
       validateTopics({
         version: "1",
-        items: [completeTopic("duplicate"), completeTopic("duplicate")],
+        items: [
+          completeTopic("duplicate"),
+          {
+            ...completeTopic("duplicate"),
+            subtopics: [
+              { ...completeTopic("duplicate").subtopics[0], rank: 2 },
+            ],
+          },
+        ],
       }),
     ).toEqual({ valid: false, errors: ["Duplicate item ID: duplicate"] });
   });

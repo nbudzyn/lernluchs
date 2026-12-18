@@ -121,17 +121,16 @@ mit drei Rettungsaufgaben und sechs Bewährungswegen; die Praxisziele sind
 unabhängig von den anderen Abenteuern angeordnet.
 Der interne Katalog kapselt Inhalte, Fassungen und Quellen je Abenteuer.
 Die UI-freien Praxiszielbezüge tragen ihre Abenteuerkennung; die vollständige
-Deckungsprüfung läuft für jedes Abenteuer gegen die öffentlichen Themenreferenzen.
+Deckungsprüfung vergleicht alle aktuellen Abenteuer gemeinsam mit den öffentlichen Themenreferenzen. Jede Entscheidung verweist auf ein gültiges Ziel.
 
 Geschichten liegen getrennt vom Lernstand in `lernluchs.architecture-adventure.v1`
 mit `version: 1`, `treeVersion: 1` und `stories` (ID, Name, Entscheidungs-IDs,
 optionale `contentVersion` und `adventureId`). Fehlende `adventureId` bedeutet
 Support; Lagergeschichten verwenden `adventureId: "warehouse"`, Steampunk-Geschichten
-`adventureId: "steampunk"`, jeweils mit Inhaltsfassung 1.
+`adventureId: "steampunk"`, ursprünglich jeweils mit Inhaltsfassung 1.
 Inhaltsfassungen gelten je Abenteuer. Alte Daten brauchen keine Migration.
-Neue Support-Geschichten verwenden `contentVersion: 3`;
-fehlend oder `1` verwendet die bisherigen kurzen Inhalte. Die Inhaltsfassungen
-1 und 2 bleiben mit ihrem bestehenden Verlauf fortsetzbar. `contentBlocks.ts`
+Neue Geschichten verwenden Fassung 4 für Support, 2 für Lager und 3 für den Messingautomaten. Bei Support gilt:
+fehlend oder `1` verwendet die bisherigen kurzen Inhalte. Alle früheren Fassungen bleiben mit ihrem bestehenden Verlauf fortsetzbar. `contentBlocks.ts`
 hält Kapitel- und Ergänzungsbausteine mit Kennung und Revision, `editions.ts`
 ordnet jedem Abenteuer append-only Fassungen aus diesen Bausteinrevisionen zu;
 unveränderte Bausteine behalten dabei ihre Revision. Eine Digest-Wacht unter

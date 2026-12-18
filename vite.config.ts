@@ -98,6 +98,12 @@ export default defineConfig(({ mode }) => {
                 test: /[\\/]verticals[\\/]topics[\\/]relevance\.ts$/,
               },
               {
+                // Die Handlungsbögen rufen chapterArc bereits beim Laden auf.
+                name: "adventure-stories",
+                test: /[\\/]architecture-adventure[\\/](?:chapterArc|chapters|(?:support|revised|warehouse|steampunk)(?:Foundations|Operations|Opening|GlossarRevision))\.ts$/,
+                priority: 1,
+              },
+              {
                 name: "architecture-adventure",
                 test: /[\\/]verticals[\\/]architecture-adventure[\\/]/,
               },

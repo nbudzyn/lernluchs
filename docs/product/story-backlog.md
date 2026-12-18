@@ -8,45 +8,6 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Praxisziele auf den KI-Einsatz ausrichten und beide Abenteuer anpassen
-
-Als Lernender möchte ich getrennt anwendbare Praktiken einzeln abhaken und
-dadurch die jeweils passenden Entscheidungen in beiden Abenteuern freischalten.
-
-Nur **Themen und Architektur-Abenteuer** ändern. Themen übernimmt den
-[Zielbestand mit 116 Praxiszielen](praxisziele-vorschlaege.md) einschließlich
-Wortlaut, neuer Reihenfolge und fester Zuordnung. Acht bisherige Ziele werden
-durch 18 ersetzt. Bei den übrigen 98 die Identität nach dem dort beschriebenen
-Bedeutungsvergleich behandeln. Allgemeine Praktiken konkret an der Steuerung,
-Unterstützung oder Prüfung der KI ausrichten. Betroffene Thementexte anpassen.
-
-Themen besitzt das Enum `PracticeGoalFocus` mit genau drei Werten.
-
-| Wert | Bezeichnung | Bestand nach Umstellung |
-| --- | --- | ---: |
-| `DevelopWithAI` | Mit KI entwickeln | 76 |
-| `BuildAIApplications` | KI-Anwendungen entwickeln | 20 |
-| `OperateAndGovernAI` | KI auswählen, betreiben und verantworten | 20 |
-
-Pro Praxisziel ist genau ein Wert redaktionell verpflichtend. Fehlende, unbekannte
-oder mehrfache Werte scheitern in der Inhaltsprüfung. Keine Ableitung aus
-Lernpfad, Quelle, Relevanz oder Projektstatus. Nur die Ziele tragen den Wert.
-Die Schwerpunkte des Themas ergeben sich aus seinen Zielen. Die Zahlen dienen
-der Abnahme dieses Bestands und sind keine Quote für künftige Ziele.
-
-Die Ränge 1–116 lückenlos und eindeutig vergeben. Kernkonzept und
-Relevanzbezüge prüfen, mehr als vier Teilthemen gemäß Inhaltsrichtlinie begründen oder den
-Themenzuschnitt überarbeiten. Das Abenteuer ordnet die neuen IDs in beiden
-Geschichten passenden Handlungen zu. Keine fremden Speicher verändern.
-
-Abnahme bei sonst unverändertem Bestand mit 116 Zielen. Die 18 neuen Ziele
-starten auch bei alten Haken offen. Manuelle Haken an entfallenen IDs bleiben lokal erhalten
-und zählen nicht mit. Unveränderte Ziele behalten ihren Lernstand. Bedienbarkeit allein hakt weder Darstellung noch
-Barrierefreiheit ab. Beide Abenteuer decken alle aktuellen Ziele ab.
-Bestehende Verläufe bleiben spielbar und getroffene Entscheidungen erhalten.
-Schwerpunkte sind damit als Daten verfügbar. Ihre Anzeige und der Filter folgen
-in der nächsten Story.
-
 ## Fachliche Schwerpunkte an Praxiszielen erkennen und Themen danach filtern
 
 Als Lernender möchte ich sofort erkennen, wozu eine Praktik dient, und die
