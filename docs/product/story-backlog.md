@@ -8,6 +8,84 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
+## GitHub-Pages-Deployment stabilisieren und Podcasts über GitHub Releases ausliefern
+
+Als Lernender möchte ich alle Podcasts ohne GitHub-Konto direkt in Lernluchs
+anhören, spulen und herunterladen. Auch bei stetig wachsendem Podcastbestand
+soll die Anwendung zuverlässig auf GitHub Pages veröffentlicht werden können.
+
+### Fehlerbild und Ziel
+
+Der [betroffene Pages-Lauf](https://github.com/nbudzyn/lernluchs/actions/runs/50368114851)
+baute erfolgreich, warnte bei 1.210.453.330 Byte und lief beim Deployment ins
+Timeout. Ein ähnlich großes Artefakt war zuvor erfolgreich. Die genaue Ursache
+des Timeouts ist damit offen. Allein die 104 M4A-Dateien belegen rund 1.007 MB.
+Die [Pages-Grenze](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+von 1 GB muss auch bei weiteren Folgen eingehalten werden.
+
+### Bestand übernehmen und neue Folgen veröffentlichen
+
+- Die 104 bisherigen Dateien in Originalqualität als öffentliche
+  [Release Assets](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+  desselben Repositorys bereitstellen. Keine weiteren Anbieter. Vor dem
+  Umstellen jede Zuordnung, Dateigröße, SHA-256 und anonyme Erreichbarkeit
+  prüfen. Erst nach gesicherter Übernahme die bisherigen Audiodateien aus
+  dem aktuellen Git-Bestand entfernen. Keine Historie umschreiben.
+- Neue und geänderte Folgen über einen wiederholbaren redaktionellen Ablauf
+  hinzufügen. Neue Audiodateien bleiben außerhalb von Git. In Git stehen die
+  Zuordnungen mit stabilem Folgenschlüssel, Release-Tag, versioniertem
+  Dateinamen, Größe und Prüfsumme. Unveränderte Folgen weiterverwenden.
+  Wiederholung nach Abbruch erzeugt keine Duplikate und überschreibt nichts.
+- Release-Zuordnung automatisieren. Fortlaufende Tags wie `podcasts-001`,
+  höchstens 900 Dateien pro Release, bei voller oder unveränderlicher Ausgabe
+  die nächste anlegen. Neue Folgen dürfen keinen erneuten Upload des Bestands
+  erfordern. Berechtigungen zum Veröffentlichen bleiben auf den dafür
+  vorgesehenen Ablauf beschränkt. Reguläre Builds und Tests veröffentlichen nichts.
+- Den NotebookLM-Ablauf und die lokale Vorschau anpassen. Eine neue Aufnahme
+  bis zur geprüften Übernahme lokal sichern. Die bisherige Absicherung vor
+  dem Löschen eines Arbeitsnotebooks erhalten. Ein frischer Checkout braucht
+  für Build und Tests keinen vollständigen Podcastdownload.
+
+### Wiedergabe und Versionswechsel
+
+- Erst nach Klick auf Abspielen oder Download die stabile öffentliche URL
+  des konkreten Release Assets verwenden. Keine kurzlebigen Weiterleitungs-URLs
+  speichern. Kein Login, Token oder Abruf des Release-Katalogs beim Seitenstart.
+  Lokale KI-Suche und übrige Pages-Inhalte bleiben unverändert.
+- Player, Download, Titel, Laufzeit und bisherige „Gehört“-Markierungen
+  einschließlich `previousCompletionUrl` erhalten. Eine reine Änderung des
+  Speicherorts oder der Dateiversion setzt den Lernstand nicht zurück.
+- Ersatz zuerst hochladen und prüfen. Frühestens 48 Stunden nach erfolgreichem
+  Pages-Deployment der neuen Zuordnung darf eine abgelöste Datei entfernt
+  werden. Nur eindeutig unreferenzierte alte Versionen berücksichtigen.
+  Bei Fehlschlag, Rollback oder unklarer Zuordnung behalten. Bei einer
+  abgelaufenen Version erneutes Laden der Anwendung anbieten.
+
+### Abnahme
+
+1. Der Pages-Build enthält keine Podcastdateien. Vor dem Upload prüft CI den
+   tatsächlichen Veröffentlichungsumfang, warnt mit Reserve und stoppt vor
+   Überschreitung der Grenze. Ein Test belegt, dass zusätzliche Folgen nur
+   Metadaten beitragen. Den ersten produktiven Pages-Lauf nach freigegebener
+   Integration bis zum erfolgreichen Deployment prüfen.
+2. Mit einer echten Lernluchs-Folge aus einem öffentlichen Release ohne
+   Anmeldung in Chromium und Firefox Wiedergabe, Vor- und Zurückspulen,
+   Fortsetzen und vollständigen Download samt Prüfsumme nachweisen. Auf einem
+   Mobilbrowser gegenprüfen. Der Vorversuch mit fremdem Asset ersetzt das nicht.
+3. Mit kleinen Testdaten Erstübernahme, weitere Folge, Versionswechsel,
+   Übergang von Datei 900 zu 901, fehlendes oder falsches Asset, abgebrochenen
+   Upload und Schutz der alten Version bei fehlgeschlagenem Deployment prüfen.
+   Eine fehlende Folge beeinträchtigt weder andere Podcasts noch die Themenliste.
+
+### Zuständigkeiten
+
+Fachlich nur **Themen und Audioplayer** ändern. Themen besitzt Quellen,
+Markierungsschlüssel und URL-Auflösung für Wiedergabe und Download.
+Der Audioplayer erhält weiterhin Titel und URL und behandelt Wiedergabefehler.
+Veröffentlichung, Größenprüfung und Bestandsübernahme gehören zum Build- und
+Redaktionsablauf. Symbolreihenfolge, Schwerpunktfilter und Hilfe bleiben der
+Schwerpunkt-Story vorbehalten.
+
 ## Fachliche Schwerpunkte an Praxiszielen erkennen und Themen danach filtern
 
 Als Lernender möchte ich sofort erkennen, wozu eine Praktik dient, und die
