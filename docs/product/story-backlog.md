@@ -8,31 +8,264 @@ Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
 brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
 Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
 
-## Subthemen / Subsubthemen für Projekte vorsehen und abkreuzen
-Der Benutzer kann Projekte anlegen (neuer Tab, neue Vertikale).
-Ein Projekt hat einen Namen und eine Startdatum (Default "heute", keine Uhrzeit, Pflicht).
-Liste von Projekten, sortiert nach Startdatum.
-Man kann Projekte neu anlegen, umbenennen, bearbeiten, löschen.
+## Praxisziele auf den KI-Einsatz ausrichten und beide Abenteuer anpassen
 
-Subthemen-Haken (Separate Vertikale?)
-Pro Projekt kann der User "kleingliedrige Subthemen" ("Sub-Sub-Themen" o.Ä. - BESSERES WORT) vorsehen. Alle Subthemen sind praxisnah / ausführbar und knapp benannt - keine vage Prinzipien, keine Hinweise zu manueller Programmierung (sondern für den KI-Einsatz).
-- Vielleicht die Subthemen, die wir schon haben (die man schon als eingesetzt markieren kann) einfach verfeinern?
-- Ich möchte nicht mehrere parallele Hierarchien von Subthemen haben.
-- Mehrstufige Hierarchien wäre zu überlegen.
-- Prüfen, wie das mit den Architektur-Abenteuer-SChritt-Freischaltungen zusammenspielen würde.
+Als Lernender möchte ich getrennt anwendbare Praktiken einzeln abhaken und
+dadurch die jeweils passenden Entscheidungen in beiden Abenteuern freischalten.
 
-Zwei Häkchen je Projekt und "Subsubthema":
-- Für das Projekt VORGESEHEN
-- Im Projekt UMGESETZT. -> Das setzt automatisch (implizit) den Praxisthema-Haken in den Themendetails (NUR IMPLIZIT - wird der Projekt-Haken wieder gelöscht, wird der vorherige Stand des Praxisthema-Hakens wieder sichtbar). Solange es einen impliziten Haken gibt, kann er in der Themenliste nicht entfernt werden.
-  - Querbezüge sichtbar machen: In der Darstellung der Praxiziele (Themen-Details) neben dem Pauschalen Häkchen die zwei (oder, wenn man typischerweise mobil sowieso umbrechen muss, drei) jüngsten Projekte nennen, in diesen diese Praktik umgesetzt wurde
-- (Später vielleicht weitere Angaben, z.B. Zieltermin der Umsetzung oder Erfolgsbewertung)
+Nur **Themen und Architektur-Abenteuer** ändern. Themen übernimmt den
+[Zielbestand mit 116 Praxiszielen](praxisziele-vorschlaege.md) einschließlich
+Wortlaut, neuer Reihenfolge und fester Zuordnung. Acht bisherige Ziele werden
+durch 18 ersetzt. Bei den übrigen 98 die Identität nach dem dort beschriebenen
+Bedeutungsvergleich behandeln. Allgemeine Praktiken konkret an der Steuerung,
+Unterstützung oder Prüfung der KI ausrichten. Betroffene Thementexte anpassen.
 
-KLARE und eindeutige Begriffe prägen, andere Begriffe eliminieren; Glossar! (Auch Englisch...)
+Themen besitzt das Enum `PracticeGoalFocus` mit genau drei Werten.
 
-ZIELE:
-- Sub-Themen für die Projektplanung greifbarmachen (Probleme und Lösungsmöglichkeiten vor Augen führen) 
-- Anreiz, für ein konkretes Projekt sich tiefer in ein Thema einzuarbeiten
-- Erfolge im Einsatz darstellen
+| Wert | Bezeichnung | Bestand nach Umstellung |
+| --- | --- | ---: |
+| `DevelopWithAI` | Mit KI entwickeln | 76 |
+| `BuildAIApplications` | KI-Anwendungen entwickeln | 20 |
+| `OperateAndGovernAI` | KI auswählen, betreiben und verantworten | 20 |
+
+Pro Praxisziel ist genau ein Wert redaktionell verpflichtend. Fehlende, unbekannte
+oder mehrfache Werte scheitern in der Inhaltsprüfung. Keine Ableitung aus
+Lernpfad, Quelle, Relevanz oder Projektstatus. Nur die Ziele tragen den Wert.
+Die Schwerpunkte des Themas ergeben sich aus seinen Zielen. Die Zahlen dienen
+der Abnahme dieses Bestands und sind keine Quote für künftige Ziele.
+
+Die Ränge 1–116 lückenlos und eindeutig vergeben. Kernkonzept und
+Relevanzbezüge prüfen, mehr als vier Teilthemen gemäß Inhaltsrichtlinie begründen oder den
+Themenzuschnitt überarbeiten. Das Abenteuer ordnet die neuen IDs in beiden
+Geschichten passenden Handlungen zu. Keine fremden Speicher verändern.
+
+Abnahme bei sonst unverändertem Bestand mit 116 Zielen. Die 18 neuen Ziele
+starten auch bei alten Haken offen. Manuelle Haken an entfallenen IDs bleiben lokal erhalten
+und zählen nicht mit. Unveränderte Ziele behalten ihren Lernstand. Bedienbarkeit allein hakt weder Darstellung noch
+Barrierefreiheit ab. Beide Abenteuer decken alle aktuellen Ziele ab.
+Bestehende Verläufe bleiben spielbar und getroffene Entscheidungen erhalten.
+Schwerpunkte sind damit als Daten verfügbar. Ihre Anzeige und der Filter folgen
+in der nächsten Story.
+
+## Fachliche Schwerpunkte an Praxiszielen erkennen und Themen danach filtern
+
+Als Lernender möchte ich sofort erkennen, wozu eine Praktik dient, und die
+Themenliste auf meine Arbeitssituation eingrenzen. Die 116 Praxisziele tragen bereits jeweils einen der drei
+[fachlichen Schwerpunkte](praxisziele-vorschlaege.md#fachliche-schwerpunkte).
+Nur **Themen und Hilfe** ändern. Themen besitzt Symbole, Anzeige, Auswahl
+und Filterlogik. Hilfe erklärt die Symbole und zeigt ein Filterbeispiel.
+
+### Symbole in den Themendetails
+
+- Vor jedem Praxisziel steht zwischen Checkbox und Zieltext genau ein Symbol.
+  Stift mit Funkeln steht für „Mit KI entwickeln“, ein Chip in Codeklammern
+  für „KI-Anwendungen entwickeln“, ein Zahnrad mit Schild für „KI auswählen,
+  betreiben und verantworten“. Die Formen bleiben einfarbig unterscheidbar.
+  Im Filter dieselben Symbole mit ausgeschriebenen Namen verwenden.
+- Für Praxisziele und Quellen gilt von links nach rechts immer **Medientyp →
+  fachlicher Schwerpunkt → Etabliertheit**. Nur vorhandene Angaben anzeigen,
+  ohne freie Plätze. Checkboxen und Abspielaktionen sind Bedienelemente.
+  Auch bei lokal abspielbaren Podcasts steht das Mediensymbol vor der
+  Etabliertheit und erscheint nur einmal. Quellen erhalten keinen aus dem
+  Thema geratenen Schwerpunkt. Das Fortschrittssymbol der Themenliste bleibt.
+- Schwerpunkt als Text für Screenreader und über eine über Tastatur und Touch
+  erreichbare Legende erklären. Die Erklärung darf keinen Haken umschalten.
+
+### Mehrfachfilter ohne zusätzliche Zeile
+
+- Den bisherigen Einstieg „Lernpfade“ am selben Platz zu „Filter“ erweitern.
+  Im geöffneten Auswahlbereich „Schwerpunkte“ und „Lernpfade“ mit separaten
+  Checkboxgruppen und Zählern anbieten. Keine neue dauerhafte Leiste.
+  Aktive Schwerpunkte kompakt am Einstieg kenntlich machen. Auf Desktop und
+  Mobilgerät darf der geschlossene Filterbereich bei gleicher Pfadauswahl
+  weder höher werden noch horizontal scrollen, auch bei drei ausgewählten Werten.
+- Ein Thema passt, wenn mindestens eines seiner Praxisziele einen der
+  ausgewählten Schwerpunkte hat. Keine Auswahl und Vollauswahl zeigen alle.
+  Innerhalb der Gruppe gilt ODER, mit Lernpfaden, Schnellfilter und KI-Suche
+  gilt UND. Themen bleiben einmalig und in bisheriger Reihenfolge sichtbar.
+  Die Detailansicht zeigt weiterhin sämtliche Ziele eines passenden Themas.
+- Auswahl wie die Lernpfade lokal erhalten. Zurücksetzen je Gruppe getrennt,
+  „Filter aufheben“ löscht alle Filter. Escape schließt die Auswahl mit Fokus
+  am Einstieg. Ein Themenlink aus dem Abenteuer öffnet auch ein durch
+  die Schwerpunktwahl ausgeblendetes Thema und hebt die Filter wie bisher auf.
+- Abnahme mit dem Thema zu Agentenläufen. Es erscheint bei Auswahl von
+  „Mit KI entwickeln“ (74a) oder „KI-Anwendungen entwickeln“ (74b) und bei
+  gemeinsamer Auswahl genau einmal. Zusätzlich einen reinen Schwerpunkt,
+  leere Schnittmenge, Reload, Rücksetzen und die drei Symbolpositionen
+  einschließlich Podcast auf schmalem und breitem Bildschirm prüfen.
+
+## Projekte planen, Praxisziele entdecken und Umsetzungen festhalten
+
+Als Entwickler möchte ich vor einer KI-unterstützten Änderung passende Praktiken
+auswählen, bei Bedarf im Thema nachlesen und später festhalten, was ich tatsächlich
+umgesetzt habe. Beim nächsten Projekt möchte ich sehen, wo ich damit schon Erfahrung habe.
+
+Voraussetzung sind die 116 überarbeiteten Praxisziele mit Schwerpunkt und Rang
+sowie die Themenliste mit Schwerpunktfilter.
+
+### Ein gemeinsamer Bestand
+
+Ein Thema enthält Teilthemen mit je einem Praxisziel. Das Praxisziel ist die
+kleinste abhakbare Einheit. In der GUI reichen Thema und Praxisziel. Keine weitere
+Hierarchie, keine Kopien je Projekt und keine Haken für ganze Themen.
+Die Zuordnung bleibt über Themen-ID und Teilthemen-ID stabil.
+
+Im [Glossar](glossary.md) bei Umsetzung ergänzen bzw. präzisieren
+`Projekt / Project`, `Teilthema / Subtopic`, `Praxisziel / Practice goal`,
+`vorgesehen / planned`, `umgesetzt / implemented` und `erreicht / completed`.
+„Umgesetzt“ gilt in einem bestimmten Projekt, „erreicht“ für das Praxisziel
+insgesamt. „Gelernt“ bleibt dem bestandenen Lerncheck vorbehalten.
+
+### Projektübersicht und Auswahl
+
+- Neuer Tab „Projekte“. Ohne Projekte direkt „Projekt anlegen“ anbieten.
+  Pflichtfelder sind Name (nach Trimmen nicht leer) und Startdatum (lokal heute
+  vorbelegt, ohne Uhrzeit). Nach dem Anlegen direkt die Planung öffnen.
+- Projektliste nach Startdatum absteigend, bei Gleichstand nach Name.
+  Je Zeile Name, Startdatum und z. B. „3 offen · 2 umgesetzt“. Name und Datum
+  lassen sich bearbeiten. Löschen nach Bestätigung mit Projektname und Hinweis
+  auf den Verlust seiner Zuordnungen. Abbrechen erhält alle Angaben.
+- Im Projekt zuerst die eigene Liste. Im leeren Projekt „Praxisziele auswählen“
+  direkt öffnen, später über dieselbe Aktion ergänzen. Keine Vorauswahl.
+  Eine Auswahl wirkt sofort und lässt sich an Ort und Stelle zurücknehmen.
+- „Für dich vorgeschlagen“ zeigt bis zu sechs Ziele nach dem
+  [redaktionellen Rang](praxisziele-vorschlaege.md). Bei leerem Lernstand
+  zuerst Rang 1–6. Die Rangfolge bevorzugt „Mit KI entwickeln“ und umfasst
+  alle drei Schwerpunkte. Ab Rang 7 innerhalb der jeweiligen Gruppe
+  (7–42, 43–92, 93–116) pro Runde zunächst verschiedene Themen zeigen,
+  dann übrige Plätze nach Rang füllen. Kein Zufall, keine Nutzungsprofile.
+- Bereits im aktuellen Projekt enthaltene, manuell angewendete oder irgendwo
+  umgesetzte Ziele überspringen. Eine bloße Planung in einem anderen Projekt
+  schließt nichts aus. Nach Wegfall des letzten Ausschlussgrunds ist das Ziel
+  beim nächsten Öffnen wieder vorschlagsberechtigt.
+- Pro Vorschlag Alltagsanker, Praxisziel, „Mehr erfahren“ und beide Haken.
+  „Weitere Vorschläge“ blättert ohne Wiederholungen durch die verbleibenden
+  Ziele. Gewählte Zeilen bleiben bis zum Weiterblättern stabil. Am Ende
+  „Von vorn“ anbieten. Ist alles angewendet, Erfolg würdigen und zu „Bereits
+  angewendet“ führen. Sind nur alle übrigen Ziele eingeplant, zur Planung führen.
+- „Alle Praxisziele“ zeigt den gesamten Bestand nach Thema oder Alltagsanker.
+  Suche über Anker, Thema, Teilthema und Ziel wechselt sichtbar in diese Ansicht.
+  Filter „Noch nie angewendet“ und „Bereits angewendet“ berücksichtigen
+  manuelle Haken und alle Projektumsetzungen. Bei letzteren die bisherigen
+  Projekte anzeigen. Erneute Verwendung ist immer möglich.
+- Pro Ziel zwei unabhängig bedienbare Checkboxen. „Vorgesehen“ beantwortet,
+  was ich plane, „Umgesetzt“, was ich tatsächlich getan habe. Ein spontaner
+  Einsatz erfordert keine nachträgliche Planung. Ein Haken ändert nie den anderen.
+
+  | Vorgesehen | Umgesetzt | In der Projektliste der Ziele |
+  | --- | --- | --- |
+  | nein | nein | Nur in der Auswahl auffindbar |
+  | ja | nein | Offen |
+  | ja | ja | Umgesetzt |
+  | nein | ja | Umgesetzt, zählt ebenfalls genau einmal |
+
+- Beim Öffnen offene Ziele zuerst, umgesetzte darunter. Beim Abhaken bleiben
+  Zeilenposition und Fokus erhalten, Zähler aktualisieren sich sofort.
+  Entfällt der letzte Haken, bleibt die Zeile bis zum Verlassen der Ansicht
+  zum Rückgängigmachen verfügbar. In der Auswahl bleiben alle Treffer sichtbar.
+- Am Desktop stehen die Haken in beschrifteten Spalten, mobil mit sichtbaren
+  Beschriftungen unter dem Ziel. Kein horizontales Scrollen. Jede Checkbox
+  ist per Tastatur erreichbar und mit Ziel und Aktion eindeutig benannt.
+  Ein eigener Themenlink öffnet das passende Thema bei den Praxiszielen.
+  Auch bei aktivem Schwerpunktfilter ist das Ziel über den Themenlink
+  erreichbar. Dafür gilt dieselbe Filteraufhebung wie beim Abenteuer.
+  Zurück führt zum selben Projekt mit Auswahl, Suchtext und Leseposition.
+
+### Schreibrechte und Abnahme
+
+Nur **Themen und Projekte** ändern. Themen pflegt als einzige Vertikale die
+öffentlichen Ziele, Schwerpunkte, Alltagsanker und Ränge. App übergibt die schmalen, nur
+lesbaren Referenzen und die schon verfügbaren manuellen Markierungen an Projekte.
+Projekte besitzt die Auswahl und schreibt ausschließlich seine lokalen Projekte
+und Zuordnungen. Es stellt für den Wiederverwendungsfilter eine nur lesbare
+Übersicht je Ziel mit den umsetzenden Projekten in Listenreihenfolge bereit.
+Diese enthält auch Ziele ohne manuelle Markierung. Keine Kopien von Zieltexten
+oder manuellen Haken speichern. In dieser Story bleiben Themendetails,
+Lernstand und Abenteuer unverändert in ihrer bisherigen Fortschrittslogik.
+
+1. Ohne Vorerfahrung erscheinen 1–6. Rang 1 in Projekt A umsetzen, Rang 2
+   nur vorsehen, Rang 3 im Thema manuell anwenden. In B erscheinen 2, 4, 5,
+   6, 7 und 8. Weitere Vorschläge wiederholen keinen Treffer.
+2. Rang 1 über den Alltagsanker und „Bereits angewendet“ mit Projekt A finden,
+   in B erneut vorsehen, trotz ausschließendem Schwerpunktfilter das Thema
+   öffnen und zur selben Auswahl zurückkehren.
+   Spontane Umsetzung, Rücknahme und beide Zähler nach Neuladen prüfen.
+3. Bearbeiten, Löschabbruch und bestätigtes Löschen lassen andere Projekte
+   und manuelle Haken unberührt. Bei Speicherfehlern bleibt der letzte
+   gespeicherte Stand erhalten und die fehlgeschlagene Änderung wird erklärt.
+   Entfallene Ziele zählen nicht mehr. Alles bleibt lokal.
+
+Zieltermine, Erfolgsbewertungen, eigene Zielkataloge und Synchronisation sind
+außerhalb dieser Story.
+
+## Projektumsetzungen in Themen und Architektur-Abenteuer berücksichtigen
+
+Als Lernender möchte ich meine Projektanwendungen im Thema wiederfinden und
+dadurch passende Entscheidungen im Abenteuer freischalten. Voraussetzung ist
+die öffentliche Übersicht der umsetzenden Projekte aus der Projektplanung.
+Jetzt fließen diese Umsetzungen auch in den erreichten Stand ein. Die
+Schwerpunktzuordnung und der Themenfilter bleiben unabhängig vom Lernstand.
+
+### Schreibrechte und Datenfluss
+
+Nur **Lernstand und Themen** ändern. Jede Zeile benennt den einzigen Schreiber.
+
+| Gegenstand | Zuständigkeit | Lesezugriff und Grenze |
+| --- | --- | --- |
+| Teilthema, Praxisziel, Schwerpunkt, Anker und Rang | Themen, redaktionell | Zur Laufzeit nur lesbar. Projekte referenziert Themen-ID und Teilthemen-ID. |
+| Pauschaler Haken „Angewendet“ | Lernstand | Themen meldet die Benutzeraktion über App. Nur Lernstand ändert seine manuelle Markierung. |
+| Projekt, „Vorgesehen“ und „Umgesetzt“ | Projekte | Nur dort bearbeiten oder löschen. Themen darf zum Projekt navigieren. |
+| „Erreicht“ | Lernstand berechnet den Wert bei jeder Änderung | Reiner Lesewert ohne eigenen Speicher oder Schreibbefehl. |
+| Festgelegte Entscheidungen | Architektur-Abenteuer | Nur das Abenteuer schreibt seinen Verlauf. |
+
+App verbindet ausschließlich öffentliche Eingaben und Rückmeldungen. Projekte
+liefert die Übersicht der Umsetzungen. Lernstand bekommt davon nur die umgesetzten
+Zielreferenzen, keine Projektnamen. Er vereinigt sie ohne Duplikate mit den
+manuellen Markierungen. Lernstand weist Änderungsversuche für projektbedingt
+gesperrte Haken auch bei veralteter Anzeige zurück. Die manuellen Markierungen
+bleiben separat lesbar für die bestehende Projektauswahl.
+
+Themen erhält den erreichten Stand und die zugehörigen Projektverweise zur
+Anzeige. Das Abenteuer erhält den erreichten Stand über seinen bestehenden
+Eingang. Keine Vertikale importiert eine andere, liest deren Speicher oder
+schreibt bei ihr mit. App und Shared berechnen keine Fachregeln. Insbesondere
+löst das Löschen eines Projekts keinen Schreibvorgang im Lernstand aus.
+
+### Verhalten
+
+- Ein Praxisziel ist erreicht, wenn der manuelle Haken gesetzt ist oder mindestens
+  ein Projekt „Umgesetzt“ trägt. „Vorgesehen“ allein hat keine Wirkung auf
+  Themendetails, Listensymbol, Lerncheck oder Abenteuer.
+- Bei Umsetzung ist der Haken in den Themendetails gesetzt und gesperrt.
+  Direkt dabei steht z. B. „Umgesetzt in Nordkai, Werkstatt und 2 weiteren“.
+  Die zwei jüngsten Projekte nach derselben Sortierung wie im Tab verlinken,
+  weitere aufklappbar machen. Der Hinweis erklärt, dass sich die Umsetzung
+  im jeweiligen Projekt zurücknehmen lässt.
+- Die manuelle Markierung bleibt unverändert gespeichert. Nach Rücknahme oder
+  Löschen des letzten beitragenden Projekts ist der frühere manuelle Stand
+  wieder sichtbar und editierbar. Der Themenanteil zählt jedes aktuelle Ziel einmal.
+- Im Architektur-Abenteuer genügt weiterhin ein erreichtes Praxisziel oder
+  ein gelerntes Thema. Noch offene Entscheidungen reagieren auf Änderungen.
+  Bereits getroffene Entscheidungen und der Verlauf bleiben erhalten.
+
+### Abnahme am Beispiel
+
+1. Zwei Projekte anlegen. Im ersten ein Kernziel vorsehen, über die Suche
+   wiederfinden und zum Thema und zurück wechseln. Erwartet wird ein offenes
+   Ziel. Bei zuvor offenem Ziel und ungelerntem Thema bleibt die Wahl gesperrt.
+2. Im ersten Projekt umsetzen, im zweiten dasselbe Ziel spontan umsetzen.
+   Nach Neuladen zeigen beide Projekte je eine Umsetzung, die Themendetails
+   beide Namen am Ziel mit unverändertem Schwerpunktsymbol, die Themenliste
+   einen Beitrag und das Abenteuer die verfügbare Wahl.
+3. Im ersten Projekt „Umgesetzt“ zurücknehmen. Dort ist das Ziel wieder offen,
+   im Thema bleibt es gesperrt abgehakt. Zweites Projekt löschen. Jetzt ist
+   das Ziel wieder frei editierbar und die noch ungetroffene Wahl wieder gesperrt.
+4. Mit vorher manuell erreichtem Ziel bleibt der Haken nach dem Löschen gesetzt.
+   Mit gelerntem Thema bleibt die Wahl auch ohne Haken verfügbar. Eine bereits
+   getroffene Wahl bleibt in allen Fällen bestehen.
+5. Bei drei Umsetzungen die zwei jüngsten Projekte und den weiteren Verweis
+   prüfen. Auf Speichergrenzen prüfen, indem eine Projektänderung ausschließlich
+   den Projektspeicher und eine manuelle Änderung nur den Lernstand verändert.
 
 ## Kreativitätstechnik Bisoziation
 
