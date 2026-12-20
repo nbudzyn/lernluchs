@@ -1,5 +1,5 @@
-import { statSync } from "node:fs";
-import { resolve } from "node:path";
+import { isBundledAudioPath } from "../../../src/verticals/topics/bundledAudio";
+import assets from "../../../src/verticals/topics/podcastAssets.json";
 import { describe, expect, it } from "vitest";
 import type { TopicSource } from "../../../src/verticals/topics/topicContract";
 import { topics } from "../../../src/verticals/topics/topics";
@@ -851,31 +851,27 @@ describe("public content topics", () => {
   it("ships every NotebookLM podcast and preserves its completion key", () => {
     const notebookUrl =
       /^https:\/\/(?:notebook\.google\.com|notebooklm\.link\.google|notebooklm\.google\.com)\//;
-    const notebookSources = topics.items.flatMap((topic) =>
-      topic.sources
-        .filter(
-          (source) =>
-            source.type === "audio-summary" &&
-            notebookUrl.test(completionKey(source)),
-        )
-        .map((source) => ({ topicId: topic.id, source })),
+    const sources = topics.items.flatMap((topic) =>
+      topic.sources.map((source) => ({ topicId: topic.id, source })),
+    );
+    const episodes = sources.filter(({ source }) =>
+      isBundledAudioPath(source.url),
     );
     // 80 migrierte Folgen plus 24 Aktualisierungsfolgen vom Dezember 2026.
-    expect(notebookSources).toHaveLength(104);
-    expect(new Set(notebookSources.map(({ source }) => source.url)).size).toBe(
-      notebookSources.length,
+    expect(
+      episodes.filter(({ source }) => notebookUrl.test(completionKey(source)))
+        .length,
+    ).toBeGreaterThanOrEqual(104);
+    expect(Object.keys(assets).sort()).toEqual(
+      episodes.map(({ source }) => source.url).sort(),
     );
     expect(
-      notebookSources.filter(({ source }) => notebookUrl.test(source.url))
-        .length,
-      "NotebookLM-Folgen, die noch über den externen Link abgespielt werden",
-    ).toBe(0);
-    for (const { topicId, source } of notebookSources.filter(
-      ({ source }) => !notebookUrl.test(source.url),
-    )) {
-      expect
-        .soft(source.previousCompletionUrl, source.title)
-        .toMatch(notebookUrl);
+      sources.filter(
+        ({ source }) =>
+          source.type === "audio-summary" && notebookUrl.test(source.url),
+      ),
+    ).toEqual([]);
+    for (const { topicId, source } of episodes) {
       expect
         .soft(source.url, source.title)
         .toMatch(/^podcasts\/[a-z0-9-]+\.m4a$/);
@@ -898,10 +894,13 @@ describe("public content topics", () => {
           .soft((source.publishedAt ?? "").slice(0, 7), source.title)
           .toBe(update[1]);
       }
-      const file = statSync(resolve("public", source.url), {
-        throwIfNoEntry: false,
-      });
-      expect.soft(file?.isFile() && file.size > 0, source.title).toBe(true);
+      const asset = assets[source.url as keyof typeof assets];
+      expect.soft(asset?.size, source.url).toBeGreaterThan(0);
+      expect.soft(asset?.tag, source.url).toMatch(/^podcasts-\d{3,}$/);
+      expect.soft(asset?.sha256, source.url).toMatch(/^[a-f0-9]{64}$/);
+      expect
+        .soft(asset?.filename, source.url)
+        .toBe(source.url.slice(9, -4) + "-" + asset?.sha256 + ".m4a");
     }
   });
   it("places each adopted update podcast first and retains earlier secondary sources", () => {

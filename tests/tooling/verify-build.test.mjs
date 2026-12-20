@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
-import { verifyBuild } from "../../scripts/verify-build.mjs";
+import { verifyBuild, checkPagesSize } from "../../scripts/verify-build.mjs";
 
 it("requires complete local search assets and rejects obsolete model directories in the release", async () => {
   const root = await mkdtemp(join(tmpdir(), "lernluchs-build-assets-"));
@@ -29,6 +29,10 @@ it("requires complete local search assets and rejects obsolete model directories
     ])
       await writeFile(join(directory, name), "synthetic public asset");
     await expect(verifyBuild(root)).resolves.toBeUndefined();
+    const episode = join(directory, "extra.m4a");
+    await writeFile(episode, "audio");
+    await expect(verifyBuild(root)).rejects.toThrow("extra.m4a");
+    await rm(episode);
     await rm(runtime);
     await expect(verifyBuild(root)).rejects.toThrow();
     await writeFile(runtime, "synthetic runtime");
@@ -37,4 +41,10 @@ it("requires complete local search assets and rejects obsolete model directories
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+it("warns at 900 MB and blocks the limit before upload", () => {
+  expect(checkPagesSize(899999999)).toBeUndefined();
+  expect(checkPagesSize(900000000)).toContain("900000000");
+  expect(() => checkPagesSize(1000000000)).toThrow("1000000000");
 });

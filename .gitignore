@@ -6,3 +6,7 @@ playwright-report/
 .env.*.local
 public/ai-search/
 .qwen/
+
+*.m4a
+podcast-preview/
+src/verticals/topics/podcastAssets.json.tmp

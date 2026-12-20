@@ -128,7 +128,36 @@ festhalten. Für Auftragsdaten gilt die [Datenschutzregel](../governance/durable
 3. Beim Thema `type: "audio-summary"`, `mediaType: "audio"`, `origin: "secondary"`, `language: "de"`, tatsächliche Laufzeit/Prüftag eintragen. Auch aus Primärquellen erzeugtes Audio bleibt Sekundärquelle.
 4. Vor bisherigen Sekundärquellen anordnen, bestehende Podcasts erhalten. HTTPS, Eindeutigkeit, Quellenobergrenze und Datumsregeln beachten. Keine vorgeschaltete Nutzer-Hörprobe erforderlich.
 5. Nach [Prüfumfang](../quality/verification-strategy.md#prüfumfang-und-nachweise) prüfen. Reihenfolge, Sprache, Laufzeit und Link im lokalen App-Browser nachweisen; Auftrag lokal als integriert markieren.
-6. Das für diese Folge neu angelegte Arbeitsnotebook danach löschen, sobald die heruntergeladene M4A-Datei sicher in `public/podcasts/` eingebunden und ihre Wiedergabe geprüft ist. Vorher Notebook-Zuordnung und unveränderte Audiodatei abgleichen; nach dem Löschen das Verschwinden aus der Notebook-Liste prüfen und die Bereinigung nur lokal im Auftragsstatus festhalten. Keine Bestandsnotebooks oder Notebooks mit noch benötigten weiteren Aufträgen/Artefakten löschen. Die lokale Audiodatei und `previousCompletionUrl` als Markierungsschlüssel erhalten; die App benötigt den anschließend entfallenden externen Notebook-/Audiolink nicht zur Wiedergabe.
+6. Das für diese Folge neu angelegte Arbeitsnotebook danach löschen, sobald die heruntergeladene M4A-Datei lokal gesichert, gemäß dem folgenden Ablauf als öffentliches Release Asset vollständig geprüft, in der App eingebunden und ihre Wiedergabe dort bestätigt ist. Vorher Notebook-Zuordnung und unveränderte Audiodatei abgleichen; nach dem Löschen das Verschwinden aus der Notebook-Liste prüfen und die Bereinigung nur lokal im Auftragsstatus festhalten. Keine Bestandsnotebooks oder Notebooks mit noch benötigten weiteren Aufträgen/Artefakten löschen. Die lokale Audiodatei und `previousCompletionUrl` als Markierungsschlüssel erhalten; die App benötigt den anschließend entfallenden externen Notebook-/Audiolink nicht zur Wiedergabe.
+
+### Podcast veröffentlichen
+
+Die Originalaufnahme außerhalb von Git sichern. Für die lokale Vorschau eine Kopie in
+`podcast-preview/` ablegen. Im Thema als dauerhaften Schlüssel z. B.
+`url: "podcasts/beispiel.m4a"` verwenden. Den bisherigen Audio-Link in
+`previousCompletionUrl` erhalten. Bei einem Ersatz beide Schlüssel unverändert lassen.
+Für die Vorschau in `.env.local` die Zeile
+`VITE_PODCAST_PREVIEW=podcasts/beispiel.m4a` setzen und den Entwicklungsserver
+neu starten. Nur diese Folge kommt dann aus der lokalen Kopie.
+
+1. Nur die zu veröffentlichenden Aufnahmen im Ordner bereitstellen.
+   Mit Node 24 `node scripts/podcast-releases.mjs inspect podcast-preview`
+   ausführen und die Zuordnung zum Thema prüfen.
+2. Ausschließlich für `node scripts/podcast-releases.mjs publish podcast-preview`
+   ein auf dieses Repository beschränktes `GH_TOKEN` mit Contents-Schreibrecht
+   im Prozess bereitstellen. Keine Zugangsdaten in Dateien eintragen.
+   Veröffentlichungen nacheinander starten. Der Ablauf verwendet die SHA-256 im Namen,
+   sucht vorhandene Uploads und legt nach 900 Dateien oder bei gesperrtem Release
+   die nächste Nummer an. Nach Unterbrechung denselben Befehl wiederholen.
+   Bei falschen Daten anhalten und die Zuordnung klären. Keine Assets überschreiben.
+3. Erst nach anonymem Download und Byteprüfung aller ausgewählten Dateien wird
+   `src/verticals/topics/podcastAssets.json` ersetzt. Den Diff prüfen, die Vorschauzeile
+   entfernen, den Server neu starten und Wiedergabe und Download der öffentlichen Folge
+   prüfen. Erst dann gemäß Schritt 6 das Arbeitsnotebook bereinigen.
+4. Alte Versionen standardmäßig behalten. Frühestens 48 Stunden nach nachweislich
+   erfolgreichem Pages-Deployment der neuen Zuordnung darf eine separat freigegebene
+   Bereinigung erfolgen. Vorher die produktive Zuordnung und alle Verweise erneut prüfen.
+   Bei Fehlschlag, Rollback oder Unklarheit alles erhalten. Der Publisher löscht nie.
 
 ## Grundlagen
 

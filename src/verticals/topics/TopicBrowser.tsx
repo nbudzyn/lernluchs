@@ -175,7 +175,7 @@ function SourceRow({
           assessment={relevanceAssessments[source.relevanceId]}
         />
         {bundled ? (
-          onPlayPodcast ? (
+          onPlayPodcast && href ? (
             <button
               className="source-play"
               type="button"
@@ -216,11 +216,13 @@ function SourceRow({
             {source.learningSegment.end}
           </>
         )}
-        {bundled && (
+        {bundled && href && (
           <>
             {" · "}
             <a
               href={href}
+              target="_blank"
+              rel="noreferrer"
               download={source.url.slice("podcasts/".length)}
               aria-label={`Download: ${title}`}
             >

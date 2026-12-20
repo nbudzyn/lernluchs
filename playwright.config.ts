@@ -51,7 +51,10 @@ export default defineConfig({
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
     {
       name: "ai-firefox",
-      testMatch: "**/ai-search.spec.ts",
+      testMatch:
+        process.env.LERNLUCHS_LIVE_PODCAST === "1"
+          ? ["**/ai-search.spec.ts", "**/bundled-podcast.spec.ts"]
+          : "**/ai-search.spec.ts",
       use: { ...devices["Desktop Firefox"] },
     },
   ],

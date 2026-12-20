@@ -1,9 +1,24 @@
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, readFile, readdir, lstat } from "node:fs/promises";
 import { constants } from "node:fs";
 import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+export function checkPagesSize(bytes) {
+  const message = "Pages: " + bytes + " bytes";
+  if (bytes >= 1_000_000_000) throw Error(message);
+  if (bytes >= 900_000_000) return message;
+}
 export async function verifyBuild(directory) {
+  let bytes = 0;
+  for (const name of await readdir(directory, { recursive: true })) {
+    const file = await lstat(resolve(directory, name));
+    if (file.isDirectory()) continue;
+    if (!file.isFile() || /\.m4a$/i.test(name))
+      throw Error("Unexpected Pages asset: " + name);
+    bytes += file.size;
+  }
+  const warning = checkPagesSize(bytes);
+  if (warning) console.warn("::warning::" + warning);
   const builtIndex = resolve(directory, "index.html");
 
   await access(builtIndex, constants.R_OK);

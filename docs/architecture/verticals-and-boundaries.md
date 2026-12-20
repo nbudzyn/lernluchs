@@ -18,8 +18,8 @@ Verfügbare Check-IDs und gelernte Themen-IDs kommen über die Komponentenschnit
 Manuelle Quellenmarkierungen kommen ebenfalls über Props: abgeschlossene Quellen-URLs
 und ein Callback `(url, completed)`. Themen besitzt die medienabhängige Anzeige
 Gelesen/Gehört/Gesehen, App verbindet sie mit der Persistenz im Lernstand.
-Mitgelieferte Audio-Zusammenfassungen nutzen einen relativen Audiopfad im
-statischen Build, ein eigenes Veröffentlichungsdatum und einen optionalen
+Audio-Zusammenfassungen nutzen einen stabilen relativen Folgenschlüssel,
+eine Zuordnung zum versionierten öffentlichen GitHub Release Asset, ein eigenes Veröffentlichungsdatum und einen optionalen
 bisherigen Markierungsschlüssel. Themen zeigt Download und Wiedergabeaktion
 und übergibt Titel und URL über seinen Callback an App.
 

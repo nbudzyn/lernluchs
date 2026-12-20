@@ -1,0 +1,626 @@
+{
+  "podcasts/agent-context-handoffs-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-context-handoffs-1-2c86c5520da7908c7a7bab8c7fbcd54fe915a8cbe6b68d1a262e47f6b752e878.m4a",
+    "size": 5352496,
+    "sha256": "2c86c5520da7908c7a7bab8c7fbcd54fe915a8cbe6b68d1a262e47f6b752e878"
+  },
+  "podcasts/agent-evals-and-traces-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-evals-and-traces-1-e595d922a222ec02f7503e88fc0a7b42d9d9bd0a8c940f0db3b032485766a520.m4a",
+    "size": 8596151,
+    "sha256": "e595d922a222ec02f7503e88fc0a7b42d9d9bd0a8c940f0db3b032485766a520"
+  },
+  "podcasts/agent-evals-and-traces-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-evals-and-traces-2-3bd60d89b907e9c235bf6039d0f1ed185997bd976a345656e8849d0c28a4fa14.m4a",
+    "size": 7828221,
+    "sha256": "3bd60d89b907e9c235bf6039d0f1ed185997bd976a345656e8849d0c28a4fa14"
+  },
+  "podcasts/agent-evals-and-traces-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-evals-and-traces-update-2026-12-a5f01c47e03f5447eb08e38de860e87a8bc0042dc38f3216bb8f8be79ee2bf42.m4a",
+    "size": 14845242,
+    "sha256": "a5f01c47e03f5447eb08e38de860e87a8bc0042dc38f3216bb8f8be79ee2bf42"
+  },
+  "podcasts/agent-protocol-integration-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-protocol-integration-1-e9564cb3978eb90ee2fe134755da8a7939c604a9b5f41996cf890c6a80802992.m4a",
+    "size": 7548580,
+    "sha256": "e9564cb3978eb90ee2fe134755da8a7939c604a9b5f41996cf890c6a80802992"
+  },
+  "podcasts/agent-protocol-integration-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-protocol-integration-2-492d547d1ba5bc4a9d1566e8ed6de58ec76a0d25f7fbdd95e46a7de77f2023b8.m4a",
+    "size": 8869618,
+    "sha256": "492d547d1ba5bc4a9d1566e8ed6de58ec76a0d25f7fbdd95e46a7de77f2023b8"
+  },
+  "podcasts/agent-protocol-integration-3.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-protocol-integration-3-53758821c2a7c70c1c8ecf46aca229bdc23fd3ad7aeedab3f6eebe7351d1468d.m4a",
+    "size": 9622065,
+    "sha256": "53758821c2a7c70c1c8ecf46aca229bdc23fd3ad7aeedab3f6eebe7351d1468d"
+  },
+  "podcasts/agent-protocol-integration-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-protocol-integration-update-2026-12-c2e75555e2468545853b2cf5b76a2ba0430a1f476d8e86b8c4257c380da2dbb5.m4a",
+    "size": 12757022,
+    "sha256": "c2e75555e2468545853b2cf5b76a2ba0430a1f476d8e86b8c4257c380da2dbb5"
+  },
+  "podcasts/agent-skills-and-commands-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-skills-and-commands-1-53084a7d73417ee92c035972a52f58c33eca560ddc6d4a6ddedf16935f40c74a.m4a",
+    "size": 8427573,
+    "sha256": "53084a7d73417ee92c035972a52f58c33eca560ddc6d4a6ddedf16935f40c74a"
+  },
+  "podcasts/agent-skills-and-commands-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-skills-and-commands-2-7386a0c93e9666833606d94e68a06730e13f878df625380929c59485b5b81ca0.m4a",
+    "size": 9113852,
+    "sha256": "7386a0c93e9666833606d94e68a06730e13f878df625380929c59485b5b81ca0"
+  },
+  "podcasts/agent-skills-and-commands-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-skills-and-commands-update-2026-12-4cf139492a88f63a589986e5ce36c479d6fdc3062747808a1f111fac001f3735.m4a",
+    "size": 16040776,
+    "sha256": "4cf139492a88f63a589986e5ce36c479d6fdc3062747808a1f111fac001f3735"
+  },
+  "podcasts/agent-tool-and-mcp-permissions-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-tool-and-mcp-permissions-1-fe7018b9885868a73795ec7bea31c96a21eee4b54787834a80828f569fc2cd58.m4a",
+    "size": 9535011,
+    "sha256": "fe7018b9885868a73795ec7bea31c96a21eee4b54787834a80828f569fc2cd58"
+  },
+  "podcasts/agent-tool-and-mcp-permissions-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agent-tool-and-mcp-permissions-update-2026-12-57bb00eb63f5527056bb6b91ca0e9e8dbc1fea8acea1c51d0190bc8d8aa67731.m4a",
+    "size": 19044175,
+    "sha256": "57bb00eb63f5527056bb6b91ca0e9e8dbc1fea8acea1c51d0190bc8d8aa67731"
+  },
+  "podcasts/agents-md-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "agents-md-1-c4b2460f6ac7666a9a83b5d0bec2cbd1524a8b2e8b06aa8d7781523dd323efca.m4a",
+    "size": 9273882,
+    "sha256": "c4b2460f6ac7666a9a83b5d0bec2cbd1524a8b2e8b06aa8d7781523dd323efca"
+  },
+  "podcasts/ai-content-provenance-and-disclosure-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "ai-content-provenance-and-disclosure-1-86c2f68cfc0a6f089a6af829bcdfe0cdc3b3b7ade664d4b0481c600ec90f5188.m4a",
+    "size": 8351978,
+    "sha256": "86c2f68cfc0a6f089a6af829bcdfe0cdc3b3b7ade664d4b0481c600ec90f5188"
+  },
+  "podcasts/archunit-for-java-architecture-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "archunit-for-java-architecture-1-d5d9f14cd15b882916adc44ce926d4d068f3a4e5069b4fad8c0889128fff0d20.m4a",
+    "size": 10425727,
+    "sha256": "d5d9f14cd15b882916adc44ce926d4d068f3a4e5069b4fad8c0889128fff0d20"
+  },
+  "podcasts/archunit-for-java-architecture-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "archunit-for-java-architecture-2-092d3b9dc9586a1a10e8f4254dd9c7f6d9cb3801b91d1a8d392f0fced7269d3f.m4a",
+    "size": 9727895,
+    "sha256": "092d3b9dc9586a1a10e8f4254dd9c7f6d9cb3801b91d1a8d392f0fced7269d3f"
+  },
+  "podcasts/automation-value-and-gates-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "automation-value-and-gates-1-e17e458b05fed41ccd5483d791079aabb25a4fad0dbfaad3afa4b262c8593ce6.m4a",
+    "size": 8099862,
+    "sha256": "e17e458b05fed41ccd5483d791079aabb25a4fad0dbfaad3afa4b262c8593ce6"
+  },
+  "podcasts/bug-triage-and-pr-automation-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "bug-triage-and-pr-automation-1-fe1d42718dcbe6c7ef4dde4ee9d5d4d3e0e7a2a0e0e4a76409506ed9e87f298d.m4a",
+    "size": 9481732,
+    "sha256": "fe1d42718dcbe6c7ef4dde4ee9d5d4d3e0e7a2a0e0e4a76409506ed9e87f298d"
+  },
+  "podcasts/codegraphs-for-large-repos-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "codegraphs-for-large-repos-1-789fec339a32db401335891ae0f85294b7c41e8c8ddb0530b4e65b74554ab9bc.m4a",
+    "size": 5055883,
+    "sha256": "789fec339a32db401335891ae0f85294b7c41e8c8ddb0530b4e65b74554ab9bc"
+  },
+  "podcasts/codegraphs-for-large-repos-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "codegraphs-for-large-repos-2-17f8f69c4545a23473b6679253cbe18ec7be84e2074f4a018fc0f623801daa36.m4a",
+    "size": 6600875,
+    "sha256": "17f8f69c4545a23473b6679253cbe18ec7be84e2074f4a018fc0f623801daa36"
+  },
+  "podcasts/codegraphs-for-large-repos-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "codegraphs-for-large-repos-update-2026-12-8e4e5f0250f8b2f8ca6150febc4933f226b8ee80070b64f194e15ceac387708d.m4a",
+    "size": 16449650,
+    "sha256": "8e4e5f0250f8b2f8ca6150febc4933f226b8ee80070b64f194e15ceac387708d"
+  },
+  "podcasts/coding-agent-context-and-trust-boundaries-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-agent-context-and-trust-boundaries-1-eda77279d69692c9d05fa30a1e5a81ce933d3df0671c911987d63759d5859705.m4a",
+    "size": 8871245,
+    "sha256": "eda77279d69692c9d05fa30a1e5a81ce933d3df0671c911987d63759d5859705"
+  },
+  "podcasts/coding-agent-context-and-trust-boundaries-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-agent-context-and-trust-boundaries-2-d64dc406300f55bb45a0763d7d853626c4b3e672ee3d6d45680b98f4ccfecc44.m4a",
+    "size": 8901938,
+    "sha256": "d64dc406300f55bb45a0763d7d853626c4b3e672ee3d6d45680b98f4ccfecc44"
+  },
+  "podcasts/coding-agent-context-and-trust-boundaries-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-agent-context-and-trust-boundaries-update-2026-12-7082355e4d099f1c48bf19456fe36c6369f27f9af95ff1c36ad369fb6dcabb46.m4a",
+    "size": 15551756,
+    "sha256": "7082355e4d099f1c48bf19456fe36c6369f27f9af95ff1c36ad369fb6dcabb46"
+  },
+  "podcasts/coding-agent-interface-selection-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-agent-interface-selection-1-d2c8d0de27ef99375b4ce5d660e2de385be4b600ddc4043eaada700151ad2830.m4a",
+    "size": 8558934,
+    "sha256": "d2c8d0de27ef99375b4ce5d660e2de385be4b600ddc4043eaada700151ad2830"
+  },
+  "podcasts/coding-agent-interface-selection-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-agent-interface-selection-update-2026-12-1cfbc5083efa24eb2592b9e3a1eb427d77b37e2754d7a39e8010b15459130985.m4a",
+    "size": 15912663,
+    "sha256": "1cfbc5083efa24eb2592b9e3a1eb427d77b37e2754d7a39e8010b15459130985"
+  },
+  "podcasts/coding-harness-design-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-harness-design-1-5241ed51d4e0aeafc15bd20afe36147f6d2fbe0674472f860801ec8192d04e5e.m4a",
+    "size": 7293290,
+    "sha256": "5241ed51d4e0aeafc15bd20afe36147f6d2fbe0674472f860801ec8192d04e5e"
+  },
+  "podcasts/coding-harness-design-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "coding-harness-design-update-2026-12-69dd9248e3085c20dbae910a7d4504bcc13e040d1c4ecb9b880379fb6dee8d0a.m4a",
+    "size": 11116487,
+    "sha256": "69dd9248e3085c20dbae910a7d4504bcc13e040d1c4ecb9b880379fb6dee8d0a"
+  },
+  "podcasts/compare-parallel-and-serial-agent-work-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "compare-parallel-and-serial-agent-work-1-138a78fead0d4838e633fdadc79571b6ca5fec2e39c71eb6db55c87c05183191.m4a",
+    "size": 7411467,
+    "sha256": "138a78fead0d4838e633fdadc79571b6ca5fec2e39c71eb6db55c87c05183191"
+  },
+  "podcasts/context-selection-and-reset-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "context-selection-and-reset-1-076670e8c43f62f5dc471df0af0bbfa2cfe7713cdf137c20f8e1a8ee4be6cd49.m4a",
+    "size": 6487303,
+    "sha256": "076670e8c43f62f5dc471df0af0bbfa2cfe7713cdf137c20f8e1a8ee4be6cd49"
+  },
+  "podcasts/context7-spring-boot.m4a": {
+    "tag": "podcasts-001",
+    "filename": "context7-spring-boot-d3da489e23c1b2c6c1a2384ebf721ba5997e0d3eeea8e718821eb0bd8dd5918f.m4a",
+    "size": 10270099,
+    "sha256": "d3da489e23c1b2c6c1a2384ebf721ba5997e0d3eeea8e718821eb0bd8dd5918f"
+  },
+  "podcasts/dependency-security-assessment-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "dependency-security-assessment-1-3b55200c2016bcf8115168a5e92b713dbfd8f79326cfaecff1afd49cfb67b9fb.m4a",
+    "size": 7207941,
+    "sha256": "3b55200c2016bcf8115168a5e92b713dbfd8f79326cfaecff1afd49cfb67b9fb"
+  },
+  "podcasts/dependency-security-assessment-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "dependency-security-assessment-2-86f97ee22231ea069aeed27ba0258c66c367b70f78f99eb9ece48d1bec80fc6d.m4a",
+    "size": 6252040,
+    "sha256": "86f97ee22231ea069aeed27ba0258c66c367b70f78f99eb9ece48d1bec80fc6d"
+  },
+  "podcasts/dependency-security-assessment-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "dependency-security-assessment-update-2026-12-28b368b461c41704ef6e0073389c2743882f02b6f058bad892e6ca183c630715.m4a",
+    "size": 12615757,
+    "sha256": "28b368b461c41704ef6e0073389c2743882f02b6f058bad892e6ca183c630715"
+  },
+  "podcasts/design-and-legacy-specification-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "design-and-legacy-specification-1-78ebd85460311eb127a66902b500766decc979966b862b42f75823f10726959c.m4a",
+    "size": 4847759,
+    "sha256": "78ebd85460311eb127a66902b500766decc979966b862b42f75823f10726959c"
+  },
+  "podcasts/design-and-legacy-specification-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "design-and-legacy-specification-2-71a50e5408dd09348b2ae785fcc405e88ab8e140b4c94630a508b17c4eda7554.m4a",
+    "size": 6732846,
+    "sha256": "71a50e5408dd09348b2ae785fcc405e88ab8e140b4c94630a508b17c4eda7554"
+  },
+  "podcasts/design-and-legacy-specification-3.m4a": {
+    "tag": "podcasts-001",
+    "filename": "design-and-legacy-specification-3-6845f71e5516adf0e7346f913070f0a74f5b1f17b1af5914d54989e635fd6ee7.m4a",
+    "size": 9909977,
+    "sha256": "6845f71e5516adf0e7346f913070f0a74f5b1f17b1af5914d54989e635fd6ee7"
+  },
+  "podcasts/deterministic-agent-verification-gates-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "deterministic-agent-verification-gates-1-f98f7b469daf8c3bc24383afdf9a5fcf9c665a118d675a8239fbb60f244bc815.m4a",
+    "size": 5273655,
+    "sha256": "f98f7b469daf8c3bc24383afdf9a5fcf9c665a118d675a8239fbb60f244bc815"
+  },
+  "podcasts/deterministic-agent-verification-gates-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "deterministic-agent-verification-gates-update-2026-12-8a07b78ed727dca5d5a34953c5642e249b798a104a5d717c9a94fa7a5572c82a.m4a",
+    "size": 12186064,
+    "sha256": "8a07b78ed727dca5d5a34953c5642e249b798a104a5d717c9a94fa7a5572c82a"
+  },
+  "podcasts/domain-language-and-complexity-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "domain-language-and-complexity-1-df4b21d0d7fefa6384adb27a5bea36f0cb29117d3e4adb3b52f7e85decd88e1c.m4a",
+    "size": 8945171,
+    "sha256": "df4b21d0d7fefa6384adb27a5bea36f0cb29117d3e4adb3b52f7e85decd88e1c"
+  },
+  "podcasts/ears-requirements-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "ears-requirements-1-230924e425cc0512fe728c877830599417c4964b4c66d78bf2400695122ac689.m4a",
+    "size": 7025292,
+    "sha256": "230924e425cc0512fe728c877830599417c4964b4c66d78bf2400695122ac689"
+  },
+  "podcasts/efficient-model-inference-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "efficient-model-inference-update-2026-12-99ee5d76052c5867fea19897566daa0b4629829ba169e618f4fde1845e45d448.m4a",
+    "size": 15096131,
+    "sha256": "99ee5d76052c5867fea19897566daa0b4629829ba169e618f4fde1845e45d448"
+  },
+  "podcasts/focused-git-commits-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "focused-git-commits-1-18d76dd251f6bbc031a085932ff148517cee9cdeedc72fd7d53737f2a16e7cab.m4a",
+    "size": 8796800,
+    "sha256": "18d76dd251f6bbc031a085932ff148517cee9cdeedc72fd7d53737f2a16e7cab"
+  },
+  "podcasts/focused-git-commits-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "focused-git-commits-update-2026-12-ecca0ed52d4754f249c74347df5f6655ea09a5ed39cd50c9101172da16643b91.m4a",
+    "size": 19695409,
+    "sha256": "ecca0ed52d4754f249c74347df5f6655ea09a5ed39cd50c9101172da16643b91"
+  },
+  "podcasts/git-worktrees-for-isolated-changes-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "git-worktrees-for-isolated-changes-1-04bf990bea1d94da22fa764b9717db0fd659a72dd5bbe0a1432ecc804741b177.m4a",
+    "size": 8602885,
+    "sha256": "04bf990bea1d94da22fa764b9717db0fd659a72dd5bbe0a1432ecc804741b177"
+  },
+  "podcasts/human-ai-responsibility-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "human-ai-responsibility-1-f332243002823a2c415c9f7d49a91c6ed60438493c1c041e7e1cd0546cec067b.m4a",
+    "size": 9370509,
+    "sha256": "f332243002823a2c415c9f7d49a91c6ed60438493c1c041e7e1cd0546cec067b"
+  },
+  "podcasts/java-ai-applications-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "java-ai-applications-1-c113993dc97aa405952e0f4ef660eeddbc0bce1119c2de906c0fd48508604b0a.m4a",
+    "size": 9413641,
+    "sha256": "c113993dc97aa405952e0f4ef660eeddbc0bce1119c2de906c0fd48508604b0a"
+  },
+  "podcasts/java-ai-applications-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "java-ai-applications-2-f8d67474a625055ede808033ac87f252d9d465221080d224d43fb154af9a75e9.m4a",
+    "size": 9651024,
+    "sha256": "f8d67474a625055ede808033ac87f252d9d465221080d224d43fb154af9a75e9"
+  },
+  "podcasts/java-ai-applications-3.m4a": {
+    "tag": "podcasts-001",
+    "filename": "java-ai-applications-3-4108b652a23891c934eaaf4f03808d6592f215581bffa75529b3efb5ecf1211f.m4a",
+    "size": 10276223,
+    "sha256": "4108b652a23891c934eaaf4f03808d6592f215581bffa75529b3efb5ecf1211f"
+  },
+  "podcasts/java-ai-applications-4.m4a": {
+    "tag": "podcasts-001",
+    "filename": "java-ai-applications-4-053bc307916745bca926834faea34216d8c037c1e0be4bdb709b6d3d5256c502.m4a",
+    "size": 9065962,
+    "sha256": "053bc307916745bca926834faea34216d8c037c1e0be4bdb709b6d3d5256c502"
+  },
+  "podcasts/java-ai-applications-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "java-ai-applications-update-2026-12-b64447360a0472bc8c8cc7accac40ce12ba5bb7315f2c07b8df533025f73391d.m4a",
+    "size": 14571378,
+    "sha256": "b64447360a0472bc8c8cc7accac40ce12ba5bb7315f2c07b8df533025f73391d"
+  },
+  "podcasts/llm-fallibility-and-counterchecks-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "llm-fallibility-and-counterchecks-1-fa01debf8eb81299c6c2ed2554558b2cc7ebfa75ec476467dddf2166f01d4ed0.m4a",
+    "size": 8277244,
+    "sha256": "fa01debf8eb81299c6c2ed2554558b2cc7ebfa75ec476467dddf2166f01d4ed0"
+  },
+  "podcasts/llm-fallibility-and-counterchecks-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "llm-fallibility-and-counterchecks-2-f2d1880b844bfd172d6d656bfd03dfb5e9414da530534d834cd228a4eecec79c.m4a",
+    "size": 7540652,
+    "sha256": "f2d1880b844bfd172d6d656bfd03dfb5e9414da530534d834cd228a4eecec79c"
+  },
+  "podcasts/llm-fallibility-and-counterchecks-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "llm-fallibility-and-counterchecks-update-2026-12-5c09342d6e0b6c058ea42f84000be97e0d4e7b87660e27a955f9859aa17e9bf1.m4a",
+    "size": 16260154,
+    "sha256": "5c09342d6e0b6c058ea42f84000be97e0d4e7b87660e27a955f9859aa17e9bf1"
+  },
+  "podcasts/local-model-stack-evaluation-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "local-model-stack-evaluation-1-bf10b109de6e0933f2465f2199a643b0934e7641c41eb2e7f6e4f781b76ab3b4.m4a",
+    "size": 7138089,
+    "sha256": "bf10b109de6e0933f2465f2199a643b0934e7641c41eb2e7f6e4f781b76ab3b4"
+  },
+  "podcasts/local-model-stack-evaluation-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "local-model-stack-evaluation-2-02d98aca033d0d5339cf1e06e5bc27153d7a9c7e6b53662af6efb90dfe38e2b5.m4a",
+    "size": 6429836,
+    "sha256": "02d98aca033d0d5339cf1e06e5bc27153d7a9c7e6b53662af6efb90dfe38e2b5"
+  },
+  "podcasts/local-model-stack-evaluation-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "local-model-stack-evaluation-update-2026-12-f8492313a69d594ddfa7f7e3aff0b4c8a69b404cf93db2d7d9b16101ad67dfa7.m4a",
+    "size": 16986448,
+    "sha256": "f8492313a69d594ddfa7f7e3aff0b4c8a69b404cf93db2d7d9b16101ad67dfa7"
+  },
+  "podcasts/model-and-api-lifecycle-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "model-and-api-lifecycle-1-448ab411686941d3641f4e9cf86ac5097e8925742f34f01460ebe383158ffaa2.m4a",
+    "size": 7918804,
+    "sha256": "448ab411686941d3641f4e9cf86ac5097e8925742f34f01460ebe383158ffaa2"
+  },
+  "podcasts/model-and-api-lifecycle-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "model-and-api-lifecycle-2-21dee16e96169ff520be20cf3f1912d9ebcf65857255b021d9834810a5dfa0cb.m4a",
+    "size": 5465145,
+    "sha256": "21dee16e96169ff520be20cf3f1912d9ebcf65857255b021d9834810a5dfa0cb"
+  },
+  "podcasts/model-and-api-lifecycle-3.m4a": {
+    "tag": "podcasts-001",
+    "filename": "model-and-api-lifecycle-3-af8c16881277b003fe5312171ec3d9bad0aabf7c6646f015af59734fd1026a64.m4a",
+    "size": 8654941,
+    "sha256": "af8c16881277b003fe5312171ec3d9bad0aabf7c6646f015af59734fd1026a64"
+  },
+  "podcasts/module-boundaries-and-public-interfaces-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "module-boundaries-and-public-interfaces-1-8767afd8e91eed5f1ce32d35a2a64308ef01bf14894a8c703fb51045d3b420e3.m4a",
+    "size": 9375087,
+    "sha256": "8767afd8e91eed5f1ce32d35a2a64308ef01bf14894a8c703fb51045d3b420e3"
+  },
+  "podcasts/module-boundaries-and-public-interfaces-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "module-boundaries-and-public-interfaces-2-84b68d476521d9cf6ddabff18b233c88d0da8eee25f696a82a6877fd95cfcc8b.m4a",
+    "size": 7678933,
+    "sha256": "84b68d476521d9cf6ddabff18b233c88d0da8eee25f696a82a6877fd95cfcc8b"
+  },
+  "podcasts/module-boundaries-and-public-interfaces-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "module-boundaries-and-public-interfaces-update-2026-12-cad12a7ce3e5a4978b505497278a6273c0c1d2c66c1da0dbd52bbd932c890989.m4a",
+    "size": 11399157,
+    "sha256": "cad12a7ce3e5a4978b505497278a6273c0c1d2c66c1da0dbd52bbd932c890989"
+  },
+  "podcasts/open-knowledge-format-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "open-knowledge-format-1-5aaaf23f513ec1225ef78850ea9cb6d6c57ed4397def022a7fba99956af5da99.m4a",
+    "size": 10623530,
+    "sha256": "5aaaf23f513ec1225ef78850ea9cb6d6c57ed4397def022a7fba99956af5da99"
+  },
+  "podcasts/open-knowledge-format-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "open-knowledge-format-2-c28f6fe7609762a2969b3ace912fee7bbf66a6e7138d98ec695bddbda0c4c945.m4a",
+    "size": 8064654,
+    "sha256": "c28f6fe7609762a2969b3ace912fee7bbf66a6e7138d98ec695bddbda0c4c945"
+  },
+  "podcasts/parallel-agent-task-boundaries-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "parallel-agent-task-boundaries-1-d1e9e345bf241fb9fd5cde7465a43d7ba9a093100cc15cd3a652832fe57e11d8.m4a",
+    "size": 9038618,
+    "sha256": "d1e9e345bf241fb9fd5cde7465a43d7ba9a093100cc15cd3a652832fe57e11d8"
+  },
+  "podcasts/parallel-agent-task-boundaries-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "parallel-agent-task-boundaries-2-b7d8590543f96a622e089e6ff17d551056d38b8cb951808b085ba40fd4e35e37.m4a",
+    "size": 6367464,
+    "sha256": "b7d8590543f96a622e089e6ff17d551056d38b8cb951808b085ba40fd4e35e37"
+  },
+  "podcasts/playwright-for-web-flows-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "playwright-for-web-flows-1-b5f4b1725695d4fc5a53c9681e7b9d44bd35214e4b37a37446c4d571eda31688.m4a",
+    "size": 10157096,
+    "sha256": "b5f4b1725695d4fc5a53c9681e7b9d44bd35214e4b37a37446c4d571eda31688"
+  },
+  "podcasts/problem-understanding-and-change-boundaries-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "problem-understanding-and-change-boundaries-1-eb8178601a235f8e7324893815a81aa298692f4377dd7ec43fcd958e44a6f40b.m4a",
+    "size": 6381222,
+    "sha256": "eb8178601a235f8e7324893815a81aa298692f4377dd7ec43fcd958e44a6f40b"
+  },
+  "podcasts/problem-understanding-and-change-boundaries-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "problem-understanding-and-change-boundaries-2-85b8e2b9d833d9aeded25bdeb9485c817f34a9a3402e28e02004e64d3c13d485.m4a",
+    "size": 10596880,
+    "sha256": "85b8e2b9d833d9aeded25bdeb9485c817f34a9a3402e28e02004e64d3c13d485"
+  },
+  "podcasts/project-documentation-and-checklists-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "project-documentation-and-checklists-1-606dfbb50a8afb683568a90c70a7ae1f8fd4770bec5beed993aaa803abc199bb.m4a",
+    "size": 8669780,
+    "sha256": "606dfbb50a8afb683568a90c70a7ae1f8fd4770bec5beed993aaa803abc199bb"
+  },
+  "podcasts/project-documentation-and-checklists-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "project-documentation-and-checklists-update-2026-12-681b920884b8321b1c0ed1b6d63f822f093f8f9d72e59530593ab31442a0dce2.m4a",
+    "size": 12585913,
+    "sha256": "681b920884b8321b1c0ed1b6d63f822f093f8f9d72e59530593ab31442a0dce2"
+  },
+  "podcasts/protect-secrets-and-sensitive-data-with-ai-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "protect-secrets-and-sensitive-data-with-ai-1-2c4fca6d2c8a2951b8f09babdfe2ff2c7c6133d1c184d899dc2dfe127521c790.m4a",
+    "size": 5649029,
+    "sha256": "2c4fca6d2c8a2951b8f09babdfe2ff2c7c6133d1c184d899dc2dfe127521c790"
+  },
+  "podcasts/protect-secrets-and-sensitive-data-with-ai-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "protect-secrets-and-sensitive-data-with-ai-2-85c5c11b5b24707aff9f2f552f18abc613372b30cb0cd84efaff7c0917e4866d.m4a",
+    "size": 6604349,
+    "sha256": "85c5c11b5b24707aff9f2f552f18abc613372b30cb0cd84efaff7c0917e4866d"
+  },
+  "podcasts/rag-pipelines-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "rag-pipelines-update-2026-12-c1a0c86cd4fa0c026bdbdba3dd8faccc0688f0004e2388dadc93d270f007a639.m4a",
+    "size": 14799902,
+    "sha256": "c1a0c86cd4fa0c026bdbdba3dd8faccc0688f0004e2388dadc93d270f007a639"
+  },
+  "podcasts/refactorings-and-migrations-with-openrewrite-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "refactorings-and-migrations-with-openrewrite-1-e61dcacef4bca4a60ce9fb3b91b3f4b41985384baf1cb6dfe86e85cb0b6c2b71.m4a",
+    "size": 6801650,
+    "sha256": "e61dcacef4bca4a60ce9fb3b91b3f4b41985384baf1cb6dfe86e85cb0b6c2b71"
+  },
+  "podcasts/refactorings-and-migrations-with-openrewrite-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "refactorings-and-migrations-with-openrewrite-2-fa3a21eb7d41b9affa1e79ed5458749a993a11cc0f9dbb7557343b5b325c9e6d.m4a",
+    "size": 8836948,
+    "sha256": "fa3a21eb7d41b9affa1e79ed5458749a993a11cc0f9dbb7557343b5b325c9e6d"
+  },
+  "podcasts/refactorings-and-migrations-with-openrewrite-3.m4a": {
+    "tag": "podcasts-001",
+    "filename": "refactorings-and-migrations-with-openrewrite-3-79799954e6af7da3f8baf46b607ee079fa8e052c5a66974b76cac54380052652.m4a",
+    "size": 5505051,
+    "sha256": "79799954e6af7da3f8baf46b607ee079fa8e052c5a66974b76cac54380052652"
+  },
+  "podcasts/research-plan-tasks-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "research-plan-tasks-1-23a993f1cb02bc2729b9fada79e1b062ce57b09a7c07bf6b8b8ecfdbc94ed046.m4a",
+    "size": 7491573,
+    "sha256": "23a993f1cb02bc2729b9fada79e1b062ce57b09a7c07bf6b8b8ecfdbc94ed046"
+  },
+  "podcasts/research-plan-tasks-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "research-plan-tasks-2-c05f7a79a30397d34a864ddcfcc9f59e791693fe806143664d0482d3bad13561.m4a",
+    "size": 7703044,
+    "sha256": "c05f7a79a30397d34a864ddcfcc9f59e791693fe806143664d0482d3bad13561"
+  },
+  "podcasts/research-plan-tasks-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "research-plan-tasks-update-2026-12-c9ee7cd3859fb200068b7bd50ac7689010d9aa22e72bed198aff5b8ff3083b74.m4a",
+    "size": 15014355,
+    "sha256": "c9ee7cd3859fb200068b7bd50ac7689010d9aa22e72bed198aff5b8ff3083b74"
+  },
+  "podcasts/review-and-accept-ai-generated-changes-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "review-and-accept-ai-generated-changes-1-75e0d3b8db77f17fdfc4f44fda064b8fd5de64adb545af6a8d6c80ecd388d391.m4a",
+    "size": 8596841,
+    "sha256": "75e0d3b8db77f17fdfc4f44fda064b8fd5de64adb545af6a8d6c80ecd388d391"
+  },
+  "podcasts/review-and-accept-ai-generated-changes-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "review-and-accept-ai-generated-changes-update-2026-12-dc594d94ebf4ebd2d23bd80da7eb489cc9332ed6f21a75852869b5a65c1f171e.m4a",
+    "size": 16250394,
+    "sha256": "dc594d94ebf4ebd2d23bd80da7eb489cc9332ed6f21a75852869b5a65c1f171e"
+  },
+  "podcasts/spec-driven-development-openspec-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "spec-driven-development-openspec-1-638eeffdb3478cff18860fb7cd3b433fa5d47dc48c989a7ef0901a45e5c86e8f.m4a",
+    "size": 9516610,
+    "sha256": "638eeffdb3478cff18860fb7cd3b433fa5d47dc48c989a7ef0901a45e5c86e8f"
+  },
+  "podcasts/spec-driven-development-openspec-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "spec-driven-development-openspec-2-e4941a2535630a14ad925e888cb205594bc6462806a47356fa302ed438f8a00a.m4a",
+    "size": 7273647,
+    "sha256": "e4941a2535630a14ad925e888cb205594bc6462806a47356fa302ed438f8a00a"
+  },
+  "podcasts/spec-driven-development-openspec-3.m4a": {
+    "tag": "podcasts-001",
+    "filename": "spec-driven-development-openspec-3-9e0ae7ad773b841641b3d3c82dc05b79e5f0b3f96d92c1d99a22131bdf01a3bb.m4a",
+    "size": 5043708,
+    "sha256": "9e0ae7ad773b841641b3d3c82dc05b79e5f0b3f96d92c1d99a22131bdf01a3bb"
+  },
+  "podcasts/spec-driven-development-openspec-4.m4a": {
+    "tag": "podcasts-001",
+    "filename": "spec-driven-development-openspec-4-1392afa7977f80cb3fc98c9c38a8f699e54e85ffb6f0a9e4d1146be2753b2b75.m4a",
+    "size": 7176134,
+    "sha256": "1392afa7977f80cb3fc98c9c38a8f699e54e85ffb6f0a9e4d1146be2753b2b75"
+  },
+  "podcasts/spec-driven-development-openspec-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "spec-driven-development-openspec-update-2026-12-431f42992e4a6fee8da7aa413c92863b6ac776cb8936e5cc9969ea84dff06884.m4a",
+    "size": 16842218,
+    "sha256": "431f42992e4a6fee8da7aa413c92863b6ac776cb8936e5cc9969ea84dff06884"
+  },
+  "podcasts/standards-and-constraint-rationale-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "standards-and-constraint-rationale-1-9c932489300b0092fc6b6e48cf6c29805144bd2dfa1134d0b366a3875ff13773.m4a",
+    "size": 8688504,
+    "sha256": "9c932489300b0092fc6b6e48cf6c29805144bd2dfa1134d0b366a3875ff13773"
+  },
+  "podcasts/task-based-model-routing-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "task-based-model-routing-1-d94ce0c33175cb65a94d187bf25b79455cbddc05221471f6753594815b0a6ba5.m4a",
+    "size": 8777804,
+    "sha256": "d94ce0c33175cb65a94d187bf25b79455cbddc05221471f6753594815b0a6ba5"
+  },
+  "podcasts/task-based-model-routing-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "task-based-model-routing-2-5afb6cf0fcbc1a15df6b63ddc89cd21cac317ea9020f40f0834efa5aa5e38e97.m4a",
+    "size": 8663098,
+    "sha256": "5afb6cf0fcbc1a15df6b63ddc89cd21cac317ea9020f40f0834efa5aa5e38e97"
+  },
+  "podcasts/tdd-for-domain-behavior-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "tdd-for-domain-behavior-1-06cc0ca49ef93ef0342ac5114b17046df2f5624958d16886479c6f77763205e5.m4a",
+    "size": 8314228,
+    "sha256": "06cc0ca49ef93ef0342ac5114b17046df2f5624958d16886479c6f77763205e5"
+  },
+  "podcasts/tdd-for-domain-behavior-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "tdd-for-domain-behavior-update-2026-12-e5c891630493dc243ca706fddb315f954ff2d058739bd0715da66958a5506a0e.m4a",
+    "size": 17788100,
+    "sha256": "e5c891630493dc243ca706fddb315f954ff2d058739bd0715da66958a5506a0e"
+  },
+  "podcasts/technical-documentation-generation-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "technical-documentation-generation-1-7763018d0d3753b369aed2741d801c0fa30133dfd2c38aa7d6d7594e2edce046.m4a",
+    "size": 8217910,
+    "sha256": "7763018d0d3753b369aed2741d801c0fa30133dfd2c38aa7d6d7594e2edce046"
+  },
+  "podcasts/test-strength-and-assertions-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "test-strength-and-assertions-update-2026-12-be04fa61b3420c37a89442641d432464bc89684d21cfb948db02b19981f62ef7.m4a",
+    "size": 13749543,
+    "sha256": "be04fa61b3420c37a89442641d432464bc89684d21cfb948db02b19981f62ef7"
+  },
+  "podcasts/token-efficiency-tools-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "token-efficiency-tools-1-2d20d920768efb994951f8206775def6ff2918394a1d0618d152a8fbb22f6847.m4a",
+    "size": 8732564,
+    "sha256": "2d20d920768efb994951f8206775def6ff2918394a1d0618d152a8fbb22f6847"
+  },
+  "podcasts/token-efficiency-tools-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "token-efficiency-tools-2-2a7ee43fe6cdcd26551a7c4716a257b5bd3d43e2a4025798193feafce6e1949a.m4a",
+    "size": 6687699,
+    "sha256": "2a7ee43fe6cdcd26551a7c4716a257b5bd3d43e2a4025798193feafce6e1949a"
+  },
+  "podcasts/ui-design-system-workflow-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "ui-design-system-workflow-1-5fb130a0a20c221653ba2a04692fcb00d8f8e12d9409f8c1e5f14b94d4cae5b4.m4a",
+    "size": 8453380,
+    "sha256": "5fb130a0a20c221653ba2a04692fcb00d8f8e12d9409f8c1e5f14b94d4cae5b4"
+  },
+  "podcasts/versioned-library-docs-with-context7-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "versioned-library-docs-with-context7-2-dd5ee167b6be31eb5c716b8e5e93a5163bfc39b56ae416b913d354fe41a3f621.m4a",
+    "size": 7968154,
+    "sha256": "dd5ee167b6be31eb5c716b8e5e93a5163bfc39b56ae416b913d354fe41a3f621"
+  },
+  "podcasts/web-security-baseline-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "web-security-baseline-1-f5ee602b525d51a5adfed7829d23aaaf63751f4ca8748bbb2a79399a3765bf43.m4a",
+    "size": 6997022,
+    "sha256": "f5ee602b525d51a5adfed7829d23aaaf63751f4ca8748bbb2a79399a3765bf43"
+  },
+  "podcasts/web-security-baseline-2.m4a": {
+    "tag": "podcasts-001",
+    "filename": "web-security-baseline-2-965a2eb16a9556f8e1e772f62421635eda8abe96f08983770f553ca2d478987b.m4a",
+    "size": 8536996,
+    "sha256": "965a2eb16a9556f8e1e772f62421635eda8abe96f08983770f553ca2d478987b"
+  },
+  "podcasts/web-security-baseline-update-2026-12.m4a": {
+    "tag": "podcasts-001",
+    "filename": "web-security-baseline-update-2026-12-691b3dc7ea5dae6d3c01e90e26107f3b2d2810032579218678dbfaa38d52abdc.m4a",
+    "size": 16325305,
+    "sha256": "691b3dc7ea5dae6d3c01e90e26107f3b2d2810032579218678dbfaa38d52abdc"
+  },
+  "podcasts/web-xss-and-safe-dom-1.m4a": {
+    "tag": "podcasts-001",
+    "filename": "web-xss-and-safe-dom-1-e2cfedd8713314017ff67ea08445cebef30cbc2157815046d96158ca1ced425e.m4a",
+    "size": 7470304,
+    "sha256": "e2cfedd8713314017ff67ea08445cebef30cbc2157815046d96158ca1ced425e"
+  }
+}

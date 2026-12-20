@@ -56,7 +56,12 @@ export function useAudioPlayer() {
           onPlaying={() => setPlaybackFailed(false)}
         />
         {episodeTitle !== null && playbackFailed && (
-          <p role="status">Die Wiedergabe konnte nicht gestartet werden.</p>
+          <p role="status">
+            Die Wiedergabe konnte nicht gestartet werden.{" "}
+            <button type="button" onClick={() => window.location.reload()}>
+              App neu laden
+            </button>
+          </p>
         )}
       </section>
     ),

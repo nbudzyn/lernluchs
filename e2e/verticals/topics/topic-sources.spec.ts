@@ -101,7 +101,7 @@ test("shows the curated sources of topics outside the foundation path", async ({
         ).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
         await expect(audioRow.locator("a[download]")).toHaveAttribute(
           "href",
-          /\/podcasts\/[a-z0-9-]+\.m4a$/,
+          /\/releases\/download\/podcasts-\d{3,}\/[a-z0-9-]+-[a-f0-9]{64}\.m4a$/,
         );
         await expect(audioRow.locator("svg[aria-label='Audio']")).toHaveCount(
           1,

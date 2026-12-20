@@ -17,6 +17,7 @@ for (const requiredSnippet of [
   "PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}",
   "npm run test:pages-build",
   "actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b",
+  "node scripts/verify-build.mjs",
   "path: dist",
   "needs: build",
   "pages: write",

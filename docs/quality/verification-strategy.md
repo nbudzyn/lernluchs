@@ -56,8 +56,7 @@ zuvor mit `npm run prepare:ai` vorbereitet. Bekannte rote Modellprüfungen bleib
 sichtbar; grüne algorithmische Tests ersetzen keine Qualitätsabnahme.
 
 `npm run check` umfasst Punkte 1–8; OSV-Scan, Browser-E2E und Commitgrenze separat prüfen.
-Der Pages-Workflow baut mit `npm run check`, prüft den Pages-Basispfad und lädt nur
-`dist/` hoch. Bei Push auf `main` prüft er zusätzlich die Commitgrenze.
+Der Pages-Workflow baut mit `npm run check`, prüft den Pages-Basispfad und kontrolliert unmittelbar vor dem Upload erneut den vollständigen Inhalt von `dist/`. M4A-Dateien und Links sind ausgeschlossen. Ab 900 MB wird gewarnt, ab 1.000 MB gestoppt. Nur `dist/` wird hochgeladen. Bei Push auf `main` prüft er zusätzlich die Commitgrenze.
 OSV-Scan und Browser-E2E sind keine Voraussetzung des Pages-Deploy-Jobs.
 
 ## Prüfumfang und Nachweise
