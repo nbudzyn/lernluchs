@@ -34,15 +34,28 @@ export function summary(project: Project, goals: readonly Goal[]) {
   }
   return open + " offen · " + done + " umgesetzt";
 }
-export function implementedIn(
-  projects: readonly Project[],
-): ReadonlyMap<string, readonly string[]> {
-  const result = new Map<string, string[]>();
-  for (const project of projects)
-    for (const a of project.assignments)
-      if (a.implemented)
-        result.set(key(a), [...(result.get(key(a)) ?? []), project.name]);
-  return result;
+export type ProjectLink = Pick<Project, "id" | "name">;
+export function implementedIn(projects: readonly Project[]) {
+  const links = new Map<string, ProjectLink[]>();
+  const implementedGoals: Ref[] = [];
+  for (const { id, name, assignments } of projects) {
+    for (const goal of assignments) {
+      if (!goal.implemented) continue;
+      const existing = links.get(key(goal));
+      if (existing) existing.push({ id, name });
+      else {
+        links.set(key(goal), [{ id, name }]);
+        implementedGoals.push({
+          topicId: goal.topicId,
+          subtopicId: goal.subtopicId,
+        });
+      }
+    }
+  }
+  return {
+    implementedGoals,
+    forGoal: (goal: Ref): readonly ProjectLink[] => links.get(key(goal)) ?? [],
+  };
 }
 export function orderedGoals<T extends { rank: number; topicId: string }>(
   goals: readonly T[],

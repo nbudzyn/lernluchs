@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { Projects } from "../verticals/project-planning";
+import { useProjects } from "../verticals/project-planning";
 import {
   TopicBrowser,
   topicReferences,
@@ -50,15 +50,13 @@ export function App() {
     );
   }
 
-  const [projectOpen, setProjectOpen] = useState(false);
+  const projects = useProjects();
+  const projectOpen = projects.isOpen;
   const projectTab = (
     <button
       className="project-tab"
       aria-pressed={projectOpen}
-      onClick={() => {
-        setProjectOpen(!projectOpen);
-        window.scrollTo(0, 0);
-      }}
+      onClick={() => (projectOpen ? projects.close() : projects.open())}
     >
       {projectOpen ? "← Zurück" : "Projekte"}
     </button>
@@ -67,6 +65,7 @@ export function App() {
     request:
       | { id: string; request: number; subtopicId?: string }
       | undefined = requestedTopic,
+    openProject: (id: string) => void = projects.open,
   ) {
     return (
       <TopicBrowser
@@ -74,6 +73,7 @@ export function App() {
           !projectOpen && (!adventureNavigationOwned || activeCheck !== null)
         }
         requestedTopic={request}
+        projectLinks={{ forGoal: projects.forGoal, open: openProject }}
         supplementaryViews={{ help: <TopicHelp />, imprint: <Imprint /> }}
         learnedTopicIds={learningState.learnedTopicIds}
         completedSourceUrls={sourceCompletion.completedSourceUrls}
@@ -114,15 +114,13 @@ export function App() {
         <LearningStateNotice notice={practiceGoalCompletion.notice} />
         <div className="app-areas">
           {!projectOpen && projectTab}
-          {projectOpen && (
-            <Projects
-              goals={practiceReferences}
-              manual={practiceGoalCompletion.completedPracticeGoals}
-              createSearch={createGoalSearch}
-              renderTopic={topicsView}
-              exit={projectTab}
-            />
-          )}
+          {projects.renderProjects({
+            goals: practiceReferences,
+            manual: practiceGoalCompletion.completedPracticeGoals,
+            createSearch: createGoalSearch,
+            renderTopic: topicsView,
+            exit: projectTab,
+          })}
           <div hidden={projectOpen}>
             <AdventureStudio
               onNavigationOwnershipChange={setAdventureNavigationOwned}
@@ -137,7 +135,7 @@ export function App() {
                   request: (previous?.request ?? 0) + 1,
                 }))
               }
-              topicsView={projectOpen ? null : topicsView()}
+              topicsView={topicsView()}
             />
           </div>
         </div>

@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -248,6 +249,7 @@ export function TopicBrowser({
   completedSourceUrls = [],
   onSourceCompletedChange,
   completedPracticeGoals = [],
+  projectLinks,
   onPracticeGoalCompletedChange,
   onPlayPodcast,
   availableLearningCheckTopicIds = [],
@@ -275,19 +277,24 @@ export function TopicBrowser({
   learningCheck?: { status: "closed" } | { status: "open"; onExit: () => void };
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const temporaryFilters = requestedTopic?.subtopicId !== undefined;
   const {
     selection,
     change: changeFocus,
     active: focusActive,
     description,
     notSaved: focusNotSaved,
-  } = useFocusFilter();
+  } = useFocusFilter(temporaryFilters);
   const [filter, setFilter] = useState<PathFilter>(() => readPathFilter(paths));
   const [pathFilterNotSaved, setPathFilterNotSaved] = useState(false);
-  function changePathFilter(next: PathFilter) {
-    setFilter(next);
-    setPathFilterNotSaved(!savePathFilter(next, paths));
-  }
+  const changePathFilter = useCallback(
+    (next: PathFilter) => {
+      setFilter(next);
+      if (temporaryFilters) return;
+      setPathFilterNotSaved(!savePathFilter(next, paths));
+    },
+    [temporaryFilters, paths],
+  );
   const [quickFilter, setQuickFilter] = useState("");
   const aiFilter = useSemanticFilter();
   const [aiPickerOpen, setAiPickerOpen] = useState(false);
@@ -419,13 +426,13 @@ export function TopicBrowser({
   const sortedPaths = orderedPaths.filter((path) => activePaths.includes(path));
   const handledTopicRequest = useRef<object | undefined>(undefined);
   const requestedHeading = useRef<HTMLHeadingElement>(null);
+  const instance = useId();
   useLayoutEffect(() => {
     if (!requestedTopic || handledTopicRequest.current === requestedTopic)
       return;
     handledTopicRequest.current = requestedTopic;
     if (!items.some((item) => item.id === requestedTopic.id)) return;
-    setFilter(null);
-    setPathFilterNotSaved(!savePathFilter(null, paths));
+    changePathFilter(null);
     changeFocus([]);
     setQuickFilter("");
     aiFilter.clear();
@@ -433,14 +440,14 @@ export function TopicBrowser({
     setPathPickerOpen(false);
     setSelectedId(requestedTopic.id);
     setMobileView("topic");
-  }, [requestedTopic, items, paths, aiFilter.clear, changeFocus]);
+  }, [requestedTopic, items, changePathFilter, aiFilter.clear, changeFocus]);
   useLayoutEffect(() => {
     if (!requestedTopic || selectedId !== requestedTopic.id) return;
     const frame = requestAnimationFrame(() => {
       window.scrollTo(0, 0);
       const target =
         (requestedTopic.subtopicId
-          ? document.getElementById("practice-" + requestedTopic.subtopicId)
+          ? document.getElementById(instance + requestedTopic.subtopicId)
           : null) ?? requestedHeading.current;
       target?.focus({ preventScroll: true });
       target?.scrollIntoView?.({
@@ -448,7 +455,7 @@ export function TopicBrowser({
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [requestedTopic, selectedId]);
+  }, [requestedTopic, selectedId, instance]);
   useLayoutEffect(() => {
     if (scrollToPath.current) {
       scrollToPath.current = false;
@@ -724,7 +731,7 @@ export function TopicBrowser({
           }}
         >
           <div className="topic-filter-labels">
-            <label htmlFor="topic-quick-filter">Schnellfilter</label>
+            <label htmlFor={instance + "quick-filter"}>Schnellfilter</label>
             <div className="topic-filter-links">
               <button
                 type="button"
@@ -771,7 +778,7 @@ export function TopicBrowser({
             </div>
           </div>
           <input
-            id="topic-quick-filter"
+            id={instance + "quick-filter"}
             type="text"
             value={quickFilter}
             onChange={(event) => changeQuickFilter(event.target.value)}
@@ -1044,7 +1051,7 @@ export function TopicBrowser({
         )}
 
         {selectedItem && !supplementaryView && (
-          <article aria-labelledby="topic-title">
+          <article aria-labelledby={instance + "topic-title"}>
             <button
               className="topic-back-button"
               type="button"
@@ -1052,7 +1059,11 @@ export function TopicBrowser({
             >
               Zur Themenliste
             </button>
-            <h2 id="topic-title" ref={requestedHeading} tabIndex={-1}>
+            <h2
+              id={instance + "topic-title"}
+              ref={requestedHeading}
+              tabIndex={-1}
+            >
               {selectedItem.title}
             </h2>
 
@@ -1105,9 +1116,11 @@ export function TopicBrowser({
             </section>
 
             <PracticeGoals
+              idPrefix={instance}
               topicId={selectedItem.id}
               subtopics={selectedItem.subtopics}
               completedPracticeGoals={completedPracticeGoals}
+              projectLinks={projectLinks}
               onPracticeGoalCompletedChange={onPracticeGoalCompletedChange}
             />
 

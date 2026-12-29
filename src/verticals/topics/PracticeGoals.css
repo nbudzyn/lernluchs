@@ -55,3 +55,40 @@
   gap: 0.6rem;
   padding-block: 0.25rem;
 }
+.practice-projects {
+  padding-left: 3.65rem;
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.practice-projects button {
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.practice-projects .practice-more {
+  text-decoration: none;
+}
+.practice-more::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  margin: 0 0.2em 0.18em 0.5em;
+  transform: rotate(45deg);
+}
+.practice-more[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}

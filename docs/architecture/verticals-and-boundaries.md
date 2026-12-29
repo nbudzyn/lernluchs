@@ -175,7 +175,10 @@ oder Spanne, ohne zukünftige Kapiteltexte offenzulegen.
 
 Projekte besitzt die lokale Liste unter `lernluchs.projects.v1` mit Name,
 Startdatum und Zuordnungen über stabile ID-Paare. Es liefert über
-`implementedIn` die umsetzenden Projekte je Ziel in Listenreihenfolge.
+`useProjects` die umsetzenden Projekte je Ziel in Listenreihenfolge mit
+ID und Name sowie separat eindeutige umgesetzte Zielreferenzen ohne Namen.
+Themen zeigt die Verweise am Praxisziel und öffnet Projekte über ihre ID.
+Projektumsetzungen ändern die manuellen Markierungen nicht.
 App verbindet die schreibgeschützten Zielreferenzen, die lokale Suche und
 den Themenwechsel von Themen mit den manuellen Markierungen aus Lernstand.
 Nur die Themensuche ruft das lokale Modell auf. Ihr Build-Index enthält

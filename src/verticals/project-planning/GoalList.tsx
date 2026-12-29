@@ -1,6 +1,6 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { assignment, key, orderedGoals, summary } from "./planning";
-import type { Goal, GoalSearch, Project } from "./planning";
+import type { Goal, GoalSearch, Project, ProjectLink } from "./planning";
 
 function useMatches(createSearch: GoalSearch, query: string) {
   const [client] = useState(() => createSearch());
@@ -52,7 +52,7 @@ type Props = {
   project: Project;
   goals: readonly Goal[];
   used: ReadonlySet<string>;
-  experience: ReadonlyMap<string, readonly string[]>;
+  forGoal: (goal: Goal) => readonly ProjectLink[];
   save: (project: Project) => void;
   back: () => void;
   open: (goal: Goal) => void;
@@ -78,7 +78,7 @@ export function GoalList(props: Props) {
 function ListSession({
   project,
   goals,
-  experience,
+  forGoal,
   used,
   createSearch,
   save,
@@ -149,7 +149,7 @@ function ListSession({
               goal={g}
               active={detail === g}
               project={project}
-              projects={filter === "used" ? experience.get(key(g)) : undefined}
+              projects={filter === "used" ? forGoal(g) : undefined}
               toggle={toggle}
               showInfo={(button) => {
                 trigger.current = button;
@@ -296,7 +296,7 @@ function GoalRow({
   goal: Goal;
   active: boolean;
   project: Project;
-  projects?: readonly string[];
+  projects?: readonly ProjectLink[];
   toggle: (g: Goal, field: "planned" | "implemented") => void;
   showInfo: (button: HTMLButtonElement) => void;
 }) {
@@ -316,7 +316,9 @@ function GoalRow({
     <div className={active ? "row active" : "row"}>
       <span className="title">
         {g.text}
-        {projects && <small>Umgesetzt in {projects.join(", ")}</small>}
+        {!!projects?.length && (
+          <small>Umgesetzt in {projects.map((p) => p.name).join(", ")}</small>
+        )}
       </span>
       <button
         className="info"

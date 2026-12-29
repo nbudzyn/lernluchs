@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { browserHistoryEntryKey } from "../../shared/browserHistory";
 import { GoalList } from "./GoalList";
@@ -74,40 +74,105 @@ type Props = {
   manual: readonly Ref[];
   createSearch: GoalSearch;
   exit: ReactNode;
-  renderTopic: (request: {
-    id: string;
-    subtopicId: string;
-    request: number;
-  }) => ReactNode;
+  renderTopic: (
+    request: {
+      id: string;
+      subtopicId: string;
+      request: number;
+    },
+    openProject: (id: string) => void,
+  ) => ReactNode;
 };
-export function Projects({
+
+function pushView() {
+  const scroll = window.scrollY;
+  const trigger = document.activeElement;
+  history.pushState(
+    { ...history.state, [browserHistoryEntryKey]: crypto.randomUUID() },
+    "",
+  );
+  return () =>
+    requestAnimationFrame(() => {
+      window.scrollTo(0, scroll);
+      if (trigger instanceof HTMLElement)
+        trigger.focus({ preventScroll: true });
+    });
+}
+
+export function useProjects() {
+  const [stored, setStored] = useState(loadProjects);
+  const overview = useMemo(
+    () => implementedIn(stored?.projects ?? []),
+    [stored],
+  );
+  const [view, setView] = useState<{
+    id?: string;
+    entry?: string;
+    restore: () => void;
+  }>();
+  useLayoutEffect(() => {
+    if (!view) return;
+    function back(event: PopStateEvent) {
+      if (event.state?.[browserHistoryEntryKey] !== view?.entry) return;
+      setView(undefined);
+      view?.restore();
+    }
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, [view]);
+  function open(id?: string) {
+    const entry = history.state?.[browserHistoryEntryKey];
+    setView({ id, entry, restore: pushView() });
+    window.scrollTo(0, 0);
+  }
+  return {
+    ...overview,
+    open,
+    isOpen: !!view,
+    close: () => history.back(),
+    renderProjects: (props: Props) =>
+      view && (
+        <Projects
+          {...props}
+          {...overview}
+          stored={stored}
+          setStored={setStored}
+          initialId={view.id}
+        />
+      ),
+  };
+}
+function Projects({
+  initialId,
+  stored,
+  setStored,
+  implementedGoals,
+  forGoal,
   goals,
   manual,
   createSearch,
   renderTopic,
   exit,
-}: Props) {
-  const [stored, setStored] = useState(loadProjects);
+}: Props &
+  ReturnType<typeof implementedIn> & {
+    initialId?: string;
+    stored: ReturnType<typeof loadProjects>;
+    setStored: (stored: ReturnType<typeof saveProjects>) => void;
+  }) {
   const [error, setError] = useState("");
-  const [selected, setSelected] = useState<string>();
+  const [selected, setSelected] = useState(initialId);
   const [editing, setEditing] = useState<string>();
   const [topic, setTopic] = useState<{
     id: string;
     subtopicId: string;
     request: number;
   }>();
-  const origin = useRef<{ scroll: number; button: HTMLElement | null }>({
-    scroll: 0,
-    button: null,
-  });
+  const origin = useRef<() => void>(() => {});
   useLayoutEffect(() => {
     if (!topic) return;
     function restore() {
       setTopic(undefined);
-      requestAnimationFrame(() => {
-        window.scrollTo(0, origin.current.scroll);
-        origin.current.button?.focus({ preventScroll: true });
-      });
+      origin.current();
     }
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
@@ -124,20 +189,9 @@ export function Projects({
     );
   const { projects, raw } = stored;
   const current = projects.find((p) => p.id === selected);
-  const experience = implementedIn(projects);
-  const used = new Set([...experience.keys(), ...manual.map(key)]);
+  const used = new Set([...implementedGoals, ...manual].map(key));
   function open(goal: Goal) {
-    origin.current = {
-      scroll: window.scrollY,
-      button:
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null,
-    };
-    history.pushState(
-      { ...history.state, [browserHistoryEntryKey]: crypto.randomUUID() },
-      "",
-    );
+    origin.current = pushView();
     setTopic({ id: goal.topicId, subtopicId: goal.subtopicId, request: 0 });
   }
   function commit(next: Project[], action: string) {
@@ -167,7 +221,15 @@ export function Projects({
           <button className="return-project" onClick={() => history.back()}>
             ← Zurück zum Projekt
           </button>
-          {renderTopic(topic)}
+          {renderTopic(topic, (id) => {
+            if (id !== selected) {
+              origin.current = () =>
+                requestAnimationFrame(() => window.scrollTo(0, 0));
+              setSelected(id);
+              setError("");
+            }
+            history.back();
+          })}
         </>
       )}
       <div className="project-content" hidden={!!topic}>
@@ -179,7 +241,8 @@ export function Projects({
         )}
         {current ? (
           <GoalList
-            {...{ goals, used, experience, save, open, createSearch }}
+            key={current.id}
+            {...{ goals, used, forGoal, save, open, createSearch }}
             project={current}
             back={() => {
               setSelected(undefined);

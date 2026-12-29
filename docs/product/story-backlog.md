@@ -3,9 +3,9 @@
 Geplante Stories in Umsetzungsreihenfolge. Für Refinement, Aktivierung und
 Umsetzung gilt der [Story-Ablauf](../changes/README.md#eine-backlog-story-vollständig-umsetzen).
 
-## Projektumsetzungen in Themen und Architektur-Abenteuer berücksichtigen
+## Projektumsetzungen für Lernstand und Architektur-Abenteuer berücksichtigen
 
-Als Lernender möchte ich meine Projektanwendungen im Thema wiederfinden und
+Als Lernender möchte ich meine Projektanwendungen als erreicht sehen und
 dadurch passende Entscheidungen im Abenteuer freischalten. Voraussetzung ist
 die öffentliche Übersicht der umsetzenden Projekte aus der Projektplanung.
 Jetzt fließen diese Umsetzungen auch in den erreichten Stand ein. Die
@@ -45,7 +45,8 @@ löst das Löschen eines Projekts keinen Schreibvorgang im Lernstand aus.
   Direkt dabei steht z. B. „Umgesetzt in Nordkai, Werkstatt und 2 weiteren“.
   Die zwei jüngsten Projekte nach derselben Sortierung wie im Tab verlinken,
   weitere aufklappbar machen. Der Hinweis erklärt, dass sich die Umsetzung
-  im jeweiligen Projekt zurücknehmen lässt.
+  im jeweiligen Projekt zurücknehmen lässt. Die bestehende Verweiszeile und
+  der einmalige Hinweis je Thema aus Teil 1 bleiben erhalten.
 - Die manuelle Markierung bleibt unverändert gespeichert. Nach Rücknahme oder
   Löschen des letzten beitragenden Projekts ist der frühere manuelle Stand
   wieder sichtbar und editierbar. Der Themenanteil zählt jedes aktuelle Ziel einmal.
@@ -75,11 +76,8 @@ löst das Löschen eines Projekts keinen Schreibvorgang im Lernstand aus.
 ### GUI
 Die GUI soll die professionelle Designsprache von Lernluchs konsequent fortführen. Besonderen Wert lege ich auf visuelle Konsistenz, klare Informationshierarchie, ausgewogene Proportionen, typografische Präzision, harmonisches Spacing und eine durchgängige Ikonografie. Die Oberfläche soll hochwertig, intuitiv bedienbar und platzsparend sein. Desktop- und Mobilansicht sollen wie aus einem Guss wirken.
 
-Lass vor der Implementierung drei unabhängige Subagenten jeweils einen eigenständigen Designvorschlag als realistische High-Fidelity-Mockups (Fake-Screenshots) erstellen. Die Entwürfe sollen sich konzeptionell unterscheiden und jeweils nahtlos in die bestehende Anwendung einfügen.
-
-Präsentiere die drei Varianten zum direkten Vergleich mit einer kurzen Bewertung und deiner Empfehlung.
-
-Erst nach meiner ausdrücklichen Designfreigabe implementieren.
+Nach dem Vergleich dreier unabhängiger High-Fidelity-Mockups wurde Entwurf A
+freigegeben. In diesem Teil kommt der automatisch gesetzte, gesperrte Haken hinzu.
 
 ## Kreativitätstechnik Bisoziation
 

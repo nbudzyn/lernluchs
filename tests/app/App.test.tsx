@@ -1,11 +1,88 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { App } from "../../src/app/App";
+import { practiceReferences } from "../../src/verticals/topics";
+import { useProjects } from "../../src/verticals/project-planning";
 
 afterEach(cleanup);
 
 describe("App", () => {
+  it("links only implementing projects in tab order and keeps manual completion independent", async () => {
+    const goal = practiceReferences[0];
+    const ref = { topicId: goal.topicId, subtopicId: goal.subtopicId };
+    const projects = ["Nordkai", "Werkstatt", "Nordkai", "Geplant"].map(
+      (name, i) => ({
+        id: String(i),
+        name,
+        start: `202${i}-01-01`,
+        assignments: [{ ...ref, planned: true, implemented: i !== 3 }],
+      }),
+    );
+    const storage = "lernluchs.projects.v1";
+    localStorage.setItem(storage, JSON.stringify(projects));
+    try {
+      render(<App />);
+      fireEvent.click(screen.getByRole("button", { name: "Themen" }));
+      fireEvent.click(screen.getByRole("button", { name: goal.topic }));
+      const checkbox = screen.getByRole("checkbox", {
+        name: goal.text,
+      }) as HTMLInputElement;
+      const row = within(checkbox.closest("li")!);
+      expect(row.queryByText("Geplant")).toBeNull();
+      expect(row.queryAllByRole("button").map((b) => b.textContent)).toEqual([
+        "Nordkai",
+        "Werkstatt",
+        "1 weiteren",
+      ]);
+      expect(
+        screen.getAllByText(/im jeweiligen Projekt zurücknehmen/),
+      ).toHaveLength(1);
+      expect(checkbox.checked).toBe(false);
+      fireEvent.click(checkbox);
+      expect(checkbox.checked).toBe(true);
+      expect(localStorage.getItem(storage)).toBe(JSON.stringify(projects));
+      fireEvent.click(row.getByText("1 weiteren"));
+      fireEvent.click(row.getAllByText("Nordkai")[1]);
+      expect(screen.getByRole("heading", { name: "Nordkai" })).toBeTruthy();
+      fireEvent.click(
+        screen.getByRole("checkbox", { name: "Umgesetzt: " + goal.text }),
+      );
+      expect(
+        JSON.parse(localStorage.getItem(storage)!).find(
+          (p: { id: string }) => p.id === "0",
+        ).assignments[0].implemented,
+      ).toBe(false);
+      fireEvent.click(screen.getByRole("button", { name: "← Zurück" }));
+      expect(await screen.findByRole("checkbox", { name: goal.text })).toBe(
+        checkbox,
+      );
+      expect(row.queryByText("1 weiteren")).toBeNull();
+      expect(row.getByText("Nordkai")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Projekte" }));
+      fireEvent.click(screen.getAllByRole("button", { name: "Nordkai" })[1]);
+      fireEvent.click(
+        screen.getByRole("checkbox", { name: "Umgesetzt: " + goal.text }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "← Zurück" }));
+      await screen.findByRole("checkbox", { name: goal.text });
+      expect(row.getByText("1 weiteren").getAttribute("aria-expanded")).toBe(
+        "false",
+      );
+      expect(renderHook(useProjects).result.current.implementedGoals).toEqual([
+        ref,
+      ]);
+    } finally {
+      localStorage.clear();
+    }
+  });
   it("composes the public foundation topic overview", () => {
     render(<App />);
 

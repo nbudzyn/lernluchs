@@ -76,18 +76,22 @@ function readSelection() {
     return [];
   }
 }
-export function useFocusFilter() {
+export function useFocusFilter(temporary: boolean) {
   const [selection, setSelection] = useState(readSelection);
   const [notSaved, setNotSaved] = useState(false);
-  const change = useCallback((next: PracticeGoalFocus[]) => {
-    setSelection(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-      setNotSaved(false);
-    } catch {
-      setNotSaved(true);
-    }
-  }, []);
+  const change = useCallback(
+    (next: PracticeGoalFocus[]) => {
+      setSelection(next);
+      if (temporary) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(next));
+        setNotSaved(false);
+      } catch {
+        setNotSaved(true);
+      }
+    },
+    [temporary],
+  );
   return {
     selection,
     change,
