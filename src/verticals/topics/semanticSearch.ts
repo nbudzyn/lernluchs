@@ -41,7 +41,7 @@ export function matchingTopicIds(
   return [...new Set(matches.map(({ id }) => id))];
 }
 
-function topicSimilarities(
+export function topicSimilarities(
   query: readonly number[],
   entries: readonly TopicVector[],
 ) {

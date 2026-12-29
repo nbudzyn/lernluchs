@@ -40,5 +40,5 @@ Siehe [TDD und Spec-Nachweise](../changes/README.md#tdd-und-spec-nachweise).
 
 - Minimale, etablierte, aktiv gepflegte Open-Source-Abhängigkeiten; ungewöhnliche Bibliotheken vermeiden.
 - Neue Bibliotheken in der Spec begründen: Nutzen, Wartung, Lizenz, Datenschutz und Sicherheitslage.
-- Sicherheits- und reguläre Abhängigkeitsupdates in separate, getestete Commits; kein automatischer Merge.
+- Sicherheitsupdates dürfen zusammen mit fachlichen Änderungen eingecheckt werden. Reguläre Abhängigkeitsupdates bleiben in separaten Commits. Alle Updates testen, kein automatischer Merge.
 - Eigener Code: Apache-2.0.

@@ -170,3 +170,13 @@ Jeder neue Verlaufseintrag erhält eine eigene gemeinsame Eintrags-ID. Kopierte
 ansichtsspezifische Marker gelten nur bei passender Eintrags-ID als eigener Eintrag.
 Der Fortschritt zeigt die mögliche Gesamtlänge des gewählten Verlaufs als Zahl
 oder Spanne, ohne zukünftige Kapiteltexte offenzulegen.
+
+## Bestehende Vertikale: Projekte
+
+Projekte besitzt die lokale Liste unter `lernluchs.projects.v1` mit Name,
+Startdatum und Zuordnungen über stabile ID-Paare. Es liefert über
+`implementedIn` die umsetzenden Projekte je Ziel in Listenreihenfolge.
+App verbindet die schreibgeschützten Zielreferenzen, die lokale Suche und
+den Themenwechsel von Themen mit den manuellen Markierungen aus Lernstand.
+Nur die Themensuche ruft das lokale Modell auf. Ihr Build-Index enthält
+zusätzlich getrennte Vektoren für öffentliche Praxisziele.

@@ -311,6 +311,35 @@ einer Quelle setzt sie nicht; sie ist unabhängig vom Themenstatus „Gelernt“
 Abgegrenzte fachliche Verantwortung, etwa Themen, Lernchecks oder Lernstand;
 begrenzt Änderungsumfang und Datenbesitz.
 
+## Projekt
+
+**Englisch:** Project
+
+Lokaler Arbeitszusammenhang mit Name und Startdatum. Zuordnungen verbinden
+ein Projekt mit Praxiszielen über Themen-ID und Teilthemen-ID.
+
+## Vorgesehen
+
+**Englisch:** Planned
+
+Das Praxisziel ist für dieses Projekt geplant. Ohne Umsetzung zählt es als offen.
+
+## Umgesetzt
+
+**Englisch:** Implemented
+
+Das Praxisziel wurde in diesem Projekt angewendet. Der Haken ist unabhängig
+von der Planung. Eine spontane Umsetzung zählt ebenfalls einmal.
+
+## Erreicht
+
+**Englisch:** Completed
+
+Ein Praxisziel gilt insgesamt als erreicht, wenn es manuell markiert oder in
+mindestens einem Projekt umgesetzt wurde. Die Projektauswahl nutzt beide
+Nachweise. Die bisherige Themenanzeige berücksichtigt weiterhin nur manuelle
+Markierungen. Gelernt bleibt dem bestandenen Lerncheck vorbehalten.
+
 ## Teilthema
 
 **Englisch:** Subtopic
@@ -328,8 +357,7 @@ und können später weitere Funktionen tragen.
 **Code:** practiceGoal.
 **GUI:** Praxisziele.
 
-Kurze Phrase, mit der Lernende die Anwendung eines Teilthemas im eigenen Projekt
-manuell festhalten. Jedes Teilthema hat ein Praxisziel. Markierungen lassen sich
+Kleinste einzeln abhakbare Anwendung einer Praktik. Jedes Teilthema hat genau ein Praxisziel. Markierungen lassen sich
 zurücknehmen und bleiben ausschließlich lokal, getrennt von Quellenmarkierungen
 und bestandenen Lernchecks. Sie sind eine Selbsteinschätzung, kein Kompetenznachweis.
 Das Listensymbol zeigt den Anteil erreichter aktueller Ziele ab dem ersten erreichten

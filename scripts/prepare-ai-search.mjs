@@ -95,11 +95,11 @@ export async function prepareAiSearch() {
     server: { middlewareMode: true, watch: null, hmr: false },
   });
   try {
-    const { semanticCorpus } = await server.ssrLoadModule(
+    const { semanticCorpus, goalCorpus } = await server.ssrLoadModule(
       "/src/verticals/topics/semanticCorpus.ts",
     );
     const fingerprint = createHash("sha256")
-      .update(JSON.stringify({ manifest, semanticCorpus }))
+      .update(JSON.stringify({ manifest, semanticCorpus, goalCorpus }))
       .update(
         await readFile(
           resolve(root, "src/verticals/topics/sentenceEmbedder.ts"),
@@ -146,9 +146,17 @@ export async function prepareAiSearch() {
       const entries = [];
       for (const { id, title, text } of semanticCorpus)
         entries.push({ id, title, text, vector: await model.embed(text) });
+      const goals = [];
+      for (const { id, text } of goalCorpus)
+        goals.push({ id, vector: await model.embed(text) });
       await writeFile(
         indexPath,
-        JSON.stringify({ fingerprint, revision: manifest.revision, entries }),
+        JSON.stringify({
+          fingerprint,
+          revision: manifest.revision,
+          entries,
+          goals,
+        }),
       );
       console.log(
         `PASS lokale KI-Assets vorbereitet; ${entries.length} Themenpassagen; Exitcode 0`,

@@ -14,6 +14,7 @@ export type SemanticSearchClient = {
 
 export function createSemanticSearchClient(
   makeWorker: () => Worker = () => new SemanticWorker(),
+  goals = false,
 ): SemanticSearchClient {
   let worker: Worker | undefined;
   let idleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -114,7 +115,7 @@ export function createSemanticSearchClient(
             "Worker-Nachricht lesen: Nachricht konnte nicht verarbeitet werden",
           );
         try {
-          worker.postMessage({ query });
+          worker.postMessage(goals ? { query, goals: true } : { query });
         } catch (error) {
           finish(
             undefined,

@@ -2,7 +2,11 @@ import {
   createSentenceEmbedder,
   inferenceEnvironment,
 } from "./sentenceEmbedder";
-import { searchSemanticTopics } from "./semanticSearch";
+import {
+  searchSemanticTopics,
+  topicSimilarities,
+  semanticCutoffs,
+} from "./semanticSearch";
 import { readSemanticIndex } from "./semanticIndex";
 import manifest from "./semanticModel.json";
 import { semanticSearchError } from "./semanticSearchError";
@@ -10,7 +14,7 @@ import { semanticSearchError } from "./semanticSearchError";
 const scope = globalThis as unknown as {
   location: Location;
   postMessage: (message: unknown) => void;
-  onmessage: (event: MessageEvent<{ query: string }>) => void;
+  onmessage: (event: MessageEvent<{ query: string; goals?: boolean }>) => void;
 };
 const base = new URL(
   `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${manifest.directory}`,
@@ -58,8 +62,9 @@ async function initialize() {
     redirect: "error",
   });
   if (!index.ok) throw new Error(`index.json: HTTP ${index.status}`);
-  const entries = readSemanticIndex(await index.json());
-  return { model, entries };
+  const payload = await index.json();
+  const entries = readSemanticIndex(payload);
+  return { model, entries, goals: payload.goals };
 }
 
 let ready: ReturnType<typeof initialize> | undefined;
@@ -72,9 +77,20 @@ scope.onmessage = async ({ data }) => {
     )
       throw new Error("Invalid query");
     ready ??= initialize();
-    const { model, entries } = await ready;
+    const { model, entries, goals } = await ready;
     scope.postMessage({ type: "phase", phase: "searching" });
-    const ids = await searchSemanticTopics(data.query, entries, model.embed);
+    const ids = data.goals
+      ? topicSimilarities(await model.embed("query: " + data.query), goals)
+          .filter(
+            (m) =>
+              m.similarity >=
+              (data.query.includes(" ")
+                ? semanticCutoffs.sentence
+                : semanticCutoffs.keyword),
+          )
+          .sort((a, b) => b.similarity - a.similarity)
+          .map((m) => m.id)
+      : await searchSemanticTopics(data.query, entries, model.embed);
     scope.postMessage({ type: "result", ids });
   } catch (error) {
     ready = undefined;

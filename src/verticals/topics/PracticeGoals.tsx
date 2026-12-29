@@ -42,6 +42,7 @@ export function PracticeGoals({
             <label>
               <input
                 type="checkbox"
+                id={"practice-" + part.id}
                 aria-label={part.practiceGoal}
                 aria-describedby={legendId + part.focus}
                 checked={isCompleted(completedPracticeGoals, topicId, part.id)}

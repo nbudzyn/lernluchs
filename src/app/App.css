@@ -112,3 +112,31 @@ main:has(> .app-bottom-panel > :not([hidden])) {
     color: #f0f5ee;
   }
 }
+
+.app-areas {
+  position: relative;
+}
+.app-areas .project-tab {
+  position: absolute;
+  right: clamp(12px, 3vw, 40px);
+  top: -54px;
+  padding: 7px 13px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+}
+.app-areas .project-tab:hover,
+.app-areas .project-tab[aria-pressed="true"] {
+  background: var(--subtle);
+}
+@media (max-width: 600px) {
+  .topic-stage-header h1 {
+    font-size: 20px;
+  }
+  .app-areas .project-tab {
+    font-size: 14px;
+    top: -46px;
+  }
+}

@@ -258,7 +258,11 @@ export function TopicBrowser({
   browserNavigationEnabled = true,
 }: PracticeGoalCompletion & {
   browserNavigationEnabled?: boolean;
-  requestedTopic?: { readonly id: string; readonly request: number };
+  requestedTopic?: {
+    readonly id: string;
+    readonly request: number;
+    readonly subtopicId?: string;
+  };
   supplementaryViews: { help: ReactNode; imprint: ReactNode };
   items?: Topic[];
   paths?: LearningPath[];
@@ -429,13 +433,22 @@ export function TopicBrowser({
     setPathPickerOpen(false);
     setSelectedId(requestedTopic.id);
     setMobileView("topic");
+  }, [requestedTopic, items, paths, aiFilter.clear, changeFocus]);
+  useLayoutEffect(() => {
+    if (!requestedTopic || selectedId !== requestedTopic.id) return;
     const frame = requestAnimationFrame(() => {
       window.scrollTo(0, 0);
-      requestedHeading.current?.focus({ preventScroll: true });
-      requestedHeading.current?.scrollIntoView?.({ block: "start" });
+      const target =
+        (requestedTopic.subtopicId
+          ? document.getElementById("practice-" + requestedTopic.subtopicId)
+          : null) ?? requestedHeading.current;
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView?.({
+        block: requestedTopic.subtopicId ? "center" : "start",
+      });
     });
     return () => cancelAnimationFrame(frame);
-  }, [requestedTopic, items, paths, aiFilter.clear, changeFocus]);
+  }, [requestedTopic, selectedId]);
   useLayoutEffect(() => {
     if (scrollToPath.current) {
       scrollToPath.current = false;

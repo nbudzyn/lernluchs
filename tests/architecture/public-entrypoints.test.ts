@@ -32,6 +32,7 @@ describe("public vertical entrypoints", () => {
         "imprint",
         "learning-checks",
         "learning-state",
+        "project-planning",
         "topics",
       ]);
     const violations = Object.entries(sourceFiles).flatMap(
