@@ -14,7 +14,7 @@ Als Entwickler möchte ich vor einer KI-unterstützten Änderung passende Prakti
 auswählen, bei Bedarf im Thema nachlesen und später festhalten, was ich tatsächlich
 umgesetzt habe. Beim nächsten Projekt möchte ich sehen, wo ich damit schon Erfahrung habe.
 
-Voraussetzung sind die 116 überarbeiteten Praxisziele mit Schwerpunkt und Rang
+Voraussetzung sind die Praxisziele mit Schwerpunkt und Rang
 sowie die Themenliste mit Schwerpunktfilter.
 
 ### Ein gemeinsamer Bestand
