@@ -28,7 +28,10 @@ import "./App.css";
 export function App() {
   const learningState = useLearningState();
   const sourceCompletion = useSourceCompletion();
-  const practiceGoalCompletion = usePracticeGoalCompletion();
+  const projects = useProjects();
+  const practiceGoalCompletion = usePracticeGoalCompletion(
+    projects.implementedGoals,
+  );
   const audioPlayer = useAudioPlayer();
   const [adventureNavigationOwned, setAdventureNavigationOwned] =
     useState(false);
@@ -50,7 +53,6 @@ export function App() {
     );
   }
 
-  const projects = useProjects();
   const projectOpen = projects.isOpen;
   const projectTab = (
     <button
@@ -116,7 +118,7 @@ export function App() {
           {!projectOpen && projectTab}
           {projects.renderProjects({
             goals: practiceReferences,
-            manual: practiceGoalCompletion.completedPracticeGoals,
+            manual: practiceGoalCompletion.manualPracticeGoals,
             createSearch: createGoalSearch,
             renderTopic: topicsView,
             exit: projectTab,

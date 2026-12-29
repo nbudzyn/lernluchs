@@ -17,6 +17,10 @@
   accent-color: var(--accent);
   cursor: pointer;
 }
+.practice-goals label:has(input:disabled),
+.practice-goals input:disabled {
+  cursor: default;
+}
 .practice-goal-indicator {
   flex: none;
   align-self: center;
@@ -56,11 +60,19 @@
   padding-block: 0.25rem;
 }
 .practice-projects {
+  position: relative;
   padding-left: 3.65rem;
   color: var(--muted-ink);
   font-size: 0.9rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+.practice-projects > svg {
+  position: absolute;
+  left: 1.925rem;
+  top: 0.325em;
+  width: 0.9rem;
+  height: 0.9rem;
 }
 .practice-projects button {
   max-width: 100%;

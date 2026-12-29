@@ -67,6 +67,17 @@ function Implementations({
   }
   return (
     <div className="practice-projects">
+      <svg
+        role="img"
+        aria-label="Durch Projektumsetzung gesperrt"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+      >
+        <rect x="3" y="7" width="10" height="7" rx="1" />
+        <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v1" />
+      </svg>
       Umgesetzt in {links(projects.slice(0, 2))}
       {extra > 0 && (
         <MoreProjects count={extra}>{links(projects.slice(2))}</MoreProjects>
@@ -94,7 +105,7 @@ export function PracticeGoals({
   return (
     <section>
       <h3>Praxisziele</h3>
-      <p className="practice-goals-hint">Häkchen für im Projekt angewendet</p>
+      <p className="practice-goals-hint">Häkchen für im Projekt umgesetzt</p>
       <FocusLegend id={legendId} />
       <ul className="practice-goals" role="list">
         {rows.map(({ part, projects }) => (
@@ -106,7 +117,7 @@ export function PracticeGoals({
                 aria-label={part.practiceGoal}
                 aria-describedby={legendId + part.focus}
                 checked={isCompleted(completedPracticeGoals, topicId, part.id)}
-                disabled={!onPracticeGoalCompletedChange}
+                disabled={projects.length > 0 || !onPracticeGoalCompletedChange}
                 onChange={(event) =>
                   onPracticeGoalCompletedChange?.(
                     topicId,

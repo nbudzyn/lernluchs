@@ -15,7 +15,7 @@ import { useProjects } from "../../src/verticals/project-planning";
 afterEach(cleanup);
 
 describe("App", () => {
-  it("links only implementing projects in tab order and keeps manual completion independent", async () => {
+  it("locks a goal once for all implementing projects and links them in tab order", async () => {
     const goal = practiceReferences[0];
     const ref = { topicId: goal.topicId, subtopicId: goal.subtopicId };
     const projects = ["Nordkai", "Werkstatt", "Nordkai", "Geplant"].map(
@@ -45,9 +45,14 @@ describe("App", () => {
       expect(
         screen.getAllByText(/im jeweiligen Projekt zurücknehmen/),
       ).toHaveLength(1);
-      expect(checkbox.checked).toBe(false);
-      fireEvent.click(checkbox);
-      expect(checkbox.checked).toBe(true);
+      expect.soft(checkbox.checked).toBe(true);
+      expect.soft(checkbox.disabled).toBe(true);
+      expect(
+        row.queryByRole("img", { name: "Durch Projektumsetzung gesperrt" }),
+      ).toBeTruthy();
+      expect
+        .soft(screen.queryByRole("img", { name: /^Praxisziele: 1 von / }))
+        .toBeTruthy();
       expect(localStorage.getItem(storage)).toBe(JSON.stringify(projects));
       fireEvent.click(row.getByText("1 weiteren"));
       fireEvent.click(row.getAllByText("Nordkai")[1]);
@@ -65,6 +70,11 @@ describe("App", () => {
         checkbox,
       );
       expect(row.queryByText("1 weiteren")).toBeNull();
+      expect(checkbox.checked).toBe(true);
+      expect(checkbox.disabled).toBe(true);
+      expect(
+        localStorage.getItem("lernluchs.practice-goal-completion.v1"),
+      ).toBeNull();
       expect(row.getByText("Nordkai")).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Projekte" }));
       fireEvent.click(screen.getAllByRole("button", { name: "Nordkai" })[1]);

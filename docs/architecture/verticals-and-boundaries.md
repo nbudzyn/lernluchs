@@ -91,14 +91,20 @@ Weitere Vertikalen werden im [Backlog](../product/story-backlog.md) geplant.
 
 ## Praxisziel-Verbindung
 
-Die Praxisziele werden ebenfalls mit dem Architektur-Abenteuer verbunden.
+App reicht die umgesetzten Zielreferenzen ohne Projektnamen an
+`usePracticeGoalCompletion`. Lernstand vereinigt sie über Themen- und
+Teilthemen-ID mit den manuellen Markierungen. App übergibt das Ergebnis
+`completedPracticeGoals` an Themen und Architektur-Abenteuer und nur
+`manualPracticeGoals` an die Projektauswahl. Themen sperrt Haken mit
+Projektverweisen. Lernstand lehnt manuelle Änderungen an diesen Zielen auch
+über ältere Rückrufe ab. Projektänderungen lösen keine Speicherung im Lernstand aus.
 
 Themen besitzt öffentliche Teilthemen und deren Praxisziele sowie Checkboxen und
 anteilige Listensymbole. `TopicBrowser` konsumiert `completedPracticeGoals`
 (`{ topicId, subtopicId }[]`) und `onPracticeGoalCompletedChange(topicId, subtopicId,
 completed)`. App verbindet diese Props mit `usePracticeGoalCompletion` aus Lernstand.
 Lernstand besitzt dafür `lernluchs.practice-goal-completion.v1` (`version: 1`,
-`completedPracticeGoals`). Der Hook liefert Markierungen, explizite Speicheraktion
+`completedPracticeGoals`, nur manuell). Der Hook liefert Markierungen, explizite Speicheraktion
 und verständliche Hinweise. Fehlerbehandlung und isoliertes Zurücksetzen entsprechen
 den Quellenmarkierungen. Entfernte IDs bleiben lokal erhalten, zählen aber nicht zum
 aktuellen Anteil. Neue Ziele sind offen; Quellen und Lernchecks bleiben unabhängig.

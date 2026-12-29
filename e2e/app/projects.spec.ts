@@ -88,6 +88,7 @@ test("searches local practice goals and returns to a persistent project", async 
   await done.first().check();
   await button("Zum Thema →").click();
   await expect(manual).toBeChecked();
+  await expect(manual).toBeDisabled();
   await button("Portal").click();
   await expect(search).toHaveValue("jetzt baut der Agent alles um");
   await button("Zum Thema →").click();
@@ -118,6 +119,7 @@ test("searches local practice goals and returns to a persistent project", async 
   await done.first().uncheck();
   await page.goBack();
   await expect(manual).toBeChecked();
+  await expect(manual).toBeEnabled();
   await expect(button("Portal")).toHaveCount(0);
   await button("Projekte").click();
   await button("Portal").click();
@@ -134,4 +136,70 @@ test("searches local practice goals and returns to a persistent project", async 
   page.once("dialog", (d) => d.accept());
   await button("Löschen: Portal 2").click();
   await expect(button("Projekt anlegen")).toBeVisible();
+});
+
+test("updates pending adventure choices while keeping a committed decision", async ({
+  page,
+}) => {
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const implemented = page.getByRole("checkbox", {
+    name: /^Umgesetzt: Anforderungen für den Agenten mit passenden EARS/,
+  });
+  const choice = button(
+    "Festlegen, was bei einer Mengenabweichung passieren muss",
+  );
+  await page.goto("/");
+  await button("Projekte").click();
+  await page.getByLabel("Name", { exact: true }).fill("Lager");
+  await button("Projekt anlegen").click();
+  await page
+    .getByRole("checkbox", {
+      name: /^Vorgesehen: Anforderungen für den Agenten mit passenden EARS/,
+    })
+    .check();
+  await button("← Zurück").click();
+  await button("Architektur-Abenteuer").click();
+  await page
+    .getByRole("combobox", { name: "Abenteuer", exact: true })
+    .selectOption("warehouse");
+  await button("Neue Geschichte").click();
+  await expect(choice).toBeDisabled();
+  async function setLagerImplemented(value: boolean) {
+    await button("Projekte").click();
+    await button("Lager").click();
+    await implemented.setChecked(value);
+    await button("← Zurück").click();
+  }
+  await setLagerImplemented(true);
+  await expect(choice).toBeEnabled();
+  await button("Projekte").click();
+  await button("Neues Projekt").click();
+  await page.getByLabel("Name", { exact: true }).fill("Halle");
+  await button("Projekt anlegen").click();
+  await implemented.check();
+  await button("← Zurück").click();
+  await setLagerImplemented(false);
+  await expect(choice).toBeEnabled();
+  await button("Projekte").click();
+  page.once("dialog", (dialog) => dialog.accept());
+  await button("Löschen: Halle").click();
+  await button("← Zurück").click();
+  await expect(choice).toBeDisabled();
+  await setLagerImplemented(true);
+  await choice.click();
+  const next = page.getByRole("heading", {
+    name: "Cem zählt. Die App fragt nach.",
+  });
+  await expect(next).toBeVisible();
+  await button("Projekte").click();
+  page.once("dialog", (dialog) => dialog.accept());
+  await button("Löschen: Lager").click();
+  await button("← Zurück").click();
+  await expect(next).toBeVisible();
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem("lernluchs.practice-goal-completion.v1"),
+    ),
+  ).toBeNull();
 });

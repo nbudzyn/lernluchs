@@ -336,9 +336,10 @@ von der Planung. Eine spontane Umsetzung zählt ebenfalls einmal.
 **Englisch:** Completed
 
 Ein Praxisziel gilt insgesamt als erreicht, wenn es manuell markiert oder in
-mindestens einem Projekt umgesetzt wurde. Die Projektauswahl nutzt beide
-Nachweise. Die bisherige Themenanzeige berücksichtigt weiterhin nur manuelle
-Markierungen. Gelernt bleibt dem bestandenen Lerncheck vorbehalten.
+mindestens einem Projekt umgesetzt wurde. Projektauswahl, Themenanteil und
+Abenteuer berücksichtigen beide Nachweise. Solange eine Umsetzung vorliegt,
+ist der Haken im Thema gesperrt. Danach gilt wieder die bisherige manuelle
+Markierung. Gelernt bleibt dem bestandenen Lerncheck vorbehalten.
 
 ## Teilthema
 

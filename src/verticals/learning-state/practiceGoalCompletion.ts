@@ -1,5 +1,11 @@
 import { readLocalProgress, removeLocalProgress } from "./localProgressStorage";
-import { useCallback, useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 const storageKey = "lernluchs.practice-goal-completion.v1";
 type PracticeGoalMark = { topicId: string; subtopicId: string };
@@ -9,6 +15,9 @@ type Snapshot = {
   notice: string | null;
 };
 
+function goalKey({ topicId, subtopicId }: PracticeGoalMark) {
+  return JSON.stringify([topicId, subtopicId]);
+}
 function isMark(value: unknown): value is PracticeGoalMark {
   return (
     typeof value === "object" &&
@@ -34,11 +43,8 @@ function read(): Snapshot {
         "completedPracticeGoals" in parsed &&
         Array.isArray(parsed.completedPracticeGoals) &&
         parsed.completedPracticeGoals.every(isMark) &&
-        new Set(
-          parsed.completedPracticeGoals.map((mark) =>
-            JSON.stringify([mark.topicId, mark.subtopicId]),
-          ),
-        ).size === parsed.completedPracticeGoals.length
+        new Set(parsed.completedPracticeGoals.map(goalKey)).size ===
+          parsed.completedPracticeGoals.length
       )
         return parsed.completedPracticeGoals;
       return null;
@@ -76,13 +82,33 @@ function reset(): Snapshot {
     };
   }
 }
-export function usePracticeGoalCompletion() {
+export function usePracticeGoalCompletion(
+  implementedGoals: readonly PracticeGoalMark[] = [],
+) {
   const [snapshot, setSnapshot] = useState(read);
+  const manualPracticeGoals = snapshot.completedPracticeGoals;
+  const reached = new Map(
+    [...manualPracticeGoals, ...implementedGoals].map((goal) => [
+      goalKey(goal),
+      goal,
+    ]),
+  );
+  // Even a handler retained by an older view must respect current locks.
+  const implemented = useRef(implementedGoals);
+  useLayoutEffect(() => {
+    implemented.current = implementedGoals;
+  }, [implementedGoals]);
   useEffect(() => {
     if (read().status === "damaged") setSnapshot(reset());
   }, []);
   const setPracticeGoalCompleted = useCallback(
     (topicId: string, subtopicId: string, completed: boolean): boolean => {
+      if (
+        implemented.current.some(
+          (goal) => goal.topicId === topicId && goal.subtopicId === subtopicId,
+        )
+      )
+        return false;
       const stored = read();
       const current = stored.status === "damaged" ? reset() : stored;
       if (current.status !== "ready") {
@@ -120,7 +146,8 @@ export function usePracticeGoalCompletion() {
     [],
   );
   return {
-    completedPracticeGoals: snapshot.completedPracticeGoals,
+    manualPracticeGoals,
+    completedPracticeGoals: [...reached.values()],
     notice: snapshot.notice,
     setPracticeGoalCompleted,
   };

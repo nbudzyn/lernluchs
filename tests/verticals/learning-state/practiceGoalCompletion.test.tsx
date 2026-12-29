@@ -40,6 +40,43 @@ it("stores and restores explicit topic-scoped goals without touching sources or 
   );
 });
 
+it("combines manual and implemented goals once without persisting project progress", () => {
+  const manual = { topicId: "one", subtopicId: "shared" };
+  const project = { topicId: "two", subtopicId: "shared" };
+  localStorage.setItem(
+    key,
+    JSON.stringify({ version: 1, completedPracticeGoals: [manual] }),
+  );
+  const write = vi.spyOn(Storage.prototype, "setItem");
+  const remove = vi.spyOn(Storage.prototype, "removeItem");
+  const hook = renderHook((goals) => usePracticeGoalCompletion(goals), {
+    initialProps: [manual, project],
+  });
+  expect(hook.result.current.completedPracticeGoals).toEqual([manual, project]);
+  expect(hook.result.current.manualPracticeGoals).toEqual([manual]);
+  hook.rerender([]);
+  expect(hook.result.current.completedPracticeGoals).toEqual([manual]);
+  expect(write).not.toHaveBeenCalled();
+  expect(remove).not.toHaveBeenCalled();
+});
+
+it("rejects stale changes in either direction until implementation is withdrawn", () => {
+  const goal = { topicId: "one", subtopicId: "shared" };
+  const hook = renderHook((goals) => usePracticeGoalCompletion(goals), {
+    initialProps: [] as (typeof goal)[],
+  });
+  const change = hook.result.current.setPracticeGoalCompleted;
+  const write = vi.spyOn(Storage.prototype, "setItem");
+  hook.rerender([goal]);
+  act(() => {
+    expect.soft(change("one", "shared", true)).toBe(false);
+    expect.soft(change("one", "shared", false)).toBe(false);
+  });
+  expect(write).not.toHaveBeenCalled();
+  hook.rerender([]);
+  act(() => expect(change("one", "shared", true)).toBe(true));
+});
+
 it("keeps successful marks through write and read failures and supports retry", () => {
   const hook = renderHook(() => usePracticeGoalCompletion());
   act(() =>
