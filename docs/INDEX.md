@@ -1,8 +1,8 @@
 # Dokumentationsindex
 
-Alle passenden Tabellenzeilen gelten gemeinsam. Folge ausdrücklichen
-Arbeitsanweisungen in den verlinkten Abschnitten. Quellennachweise, Beispiele
-und Archivverweise bei Bedarf nachschlagen.
+Zu Beginn die passenden Zeilen bestimmen. Die verlinkten Abschnitte jeweils
+vor dem betreffenden Arbeitsschritt lesen. Alle zutreffenden Zeilen gelten
+gemeinsam. Beispiele, Quellennachweise und Archiv nur bei Bedarf.
 
 | Wenn du … | lies zuerst |
 | --- | --- |
@@ -31,17 +31,19 @@ und Archivverweise bei Bedarf nachschlagen.
 | ein neues Thema anlegst | die vollständige [redaktionelle Richtlinie](content/editorial-policy.md) und [Quellenregeln](content/source-selection.md) |
 | Fragen erstellst, änderst oder prüfst | [Regeln für Fragen](content/question-authoring.md) |
 | Tests anlegst oder änderst | [Testorganisation](quality/verification-strategy.md#testorganisation) |
-| Tests, CI, Sicherheit oder Releases änderst | [Pflichtprüfungen](quality/verification-strategy.md#derzeit-ausgeführte-ci-prüfungen) |
+| CI, Sicherheit oder Releases änderst | [Technische CI-Ausführung](quality/verification-strategy.md#technische-ci-ausführung) |
+| die Silent-Runner änderst | [Runner-Implementierung](quality/verification-strategy.md#runner-implementierung) |
 | Tests lokal ausführen willst | [Verbindliche Silent-Runner und Ausgabe](quality/verification-strategy.md#lokale-testaufrufe-und-ausgabe) |
 | ein Test-Timeout auftritt | nur dann [Timeout-Diagnose und Entwicklerentscheidung](quality/timeout-diagnostics.md) |
-| Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten oder Prüfskripte änderst | [Produkt und Datenschutz](governance/durable-rules.md#produkt-und-datenschutz), [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) und [Pflichtprüfungen](quality/verification-strategy.md#derzeit-ausgeführte-ci-prüfungen) |
-| Dokumentation änderst | [Dokumentationstests](quality/verification-strategy.md#dokumentationstests) und [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
-| nur IDE-Einstellungen änderst | [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
+| Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten oder Prüfskripte änderst | [Produkt und Datenschutz](governance/durable-rules.md#produkt-und-datenschutz) |
+| den Prüfumfang für Änderungen einschließlich Doku oder IDE festlegst | [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
+| Dokumentation prüfst | [Dokumentationstests](quality/verification-strategy.md#dokumentationstests) |
+| produktrelevante Arbeit abschließt | [Pflichtprüfungen](quality/verification-strategy.md#derzeit-ausgeführte-ci-prüfungen) |
 | Abhängigkeiten änderst | [Abhängigkeiten und Sicherheit](governance/durable-rules.md#abhängigkeiten-und-sicherheit) |
 | die erste Story verfeinerst oder aktivierst | [Erste Backlog-Story vorbereiten](changes/README.md#erste-backlog-story-vorbereiten) |
-| eine fachliche oder architektonische Änderung implementierst | [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise) |
-| nach dem letzten GREEN einer Story das verpflichtende Subagentenreview durchführst | [Reviewvertrag und Übergabe](quality/code-review.md) |
-| committen willst | [Abschluss und Archivierung](changes/README.md#abschluss-und-archivierung) und [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
+| implementierst | [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise) |
+| das letzte GREEN einer Story erreicht hast | [Reviewvertrag und Übergabe](quality/code-review.md) |
+| einen Commit vorbereitest | [Abschluss und Archivierung](changes/README.md#abschluss-und-archivierung) |
 
 Bei konkreten Fragen zu Schutzwirkung, Hooks oder Testisolation steht das
 [Schreibsperren-Konzept](quality/worktree-lock-concept.md) zur Verfügung.

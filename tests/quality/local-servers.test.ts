@@ -1,5 +1,6 @@
 // @vitest-environment node
 import type * as Vite from "vite";
+import { loadConfigFromFile } from "vite";
 import { tmpdir } from "node:os";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -36,6 +37,20 @@ async function settings() {
 }
 
 describe("local servers in independent worktrees", () => {
+  it("loads the Vite config with the native Node loader", async () => {
+    vi.stubEnv("LERNLUCHS_DEV_PORT", "5273");
+    vi.stubEnv("LERNLUCHS_E2E_PORT", "4273");
+    const loaded = await loadConfigFromFile(
+      { command: "serve", mode: "development" },
+      "vite.config.ts",
+      undefined,
+      undefined,
+      undefined,
+      "native",
+    );
+    expect(loaded?.config.server?.port).toBe(5273);
+  });
+
   it("keeps browser diagnostics outside the repository and supports the runner's per-run directory", async () => {
     const defaults = (await settings()).playwright;
     const output = defaults.outputDir!;

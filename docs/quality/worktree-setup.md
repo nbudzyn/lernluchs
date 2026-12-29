@@ -28,9 +28,28 @@ Treffer gestagte Änderungen lokal prüfen, durch Umgebungsvariablen oder Platzh
 ersetzen und erneut stagen. Persönliche Werte in `.env.local` oder im lokalen
 Profil halten. Alte Commits und Binärdaten sind nicht Gegenstand der Prüfung.
 
+## Node 24 unter Windows
+
+[local.ps1](../../scripts/local.ps1) startet `unit`, `docs`, `e2e`, `check`,
+`build` oder `dev` aus diesem Worktree. Die npm-Skripte führen Projektcode aus.
+Vor `check`, `build` und `dev` lokale Modellartefakte bereitstellen, sonst kann
+die bestehende Vorbereitung einen Download anfordern. Keine Installation oder
+Rechteerweiterung durch den Einstieg.
+
+Für Installation, Pfadprüfung und Sonderläufe einmal pro neuer PowerShell-Sitzung
+`. .\scripts\local-node.ps1` ausführen. Das ist dieselbe Einrichtung wie in `local.ps1`.
+Nur vorhandenes Node 24 verwenden. Bei abweichendem Pfad `LERNLUCHS_NODE_BIN`
+prozesslokal setzen. SWC verwaltet Cache und Rechte selbst. npm und npx
+jeweils über `& $node "$cli\npm-cli.js"` bzw. `& $node "$cli\npx-cli.js"`
+starten. Für verschachtelte npm-Aufrufe den temporären Delegator des
+Einstiegsskripts verwenden. Globale Wrapper unverändert lassen.
+
 ## Installation und lokale Dateien
 
 Je neuem Worktree `npm ci --no-audit`; bei fehlendem Chromium `npx playwright install chromium`.
+Chromium wird bereits für die NotebookLM-Unit-Tests benötigt. CI installiert
+mit `npx playwright install --with-deps chromium firefox`, Pages nur Chromium.
+
 `node_modules`, Vite-Caches, `dist` und Testartefakte bleiben getrennt;
 keine Symlinks, Junctions oder Kopplung. Gemeinsam bleiben Git-Historie,
 npm-Downloadcache und versionierte Browser-Binaries im Benutzercache.
@@ -81,16 +100,16 @@ LERNLUCHS_E2E_PORT=4273
 ```
 
 ```powershell
-npm run dev
-npm run --silent test:unit
-npm run --silent test:e2e:local
+.\scripts\local.ps1 dev
+.\scripts\local.ps1 unit
+.\scripts\local.ps1 e2e
 ```
 
 Explizite Shell-Variablen gehen Env-Dateien vor. Beispiel für nur einen Lauf:
 
 ```powershell
 $env:LERNLUCHS_E2E_PORT = '4274'
-npm run --silent test:e2e:local -- e2e/verticals/topics/learning-videos.spec.ts
+.\scripts\local.ps1 e2e -File e2e/verticals/topics/learning-videos.spec.ts
 Remove-Item Env:LERNLUCHS_E2E_PORT
 ```
 

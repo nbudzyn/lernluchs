@@ -32,10 +32,6 @@ Handlungsschranken: [AGENTS.md](../../AGENTS.md); Pflichtlektüre je Aufgabe: [I
 - Öffentliche, stabile Verträge bleiben klein. Gemeinsamer Code enthält nur Datentypen, IDs und Validierung, keine fachliche Abkürzung.
 - Ungültige Zustände sollen nicht ausdrückbar sein.
 
-## TDD und Spec-Driven Development
-
-Siehe [TDD und Spec-Nachweise](../changes/README.md#tdd-und-spec-nachweise).
-
 ## Abhängigkeiten und Sicherheit
 
 - Minimale, etablierte, aktiv gepflegte Open-Source-Abhängigkeiten; ungewöhnliche Bibliotheken vermeiden.

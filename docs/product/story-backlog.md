@@ -1,12 +1,7 @@
 # Story-Backlog
 
-Dieses Backlog enthält nur geplante, noch nicht aktive Stories in vorgesehener Umsetzungsreihenfolge. Unmittelbar vor der Umsetzung erhält
-jede Story eine eigene Änderungs-Spec unter
-`docs/changes/active/`; danach wird sie aus dem Backlog entfernt. Die Spec dokumentiert RED → GREEN je Teil-Feature und ein Subagentenreview nach dem letzten GREEN der Story; reine Dokumentations-Stories sind vom Review ausgenommen.
-
-Pro fachlichem Commit gelten höchstens zwei Vertikalen. Architekturausnahmen
-brauchen eine eigene Spec mit Begründung und Architekturtests und heben diese Commitgrenze nicht auf. Zentrale
-Dokumente werden erst mit der jeweiligen Umsetzung knapp um die dann geltenden Entscheidungen und nachgewiesenen Prüfungen ergänzt.
+Geplante Stories in Umsetzungsreihenfolge. Für Refinement, Aktivierung und
+Umsetzung gilt der [Story-Ablauf](../changes/README.md#eine-backlog-story-vollständig-umsetzen).
 
 ## Projektumsetzungen in Themen und Architektur-Abenteuer berücksichtigen
 

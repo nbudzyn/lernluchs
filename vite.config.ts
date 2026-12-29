@@ -1,9 +1,9 @@
 import { configDefaults, defineConfig } from "vitest/config";
 import { loadEnv } from "vite";
-import { localServers } from "./local-servers";
+import { localServers } from "./local-servers.ts";
 import react from "@vitejs/plugin-react";
 import questions from "./src/verticals/learning-checks/questions.json" with { type: "json" };
-import type { Question } from "./src/shared/question";
+import type { Question } from "./src/shared/question.ts";
 
 // Ein gepflegter Fragenbestand, beim Produktionsbuild nach Pool aufteilbar.
 function questionPoolModules() {

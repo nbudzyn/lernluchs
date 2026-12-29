@@ -2,9 +2,9 @@
 
 ## Vor dem ersten Edit
 
-Im zugeordneten Codex-Worktree `powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review`
-ausführen. Arbeitsort, Branch, aktive Spec, Diff und Schreibbesitz prüfen.
-Den [Entwickler-Worktree](#feste-arbeitsorte) und dessen Branch-Referenz unverändert lassen.
+`powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review` genügt.
+Arbeitsort, Branch, aktive Spec, Änderungen und Schreibbesitz prüfen.
+Kein zusätzliches `git status`. Vorhandene Diffs gezielt lesen.
 
 | Ergebnis | Weiter |
 | --- | --- |
@@ -13,10 +13,10 @@ Den [Entwickler-Worktree](#feste-arbeitsorte) und dessen Branch-Referenz unverä
 
 ## Feste Arbeitsorte
 
-`git worktree list --porcelain` zeigt die tatsächlichen Pfade. Der erste Eintrag
-ist der Entwickler-Checkout. Den dauerhaften Codex-Ordner anhand der lokalen
-Projektzuordnung und der Markierung `locked` bestätigen. Platzhalter in Befehlen
-durch den geprüften lokalen Wert ersetzen.
+`review` ermittelt aus `git worktree list --porcelain` den ersten Checkout
+(`entry.developer`) und gesperrte weitere Worktrees (`entry.locked`).
+Den dauerhaften Standard anhand der Projektzuordnung bestätigen.
+Bei unklarer Zuordnung vor Änderungen nachfragen.
 
 | Zweck | Ordner | Git-Branch |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Den [Einstiegscheck](#vor-dem-ersten-edit) ausführen. Der Fingerabdruck muss
 für eine Übernahme unverändert sein. Pro Arbeitsordner schreibt höchstens ein Chat.
 Sitzung und Turn aus dem aktuellen Hook-Ereignis verwenden; keine IDs erfinden.
 
-- **Neue Story:** sauber, keine aktive Spec, keine fremde oder unterbrochene Sperre. Nach `git fetch origin` das lokale `main` mit `origin/main` vergleichen. `start` verwendet das lokale `main`; ist es veraltet oder enthält es den bisherigen Stand nicht, anhalten. Weder Entwickler-Checkout noch dessen Branch-Referenz aktualisieren. Eine Umstellung auf Remote-Basis braucht eine eigene geprüfte Änderung. Besteht bereits die eigene Sperre, `-Turn` mit dem tatsächlichen Turn aus `review` übergeben; Sitzung und Turn müssen exakt passen. Ohne Sperre ist `-Turn` optional.
+- **Neue Story:** sauber, keine aktive Spec, keine fremde oder unterbrochene Sperre. Für den Basisvergleich muss `review` nach `git fetch origin` laufen. Bei fehlenden oder unterschiedlichen `entry.main` und `entry.originMain` anhalten. `start` prüft, ob das lokale `main` den bisherigen Stand enthält. Bei eigener Sperre den tatsächlichen `-Turn` aus `review` übergeben.
 - **Fortsetzung:** passende Story und Diff prüfen; uncommittete Arbeit erhalten. Ohne Sperre kann `adopt` die geprüfte Zuordnung bestätigen. Bei passender Zuordnung sind normale weitere Turns möglich.
 - **Abbruch/Absturz:** Sperre und Änderungen erhalten. `recover` nur nach Prüfung des bisherigen Besitzers: PID und Prozessstartzeit gemeinsam, keine Altersheuristik. Bei lebendem oder unbekanntem Prozess zuerst alten Chat samt Servern/Tests prüfen und stilllegen; erst danach dessen konkrete Sitzung als inaktiv bestätigen. Keine laufende Sitzung übergehen.
 

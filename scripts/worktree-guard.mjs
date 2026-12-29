@@ -468,6 +468,38 @@ export function handleHook(input, guard) {
   else if (event === "SessionEnd") guard.release(input.session_id);
   return {};
 }
+function entryContext(root) {
+  const [developer, ...others] = git(
+    root,
+    "worktree",
+    "list",
+    "--porcelain",
+    "-z",
+  )
+    .split("\0\0")
+    .filter(Boolean)
+    .map((record) => {
+      const [path, ...fields] = record.split("\0");
+      return {
+        path: resolve(path.slice("worktree ".length)),
+        locked: fields.some((field) => /^locked(?: |$)/.test(field)),
+      };
+    });
+  const main = "refs/heads/main";
+  const remote = "refs/remotes/origin/main";
+  const refs = new Map(
+    git(root, "for-each-ref", "--format=%(refname) %(objectname)", main, remote)
+      .split("\n")
+      .map((line) => line.split(" ")),
+  );
+  return {
+    developer: developer.path,
+    locked: others.filter((tree) => tree.locked).map((tree) => tree.path),
+    main: refs.get(main) ?? null,
+    originMain: refs.get(remote) ?? null,
+  };
+}
+
 export function run(args) {
   const [action = "review", ...rest] = args;
   const values = {};
@@ -480,7 +512,10 @@ export function run(args) {
   const guard = guardFor(input?.cwd || process.cwd());
   const session = values.session;
   if (action === "hook") return handleHook(input, guard);
-  if (action === "review") return guard.review();
+  if (action === "review") {
+    const review = guard.review();
+    return { ...review, entry: entryContext(review.workspace.root) };
+  }
   if (action === "adopt") guard.adopt(session, values.review);
   else if (action === "recover") {
     guard.recover(

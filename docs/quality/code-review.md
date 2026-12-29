@@ -2,43 +2,21 @@
 
 ## Zeitpunkt und Verantwortung
 
-Der Subagent macht Vorschläge, der Hauptagent entscheidet vor den
-[abschließenden Prüfungen](verification-strategy.md#prüfumfang-und-nachweise)
-und editiert. Sinnvolle
-Verbesserungen umsetzen; einen Vorschlag nur mit konkretem Grund ablehnen, etwa
-wegen Projektvorgaben, nachweislich falscher Annahme oder unverhältnismäßiger
-Komplexität. Neue fachliche Anforderungen gehören nicht in die Reviewkorrekturen.
+Nach dem letzten GREEN genau ein fokussiertes Subagentenreview vor den
+abschließenden Prüfungen. Reine Dokumentations-Stories prüft der Hauptagent
+selbst auf Inhalt, Verweise und Konsistenz. Nur der Hauptagent editiert.
 
 ## Umfang und Qualitätsmaßstab
 
-Ausgangspunkt sind die Änderungen der Story im zugeordneten Worktree. Die Übergabe
-nennt den geprüften Basisstand und alle relevanten Änderungen: bereits committete,
-gestagte, ungestagte und neue Dateien. Unversionierte relevante Dateien ausdrücklich
-benennen, weil `git diff` sie nicht anzeigt.
+Vom Story-Diff aus nur den nötigen Kontext der genannten Vertikalen sowie
+App und Shared prüfen. Auf Funktionsfehler, Datenschutz, Projektvorgaben,
+Lesbarkeit und Wartbarkeit achten. Tests, Styles und Konfiguration bei Bezug
+einbeziehen. Keine neuen Anforderungen einführen.
 
-Der Reviewer darf von diesen Änderungen aus gezielt den Zusammenhang in den
-genannten Vertikalen sowie `app` und `shared` lesen, etwa um Duplikate zu erkennen.
-Kein allgemeines Bestandsreview und kein Durchsuchen weiterer Vertikalen.
-Tests, CSS, HTML/Templates und technische Konfiguration zählen bei konkretem Bezug
-zur Änderung dazu. Reine Dokumentations-Stories prüft der Hauptagent auf Inhalt,
-Verweise und Konsistenz.
-
-Gesucht sind konkrete Verbesserungen für Wartbarkeit, Lesbarkeit, lokales
-Verständnis und einfache Konzepte:
-
-- Vorrangig die 24 Code Smells aus Martin Fowlers *Refactoring*, 2. Auflage,
-  anhand konkreter Stellen prüfen; Maßstab und Einordnung stehen im folgenden
-  Abschnitt. YAGNI-Prinzip.
-- Innerhalb einer Vertikale einheitliche Konzepte verwenden. Fachlich gleiche
-  Lösungen nicht mehr als zweimal wiederholen; geeignete Zusammenführung vorschlagen.
-- Technischen Code, der dasselbe Problem mehr als zweimal löst, an einem zulässigen
-  Ort zusammenführen. Die Architekturgrenzen gehen vor:
-  `app` komponiert, `shared` enthält keine fachlichen Abkürzungen; Vertikalen
-  verbergen ihre Interna. Keine Abstraktion allein für äußerlich ähnlichen Code.
-- Fachlichen und technischen Code so trennen, dass der fachliche Ablauf gut lesbar
-  bleibt. Idiomatisches TypeScript!
-- Tests auf verständliche fachliche Aussagen und passende Organisation prüfen;
-  Styles, Templates und Konfiguration auf konkrete Wartbarkeitsprobleme prüfen.
+Fachlogik von Technik trennen, idiomatisches TypeScript und einfache Lösungen
+bevorzugen. Gleiche fachliche Lösungen innerhalb einer Vertikale höchstens
+zweimal. Technischen Code ab der dritten Wiederholung an zulässiger Stelle
+bündeln. Architekturgrenzen wahren und nur tatsächlich gleiche Konzepte teilen.
 
 ### Vorrangiger Fokus: die 24 Code Smells nach Martin Fowler
 
@@ -69,23 +47,8 @@ Innerhalb des vereinbarten Reviewumfangs diese Smells als Prüfraster verwenden:
 23. Comments
 24. Loops
 
-Nach konkretem
-Fehlerrisiko, Änderungskosten und Schaden für lokales Verständnis priorisieren.
-Belegte Probleme von bloßen Kandidaten unterscheiden; fehlende Belege und
-Unsicherheit ausdrücklich benennen.
-
-Das Prüfraster idiomatisch auf React/TypeScript anwenden: Eine überladene
-Komponente kann etwa Long Function und sinngemäß Large Class zeigen; gekoppelte
-Hook-Zustände können Temporary Field oder Data Clumps entsprechen. Reine
-Datentypen, benannte Props, öffentliche Re-Exports, DOM-Refs, erklärende Kommentare
-und Schleifen sind für sich genommen keine Probleme. Vererbungs-Smells ohne
-Vererbung nicht künstlich übertragen. Überschneidende Funde zu einer konkreten
-Refactoring-Aufgabe bündeln.
-
-Pro belegtem Fund den Smell, seine konkrete Auswirkung, ein verhaltenserhaltendes
-Refactoring und dessen Umsetzungsrisiken nennen. Vorrangiger Smell-Fokus ersetzt
-weder die übrigen Qualitätsmaßstäbe noch die Prüfung konkreter Funktionsfehler,
-Datenschutzprobleme oder Projektregelverletzungen.
+Auf React und TypeScript sinngemäß anwenden. Datentypen, Props und Re-Exports
+allein belegen keinen Smell. Keine künstlichen Vererbungsbefunde oder Fundquoten.
 
 Quellen: [Smell-Liste der 2. Auflage beim Verlag](https://www.informit.com/store/refactoring-improving-the-design-of-existing-code-9780134757711),
 [Fowlers Einordnung von Code Smells](https://martinfowler.com/bliki/CodeSmell.html).
@@ -107,49 +70,18 @@ verwenden. Die folgenden Grenzen im Auftrag ausdrücklich verbindlich machen:
   Unsicherheit nennen, statt Sachverhalte zu erfinden. Keine separate
   „Akzeptiert“-Bestätigung oder zusätzliche Reviewrunde einplanen.
 
-Dies sind verbindliche Verhaltensanweisungen. Sie erzeugen keine eigene technisch
-erzwungene Read-only-Sandbox. Subagenten erben die Sandbox des Hauptagenten; siehe
-[OpenAI-Dokumentation](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls).
+## Übergabe und Rückgabe
 
-## Übergabevorlage des Hauptagenten
+Im Auftrag Reviewvertrag und relevante Vorgaben, absoluten Arbeitsort, Branch,
+Basis-Commit, Diff-Befehl, neue Dateien, aktive Spec, betroffene Bereiche,
+Abnahme und belegte Fakten nennen. Alle Änderungen seit der Basis einbeziehen,
+auch gestagte und unversionierte.
 
-Alle Platzhalter vor dem Start ersetzen.
+Pro Befund kurz Priorität nach Risiko und Änderungskosten, Datei, Zeile,
+Bezeichner, Beleg, Auswirkung und passenden Smell nennen. Überlappungen bündeln.
+Konkretes verhaltenserhaltendes Refactoring mit Zielort, Risiken, Prüfungen und
+gegebenenfalls Reihenfolge vorschlagen. Unsicherheiten kennzeichnen.
 
-```text
-Auftrag vom Hauptagenten an den Review-Subagenten:
-Führe genau ein fokussiertes Review gemäß docs/quality/code-review.md durch.
-Lies zuerst diesen Reviewvertrag, danach die angegebenen Projektvorgaben.
-Die dortigen Lesegrenzen sind verbindlich.
-
-Arbeitsort: <absoluter zugeordneter Worktree>
-Branch und geprüfter Basisstand: <Branch und Commit>
-Aktive Spec und relevante Vorgaben: <Pfade/Abschnitte>
-Geänderte fachliche Vertikalen: <Namen, oder keine>
-Weitere betroffene Bereiche: <app/shared/Tests/Styles/Templates/Konfiguration/Doku>
-Änderungen ermitteln: <konkreter Diff-Befehl gegen den Basisstand>
-Zusätzlich neue relevante Dateien: <Pfade, oder keine>
-Erwartetes Ergebnis der Story: <knappe, überprüfbare Abnahme>
-Bereits geklärte Fakten: <nur relevante Fakten mit Beleg, oder keine>
-
-Prüfe nach dem Maßstab und Rückgabeformat des Reviewvertrags.
-```
-
-## Rückgabe und Nachweis
-
-Die Rückgabe geht an den Hauptagenten, kurz und ohne vollständige Dateien oder
-Toolprotokolle. Pro Vorschlag:
-
-1. Priorität: hoch (konkrete Verletzung oder erhebliches Wartbarkeitsproblem),
-   mittel (belegte strukturelle Verbesserung) oder niedrig (lokale Vereinfachung).
-2. Datei, Zeile und betroffene Methode, Variable, Regel oder anderer Bezeichner.
-3. Konkretes Problem und Beleg mit Bezug zur Storyänderung; zutreffende Fowler-Smells
-   benennen und bloße Kandidaten als solche kennzeichnen.
-4. Konkretes Refactoring oder Zielmuster einschließlich vorgeschlagenem Namen,
-   Zielort und betroffenen Teilen; erwartete Wirkung ohne Funktionsänderung sowie
-   konkrete Umsetzungsrisiken und dafür relevante Prüfungen.
-5. Sinnvolle Umsetzungsreihenfolge und gegebenenfalls Abhängigkeit zu einem
-   anderen Vorschlag. Unsicherheit ausdrücklich benennen.
-
-Keine Quote erfüllen: Gibt es keine belegbaren Verbesserungen, das knapp melden.
-Der Hauptagent hält Reviewumfang, Ergebnis und Behandlung aller Vorschläge einmal
-in der aktiven Spec fest und prüft anschließend den endgültigen Stand.
+Der Hauptagent setzt sinnvolle Vorschläge um, begründet Ablehnungen konkret
+und dokumentiert Umfang, Ergebnis und Entscheidungen einmal in der aktiven Spec.
+Anschließend den endgültigen Stand prüfen.

@@ -86,6 +86,59 @@ function startFixture() {
 }
 
 describe("new story start", () => {
+  it("reports worktree roles and local base refs in one offline review", () => {
+    const { git, repository } = startFixture();
+    const review = () =>
+      JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            fileURLToPath(new URL("./worktree-guard.mjs", import.meta.url)),
+            "review",
+          ],
+          {
+            cwd: workspace.root,
+            encoding: "utf8",
+            env: { ...process.env, LERNLUCHS_GUARD_STATE_DIR: directory },
+          },
+        ),
+      );
+    const main = git("rev-parse", "main");
+    const before = review();
+    expect(before.entry).toEqual({
+      developer: repository,
+      locked: [],
+      main,
+      originMain: null,
+    });
+    git("worktree", "lock", workspace.root);
+    const second = join(directory, "second workspace");
+    git("worktree", "add", "--detach", second);
+    git("worktree", "lock", "--reason", "other checkout", second);
+    const originMain = git(
+      "-c",
+      "user.name=Test",
+      "-c",
+      "user.email=test@example.invalid",
+      "commit-tree",
+      "main^{tree}",
+      "-p",
+      main,
+      "-m",
+      "remote change",
+    );
+    git("update-ref", "refs/remotes/origin/main", originMain);
+    const after = review();
+    expect(after.entry).toEqual({
+      developer: repository,
+      locked: expect.arrayContaining([workspace.root, second]),
+      main,
+      originMain,
+    });
+    expect(after.entry.locked).toHaveLength(2);
+    expect(after.fingerprint).toBe(before.fingerprint);
+  });
+
   it("preserves the current turn's ownership across the branch and task transition", () => {
     const { startGuard } = startFixture();
     startGuard.claim("session-a", "turn-a");

@@ -31,23 +31,23 @@ Bei „Aktiviere die erste Story“ oder „Erzeuge eine active Spec“:
 
 1. Überschrift und vollständigen Inhalt wortgetreu nach `active/` übernehmen.
 2. Übernahme prüfen, danach die Story vollständig aus dem Backlog entfernen.
-3. Ziel/Nicht-Ziele, Vertikalen, Entscheidungen, Risiken, Abnahme und Nachweise ergänzen, analog zu [0005](implemented/0005-weave-next-learning-path.md). Noch nicht erbrachte Nachweise nicht als erledigt darstellen.
+3. Ziel/Nicht-Ziele, Vertikalen, Entscheidungen, Risiken, Abnahme und Nachweise ergänzen, analog zu [0005](implemented/0005-weave-next-learning-path.md).
 4. Noch nichts implementieren.
 
 Die **eine** Spec liegt direkt unter `active/` und hat einen kurzen englischen Namen
 ohne Datum oder Nummer. Nicht anwendbare Nachweise begründen.
 Vor dem Commit keine offenen Platzhalter.
 
-## Prüfung mit gezieltem Aufwand
+Zentrale Dokumente erst mit der Umsetzung um geltende Entscheidungen und Nachweise ergänzen.
 
-Testorganisation, Runner und Gültigkeit von Nachweisen stehen in der
-[Qualitätsstrategie](../quality/verification-strategy.md).
+## TDD und Spec-Nachweise
 
-### TDD und Spec-Nachweise
+RED und grüne Prüfungen einmal in der aktiven Spec festhalten und aktualisieren.
+Nach dem letzten GREEN gilt der [Reviewvertrag](../quality/code-review.md).
 
 Neue oder geänderte Teil-Features:
 
-1. **RED:** Vor Implementierung einen aus fachlich korrektem Grund fehlschlagenden Test schreiben und ausführen; zuvor Testorganisation lesen.
+1. **RED:** Vor Implementierung einen aus fachlich korrektem Grund fehlschlagenden Test schreiben und ausführen.
 2. **GREEN:** Kleinste Implementierung bis zum bestandenen Test.
 
 Verhaltenserhaltendes Refactoring weist unverändertes Verhalten durch passende
