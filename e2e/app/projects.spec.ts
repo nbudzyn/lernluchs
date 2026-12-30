@@ -126,6 +126,15 @@ test("searches local practice goals and returns to a persistent project", async 
   await done.nth(1).uncheck();
   await expect(done).toHaveCount(2);
   await expect(page.getByText("1 offen · 0 umgesetzt")).toBeVisible();
+  await page
+    .getByRole("button", { name: /^Info:/ })
+    .first()
+    .click();
+  await button("Zum Thema →").click();
+  await button("Impressum öffnen").click();
+  await expect(page.getByRole("region", { name: "Impressum" })).toBeVisible();
+  await button("Projekte").click();
+  await button("Portal").click();
   await button("Projekte anzeigen").click();
   await button("Bearbeiten: Portal").click();
   await page.getByLabel("Name", { exact: true }).fill("Portal 2");

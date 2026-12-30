@@ -35,6 +35,31 @@ test("previews the chosen adventure before creating a story", async ({
       localStorage.getItem("lernluchs.architecture-adventure.v1"),
     ),
   ).toBeNull();
+  await page.getByRole("button", { name: "Neue Geschichte" }).click();
+  for (const width of [1920, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const edges = await page.evaluate(() => {
+      const gutter = parseFloat(
+        getComputedStyle(document.querySelector("h1")!).paddingLeft,
+      );
+      const intro = document
+        .querySelector(".adventure-intro")!
+        .getBoundingClientRect();
+      const reader = document
+        .querySelector(".adventure-reader")!
+        .getBoundingClientRect();
+      const viewport = document.documentElement.clientWidth;
+      return {
+        gutter,
+        left: intro.left,
+        right: viewport - intro.right,
+        readerRight: viewport - reader.right,
+      };
+    });
+    expect(edges.left).toBeCloseTo(edges.gutter, 0);
+    expect(edges.right).toBeCloseTo(edges.gutter, 0);
+    expect(edges.readerRight).toBeCloseTo(edges.gutter, 0);
+  }
 });
 
 for (const setting of [
@@ -338,11 +363,23 @@ test("returns to the story with browser Back after choosing and after opening a 
     .getByRole("button", { name: /^Zum Thema:/ })
     .first();
   await topic.click();
+  const activeArea = page
+    .getByRole("group", { name: "Lernbereiche" })
+    .getByRole("button", { pressed: true });
+  await expect(activeArea).toHaveText("Themenübersicht");
+  await activeArea.click();
+  if (isMobile)
+    await page.getByRole("button", { name: "← Zur Themenliste" }).click();
+  for (const name of ["Hilfe öffnen", "Impressum öffnen"]) {
+    await page.getByRole("button", { name }).click();
+    await expect(
+      page.getByRole("button", { name: "Zur Geschichte" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Themenübersicht" }).click();
+  }
   await expect(
     page.getByRole("button", { name: "Zur Geschichte" }),
   ).toBeVisible();
-  if (isMobile)
-    await page.getByRole("button", { name: "← Zur Themenliste" }).click();
   const check = page
     .getByRole("button", { name: /^Lerncheck starten:/ })
     .first();
@@ -350,6 +387,7 @@ test("returns to the story with browser Back after choosing and after opening a 
   await expect(page.getByText("Frage 1 von 5")).toBeVisible();
   await page.goBack();
   await expect(page.getByText("Frage 1 von 5")).toHaveCount(0);
+  await expect(activeArea).toHaveText("Themenübersicht");
   await expect(
     page.getByRole("button", { name: "Zur Geschichte" }),
   ).toBeVisible();
@@ -358,6 +396,16 @@ test("returns to the story with browser Back after choosing and after opening a 
     page.getByRole("article").getByRole("heading", { level: 2 }),
   ).toHaveText(secondHeading);
   await expect(topic).toBeFocused();
+  await expect(activeArea).toHaveText("Architektur-Abenteuer");
+  await activeArea.press("ArrowRight");
+  await expect(activeArea).toHaveText("Hilfe");
+  await activeArea.press("ArrowLeft");
+  await expect(activeArea).toHaveText("Architektur-Abenteuer");
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+  );
+  await expect(activeArea).toBeFocused();
 });
 
 test("reads a support adventure, learns its exact goal, preserves decisions and manages independent stories", async ({

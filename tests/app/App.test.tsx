@@ -100,7 +100,25 @@ describe("App", () => {
       screen.getByRole("heading", { name: /^Lernluchs KI$/ }),
     ).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Themen" })).toBeTruthy();
+    const navigation = within(
+      screen.getByRole("group", { name: "Lernbereiche" }),
+    );
+    expect(
+      navigation.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual([
+      "Themenübersicht",
+      "Projekte",
+      "Architektur-Abenteuer",
+      "Hilfe",
+      "Impressum",
+    ]);
+    expect(navigation.getByRole("button", { pressed: true }).textContent).toBe(
+      "Themenübersicht",
+    );
     fireEvent.click(screen.getByRole("button", { name: "Projekte" }));
+    expect(navigation.getByRole("button", { pressed: true }).textContent).toBe(
+      "Projekte",
+    );
     expect(
       screen.getByRole("heading", { name: /^Lernluchs KI$/ }),
     ).toBeTruthy();

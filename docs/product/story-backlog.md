@@ -7,28 +7,41 @@ Für alle Teile von „GUI vereinfachen“ die GUI-Entwürfe von einem Subagente
 erstellen lassen und vor der jeweiligen Umsetzung zeigen. Bedienfolgen auch
 explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
 
-## GUI vereinfachen – Hauptnavigation
+## GUI vereinfachen – Themenübersicht und Informationsseiten trennen
 
-Themen und Architektur-Abenteuer verbinden über App die Bereiche Themenübersicht,
-Projekte, Architektur-Abenteuer, Hilfe und Impressum in dieser Reihenfolge.
-Die Reihenfolge der fünf Bereiche im Navigationstest festhalten.
-Die bisherigen Infosymbole entfallen. Im mobilen Hochformat sind weitere Tabs
-rechts erkennbar. Tastatur und Scrollen erreichen alle Bereiche. Genau ein
-aktiver Bereich passt zur Ansicht, auch nach Zurück, Vorwärts, Themenbesuch
-aus einer Geschichte und Lerncheck. Projektwechsel mit der Folgestory abstimmen.
+Themen und Hilfe sind die beiden betroffenen Vertikalen. Hilfe und Impressum
+öffnen sich über ihre eigenen Tabs auf der gesamten Seitenbreite, auch auf
+dem Desktop. In beiden Ansichten sind weder Themenliste noch Filter oder
+Themendetails zu sehen. Die Themenübersicht zeigt keine Hilfe- oder
+Impressumsinhalte. Rechts neben der Liste steht das ausgewählte Thema oder,
+ohne Auswahl, eine freundliche Einladung wie „Wähle links ein Thema aus,
+um mehr darüber zu erfahren.“ Das gilt auch nach dem Herausfiltern einer
+Auswahl. Mobil bleibt die Liste ohne leere Detailseite direkt nutzbar.
 
-## GUI vereinfachen – Projektrückweg
+Hilfe erklärt die neue Navigation, Projekte samt Praxiszielen und die Bedienung
+angefangener und abgeschlossener Architektur-Abenteuer anhand der aktuellen UI.
+Auf Desktop und Mobil Tabwechsel, Browser-Zurück und -Vorwärts, Filtererhalt
+und den Rückweg zur Geschichte prüfen. Die aktive Markierung muss zur
+sichtbaren Seite passen. Die bisherige Erwartung der Hilfe neben der Liste
+in Tests und Dokumentation ersetzen.
 
-Projekte und ggf. Themen zeigen „Neues Projekt“ ohne doppelte Überschrift „Projekte“.
+## GUI vereinfachen – Projekte ausrichten, Rückwege klären und Repository verlinken
+
+Projekte und Impressum sind die beiden betroffenen Vertikalen. Projektübersicht,
+Planung und Zielauswahl nutzen wie der App-Titel und das Architektur-Abenteuer
+die volle verfügbare Breite mit gemeinsamen linken und rechten Außenabständen.
+Auf breiten und schmalen Geräten bündige Kanten und Seitenbreite prüfen.
+
+Die Projektübersicht zeigt „Neues Projekt“ ohne doppelte Überschrift „Projekte“.
 Der allgemeine Zurück-Schalter entfällt. Beim direkten Einstieg aus einem Thema
 führt ein gezielter Rückweg zum Ausgangspunkt. Interne Rückwege bleiben erhalten.
 Tabwechsel, gelöschte Projekte und wiederholte Wechsel dürfen keine veralteten
 Ziele oder widersprüchlichen Ansichten öffnen.
 
-## GUI vereinfachen – Hilfe ergänzen
-
-Hilfe erklärt die neue Navigation, Projekte samt Praxiszielen und die Bedienung
-angefangener und abgeschlossener Architektur-Abenteuer anhand der aktuellen UI.
+Das Impressum enthält den per Tastatur erreichbaren Link
+[Quellcode auf GitHub](https://github.com/nbudzyn/lernluchs).
+Die übrigen Angaben bleiben erhalten. Linkziel und Beschriftung prüfen,
+ohne beim Anzeigen der Seite GitHub aufzurufen.
 
 ## GUI vereinfachen – Themen mit gemeinsamem Filter finden
 

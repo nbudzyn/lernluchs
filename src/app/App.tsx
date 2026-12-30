@@ -54,15 +54,7 @@ export function App() {
   }
 
   const projectOpen = projects.isOpen;
-  const projectTab = (
-    <button
-      className="project-tab"
-      aria-pressed={projectOpen}
-      onClick={() => (projectOpen ? projects.close() : projects.open())}
-    >
-      {projectOpen ? "← Zurück" : "Projekte"}
-    </button>
-  );
+  const [projectTopic, setProjectTopic] = useState<HTMLDivElement | null>(null);
   function topicsView(
     request:
       | { id: string; request: number; subtopicId?: string }
@@ -73,6 +65,56 @@ export function App() {
       <TopicBrowser
         browserNavigationEnabled={
           !projectOpen && (!adventureNavigationOwned || activeCheck !== null)
+        }
+        layout={
+          request?.subtopicId
+            ? undefined
+            : (content, topicAreas) => (
+                <AdventureStudio
+                  topicsView={content}
+                  topicAreas={topicAreas}
+                  projects={{
+                    status: !projectOpen
+                      ? "closed"
+                      : projectTopic
+                        ? "topic"
+                        : "project",
+                    open: projects.open,
+                    close: projects.close,
+                    view: projects.renderProjects({
+                      goals: practiceReferences,
+                      manual: practiceGoalCompletion.manualPracticeGoals,
+                      createSearch: createGoalSearch,
+                      renderTopic: (topic, open) => (
+                        <div ref={setProjectTopic}>
+                          {topicsView(topic, open)}
+                        </div>
+                      ),
+                      exit: (
+                        <button
+                          type="button"
+                          className="project-return"
+                          onClick={projects.close}
+                        >
+                          ← Zurück
+                        </button>
+                      ),
+                    }),
+                  }}
+                  onNavigationOwnershipChange={setAdventureNavigationOwned}
+                  topicReferences={topicReferences}
+                  learnedTopicIds={learningState.learnedTopicIds}
+                  completedPracticeGoals={
+                    practiceGoalCompletion.completedPracticeGoals
+                  }
+                  onOpenTopic={(id) =>
+                    setRequestedTopic((previous) => ({
+                      id,
+                      request: (previous?.request ?? 0) + 1,
+                    }))
+                  }
+                />
+              )
         }
         requestedTopic={request}
         projectLinks={{ forGoal: projects.forGoal, open: openProject }}
@@ -114,33 +156,7 @@ export function App() {
         <LearningStateNotice notice={learningState.notice} />
         <LearningStateNotice notice={sourceCompletion.notice} />
         <LearningStateNotice notice={practiceGoalCompletion.notice} />
-        <div className="app-areas">
-          {!projectOpen && projectTab}
-          {projects.renderProjects({
-            goals: practiceReferences,
-            manual: practiceGoalCompletion.manualPracticeGoals,
-            createSearch: createGoalSearch,
-            renderTopic: topicsView,
-            exit: projectTab,
-          })}
-          <div hidden={projectOpen}>
-            <AdventureStudio
-              onNavigationOwnershipChange={setAdventureNavigationOwned}
-              topicReferences={topicReferences}
-              learnedTopicIds={learningState.learnedTopicIds}
-              completedPracticeGoals={
-                practiceGoalCompletion.completedPracticeGoals
-              }
-              onOpenTopic={(id) =>
-                setRequestedTopic((previous) => ({
-                  id,
-                  request: (previous?.request ?? 0) + 1,
-                }))
-              }
-              topicsView={topicsView()}
-            />
-          </div>
-        </div>
+        {topicsView()}
       </div>
       {activeCheck && (
         <div className="learning-check-overlay">

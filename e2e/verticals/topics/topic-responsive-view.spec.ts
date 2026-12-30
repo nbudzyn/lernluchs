@@ -203,13 +203,11 @@ test("wide list opens supplementary views while clearing the topic and retaining
       ).toBeVisible();
       const help = page.getByRole("button", { name: view.button });
       await expect(help).toBeVisible();
-      const header = await page.locator(".topic-list-header").boundingBox();
-      const helpBox = await help.boundingBox();
-      expect(
-        header &&
-          helpBox &&
-          helpBox.x + helpBox.width <= header.x + header.width + 1,
-      ).toBeTruthy();
+      await expect(
+        page
+          .getByRole("group", { name: "Lernbereiche" })
+          .getByRole("button", { name: view.button }),
+      ).toBeVisible();
       await help.click();
       await expect(page.getByRole("article")).toHaveCount(0);
       await expect(
@@ -282,7 +280,7 @@ test("mobile supplementary views and topics return to the list at its former pos
       await expect(
         page.getByRole("article", { name: firstTitle }),
       ).toBeVisible();
-      await expect(help).toHaveCount(0);
+      await expect(help).toBeVisible();
       if (returnMode === "button") {
         await page.getByRole("button", { name: "Zur Themenliste" }).click();
       } else {

@@ -18,34 +18,67 @@
 .adventure-panel button:disabled {
   cursor: not-allowed;
 }
-.adventure-navigation {
+.area-strip {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0.65rem clamp(1rem, 2.8vw, 2.5rem);
+  align-items: center;
+  padding: 0 var(--page-gutter);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
+.area-strip:has(.area-scroll) {
+  padding-inline: 0;
+}
+.area-scroll {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: none;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+main .area-scroll {
+  font-size: 1.75rem;
+}
+.area-scroll:disabled {
+  visibility: hidden;
+}
+.adventure-navigation {
+  position: relative;
+  display: flex;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0.65rem 0;
+  scrollbar-width: thin;
+}
 .adventure-navigation button {
+  flex: none;
+  min-height: 2.75rem;
+  white-space: nowrap;
   border: 0;
   border-radius: 0.25rem;
   padding: 0.55rem 0.9rem;
   color: var(--ink);
   background: transparent;
 }
+main .adventure-navigation button:focus-visible {
+  outline-offset: -3px;
+}
 .adventure-navigation button[aria-pressed="true"] {
   background: var(--subtle);
 }
-.adventure-navigation .adventure-return {
-  margin-left: auto;
+.adventure-return {
+  margin: 0.6rem var(--page-gutter);
+  border: 0;
+  background: transparent;
   color: var(--accent);
+  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
 .adventure-panel {
-  max-width: 88rem;
-  margin: auto;
-  padding: 2rem clamp(1rem, 2.8vw, 2.5rem) 3rem;
+  padding: 2rem var(--page-gutter) 3rem;
 }
 .adventure-intro {
   padding-bottom: 1.7rem;
@@ -189,7 +222,6 @@
 }
 .adventure-reader {
   min-width: 0;
-  max-width: 58rem;
 }
 .adventure-chapter-meta {
   display: flex;
@@ -378,9 +410,6 @@
   }
   .adventure-new {
     width: auto;
-  }
-  .adventure-navigation .adventure-return {
-    margin-left: 0;
   }
 }
 @media (pointer: coarse) {

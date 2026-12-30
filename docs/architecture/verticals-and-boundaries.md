@@ -25,6 +25,15 @@ und übergibt Titel und URL über seinen Callback an App.
 
 Hilfe/Impressum kommen als `supplementaryViews`-JSX. Themen steuert deren Ansicht
 und Browser-Rückweg aus schmalen Themen-/Hilfe-/Impressumansichten.
+Über `TopicBrowser.layout` erhält App die Themenansicht, den aktiven Bereich
+und die Aktion zum Anzeigen von Themen, Hilfe oder Impressum. App verbindet
+sie mit `AdventureStudio` und dem Projektzugang. Das Studio zeigt die gemeinsame
+Leiste in der Reihenfolge Themenübersicht, Projekte, Architektur-Abenteuer,
+Hilfe und Impressum. Die anfängliche Hilfe neben der Liste gehört zur
+Themenübersicht. Erst das ausdrückliche Öffnen aktiviert den Bereich Hilfe.
+Bei einem Bereichswechsel aus Projekten schließt das Studio über die von App
+übergebene Aktion zuerst einen etwaigen Themenbesuch, dann die Projektansicht.
+Die Projektvertikale steuert weiterhin den direkten Rückweg.
 Für Checks liefert App explizit
 `learningCheck: { status: "closed" } | { status: "open"; onExit: () => void }`;
 fehlend bedeutet geschlossen. Bei offenem Check zeigt Browser-Zurück in jeder

@@ -254,6 +254,7 @@ export function TopicBrowser({
   onPlayPodcast,
   availableLearningCheckTopicIds = [],
   supplementaryViews,
+  layout,
   onStartLearningCheck,
   learningCheck = { status: "closed" },
   requestedTopic,
@@ -265,6 +266,13 @@ export function TopicBrowser({
     readonly request: number;
     readonly subtopicId?: string;
   };
+  layout?: (
+    content: ReactNode,
+    areas: {
+      active: "topics" | "help" | "imprint";
+      show: (area: "topics" | "help" | "imprint") => void;
+    },
+  ) => ReactNode;
   supplementaryViews: { help: ReactNode; imprint: ReactNode };
   items?: Topic[];
   paths?: LearningPath[];
@@ -581,7 +589,8 @@ export function TopicBrowser({
 
   function openSupplementaryView(view: "help" | "imprint") {
     setSelectedId(null);
-    openMobileView(view);
+    if (mobileView === "list") openMobileView(view);
+    else setMobileView(view);
   }
 
   function returnToList() {
@@ -641,7 +650,7 @@ export function TopicBrowser({
       ]
     : [];
 
-  return (
+  const content = (
     <div className="topic-browser" data-mobile-view={mobileView}>
       <div className="topic-browser-list">
         <div className="topic-list-header">
@@ -673,32 +682,6 @@ export function TopicBrowser({
               onClick={() => changeListView(true)}
             >
               Kommt mir bekannt vor
-            </button>
-          </div>
-          <div className="topic-list-info-actions">
-            <button
-              aria-label="Impressum öffnen"
-              className="topic-info-button"
-              type="button"
-              title="Impressum öffnen"
-              onClick={() => openSupplementaryView("imprint")}
-            >
-              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 11v6M12 7h.01" />
-              </svg>
-            </button>
-            <button
-              aria-label="Hilfe öffnen"
-              className="topic-info-button"
-              type="button"
-              title="Hilfe öffnen"
-              onClick={() => openSupplementaryView("help")}
-            >
-              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-.9.8-1.8 1.3-1.8 2.8M12 17h.01" />
-              </svg>
             </button>
           </div>
         </div>
@@ -1146,4 +1129,13 @@ export function TopicBrowser({
       </div>
     </div>
   );
+  return layout
+    ? layout(content, {
+        active: supplementaryView ? mobileView : "topics",
+        show(area) {
+          if (area !== "topics") openSupplementaryView(area);
+          else if (supplementaryView) returnToList();
+        },
+      })
+    : content;
 }
