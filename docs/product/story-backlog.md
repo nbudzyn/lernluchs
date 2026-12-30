@@ -102,7 +102,8 @@ Gib eine übersichtliche Liste aus, priorisiert nach Fehlergrad und Änderungsri
 Sämtliche Texte (Fragen, Überschriften, Themenbeschreibungen, Abenteuer...) können alternativ in leichter Sprache beschrieben werden.
 - "Einfache Sprache" nachschlagen!
   - Gern den Leser duzen, praxisnah, wenige Substantivierungen, sondern kraftvolle, praktische Verben und Beispiele. Klar sagen, WER etwas macht (die KI? "Du"? Beide Möglichkeiten nennen?)
-  - Die leichte Sprache richtet sich nicht an Kinder oder nur an dumme Leute - sondern durch bildhafte und kraftvolle Sprache sollen die Inhalte leichter verständlich sein und sofort im Gedächtnis bleiben.
+  - Kein Satz soll ein Ding oder Abstraktum als Subjekt haben ("die KI" gilt hier nicht als _Ding_, "du" ist auf jeden Fall erlaubt).
+  - Die einfache Sprache richtet sich nicht an Kinder oder nur an dumme Leute - sondern durch bildhafte und kraftvolle Sprache sollen die Inhalte leichter verständlich sein und sofort im Gedächtnis bleiben.
   - Wenn sich ein abstrakter Begriff schwer "einfach" umbenennen lässt, dann gern die verschiedenen Fälle als Beispiele der Reihe nach nennen.
 
 In den redaktionellen Vorgaben speichern, wie wir "leichte Sprache" verstehen (für spätere Inhaltsergänzungen / Änderungen).
