@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,7 @@ export const GITLEAKS_CHECKSUMS_URL = `https://github.com/gitleaks/gitleaks/rele
 
 const MAX_REPORTED_LINES = 20;
 const MAX_REPORTED_LINE_LENGTH = 240;
+const REDACTION_MARKER = "REDACTED";
 
 const usage = () =>
   [
@@ -21,8 +22,15 @@ const usage = () =>
     `Geprüft mit Gitleaks ${GITLEAKS_VERSION}, freigegeben in der aktiven Spec.`,
   ].join("\n");
 
-export function buildGitleaksArgs({ scope, base, head, reportPath }) {
+export function buildGitleaksArgs({
+  scope,
+  base,
+  head,
+  reportPath,
+  ignorePath,
+}) {
   const args = ["git", "--no-banner", "--redact", "--report-format", "json"];
+  if (ignorePath) args.push("--gitleaks-ignore-path", ignorePath);
   if (scope === "range") args.push(`--log-opts=${base}..${head}`);
   args.push("--report-path", reportPath);
   return args;
@@ -33,9 +41,43 @@ export function buildGitleaksArgs({ scope, base, head, reportPath }) {
 const reportField = (entry, pascalName, camelName) =>
   entry[pascalName] ?? entry[camelName];
 
+const truncate = (text) =>
+  text.length > MAX_REPORTED_LINE_LENGTH
+    ? `${text.slice(0, MAX_REPORTED_LINE_LENGTH)}…`
+    : text;
+
 function secretSnippet(value) {
   const text = String(value ?? "");
   return text.length <= 6 ? "***" : `${text.slice(0, 4)}…`;
+}
+
+// `--redact` schwärzt nur den getroffenen Wert, nicht die übrige Zeile. Andere
+// wörtliche Texte derselben Zeile wären ungeschwärzt und würden hier mit ins
+// Protokoll wandern.
+const maskUnredactedLiterals = (text) =>
+  text.replaceAll(/(["'])([^"']*)\1/g, (literal, quote, inner) =>
+    inner.includes(REDACTION_MARKER)
+      ? literal
+      : `${quote}${REDACTION_MARKER}${quote}`,
+  );
+
+// Trifft das Schwärzungszeichen den Wert, ist die Zeile ungefährlich und sagt
+// dem Leser mehr als die ersten Zeichen des Schlüsselworts vor der Schwärzung.
+function matchHint(value) {
+  const text = String(value ?? "");
+  if (!text.includes(REDACTION_MARKER)) return secretSnippet(text);
+  return truncate(maskUnredactedLiterals(text));
+}
+
+// Ohne diese Zeile wäre ein Lauf mit Freigabeliste im Protokoll nicht von einem
+// Lauf ohne Freigaben zu unterscheiden. Gezählt werden die Einträge der Liste,
+// nicht etwa unterdrückte Befunde.
+function releaseNote(ignorePath) {
+  if (!ignorePath) return undefined;
+  const entries = readFileSync(ignorePath, "utf8")
+    .split("\n")
+    .filter((line) => line.trim() && !line.trim().startsWith("#")).length;
+  return `Freigabeliste: ${entries} Eintrag/Einträge aus ${ignorePath}`;
 }
 
 function describeFindings(reportPath) {
@@ -59,7 +101,7 @@ function describeFindings(reportPath) {
     const match =
       reportField(entry, "Match", "match") ??
       reportField(entry, "Secret", "secret");
-    return `- ${rule}: ${location}${where}, Treffer ${secretSnippet(match)}`;
+    return `- ${rule}: ${location}${where}, Treffer ${matchHint(match)}`;
   });
   return { kind: "findings", lines };
 }
@@ -70,11 +112,7 @@ function shortenToolOutput(scan) {
     .split("\n")
     .filter(Boolean)
     .slice(-MAX_REPORTED_LINES)
-    .map((line) =>
-      line.length > MAX_REPORTED_LINE_LENGTH
-        ? `${line.slice(0, MAX_REPORTED_LINE_LENGTH)}…`
-        : line,
-    );
+    .map(truncate);
 }
 
 const defaultRun = (command, args, options) =>
@@ -155,13 +193,24 @@ export function checkSecrets({
 
   const reportDirectory = mkdtempSync(join(tmpdir(), "lernluchs-secrets-"));
   const reportPath = join(reportDirectory, "gitleaks.json");
+  // Die Freigabeliste liegt im Repository-Stamm. Ein Aufruf aus einem
+  // Unterordner würde sie sonst übersehen und Befunde melden, die längst
+  // freigegeben sind.
+  const root = run("git", ["rev-parse", "--show-toplevel"], { cwd });
+  const topLevel =
+    root.error || root.status !== 0 ? "" : `${root.stdout ?? ""}`.trim();
+  const repositoryRoot = topLevel ? resolve(topLevel) : cwd;
+  const ignoreCandidate = join(repositoryRoot, ".gitleaksignore");
+  const ignorePath = existsSync(ignoreCandidate) ? ignoreCandidate : undefined;
   const scan = run(
     scanner,
-    buildGitleaksArgs({ scope, base, head, reportPath }),
+    buildGitleaksArgs({ scope, base, head, reportPath, ignorePath }),
     { cwd },
   );
   const scopeLabel = scope === "range" ? `range ${base}..${head}` : "history";
   const scanned = `${scopeLabel}, ${commitCount} Commit(s) gezählt`;
+  const released = releaseNote(ignorePath);
+  const notes = released ? [released] : [];
   const findings = describeFindings(reportPath);
 
   if (findings.kind === "findings")
@@ -170,6 +219,7 @@ export function checkSecrets({
       output: [
         `Secret-Scan (${scanned}): ${findings.lines.length} Befund/Befunde.`,
         ...findings.lines,
+        ...notes,
         `Bericht (außerhalb des Repositorys): ${reportPath}`,
       ],
     };
@@ -181,6 +231,7 @@ export function checkSecrets({
         findings.kind === "unreadable"
           ? "Bericht nicht lesbar - Befunde können nicht ausgeschlossen werden."
           : "Bericht ohne Befunde; der Fehler liegt außerhalb des Berichts.",
+        ...notes,
         ...shortenToolOutput(scan),
       ],
     };
@@ -188,7 +239,7 @@ export function checkSecrets({
   rmSync(reportDirectory, { recursive: true, force: true });
   return {
     exitCode: 0,
-    output: [`Secret-Scan (${scanned}): keine Befunde.`],
+    output: [`Secret-Scan (${scanned}): keine Befunde.`, ...notes],
   };
 }
 

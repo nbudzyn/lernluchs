@@ -63,6 +63,7 @@ for (const requiredSnippet of [
   "sha256sum --check",
   "scope=(history)",
   'scope=(range "$BASE_SHA" "$HEAD_SHA")',
+  "-- scripts/check-secrets.mjs .gitleaksignore",
   'node scripts/check-secrets.mjs "${scope[@]}"',
   'cat "$RUNNER_TEMP/secret-scan.log"',
 ]) {

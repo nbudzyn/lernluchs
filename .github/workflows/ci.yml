@@ -95,8 +95,10 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- scripts/check-secrets.mjs | grep -q .; then
-            echo "The scan tool changed, so the audit covers the whole history."
+          # A release entry silences findings, so the run that would validate it
+          # must not be the narrow range scan that the entry already applies to.
+          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- scripts/check-secrets.mjs .gitleaksignore | grep -q .; then
+            echo "The scan tool or the release list changed, so the audit covers the whole history."
             scope=(history)
           else
             scope=(range "$BASE_SHA" "$HEAD_SHA")

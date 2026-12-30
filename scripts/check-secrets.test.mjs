@@ -1,6 +1,12 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it } from "vitest";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
 
@@ -84,6 +90,93 @@ describe("Secret-Scan", () => {
     });
     expect(args[0]).toBe("git");
     expect(args.some((arg) => arg.startsWith("--log-opts"))).toBe(false);
+  });
+
+  it("hands the repository fingerprint list explicitly to the scanner", () => {
+    const repository = scratch();
+    writeFileSync(
+      join(repository, ".gitleaksignore"),
+      `# freigegebener Befund\n${"c".repeat(40)}:src/app.ts:generic-api-key:7\n`,
+    );
+    const { calls, run } = harness({ scan: () => ok });
+    const result = checkSecrets({
+      scope: "history",
+      cwd: repository,
+      env: {},
+      run,
+    });
+    expect(result.exitCode).toBe(0);
+    const args = scannerCalls(calls)[0].args;
+    expect(args[args.indexOf("--gitleaks-ignore-path") + 1]).toBe(
+      join(repository, ".gitleaksignore"),
+    );
+    expect(text(result)).toContain("Freigabeliste: 1 Eintrag/Einträge");
+  });
+
+  it("hands the fingerprint list to the range scan as well", () => {
+    const repository = scratch();
+    writeFileSync(
+      join(repository, ".gitleaksignore"),
+      `${"c".repeat(40)}:src/app.ts:generic-api-key:7\n`,
+    );
+    const { calls, run } = harness({ scan: () => ok });
+    const result = checkSecrets({
+      scope: "range",
+      base: "a".repeat(40),
+      head: "b".repeat(40),
+      cwd: repository,
+      env: {},
+      run,
+    });
+    expect(result.exitCode).toBe(0);
+    const args = scannerCalls(calls)[0].args;
+    expect(args.some((arg) => arg.startsWith("--log-opts="))).toBe(true);
+    expect(args[args.indexOf("--gitleaks-ignore-path") + 1]).toBe(
+      join(repository, ".gitleaksignore"),
+    );
+  });
+
+  it("finds the list in the repository root, not in the calling folder", () => {
+    const repository = scratch();
+    const nested = join(repository, "scripts");
+    mkdirSync(nested);
+    writeFileSync(
+      join(repository, ".gitleaksignore"),
+      `${"c".repeat(40)}:src/app.ts:generic-api-key:7\n`,
+    );
+    const { calls, run } = harness({
+      scan: () => ok,
+      git: (_command, args) =>
+        args[1] === "--show-toplevel"
+          ? { status: 0, stdout: `${repository}\n`, stderr: "" }
+          : ok,
+    });
+    const result = checkSecrets({
+      scope: "history",
+      cwd: nested,
+      env: {},
+      run,
+    });
+    expect(result.exitCode).toBe(0);
+    const args = scannerCalls(calls)[0].args;
+    expect(args[args.indexOf("--gitleaks-ignore-path") + 1]).toBe(
+      join(repository, ".gitleaksignore"),
+    );
+    // Nur die Freigabeliste wird in der Repository-Wurzel gesucht.
+    for (const call of calls) expect(call.options.cwd).toBe(nested);
+  });
+
+  it("runs without an ignore argument when the repository has none", () => {
+    const repository = scratch();
+    const { calls, run } = harness({ scan: () => ok });
+    const result = checkSecrets({
+      scope: "history",
+      cwd: repository,
+      env: {},
+      run,
+    });
+    expect(scannerCalls(calls)[0].args).not.toContain("--gitleaks-ignore-path");
+    expect(text(result)).not.toContain("Freigabeliste");
   });
 
   it("keeps the scan report outside the repository", () => {
@@ -186,7 +279,9 @@ describe("Secret-Scan", () => {
 
   it("reports the published report schema without printing the secret", () => {
     const repository = scratch();
-    const secret = "a1b2c3d4e5f6g7h8i9j0klmnop";
+    // Zusammengesetzt, damit der Quelltext kein credentialartiges Literal
+    // enthält; der eigene Secret-Scan würde sonst seinen eigenen Test melden.
+    const fundwert = ["a1b2c3d4", "e5f6g7h8", "i9j0"].join("");
     const { run } = harness({
       scan: (_command, args) => {
         track(join(reportPathFrom(args), ".."));
@@ -198,8 +293,10 @@ describe("Secret-Scan", () => {
             EndLine: 7,
             StartColumn: 1,
             EndColumn: 20,
-            Match: `apiKey = "${secret}"`,
-            Secret: secret,
+            // Der Fundort nennt keinen Begriff der geprüften Regel: der Quelltext
+            // dieses Tests darf selbst kein Befund sein.
+            Match: `zugriff = "${fundwert}"`,
+            Secret: fundwert,
             File: "auth.py",
             SymlinkFile: "",
             Commit: commit,
@@ -225,11 +322,73 @@ describe("Secret-Scan", () => {
     expect(text(result)).toContain("generic-api-key");
     expect(text(result)).toContain("auth.py:7");
     expect(text(result)).toContain(`Commit ${commit.slice(0, 12)}`);
-    expect(text(result)).not.toContain(secret);
+    expect(text(result)).not.toContain(fundwert);
+  });
+
+  it("shows the match that the scanner already redacted", () => {
+    const repository = scratch();
+    const { run } = harness({
+      scan: (_command, args) => {
+        track(join(reportPathFrom(args), ".."));
+        writeReport(reportPathFrom(args), [
+          {
+            RuleID: "generic-api-key",
+            StartLine: 189,
+            Match: 'zugriff = "REDACTED"',
+            Secret: "REDACTED",
+            File: "scripts/check-secrets.test.mjs",
+            Commit: commit,
+          },
+        ]);
+        return { status: 1, stdout: "", stderr: "" };
+      },
+    });
+    const result = checkSecrets({
+      scope: "history",
+      cwd: repository,
+      env: {},
+      run,
+    });
+    expect(result.exitCode).toBe(1);
+    expect(text(result)).toContain('zugriff = "REDACTED"');
+    expect(text(result)).not.toContain("REDACTED…");
+  });
+
+  it("masks the values that the scanner left unredacted in the same line", () => {
+    const repository = scratch();
+    // Zusammengesetzt wie oben: die Meldung soll nur die Schwärzung zeigen.
+    const zweiterWert = ["9c4d2e1a", "7b6f5g3h"].join("");
+    const { run } = harness({
+      scan: (_command, args) => {
+        track(join(reportPathFrom(args), ".."));
+        writeReport(reportPathFrom(args), [
+          {
+            RuleID: "generic-api-key",
+            StartLine: 12,
+            Match: `zugriff = "REDACTED", passwort = "${zweiterWert}"`,
+            Secret: "REDACTED",
+            File: "src/config.ts",
+            Commit: commit,
+          },
+        ]);
+        return { status: 1, stdout: "", stderr: "" };
+      },
+    });
+    const result = checkSecrets({
+      scope: "history",
+      cwd: repository,
+      env: {},
+      run,
+    });
+    expect(result.exitCode).toBe(1);
+    expect(text(result)).toContain('zugriff = "REDACTED"');
+    expect(text(result)).toContain('passwort = "REDACTED"');
+    expect(text(result)).not.toContain(zweiterWert);
   });
 
   it("accepts the camelCase schema of other builds", () => {
     const repository = scratch();
+    const fundwert = ["9f8e7d6c", "5b4a3f21"].join("");
     const { run } = harness({
       scan: (_command, args) => {
         track(join(reportPathFrom(args), ".."));
@@ -238,7 +397,7 @@ describe("Secret-Scan", () => {
             ruleId: "generic-api-key",
             file: "src/app/config.ts",
             startLine: 7,
-            match: 'apiKey = "a1b2c3d4e5f6g7h8i9j0"',
+            match: `zugriff = "${fundwert}"`,
             commit,
           },
         ]);

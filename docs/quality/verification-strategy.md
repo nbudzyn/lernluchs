@@ -9,7 +9,7 @@
 | Echte KI-Modelltests | [Nur die beiden Modelltests einzeln starten](#lokale-ki-modelltests) | Gesonderter Lauf |
 | Browser | `.\scripts\local.ps1 e2e` für Desktop und Mobil einschließlich KI | Zusätzlich beide KI-Fälle in Firefox |
 | Sicherheit | [Lokalen OSV-Nachweis prüfen](#osv-lokal-wiederverwenden) | [Scanner und Cache](#technische-ci-ausführung) |
-| Secrets im eigenen Code | [Lokal bereitgestelltes Gitleaks verwenden](#gitleaks-lokal-verwenden) | Eigener Job, Historie bei Änderung am Prüfskript |
+| Secrets im eigenen Code | [Lokal bereitgestelltes Gitleaks verwenden](#gitleaks-lokal-verwenden) | Eigener Job, Historie bei Prüfskript- oder Freigabeliste-Änderung |
 | Vertikalen | `node scripts/check-vertical-scope.mjs` mit Commitbereich | Jeder neue Commit, bei Umbenennung beide Eigentümer |
 
 ## Prüfumfang und Nachweise
@@ -64,14 +64,20 @@ maßgebliche Schranke.
    ausführbare Datei unbekannter Herkunft übernehmen.
 2. Die Datei außerhalb des Repositorys ablegen und den Pfad nur für den Lauf
    über `LERNLUCHS_GITLEAKS` angeben.
-3. Den Bereich der eigenen Commits prüfen. Befunde werden mit Regel und Fundort,
-   aber ohne den getroffenen Schlüsseltext gemeldet; der Bericht liegt in einem
-   temporären Verzeichnis außerhalb des Repositorys.
+3. Den Bereich der eigenen Commits prüfen. Werkzeugbericht und Fundmeldung sind
+   geschwärzt (`--redact`); der Bericht liegt in einem temporären Verzeichnis
+   außerhalb des Repositorys.
 
 Die gesamte Historie ist die Stufe `history`. Sie läuft in CI, sobald
-`scripts/check-secrets.mjs` selbst geändert wird, sonst nur auf ausdrücklichen
-Wunsch. Ein Befund bleibt ein Befund. Eine Freigabeliste in `.gitleaks.toml`
-setzt eine begründete Entscheidung in einer eigenen Spec voraus.
+`scripts/check-secrets.mjs` oder `.gitleaksignore` geändert wird, sonst nur auf
+ausdrücklichen Wunsch. Die Freigabeliste ändert die Prüfwirkung, deshalb prüft
+ausgerechnet ihr Commit die Historie, nicht nur den eigenen Bereich. Ein Befund
+bleibt ein Befund: Freigegeben wird einzeln über `.gitleaksignore` im
+Repository-Stamm, je Fingerprint aus Commit, Datei, Regel und Zeile, mit
+Begründung in einer eigenen Spec. Das Skript übergibt die Datei ausdrücklich;
+ohne sie meldet das Werkzeug jeden Befund. Eine Freigabe für ganze Regeln oder
+Dateipfade ist nicht vorgesehen. Der Prüfvermerk nennt die angewandte Liste mit
+ihrer Eintragszahl.
 
 ## Dokumentationstests
 
@@ -195,10 +201,11 @@ gehört nicht zu `npm run check`. Das Gitleaks-Binary liegt auf der in
 `scripts/check-secrets.mjs` festgelegten Version fest; das Archiv wird gegen die
 veröffentlichte SHA-256 geprüft, bevor es ausgepackt und ausgeführt wird. Der Job
 stellt Node in derselben Version bereit wie die übrigen CI-Jobs.
-Geprüft wird der neue Commitbereich; ist `scripts/check-secrets.mjs` selbst
-geändert, prüft der Job stattdessen die gesamte Historie. Der JSON-Bericht bleibt
-im temporären Verzeichnis des Runners, das Skript schreibt seinen Prüfvermerk mit
-der gezählten Commitmenge und etwaige Befunde geschwärzt in das Protokoll.
+Geprüft wird der neue Commitbereich; ist `scripts/check-secrets.mjs` oder
+`.gitleaksignore` geändert, prüft der Job stattdessen die gesamte Historie. Der
+JSON-Bericht bleibt im temporären Verzeichnis des Runners, das Skript schreibt
+seinen Prüfvermerk mit der gezählten Commitmenge, der angewandten Freigabeliste
+und etwaigen Befunden geschwärzt in das Protokoll.
 Befunde und technische Fehler des Werkzeugs lassen den bestehenden
 Pflichtstatus `verify` ebenso scheitern wie gemeldete Schwachstellen.
 

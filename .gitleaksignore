@@ -1,0 +1,6 @@
+# Freigegebene Befunde des eigenen Secret-Scans, je Fingerprint.
+# Umfang und Begründung: Spec 0134 „Secret-Scan-Befunde aus Test-Fixtures
+# freigeben" unter docs/changes/. Fingierte Werte im Test des Prüfskripts,
+# kein Schlüssel; die Freigabe gilt nur für diese beiden Fundorte.
+a10bb58c5872446d15a4ded928a0bc2dc4c69468:scripts/check-secrets.test.mjs:generic-api-key:189
+a10bb58c5872446d15a4ded928a0bc2dc4c69468:scripts/check-secrets.test.mjs:generic-api-key:241
