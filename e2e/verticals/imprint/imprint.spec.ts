@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+
+async function checkTabAccess(page: Page, buttons: Locator[]) {
+  const visited = await page.evaluateHandle(() => new Set<Element>());
+  const remaining = new Set(buttons);
+  try {
+    while (remaining.size) {
+      await page.keyboard.press("Tab");
+      const repeated = await visited.evaluate((seen) => {
+        const current = document.activeElement;
+        if (!current || seen.has(current)) return true;
+        seen.add(current);
+        return false;
+      });
+      if (repeated)
+        throw new Error(
+          `Per Tab nicht erreichbar: ${[...remaining].join(", ")}`,
+        );
+      for (const button of remaining) {
+        if (await button.evaluate((el) => el === document.activeElement))
+          remaining.delete(button);
+      }
+    }
+  } finally {
+    await visited.dispose();
+  }
+}
 
 async function presentation(region: Locator) {
   return region.evaluate((element) => {
@@ -39,18 +65,12 @@ test("shows the approved imprint with the same presentation as help", async ({
           await page.goto("/");
           const open = page.getByRole("button", { name: "Impressum öffnen" });
           const helpButton = page.getByRole("button", { name: "Hilfe öffnen" });
-          const imprintBox = await open.boundingBox();
-          const helpBox = await helpButton.boundingBox();
-          expect(
-            imprintBox &&
-              helpBox &&
-              imprintBox.x + imprintBox.width <= helpBox.x,
-          ).toBeTruthy();
-          expect(imprintBox?.y).toBe(helpBox?.y);
-          expect(imprintBox?.width).toBe(helpBox?.width);
-          expect(imprintBox?.height).toBe(helpBox?.height);
+          await expect(helpButton).toBeVisible();
+          await expect(open).toBeVisible();
+          await checkTabAccess(page, [helpButton, open]);
           await helpButton.click();
           const help = page.getByRole("region", { name: "Hilfe zu Themen" });
+          await expect(help).toBeVisible();
           const helpPresentation = await presentation(help);
           const helpWidth = (await help.boundingBox())?.width;
           if (width < 800)

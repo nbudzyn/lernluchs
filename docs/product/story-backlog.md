@@ -11,6 +11,7 @@ explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
 
 Themen und Architektur-Abenteuer verbinden über App die Bereiche Themenübersicht,
 Projekte, Architektur-Abenteuer, Hilfe und Impressum in dieser Reihenfolge.
+Die Reihenfolge der fünf Bereiche im Navigationstest festhalten.
 Die bisherigen Infosymbole entfallen. Im mobilen Hochformat sind weitere Tabs
 rechts erkennbar. Tastatur und Scrollen erreichen alle Bereiche. Genau ein
 aktiver Bereich passt zur Ansicht, auch nach Zurück, Vorwärts, Themenbesuch
