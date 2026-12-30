@@ -29,21 +29,30 @@ und Browser-Rückweg aus schmalen Themen-/Hilfe-/Impressumansichten.
 und die Aktion zum Anzeigen von Themen, Hilfe oder Impressum. App verbindet
 sie mit `AdventureStudio` und dem Projektzugang. Das Studio zeigt die gemeinsame
 Leiste in der Reihenfolge Themenübersicht, Projekte, Architektur-Abenteuer,
-Hilfe und Impressum. Die anfängliche Hilfe neben der Liste gehört zur
-Themenübersicht. Erst das ausdrückliche Öffnen aktiviert den Bereich Hilfe.
+Hilfe und Impressum. Die Themenübersicht enthält keine Hilfs- oder
+Impressumsinhalte; ohne sichtbare Auswahl steht dort die Einladung, links ein
+Thema zu wählen, auch nach dem Herausfiltern einer Auswahl. Erst das
+ausdrückliche Öffnen aktiviert den Bereich Hilfe oder Impressum, der die
+gesamte Seitenbreite füllt und Themenliste, Filter, Themendetails und
+Lerncheck-Starts nicht rendert. Sein Zurück-Knopf stellt Auswahl, Filter und
+die beiden Scrollpositionen der verlassenen Stelle wieder her.
 Bei einem Bereichswechsel aus Projekten schließt das Studio über die von App
 übergebene Aktion zuerst einen etwaigen Themenbesuch, dann die Projektansicht.
 Die Projektvertikale steuert weiterhin den direkten Rückweg.
 Für Checks liefert App explizit
 `learningCheck: { status: "closed" } | { status: "open"; onExit: () => void }`;
 fehlend bedeutet geschlossen. Bei offenem Check zeigt Browser-Zurück in jeder
-Breite die Liste und ruft `onExit` auf. Einzelne Fragen erzeugen keine
+Breite die Liste und ruft `onExit` auf. In Hilfe und Impressum löst
+Browser-Zurück in jeder Breite dasselbe aus wie der sichtbare Zurück-Knopf.
+Tabwechsel erzeugen keine Verlaufseinträge. Einzelne Fragen erzeugen keine
 Verlaufseinträge, Browser-Vorwärts bleibt nativ.
 
 ## Bestehende Vertikale: Hilfe
 
-Hilfe besitzt die Einführung zu Symbolen, Alltagsankern, Listenumschaltung,
-Schnellfilter und Pfadfilter. Öffentlich: präsentierendes `TopicHelp` ohne
+Hilfe besitzt den Hilfetext: zuerst die Symbole, die mehrfach auftauchen, dann
+je ein Abschnitt zu Themenübersicht, Projekten und Architektur-Abenteuer. Er
+beschreibt fremde Bereiche nur und importiert keine fremde Vertikale.
+Öffentlich: präsentierendes `TopicHelp` ohne
 Themen-Daten/Rückrufvertrag. App importiert über `index.ts` und übergibt JSX an Themen;
 Ansicht und Rückweg liegen bei Themen.
 Tests: `tests/verticals/help/`, `e2e/verticals/help/`.

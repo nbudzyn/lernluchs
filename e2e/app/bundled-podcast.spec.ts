@@ -119,8 +119,7 @@ test("plays a release source while navigating and offers the same audio as a dow
   await expect(player).toBeVisible();
   await expect(player).toHaveJSProperty("paused", false);
 
-  if (isMobile)
-    await page.getByRole("button", { name: "Zur Themenliste" }).click();
+  await page.getByRole("button", { name: "Zur Themenübersicht" }).click();
   await page
     .getByRole("button", {
       name: "Lerncheck starten: Mensch und KI: Verantwortung bleibt menschlich",

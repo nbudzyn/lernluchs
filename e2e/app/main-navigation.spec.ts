@@ -28,9 +28,10 @@ test("keeps one current area through keyboard, project and history transitions",
   await expect(page.getByRole("region", { name: "Impressum" })).toBeVisible();
   await active.press("ArrowLeft");
   await expect(active).toHaveText("Hilfe");
+  await expect(page.getByRole("region", { name: "Hilfe" })).toBeVisible();
   await expect(
-    page.getByRole("region", { name: "Hilfe zu Themen" }),
-  ).toBeVisible();
+    page.getByRole("textbox", { name: "Schnellfilter" }),
+  ).toHaveCount(0);
   await active.press("Home");
   await expect(active).toHaveText("Themenübersicht");
   await expect(
@@ -71,9 +72,7 @@ test("keeps one current area through keyboard, project and history transitions",
   await expect(active).toHaveText("Architektur-Abenteuer");
   await button("Hilfe öffnen").click();
   await expect(active).toHaveText("Hilfe");
-  await expect(
-    page.getByRole("region", { name: "Hilfe zu Themen" }),
-  ).toBeVisible();
+  await expect(page.getByRole("region", { name: "Hilfe" })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize()!.width);

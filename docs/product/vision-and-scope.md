@@ -38,9 +38,12 @@ bewusste Vollauswahl bleibt erhalten. Reihenfolge entspricht „Gefiltert nach�
 Umschalt+Enter fügt eine neue Zeile ein. Ladefehler oder zu langsame Inferenz
 lassen die übrigen Filter nutzbar; Abbruch und erneuter Versuch sind möglich.
 
-Ausgefiltertes ausgewähltes Thema schließt, rechts erscheint Hilfe.
+Ausgefiltertes ausgewähltes Thema schließt; rechts steht wieder die Einladung,
+links ein Thema zu wählen, mit Hinweis auf das vorher geöffnete Thema.
 Escape schließt zuerst die Pfadauswahl und fokussiert deren Einstieg; sonst leert
-es im Suchfeld nur den Suchtext. Hilfe-Einstieg schließt das Thema und erhält Filter.
+es im Suchfeld nur den Suchtext. Hilfe und Impressum öffnen als eigene Bereiche
+über die gesamte Seitenbreite, ohne Liste, Filter und Themendetails; ihr
+Rückweg stellt offenes Thema, Filter und beide Scrollpositionen wieder her.
 Hover hinterlegt die Themenzeile; ohne Hover bleibt beim offenen Thema nur der
 Textbereich hinterlegt. Pfadsymbole haben keine dauerhafte Filterhinterlegung;
 Tastaturfokus bleibt sichtbar, Touch erzeugt kein dauerhaftes Hover.

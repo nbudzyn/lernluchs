@@ -366,6 +366,9 @@ test("returns to the story with browser Back after choosing and after opening a 
   const activeArea = page
     .getByRole("group", { name: "Lernbereiche" })
     .getByRole("button", { pressed: true });
+  const topicsTab = page
+    .getByRole("group", { name: "Lernbereiche" })
+    .getByRole("button", { name: "Themenübersicht" });
   await expect(activeArea).toHaveText("Themenübersicht");
   await activeArea.click();
   if (isMobile)
@@ -375,7 +378,7 @@ test("returns to the story with browser Back after choosing and after opening a 
     await expect(
       page.getByRole("button", { name: "Zur Geschichte" }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Themenübersicht" }).click();
+    await topicsTab.click();
   }
   await expect(
     page.getByRole("button", { name: "Zur Geschichte" }),

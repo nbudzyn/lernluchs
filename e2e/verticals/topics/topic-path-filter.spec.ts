@@ -219,13 +219,15 @@ test("distinguishes row hover, selected topic text and active path filters", asy
         await assert(row).toHaveCSS("background-color", transparent);
         await assert(icon).toHaveCSS("background-color", transparent);
         await page.getByRole("button", { name: "Hilfe öffnen" }).click();
-        if (narrow)
-          await page.getByRole("button", { name: "Zur Themenliste" }).click();
+        await page.getByRole("button", { name: "Zur Themenübersicht" }).click();
+        // Der Rückweg aus dem Informationsbereich behält das gewählte Thema.
+        await assert(text).not.toHaveCSS("background-color", transparent);
         await page.getByRole("button", { name: "Filter aufheben" }).click();
         await page.mouse.move(0, 0);
-        await assert(text).toHaveCSS("background-color", transparent);
+        await assert(icon).toHaveAttribute("aria-pressed", "false");
         await assert(icon).toHaveCSS("background-color", transparent);
         await assert(row).toHaveCSS("background-color", transparent);
+        await assert(text).not.toHaveCSS("background-color", transparent);
       });
     }
   }

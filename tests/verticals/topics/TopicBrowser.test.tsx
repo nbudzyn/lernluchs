@@ -9,6 +9,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ComponentProps } from "react";
+import { ContextualReturnProvider } from "../../../src/shared/contextualReturn";
 import { TopicBrowser as TopicBrowserView } from "../../../src/verticals/topics/TopicBrowser";
 import { topics } from "../../../src/verticals/topics/topics";
 
@@ -30,7 +31,7 @@ function TopicBrowser(
         </>
       )}
       supplementaryViews={{
-        help: <section aria-label="Hilfe zu Themen">Help fixture</section>,
+        help: <section aria-label="Hilfe">Help fixture</section>,
         imprint: <section aria-label="Impressum">Imprint fixture</section>,
       }}
       {...props}
@@ -46,6 +47,8 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   localStorage.clear();
+  // Every case starts without a saved Back entry of an earlier case.
+  window.history.replaceState(null, "");
 });
 
 function filterSummary() {
@@ -164,7 +167,7 @@ describe("TopicBrowser", () => {
       false,
     );
   });
-  it("renders supplied supplementary content without owning its implementation", () => {
+  it("renders supplied information pages only when opened and without owning them", () => {
     render(
       <TopicBrowser
         supplementaryViews={{
@@ -175,7 +178,15 @@ describe("TopicBrowser", () => {
         }}
       />,
     );
+    expect(screen.queryByRole("region", { name: "Injected help" })).toBeNull();
+    expect(
+      screen.queryByRole("region", { name: "Injected imprint" }),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Hilfe öffnen" }));
     expect(screen.getByRole("region", { name: "Injected help" })).toBeTruthy();
+    expect(
+      screen.queryByRole("region", { name: "Injected imprint" }),
+    ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Impressum öffnen" }));
     expect(
       screen.getByRole("region", { name: "Injected imprint" }),
@@ -370,34 +381,116 @@ describe("TopicBrowser", () => {
     expect(screen.getByText("1 / 1 Themen")).toBeTruthy();
   });
 
-  it("shows the guidance before selection and opens supplementary views from the list", () => {
+  it("keeps information pages out of the topic overview and invites a choice", () => {
     render(<TopicBrowser />);
+    expect(screen.queryByRole("region", { name: "Hilfe" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Impressum" })).toBeNull();
     expect(
-      screen.getByRole("region", { name: "Hilfe zu Themen" }),
+      screen.getByText(
+        "Wähle links ein Thema aus, um mehr darüber zu erfahren.",
+      ),
     ).toBeTruthy();
+  });
+
+  it("invites a new choice after a filter removes the selected topic", () => {
+    const title = topicTitle("human-ai-responsibility");
+    render(<TopicBrowser />);
+    fireEvent.click(screen.getByRole("button", { name: title }));
+    expect(screen.getByRole("article", { name: title })).toBeTruthy();
+    fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {
+      target: { value: "Kein Thema enthält diesen Text" },
+    });
+    expect(screen.queryByRole("article")).toBeNull();
+    expect(
+      screen.getByText(
+        "Wähle links ein Thema aus, um mehr darüber zu erfahren.",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        `Das vorher geöffnete Thema „${title}“ passt nicht mehr zum Filter.`,
+      ),
+    ).toBeTruthy();
+  });
+
+  it("opens information pages without list or filter and returns to the same place", () => {
+    const title = topicTitle("human-ai-responsibility");
+    render(<TopicBrowser />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: `Lernpfade von ${title} filtern`,
+      }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: title }));
+    expect(screen.getByRole("article", { name: title })).toBeTruthy();
     for (const [button, region] of [
-      ["Hilfe öffnen", "Hilfe zu Themen"],
+      ["Hilfe öffnen", "Hilfe"],
       ["Impressum öffnen", "Impressum"],
     ]) {
       fireEvent.click(screen.getByRole("button", { name: button }));
       expect(screen.getByRole("region", { name: region }), button).toBeTruthy();
-      fireEvent.click(screen.getByRole("button", { name: "Zur Themenliste" }));
+      expect(
+        screen.queryByRole("navigation", { name: "Themen" }),
+        button,
+      ).toBeNull();
+      expect(
+        screen.queryByRole("textbox", { name: "Schnellfilter" }),
+        button,
+      ).toBeNull();
+      expect(screen.queryByRole("article"), button).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "Zur Themenliste" }),
+        button,
+      ).toBeNull();
       fireEvent.click(
-        screen.getByRole("button", {
-          name: topicTitle("human-ai-responsibility"),
-        }),
+        screen.getByRole("button", { name: "Zur Themenübersicht" }),
       );
       expect(
-        screen.getByRole("article", {
-          name: topicTitle("human-ai-responsibility"),
-        }),
+        screen
+          .getByRole("button", { name: `Lernpfade von ${title} filtern` })
+          .getAttribute("aria-pressed"),
         button,
-      ).toBeTruthy();
+      ).toBe("true");
+      expect(screen.getByRole("article", { name: title }), button).toBeTruthy();
+    }
+    cleanup();
+    window.history.replaceState(null, "");
+  });
+
+  it("opens a requested topic even when an information page was open before", () => {
+    const id = "human-ai-responsibility";
+    const title = topicTitle(id);
+    const view = render(<TopicBrowser />);
+    fireEvent.click(screen.getByRole("button", { name: "Hilfe öffnen" }));
+    expect(screen.getByRole("region", { name: "Hilfe" })).toBeTruthy();
+    view.rerender(<TopicBrowser requestedTopic={{ id, request: 1 }} />);
+    expect(screen.queryByRole("region", { name: "Hilfe" })).toBeNull();
+    expect(screen.getByRole("article", { name: title })).toBeTruthy();
+  });
+
+  it("returns an information page into the surrounding story instead of the topic overview", () => {
+    const returnTo = vi.fn();
+    render(
+      <ContextualReturnProvider value={{ label: "Zur Geschichte", returnTo }}>
+        <TopicBrowser />
+      </ContextualReturnProvider>,
+    );
+    for (const [button, region, calls] of [
+      ["Hilfe öffnen", "Hilfe", 1],
+      ["Impressum öffnen", "Impressum", 2],
+    ] as const) {
       fireEvent.click(screen.getByRole("button", { name: button }));
-      expect(screen.queryByRole("article"), button).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "Zur Themenübersicht" }),
+        button,
+      ).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Zur Geschichte" }));
+      expect(returnTo, button).toHaveBeenCalledTimes(calls);
+      expect(
+        screen.queryByRole("navigation", { name: "Themen" }),
+        button,
+      ).toBeNull();
       expect(screen.getByRole("region", { name: region }), button).toBeTruthy();
-      fireEvent.click(screen.getByRole("button", { name: "Zur Themenliste" }));
-      expect(screen.queryByRole("article"), button).toBeNull();
     }
   });
 
@@ -1494,7 +1587,7 @@ describe("Schnellfilter", () => {
     ).toBeNull();
   });
 
-  it("keeps matching details, replaces excluded details with help, and does not reopen them", () => {
+  it("keeps matching details, replaces excluded details with the invitation, and does not reopen them", () => {
     render(<TopicBrowser items={items} paths={[]} />);
     fireEvent.click(screen.getByRole("button", { name: "Thema 1" }));
     search("zept d");
@@ -1502,8 +1595,16 @@ describe("Schnellfilter", () => {
     search("Thema 4");
     expect(screen.queryByRole("article")).toBeNull();
     expect(
-      screen.getByRole("region", { name: "Hilfe zu Themen" }),
+      screen.getByText(
+        "Wähle links ein Thema aus, um mehr darüber zu erfahren.",
+      ),
     ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Das vorher geöffnete Thema „Thema 1“ passt nicht mehr zum Filter.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Hilfe" })).toBeNull();
     search("");
     expect(screen.queryByRole("article")).toBeNull();
   });

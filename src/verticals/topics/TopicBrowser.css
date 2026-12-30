@@ -627,8 +627,57 @@
   cursor: pointer;
 }
 
+/* Die Themenübersicht lädt zur Wahl ein, ohne Hilfs- oder Impressumsinhalte. */
+.topic-detail-empty {
+  padding-top: 0.3rem;
+}
+
+.topic-detail-empty-text {
+  max-width: 47rem;
+  margin: 0;
+  color: var(--muted-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1875rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.topic-detail-empty-hint {
+  max-width: 47rem;
+  margin: 0.75rem 0 0;
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Hilfe und Impressum: eigener Bereich über die gesamte Seitenbreite. */
+.topic-browser-information {
+  display: block;
+  padding: clamp(1.25rem, 2.8vw, 2.5rem) var(--page-gutter);
+}
+
+.topic-browser-supplementary {
+  max-width: 47rem;
+}
+
 .topic-back-button {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topic-back-button::before {
+  content: "←";
+  margin-right: 0.5rem;
+  font-size: 1.15rem;
 }
 
 @media (max-width: 799px) {
@@ -641,14 +690,17 @@
     padding: 1.25rem var(--page-gutter) 2rem;
   }
 
+  .topic-browser-information {
+    padding: 1.25rem var(--page-gutter) 2rem;
+  }
+
   .topic-browser-list {
     border: 0;
   }
 
-  .topic-browser[data-mobile-view="list"] .topic-browser-detail,
-  .topic-browser[data-mobile-view="topic"] .topic-browser-list,
-  .topic-browser[data-mobile-view="help"] .topic-browser-list,
-  .topic-browser[data-mobile-view="imprint"] .topic-browser-list {
+  /* Mobil bleibt die Liste ohne leere Detailseite die einzige Ansicht. */
+  .topic-browser[data-topic-view="list"] .topic-browser-detail,
+  .topic-browser[data-topic-view="topic"] .topic-browser-list {
     display: none;
   }
 
@@ -656,26 +708,6 @@
     position: static;
     max-height: none;
     overflow: visible;
-  }
-
-  .topic-back-button {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin: 0 0 1.5rem;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--accent);
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .topic-back-button::before {
-    content: "←";
-    margin-right: 0.5rem;
-    font-size: 1.15rem;
   }
 }
 

@@ -7,24 +7,6 @@ Für alle Teile von „GUI vereinfachen“ die GUI-Entwürfe von einem Subagente
 erstellen lassen und vor der jeweiligen Umsetzung zeigen. Bedienfolgen auch
 explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
 
-## GUI vereinfachen – Themenübersicht und Informationsseiten trennen
-
-Themen und Hilfe sind die beiden betroffenen Vertikalen. Hilfe und Impressum
-öffnen sich über ihre eigenen Tabs auf der gesamten Seitenbreite, auch auf
-dem Desktop. In beiden Ansichten sind weder Themenliste noch Filter oder
-Themendetails zu sehen. Die Themenübersicht zeigt keine Hilfe- oder
-Impressumsinhalte. Rechts neben der Liste steht das ausgewählte Thema oder,
-ohne Auswahl, eine freundliche Einladung wie „Wähle links ein Thema aus,
-um mehr darüber zu erfahren.“ Das gilt auch nach dem Herausfiltern einer
-Auswahl. Mobil bleibt die Liste ohne leere Detailseite direkt nutzbar.
-
-Hilfe erklärt die neue Navigation, Projekte samt Praxiszielen und die Bedienung
-angefangener und abgeschlossener Architektur-Abenteuer anhand der aktuellen UI.
-Auf Desktop und Mobil Tabwechsel, Browser-Zurück und -Vorwärts, Filtererhalt
-und den Rückweg zur Geschichte prüfen. Die aktive Markierung muss zur
-sichtbaren Seite passen. Die bisherige Erwartung der Hilfe neben der Liste
-in Tests und Dokumentation ersetzen.
-
 ## GUI vereinfachen – Projekte ausrichten, Rückwege klären und Repository verlinken
 
 Projekte und Impressum sind die beiden betroffenen Vertikalen. Projektübersicht,

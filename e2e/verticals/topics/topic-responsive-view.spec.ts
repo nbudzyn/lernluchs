@@ -4,9 +4,10 @@ import { expect, test } from "@playwright/test";
 const firstTitle = topicTitle("human-ai-responsibility");
 const otherTitle = topicTitle("spec-driven-development-openspec");
 const supplementaryViews = [
-  { button: "Hilfe öffnen", region: "Hilfe zu Themen" },
+  { button: "Hilfe öffnen", region: "Hilfe" },
   { button: "Impressum öffnen", region: "Impressum" },
 ];
+const invitation = "Wähle links ein Thema aus, um mehr darüber zu erfahren.";
 
 test("editorial topic design adapts to color scheme and mobile touch", async ({
   page,
@@ -98,15 +99,16 @@ test("wide view restores the same filter, scroll and independent detail after a 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   const list = page.getByRole("navigation", { name: "Themen" });
-  const guidance = page.getByRole("region", { name: "Hilfe zu Themen" });
-  await expect(guidance).toBeVisible();
+  await expect(page.getByRole("region", { name: "Hilfe" })).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Hilfe öffnen" }),
   ).toBeVisible();
+  const invitationText = page.getByText(invitation);
+  await expect(invitationText).toBeVisible();
+  const detailBox = await page.locator(".topic-browser-detail").boundingBox();
   const listBox = await list.boundingBox();
-  const helpBox = await guidance.boundingBox();
   expect(
-    listBox && helpBox && listBox.x + listBox.width <= helpBox.x,
+    listBox && detailBox && listBox.x + listBox.width <= detailBox.x,
   ).toBeTruthy();
 
   await page
@@ -120,7 +122,8 @@ test("wide view restores the same filter, scroll and independent detail after a 
       .click();
   }
   await page.getByRole("button", { name: "Zur Themenliste" }).click();
-  await expect(guidance).toBeVisible();
+  await expect(invitationText).toBeVisible();
+  await expect(page.getByRole("region", { name: "Hilfe" })).toHaveCount(0);
 
   const filter = page.getByRole("button", {
     name: `Lernpfade von ${firstTitle} filtern`,
@@ -156,7 +159,7 @@ test("wide view restores the same filter, scroll and independent detail after a 
   ).toBe(true);
 });
 
-test("wide list opens supplementary views while clearing the topic and retaining filters", async ({
+test("wide information pages fill the page and return to topic and filters", async ({
   page,
 }) => {
   for (const view of supplementaryViews) {
@@ -174,7 +177,7 @@ test("wide list opens supplementary views while clearing the topic and retaining
       const edges = await page.evaluate(() => {
         const title = document.querySelector("h1")!;
         const heading = document.querySelector(".topic-list-header")!;
-        const help = document.querySelector(".topic-browser-supplementary")!;
+        const empty = document.querySelector(".topic-detail-empty")!;
         return {
           title:
             title.getBoundingClientRect().left +
@@ -182,7 +185,7 @@ test("wide list opens supplementary views while clearing the topic and retaining
           list: heading.getBoundingClientRect().left,
           right:
             document.documentElement.clientWidth -
-            help.getBoundingClientRect().right,
+            empty.getBoundingClientRect().right,
         };
       });
       expect(edges.title).toBeGreaterThan(0);
@@ -201,26 +204,64 @@ test("wide list opens supplementary views while clearing the topic and retaining
       await expect(
         page.getByRole("article", { name: firstTitle }),
       ).toBeVisible();
-      const help = page.getByRole("button", { name: view.button });
-      await expect(help).toBeVisible();
+      const open = page.getByRole("button", { name: view.button });
+      await expect(open).toBeVisible();
       await expect(
         page
           .getByRole("group", { name: "Lernbereiche" })
           .getByRole("button", { name: view.button }),
       ).toBeVisible();
-      await help.click();
-      await expect(page.getByRole("article")).toHaveCount(0);
+      await open.click();
       await expect(
         page.getByRole("region", { name: view.region }),
+      ).toBeVisible();
+      const information = await page
+        .locator(".topic-browser-information")
+        .boundingBox();
+      const pane = await page.evaluate(() => {
+        const box = document
+          .querySelector(".topic-browser-supplementary")!
+          .getBoundingClientRect();
+        return { left: box.left, width: box.width };
+      });
+      expect(information?.x).toBe(0);
+      expect(information?.width).toBe(viewport);
+      expect(pane.left).toBeCloseTo(edges.title, 0);
+      // Das Lesemaß füllt die Seite bis zu seiner Obergrenze von 47 rem.
+      expect(Math.abs(pane.width - 47 * 16)).toBeLessThan(1);
+      // Von der Themenübersicht bleibt in diesen Bereichen nichts im Baum.
+      await expect(
+        page.getByRole("navigation", { name: "Themen" }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("textbox", { name: "Schnellfilter" }),
+      ).toHaveCount(0);
+      await expect(page.getByRole("article")).toHaveCount(0);
+      await expect(
+        page.getByRole("button", { name: /^Lerncheck starten:/ }),
+      ).toHaveCount(0);
+      await page.getByRole("button", { name: "Zur Themenübersicht" }).click();
+      await expect(
+        page.getByRole("article", { name: firstTitle }),
       ).toBeVisible();
       await expect(icon).toHaveAttribute("aria-pressed", "true");
       await expect(
         page.getByRole("textbox", { name: "Schnellfilter" }),
       ).toHaveValue("Verantwortung");
       await page.setViewportSize({ width: 390, height: 740 });
+      await expect(
+        page.getByRole("article", { name: firstTitle }),
+      ).toBeVisible();
       await page.getByRole("button", { name: "Zur Themenliste" }).click();
+      await expect(
+        page.getByRole("navigation", { name: "Themen" }),
+      ).toBeVisible();
       await page.setViewportSize({ width: 1920, height: 1080 });
-      await expect(page.getByRole("article")).toHaveCount(0);
+      // Die Liste war in der Themenansicht nur zugedeckt, das Thema bleibt gewählt.
+      await expect(
+        page.getByRole("article", { name: firstTitle }),
+      ).toBeVisible();
+      await expect(page.getByText(invitation)).toHaveCount(0);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(1920);
@@ -253,7 +294,9 @@ test("mobile supplementary views and topics return to the list at its former pos
           page.getByRole("button", { name: /^Lerncheck starten:/ }),
         ).toHaveCount(0);
         if (returnMode === "button") {
-          await page.getByRole("button", { name: "Zur Themenliste" }).click();
+          await page
+            .getByRole("button", { name: "Zur Themenübersicht" })
+            .click();
         } else {
           await page.goBack();
         }

@@ -11,6 +11,27 @@
   line-height: 1.2;
 }
 
+.topic-help-lead {
+  max-width: 47rem;
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.topic-help-content section {
+  margin-top: 2.25rem;
+}
+
+.topic-help-content h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
 .topic-help-content ul {
   list-style: none;
   margin: 1.5rem 0 0;

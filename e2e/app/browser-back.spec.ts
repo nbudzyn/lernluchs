@@ -35,7 +35,7 @@ async function enterFromPreviousPage(page: Page, baseURL: string) {
   await expect(page.getByRole("navigation", { name: "Themen" })).toBeVisible();
 }
 
-test("browser back returns narrow details to the list, then leaves the app", async ({
+test("browser back returns every opened view to its place, then leaves the app", async ({
   page,
   baseURL,
 }) => {
@@ -45,6 +45,7 @@ test("browser back returns narrow details to the list, then leaves the app", asy
     ...supplementaryViews.flatMap(({ name, button }) => [
       { name: `narrow ${name}`, widths: [390], help: true, button },
       { name: `${name} below breakpoint`, widths: [799], help: true, button },
+      { name: `wide ${name}`, widths: [1280], help: true, button },
       {
         name: `${name} resized wide and narrow`,
         widths: [390, 1280, 390],
@@ -121,7 +122,7 @@ test("browser back returns narrow details to the list, then leaves the app", asy
         page.getByRole("textbox", { name: "Schnellfilter" }),
       ).toHaveValue("KI");
       await expect(page).toHaveURL(appUrl);
-      if (scenario.widths[0] < 800) {
+      if (scenario.widths[0] < 800 || "button" in scenario) {
         await expect
           .poll(() => page.evaluate(() => window.scrollY))
           .toBe(listScroll);
@@ -175,7 +176,12 @@ test("list back leaves after repeated returns, native forward or reload without 
             if (returnMode === "button") {
               await page
                 .getByRole("button", {
-                  name: view === "check" ? "Abbrechen" : "Zur Themenliste",
+                  name:
+                    view === "check"
+                      ? "Abbrechen"
+                      : view === "topic"
+                        ? "Zur Themenliste"
+                        : "Zur Themenübersicht",
                 })
                 .click();
             } else if (returnMode === "reload") {
@@ -225,30 +231,14 @@ test("browser back leaves wide details immediately, including after resize", asy
       help: false,
       returnedToList: true,
     },
-    { name: "initial wide help", widths: [1280], help: true },
-    ...supplementaryViews.flatMap(({ name, button }) => [
-      { name: `explicit wide ${name}`, widths: [1280], help: true, button },
-      { name: `${name} at breakpoint`, widths: [800], help: true, button },
-      {
-        name: `narrow ${name} resized wide`,
-        widths: [390, 1280],
-        help: true,
-        button,
-      },
-    ]),
+    // Die Informationsbereiche führen in jeder Breite zurück; ihre Szenarien
+    // stehen im ersten Fall, weil Browser-Zurück dort den sichtbaren Knopf auslöst.
     { name: "narrow topic resized wide", widths: [390, 1280], help: false },
   ]) {
     await collectScenarioFailures(failures, scenario.name, async () => {
       await page.setViewportSize({ width: scenario.widths[0], height: 740 });
       await enterFromPreviousPage(page, baseURL!);
-      if ("button" in scenario || !scenario.help || scenario.widths[0] < 800) {
-        await page
-          .getByRole("button", {
-            name: "button" in scenario ? scenario.button : topicTitle,
-            exact: true,
-          })
-          .click();
-      }
+      await page.getByRole("button", { name: topicTitle, exact: true }).click();
       if ("returnedToList" in scenario) {
         await page.goBack();
         await expect(

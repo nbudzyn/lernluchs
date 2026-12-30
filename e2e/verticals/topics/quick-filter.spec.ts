@@ -18,12 +18,14 @@ test("filters immediately, closes excluded details, and resets search and path t
   await expect(list.locator("li")).toHaveCount(0);
   await expect(page.getByRole("article")).toHaveCount(0);
   await expect(page.getByRole("status")).toHaveText("Keine Themen gefunden.");
-  if (mobile) await page.getByRole("button", { name: "Hilfe öffnen" }).click();
-  await expect(
-    page.getByRole("region", { name: "Hilfe zu Themen" }),
-  ).toBeVisible();
-  if (mobile)
-    await page.getByRole("button", { name: "Zur Themenliste" }).click();
+  // Hilfe ist ein eigener Bereich, nicht der Rand der Themenübersicht.
+  await expect(page.getByRole("region", { name: "Hilfe" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Hilfe öffnen" }).click();
+  await expect(page.getByRole("region", { name: "Hilfe" })).toBeVisible();
+  await expect(page.getByRole("article")).toHaveCount(0);
+  await expect(search).toHaveCount(0);
+  await page.getByRole("button", { name: "Zur Themenübersicht" }).click();
+  await expect(search).toHaveValue("unerreichbarer Suchbegriff");
   await search.fill("");
   await expect(list.locator("li")).toHaveCount(topics.items.length);
   await expect(page.getByRole("article")).toHaveCount(0);

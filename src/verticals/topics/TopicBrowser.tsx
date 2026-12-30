@@ -32,6 +32,7 @@ import { RelevanceIndicator, RelevanceLegend } from "./RelevanceIndicator";
 import { FocusChoices, useFocusFilter } from "./PracticeFocus";
 import { PracticeGoals, PracticeGoalIndicator } from "./PracticeGoals";
 import type { PracticeGoalCompletion } from "./PracticeGoals";
+import { useContextualReturn } from "../../shared/contextualReturn";
 
 type PlayPodcast = (title: string, url: string) => void;
 
@@ -242,6 +243,22 @@ const sourceCompletionLabels = {
   video: "Gesehen",
 };
 
+// Ein umgebender Bereich darf den Rückweg übernehmen: in einer Geschichte führt
+// der Rückweg aus einem Informationsbereich in die Geschichte, nicht in die
+// Themenübersicht.
+function InformationBackButton({ onReturn }: { onReturn: () => void }) {
+  const contextual = useContextualReturn();
+  return (
+    <button
+      className="topic-back-button"
+      type="button"
+      onClick={contextual ? contextual.returnTo : onReturn}
+    >
+      {contextual?.label ?? "Zur Themenübersicht"}
+    </button>
+  );
+}
+
 export function TopicBrowser({
   items = topics.items,
   paths = topics.paths ?? [],
@@ -373,9 +390,14 @@ export function TopicBrowser({
       setViewPreferenceNotSaved(true);
     }
   }
-  const [mobileView, setMobileView] = useState<
-    "list" | "topic" | "help" | "imprint"
-  >("list");
+  const [area, setArea] = useState<"topics" | "help" | "imprint">("topics");
+  const [topicView, setTopicView] = useState<"list" | "topic">("list");
+  const [filteredOutTitle, setFilteredOutTitle] = useState<string | null>(null);
+  const informationReturn = useRef({ window: 0, detail: 0 });
+  // Der Einsatz des gelöschten Zurück-Eintrags meldet sich erst, nachdem die
+  // Ansicht schon gewechselt hat; gemerkt wird, welche Stelle er anfährt.
+  const returnedFromInformation = useRef(false);
+  const detailColumn = useRef<HTMLDivElement>(null);
   const listScrollY = useRef(0);
   const checkScrollY = useRef(0);
   const checkOpen = useRef(false);
@@ -427,10 +449,13 @@ export function TopicBrowser({
   );
   useLayoutEffect(() => {
     if (selectedId && !visibleItems.some((item) => item.id === selectedId)) {
+      setFilteredOutTitle(
+        items.find((item) => item.id === selectedId)?.title ?? null,
+      );
       setSelectedId(null);
-      setMobileView("list");
+      setTopicView("list");
     }
-  }, [selectedId, visibleItems]);
+  }, [selectedId, visibleItems, items]);
   const sortedPaths = orderedPaths.filter((path) => activePaths.includes(path));
   const handledTopicRequest = useRef<object | undefined>(undefined);
   const requestedHeading = useRef<HTMLHeadingElement>(null);
@@ -446,8 +471,12 @@ export function TopicBrowser({
     aiFilter.clear();
     setAiPickerOpen(false);
     setPathPickerOpen(false);
+    // Ein angerufenes Thema ist kein Informationsbereich, auch wenn vorher einer
+    // offen war – sonst bleibt dessen Ansicht stehen.
+    setArea("topics");
     setSelectedId(requestedTopic.id);
-    setMobileView("topic");
+    setFilteredOutTitle(null);
+    setTopicView("topic");
   }, [requestedTopic, items, changePathFilter, aiFilter.clear, changeFocus]);
   useLayoutEffect(() => {
     if (!requestedTopic || selectedId !== requestedTopic.id) return;
@@ -561,48 +590,79 @@ export function TopicBrowser({
     setQuickFilter(value);
   }
   const selectedItem = visibleItems.find((item) => item.id === selectedId);
-  const supplementaryView = mobileView === "help" || mobileView === "imprint";
+  const informationPage = area !== "topics";
   useLayoutEffect(() => {
     const narrow = window.matchMedia?.("(max-width: 799px)");
-    if (!narrow || !selectedItem || mobileView !== "list") return;
+    if (!narrow || !selectedItem || topicView !== "list") return;
 
     function showWideSelection(event?: MediaQueryListEvent) {
       if (!(event?.matches ?? narrow?.matches)) {
         // The selected topic is visible again on the right. Retain that detail
         // view and its Back entry when the window is subsequently narrowed.
-        setMobileView("topic");
+        setTopicView("topic");
       }
     }
 
     narrow.addEventListener("change", showWideSelection);
     showWideSelection();
     return () => narrow.removeEventListener("change", showWideSelection);
-  }, [selectedItem, mobileView]);
+  }, [selectedItem, topicView]);
 
-  function openMobileView(view: "topic" | "help" | "imprint") {
+  function openTopicDetail() {
     if (window.matchMedia?.("(max-width: 799px)").matches) {
       listScrollY.current = window.scrollY;
       window.scrollTo(0, 0);
     }
-    setMobileView(view);
+    returnedFromInformation.current = false;
+    setFilteredOutTitle(null);
+    setTopicView("topic");
   }
 
-  function openSupplementaryView(view: "help" | "imprint") {
-    setSelectedId(null);
-    if (mobileView === "list") openMobileView(view);
-    else setMobileView(view);
+  function openInformationPage(view: "help" | "imprint") {
+    if (!informationPage)
+      informationReturn.current = {
+        window: window.scrollY,
+        detail: detailColumn.current?.scrollTop ?? 0,
+      };
+    returnedFromInformation.current = false;
+    setArea(view);
   }
 
-  function returnToList() {
-    setMobileView("list");
+  // The learner returns to the very place left behind, not to a fresh list.
+  function returnToInformationPlace() {
+    const restored = informationReturn.current;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, restored.window);
+      if (detailColumn.current)
+        detailColumn.current.scrollTop = restored.detail;
+    });
+  }
+
+  function returnToTopics() {
+    returnedFromInformation.current = true;
+    setArea("topics");
+    returnToInformationPlace();
+  }
+
+  function returnToTopicList() {
+    setTopicView("list");
     if (window.matchMedia?.("(max-width: 799px)").matches) {
       requestAnimationFrame(() => window.scrollTo(0, listScrollY.current));
     }
   }
+  useLayoutEffect(() => {
+    // Ein Informationsbereich beginnt oben; die verlassene Stelle wartet auf
+    // den Rückweg.
+    if (informationPage) window.scrollTo(0, 0);
+  }, [informationPage]);
   useBrowserBack(
-    mobileView !== "list",
+    informationPage || topicView === "topic",
     () => {
-      returnToList();
+      if (informationPage) returnToTopics();
+      // Der Einsatz des gelöschten Zurück-Eintrags meldet sich erst nach dem
+      // eigenen Rückweg und muss dessen Stelle erneut anfahren.
+      else if (returnedFromInformation.current) returnToInformationPlace();
+      else returnToTopicList();
       if (learningCheck.status === "open") {
         learningCheck.onExit();
         if (!window.matchMedia?.("(max-width: 799px)").matches) {
@@ -611,7 +671,7 @@ export function TopicBrowser({
         }
       }
     },
-    isLearningCheckOpen,
+    isLearningCheckOpen || informationPage,
     browserNavigationEnabled,
   );
   const topicSections = selectedItem
@@ -650,8 +710,8 @@ export function TopicBrowser({
       ]
     : [];
 
-  const content = (
-    <div className="topic-browser" data-mobile-view={mobileView}>
+  const topicOverview = (
+    <div className="topic-browser" data-topic-view={topicView}>
       <div className="topic-browser-list">
         <div className="topic-list-header">
           <div>
@@ -962,7 +1022,7 @@ export function TopicBrowser({
                     aria-pressed={item.id === selectedId}
                     onClick={() => {
                       setSelectedId(item.id);
-                      openMobileView("topic");
+                      openTopicDetail();
                     }}
                     type="button"
                   >
@@ -991,6 +1051,7 @@ export function TopicBrowser({
                       title={`Lerncheck starten: ${item.title}`}
                       onClick={() => {
                         listScrollY.current = window.scrollY;
+                        returnedFromInformation.current = false;
                         onStartLearningCheck(item.id, item.title);
                       }}
                     >
@@ -1013,32 +1074,27 @@ export function TopicBrowser({
         </nav>
       </div>
 
-      <div className="topic-browser-detail">
-        {(supplementaryView || !selectedItem) && (
-          <>
-            {supplementaryView && (
-              <button
-                className="topic-back-button"
-                type="button"
-                onClick={returnToList}
-              >
-                Zur Themenliste
-              </button>
+      <div className="topic-browser-detail" ref={detailColumn}>
+        {!selectedItem && (
+          <div className="topic-detail-empty">
+            <p className="topic-detail-empty-text">
+              Wähle links ein Thema aus, um mehr darüber zu erfahren.
+            </p>
+            {filteredOutTitle && (
+              <p className="topic-detail-empty-hint">
+                Das vorher geöffnete Thema „{filteredOutTitle}“ passt nicht mehr
+                zum Filter.
+              </p>
             )}
-            <div className="topic-browser-supplementary">
-              {mobileView === "imprint"
-                ? supplementaryViews.imprint
-                : supplementaryViews.help}
-            </div>
-          </>
+          </div>
         )}
 
-        {selectedItem && !supplementaryView && (
+        {selectedItem && (
           <article aria-labelledby={instance + "topic-title"}>
             <button
               className="topic-back-button"
               type="button"
-              onClick={returnToList}
+              onClick={returnToTopicList}
             >
               Zur Themenliste
             </button>
@@ -1129,12 +1185,24 @@ export function TopicBrowser({
       </div>
     </div>
   );
+  const informationView = (
+    <div className="topic-browser topic-browser-information" data-area={area}>
+      <InformationBackButton onReturn={returnToTopics} />
+      <div className="topic-browser-supplementary">
+        {area === "imprint"
+          ? supplementaryViews.imprint
+          : supplementaryViews.help}
+      </div>
+    </div>
+  );
+  const content = informationPage ? informationView : topicOverview;
   return layout
     ? layout(content, {
-        active: supplementaryView ? mobileView : "topics",
-        show(area) {
-          if (area !== "topics") openSupplementaryView(area);
-          else if (supplementaryView) returnToList();
+        active: area,
+        show(next) {
+          if (next === "topics") {
+            if (informationPage) returnToTopics();
+          } else openInformationPage(next);
         },
       })
     : content;
