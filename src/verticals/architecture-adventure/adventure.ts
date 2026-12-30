@@ -33,6 +33,14 @@ export function visitedChapters(story: Story): readonly Chapter[] {
   return visited;
 }
 
+export function isEnding(chapter: Chapter | undefined): boolean {
+  return !!chapter && !chapter.continuation && chapter.choices.length === 0;
+}
+
+export function completedSteps(count: number): string {
+  return `${count} ${count === 1 ? "Schritt" : "Schritte"}, abgeschlossen`;
+}
+
 export function continueStory(story: Story, chapterId: string): Story | null {
   const current = visitedChapters(story).at(-1);
   if (!current || current.id !== chapterId || !current.continuation)

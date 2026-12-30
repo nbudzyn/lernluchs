@@ -96,6 +96,107 @@ function begin() {
   fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
 }
 describe("reading studio", () => {
+  it("identifies a collapsed selection and never reuses a deleted story's page", () => {
+    localStorage.setItem(
+      "lernluchs.architecture-adventure.v1",
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [
+          {
+            id: "finished",
+            name: "Pilot",
+            decisions: ["clarify-behavior", "keep-small", "evaluate-small"],
+          },
+          { id: "new", name: "Pilot", decisions: [] },
+        ],
+      }),
+    );
+    render(<AdventureStudio {...props} />);
+    const click = (name: string) =>
+      fireEvent.click(screen.getByRole("button", { name }));
+    click("Architektur-Abenteuer");
+    const active = screen.getByText("Am Anfang").closest("button")!;
+    expect(
+      screen.queryByText("Ausgewählt: Pilot (abgeschlossen)"),
+    ).toBeTruthy();
+    click("Löschen");
+    expect(
+      screen.queryByText(/„Pilot“ \(abgeschlossen\) mit allen Entscheidungen/),
+    ).toBeTruthy();
+    click("Behalten");
+    fireEvent.click(active);
+    const deleted = window.history.state;
+    click("Löschen");
+    click("Geschichte endgültig löschen");
+    const reader = within(screen.getByRole("article"));
+    expect(reader.queryByText("4 Schritte, abgeschlossen")).toBeTruthy();
+    click("Vorheriger Schritt");
+    expect(reader.getByText("Schritt 3 von 4")).toBeTruthy();
+    fireEvent(window, new PopStateEvent("popstate", { state: deleted }));
+    expect(reader.queryByText("4 Schritte, abgeschlossen")).toBeTruthy();
+  });
+  it("groups only finished paths and keeps actions bound to the selected story", () => {
+    const decisions = ["clarify-behavior", "keep-small", "evaluate-small"];
+    localStorage.setItem(
+      "lernluchs.architecture-adventure.v1",
+      JSON.stringify({
+        version: 1,
+        treeVersion: 1,
+        stories: [
+          { id: "open", name: "Noch offen", contentVersion: 2, decisions },
+          { id: "one", name: "Erster Weg", decisions },
+          { id: "two", name: "Zweiter Weg", decisions },
+        ],
+      }),
+    );
+    render(<AdventureStudio {...props} />);
+    const click = (name: string) =>
+      fireEvent.click(screen.getByRole("button", { name }));
+    click("Architektur-Abenteuer");
+    const original = window.history.state;
+    const summary = screen.getByText("2 abgeschlossene Abenteuer");
+    const card = summary.closest("details")!;
+    expect(card.open).toBe(false);
+    expect(card.contains(screen.getByText("Noch offen"))).toBe(false);
+    fireEvent.click(summary);
+    click("Erster Weg");
+    const reader = within(screen.getByRole("article"));
+    expect(reader.getByText("4 Schritte, abgeschlossen")).toBeTruthy();
+    click("Vorheriger Schritt");
+    expect(reader.getByText("Schritt 3 von 4")).toBeTruthy();
+    expect(card.contains(screen.getByText("Erster Weg"))).toBe(true);
+    click("Löschen");
+    fireEvent(window, new PopStateEvent("popstate", { state: original }));
+    expect(screen.queryByText("Geschichte endgültig löschen")).toBeNull();
+    click("Zweiter Weg");
+    click("Umbenennen");
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "Archiv" },
+    });
+    click("Namen speichern");
+    expect(
+      within(card).getByRole("button", { name: "Archiv", pressed: true }),
+    ).toBeTruthy();
+    click("Löschen");
+    vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => {
+      throw new Error("full");
+    });
+    click("Geschichte endgültig löschen");
+    expect(screen.getByRole("alert").textContent).toMatch(/nicht gespeichert/);
+    expect(screen.getByText("2 abgeschlossene Abenteuer")).toBeTruthy();
+    click("Behalten");
+    click("Löschen");
+    click("Geschichte endgültig löschen");
+    expect(screen.getByText("1 abgeschlossenes Abenteuer")).toBeTruthy();
+    click("Erster Weg");
+    click("Löschen");
+    click("Geschichte endgültig löschen");
+    expect(screen.queryByText(/abgeschlossene[s]? Abenteuer/)).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Noch offen", pressed: true }),
+    ).toBeTruthy();
+  });
   it("shows the possible total story length without a redundant level label", () => {
     localStorage.setItem(
       "lernluchs.architecture-adventure.v1",

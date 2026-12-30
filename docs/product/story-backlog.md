@@ -7,15 +7,6 @@ Für alle Teile von „GUI vereinfachen“ die GUI-Entwürfe von einem Subagente
 erstellen lassen und vor der jeweiligen Umsetzung zeigen. Bedienfolgen auch
 explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
 
-## GUI vereinfachen – abgeschlossene Abenteuer bündeln
-
-Architektur-Abenteuer zeigt angefangene Geschichten weiter einzeln. Ab der ersten
-abgeschlossenen Geschichte gibt es genau eine aufklappbare Karte „1 abgeschlossenes
-Abenteuer“ bzw. „17 abgeschlossene Abenteuer“ mit tatsächlicher Anzahl.
-Lesen, Umbenennen und Löschen bleiben möglich. Am Ende steht z. B. „12 Schritte,
-abgeschlossen“. Nach Abschluss, Löschen, Abbruch, Speicherfehler und Browserwechsel
-müssen Auswahl, Karte, Anzahl und Lesestand zusammenpassen.
-
 ## GUI vereinfachen – Hauptnavigation
 
 Themen und Architektur-Abenteuer verbinden über App die Bereiche Themenübersicht,

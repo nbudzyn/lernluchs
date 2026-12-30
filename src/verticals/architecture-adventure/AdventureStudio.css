@@ -106,6 +106,7 @@
   margin: 1.25rem 0;
 }
 .adventure-story-list button {
+  box-sizing: border-box;
   width: 100%;
   text-align: left;
   background: transparent;
@@ -124,6 +125,28 @@
   font-size: 0.8rem;
   color: var(--muted-ink);
   margin-top: 0.2rem;
+}
+.adventure-completed {
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--surface);
+}
+.adventure-completed summary {
+  padding: 0.75rem;
+  color: var(--accent);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.adventure-completed .adventure-story-list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.adventure-selected {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  color: var(--muted-ink);
+  font-size: 0.9rem;
 }
 .adventure-library-actions {
   display: flex;

@@ -202,7 +202,11 @@ export function AdventureStudio({
               retired={retired}
               onChoose={choose}
               onContinue={continueReading}
-              page={navigation.page}
+              page={
+                selected.id === navigation.storyId
+                  ? navigation.page
+                  : visitedChapters(selected).length - 1
+              }
               onPageChange={(page) =>
                 navigation.navigate({ storyId: selected.id, page })
               }

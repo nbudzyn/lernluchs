@@ -8,7 +8,7 @@
 | Format, Lint, Typen, Unit, Inhalte, Architektur, Lizenzen, Build | `.\scripts\local.ps1 check` | `npm run check` |
 | Echte KI-Modelltests | [Nur die beiden Modelltests einzeln starten](#lokale-ki-modelltests) | Gesonderter Lauf |
 | Browser | `.\scripts\local.ps1 e2e` für Desktop und Mobil einschließlich KI | Zusätzlich beide KI-Fälle in Firefox |
-| Sicherheit | `osv-scanner scan source --offline -L package-lock.json` mit aktueller lokaler npm-Datenbank | [Scanner und Cache](#technische-ci-ausführung) |
+| Sicherheit | [Lokalen OSV-Nachweis prüfen](#osv-lokal-wiederverwenden) | [Scanner und Cache](#technische-ci-ausführung) |
 | Vertikalen | `node scripts/check-vertical-scope.mjs` mit Commitbereich | Jeder neue Commit, bei Umbenennung beide Eigentümer |
 
 
@@ -21,6 +21,34 @@
 - Geänderte Testeingaben entwerten die betroffenen grünen Nachweise auch bei unverändertem Testcode. Dazu gehören importierte Dokumentation, Fixtures und geprüfte Konfiguration; ein Vergleich nur von Produkt- und Testdateien genügt dann nicht.
 - Reine Dokumentations-/IDE-Änderungen inhaltlich passend prüfen, ohne App-E2E. Reine Dokumentationsänderungen benötigen keine Browserprüfung; der Nutzer bestätigt stattdessen die manuelle Dokumentenabnahme.
 - Produktrelevante Änderungen spätestens unmittelbar vor Commit lokal im Browser prüfen. Aussagekräftigen Storyablauf vorher festlegen; Desktop-/Mobiltests decken die übrige Breite ab. Browser, Ablauf und Ergebnis in der Spec festhalten. Keine zusätzliche Dokumentenabnahme als Regelschritt für Produktstories.
+
+### OSV lokal wiederverwenden
+
+1. Vor Download oder erneutem Scan prüfen, ob bereits ein erfolgreicher
+   lokaler Offline-Scan mit aktueller npm-Datenbank vom selben Prüftag,
+   gleicher Scannerversion und unveränderten Prüfoptionen vorliegt.
+   Die gescannte `package-lock.json` muss nachweislich identisch sein.
+   Bei einem bekannten, damals unveränderten Commitstand genügt
+   `git diff --exit-code <geprüfter-Commit> -- package-lock.json`.
+   Bei Exitcode 0 den Nachweis übernehmen und als wiederverwendet kennzeichnen.
+2. Bei geändertem oder unklarem Stand neu prüfen. Einen vorhandenen
+   vertrauenswürdigen OSV-Scanner in der CI-Version und die aktuelle öffentliche
+   npm-Datenbank eines eigenen früheren Laufs auch worktreeübergreifend
+   verwenden. Unter Windows zuerst unter `%LOCALAPPDATA%\Lernluchs\osv-offline`
+   und in eigenen temporären OSV-Verzeichnissen nachsehen. Keine ausführbaren
+   Dateien unbekannter Herkunft übernehmen. Die Aktualität anhand des
+   ursprünglichen Downloads prüfen, nicht anhand des Kopierdatums.
+3. Das Verzeichnis mit `osv-scalibr/npm/all.zip` direkt verwenden oder das
+   Archiv unter Beibehaltung dieser Struktur in einen temporären Ordner
+   außerhalb des Repositorys kopieren. Bei Kopien SHA-256 mit dem Original
+   vergleichen. `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` für den Prozess auf
+   das Verzeichnis oberhalb von `osv-scalibr` setzen. Nur bei fehlender oder
+   veralteter Datenbank das öffentliche Archiv gemäß CI aktualisieren.
+4. `osv-scanner scan source --offline -L package-lock.json` ausführen.
+   Der Scanner muss Pakete aus der angegebenen Datei erfasst haben und mit
+   Exitcode 0 abschließen. Falls die Sandbox die Erkennung der Paketliste
+   verhindert, hilft das Kopieren von Scanner und Paketliste allein nicht.
+   Ohne gültigen bisherigen Nachweis bleibt die Prüfung dann offen.
 
 ## Dokumentationstests
 

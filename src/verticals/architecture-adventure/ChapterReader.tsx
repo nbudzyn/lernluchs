@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import {
   choiceAvailability,
+  completedSteps,
+  isEnding,
   storyLengthRange,
   visitedChapters,
 } from "./adventure";
@@ -35,6 +37,8 @@ export function ChapterReader({
   const index = Math.max(0, Math.min(page, visited.length - 1));
   const chapter = visited[index];
   const range = storyLengthRange(story);
+  const total =
+    range.min === range.max ? range.max : `${range.min} bis ${range.max}`;
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       heading.current?.focus();
@@ -53,10 +57,9 @@ export function ChapterReader({
           {adventureForStory(story).title}
         </span>
         <span>
-          Schritt {index + 1} von{" "}
-          {range.min === range.max
-            ? range.max
-            : `${range.min} bis ${range.max}`}
+          {isEnding(chapter)
+            ? completedSteps(visited.length)
+            : `Schritt ${index + 1} von ${total}`}
         </span>
       </div>
       <h2 tabIndex={-1} ref={heading}>

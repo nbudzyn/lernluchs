@@ -153,6 +153,17 @@ for (const setting of [
       sources: localStorage.getItem("lernluchs.source-completion.v1"),
     }));
     await page.reload();
+    const completed = page.getByText("1 abgeschlossenes Abenteuer", {
+      exact: true,
+    });
+    await expect(completed).toBeVisible();
+    await completed.click();
+    const card = page.locator(".adventure-completed");
+    expect(
+      await card.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
     await page
       .getByRole("button", { name: `${setting.title} 2`, exact: true })
       .click();
@@ -180,6 +191,7 @@ for (const setting of [
         exact: true,
       })
       .click();
+    await expect(completed).toHaveCount(0);
     const remaining = await page.evaluate(() => ({
       stories: localStorage.getItem("lernluchs.architecture-adventure.v1"),
       goals: localStorage.getItem("lernluchs.practice-goal-completion.v1"),
@@ -662,6 +674,7 @@ test("reopens, reloads and continues an old edition beside an unassignable story
   // zwei in drei Schritten aus. Die aktuelle Fassung wäre mit ihren eingefügten
   // Schritten deutlich länger.
   expect(titles).toHaveLength(3);
+  await expect(reader.getByText("4 Schritte, abgeschlossen")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Diese Geschichte ist abgeschlossen." }),
   ).toBeVisible();
