@@ -595,7 +595,6 @@ Generell Subagenten für Kontextintensive Aufgaben einsetzen, wenn danach weiter
 - Generell überlegen: Vielleicht eine Liste der regelmäßigen Aktivitäten machen, die einmal täglich geprüft und dann während der Entwicklung
   vorgeschlagen wird?
     - z.B.:
-        - Auf Secrets prüfen (z.B. mit TruffleHog?!)
         - Links (Primärquellen und Sekundärquellen) auf Erreichbarkeit und Sicherheitsrisiken prüfen, ggf. ersetzen (Themen höchstens
           minimal anpassen; Fragen bleiben gleich)
         - Aktualisierung der Inhalte prüfen
