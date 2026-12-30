@@ -5,7 +5,8 @@ playwright-report/
 .env.local
 .env.*.local
 public/ai-search/
-.qwen/
+.qwen/*
+!.qwen/settings.json
 
 *.m4a
 podcast-preview/
