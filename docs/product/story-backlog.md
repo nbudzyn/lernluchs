@@ -32,8 +32,11 @@ angefangener und abgeschlossener Architektur-Abenteuer anhand der aktuellen UI.
 
 ## GUI vereinfachen – Themen mit gemeinsamem Filter finden
 
+Der Filter wird in eine neue Filter-Vertikale ausgelagert (Ziel: Filter-Oberfläche und -Logik von Themen und Projekten gemeinsam genutzt).
+
 Themen und neue Filter-Vertikale bieten Schnellfilter, Suche mit KI, Filter,
-Schwerpunkte und Lernpfade als gemeinsam erweiterbare Oberfläche. Ein Thema
+Schwerpunkte und Lernpfade.
+Ein Thema
 erscheint genau einmal, wenn mindestens ein Praxisziel alle aktiven Kriterien
 erfüllt. Titel und Alltagsanker gelten für alle Praxisziele des Themas.
 Jedes Konzept gehört inhaltlich zu einem oder mehreren passenden Zielen.
@@ -41,15 +44,46 @@ Die bisherige Themenliste als Referenz für Schnellfilter und KI-Suche prüfen.
 Abweichungen durch Zuordnung, kombinierte Kriterien oder KI-Rangfolge vor der
 Übernahme fachlich klären. Sichtbarer Nutzen sind konsistente Trefferzahl, aktive Kriterien
 und Rücksetzen auch bei kombinierten Filtern und verspäteten KI-Ergebnissen.
-Die lokale Modellausführung verbleibt bei der Themensuche.
+
+Keine direkten Abhängigkeiten zwischen den Vertikalen, sondern über app oder shared integrieren (was architektonisch besser ist).
 
 ## GUI vereinfachen – Praxisziele gezielt auswählen
 
-Projekte und Filter verwenden bei „Praxisziele auswählen“ dieselbe Oberfläche
-wie die Themenliste einschließlich künftiger Ergänzungen. Nur einzelne passende
+Projekte verwendet bei „Praxisziele auswählen“ die Filter-Vertikale. Nur einzelne passende
 Praxisziele anzeigen. Anwendungsstatus und Zuordnungen erhalten. Nach Filterwechsel,
 Projektwechsel und verspäteten Suchantworten dürfen Details und Auswahl nie auf
 falsche Ziele verweisen.
+
+Keine direkten Abhängigkeiten zwischen den Vertikalen, sondern über app oder shared integrieren (was architektonisch besser ist).
+
+## Ein einzelnes Praxisziel aus den Themendetails per Klick und Projektauswahl einem bestehenden Projekt hinzufügen - als vorgesehen oder *vorgesehen und umgesetzt*
+
+Ein einzelnes Praxisziel aus den Themendetails per Klick und Projektauswahl einem bestehenden Projekt hinzufügen - als vorgesehen oder *vorgesehen und umgesetzt*
+
+Ein Praxisziel kann auf diesem Weg auch entfernt werden (oder nur als vorgesehen, aber nicht als umgesetzt markiert werden).
+
+So platzsparsam wie möglich, z.B. über den Link "und drei weitere" oder einen ähnlichen Link, falls das Praxisziel noch nirgendwo zugeordnet ist.
+
+## Formulierung in _einfacher Sprache_
+Sämtliche Texte (Fragen, Überschriften, Themenbeschreibungen, Abenteuer...) können alternativ in leichter Sprache beschrieben werden.
+- "Einfache Sprache" nachschlagen!
+  - Gern den Leser duzen, praxisnah, wenige Substantivierungen, sondern kraftvolle, praktische Verben und Beispiele. Klar sagen, WER etwas macht (die KI? "Du"? Beide Möglichkeiten nennen?)
+  - Die leichte Sprache richtet sich nicht an Kinder oder nur an dumme Leute - sondern durch bildhafte und kraftvolle Sprache sollen die Inhalte leichter verständlich sein und sofort im Gedächtnis bleiben.
+  - Wenn sich ein abstrakter Begriff schwer "einfach" umbenennen lässt, dann gern die verschiedenen Fälle als Beispiele der Reihe nach nennen.
+
+In den redaktionellen Vorgaben speichern, wie wir "leichte Sprache" verstehen (für spätere Inhaltsergänzungen / Änderungen).
+
+Dazu gibt es eine neue "globale" Einstellung in einem neuen "Einstellungen"-Reiter.
+- Neue Vertikale für Einstellungen (Tab vor Impressum und Hilfe)
+- Nutzung der bestehenden professionellen Design-Sprache
+- Später sollen die Einstellungen jeweils bei "ihrer" Vertikale gespeichert werden (z.B. Themen-Einstellungen bei Themen). In diesem konkreten Fall ist es eine "globale" Einstellung - globale Einstellungen in Vertikale Einstellungen speichern.
+ 
+Die einfache-Sprache-Einstellung kann jederzeit geändert werden. Inhaltlich ändert sich überhaupt nichts.
+- Ich erwarte, dass die Texte dadurch länger werden. Die Oberfläche muss in Leichte Sprache nicht mehr superschön aussehen, soll aber funktionieren.
+- Podcasts und die Quellen bleiben so unverändert.
+- Alles, was in einfacher Sprache gelernt ist, gilt auch generell als gelernt. Die Sprache ist nur eine Anzeige.
+
+Ggf. in eine geringe Anzahl von Stories aufteilen, um der 2-Vertikalen-Grenze zu genügen.
 
 ## Kreativitätstechnik Bisoziation
 
@@ -150,7 +184,7 @@ Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet 
 Den fertigen Podcast für lokale KI als Sekundärquelle einbinden, falls noch nicht enthalten.:
 https://notebooklm.link.google/MeSnZ81GDllW
 
-Vielleicht alle Podcast durchgehen, an der passenden Stelle einbinden (herunterladen, Sichtbarkeit!). Nicht löschen!
+Vielleicht alle Podcasts des Entwicklers durchgehen, an der passenden Stelle einbinden, sofern es um passende KI-Themen geht (herunterladen, Sichtbarkeit!). Nicht löschen!
 
 ## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
 
@@ -398,7 +432,6 @@ stillschweigend lockern.
 - Unveränderte Prüfungen werden nicht ohne Grund wiederholt; relevante Änderungen, Fehler und unklarer Stand lösen die begründeten Prüfungen weiterhin aus.
 - Erforderliche Regeländerungen zuerst mit dem Entwickler entscheiden und ausdrücklich dokumentieren. Keine Tests streichen, Sicherheitsgates umgehen oder manuelle Abnahme durch Automation ersetzen.
 
-
 ## Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 - Ausstehende NotebookLM-Podcasts aus den Primärquellen erzeugen
 
@@ -485,7 +518,7 @@ Statt User oder Benutzer oder Nutzer wollen wir zukünftig differenzieren:
 
 - Der Lernende: Der Nutzer der installierten Anwendung
 - Der Entwickler: Der menschliche User, der die Entwicklung dieser Anwendung steuert
-- Die KI: Das LLM, hier in der Regel Codex, die große Teile der Entwicklung durchführt
+- Der Agent: Der KI-Agent, hier hier in der Regel Codex (oder Qwen), das große Teile der Entwicklung durchführt
 
 Bezeichnungen überall IN DER DOKUMENTATION umbenennen. Auch ins glossar eintragen, auch mit englischen Übersetzungen.
 - NICHT in der Oberfläche umbenennen!
@@ -499,17 +532,6 @@ OWASP Dependency Check einbinden?
 - Immer? Nach jeder Änderung von... was? Am Ende vor dem Commit? Vor jedem install...?
 
 Keine Abhängigkeiten ins Netz hochladen!!
-
-## Prozess schärfen, ggf. vereinfachen
-Prozess schärfen, ggf. vereinfachen
-- Entwickeln immer in dem Workspace, der für die Session gewählt wurde?
-- Vorher immer den aktuellen Stand holen?
-- Immer in einem separaten Branch entwickeln?
-- Nach dem manuellen Test (also am Ende) den Branch auf origin/main rebasen / mergen?
-- Am Ende automatisch nach origin/main pushen?
-  - Noch einmal Tests laufen lassen, falls rebaset oder speziell gemergt wurde?
-  - Sicherstellen, dass auch bei mehreren parellel laufenden Sessions der Push nichts überschreibt?
-- Workspace des Entwicklers immer unangetastet lassen?
 
 ## Visuelle Gestaltung über Vertikalen vereinheitlichen
 Nach visueller Bestandsaufnahme gemeinsame Farben, Schriftrollen,
@@ -558,7 +580,7 @@ Regelmäßig nachfragen:
 
 ## Nichtbestehen auf Wunsch lokal speichern
 
-Hat der User einen Lerncheck zu Ende durchgeführunt und NICHT bestanden, erhält er beim Verlassen der Übersicht eine Rückfrage: "Thema auf
+Hat der User einen Lerncheck zu Ende durchgeführt und NICHT bestanden, erhält er beim Verlassen der Übersicht eine Rückfrage: "Thema auf
 nicht bestanden zurücksetzen?"
 
 - (NUR) wenn der User das bestätigt, wird das Bestehen dieses Themas lokal wieder gelöscht. Alle anderen Elemente des Lernstands bleiben
@@ -592,14 +614,13 @@ Dokumentation nach Umsetzung: Lokale Fragehistorie und Zyklusregel knapp in Prod
 
 ## Themen auf einer Landkarte erkunden
 
-Die sechs Grundlagenthemen erscheinen als frei navigierbare grafische Landkarte mit fachlichen Querverbindungen. Lernende können jedes Thema
-ohne Sperre auswählen. Die vorhandene zugängliche Liste bleibt als Fallback nutzbar, auch wenn die Grafik ausfällt. Die Landkarte liest
+Alle Themen erscheinen als frei navigierbare grafische Landkarte mit fachlichen Querverbindungen. Lernende können jedes Thema
+ohne Sperre auswählen. Die vorhandene zugängliche Themenliste bleibt als Fallback nutzbar, auch wenn die Grafik ausfällt. Die Landkarte liest
 Themen und bestätigten Lernstand nur über kleine öffentliche Verträge und delegiert Änderungen an die zuständige Vertikale.
 Browser-E2E-Tests prüfen Auswahl, Querverbindung und Listenfallback.
 
-Falls wir inzwischen den 01.12.2026 oder später haben, werden in dieser Story die Quellen der vorhandenen Themen zu `AGENTS.md`,
-Research/Plan/Tasks und OpenSpec erneut fachlich geprüft und bei Bedarf aktualisiert. - Falls Datum noch nicht erreicht, dann diesen Auftrag
-in die nächste Story verschieben.
+In dieser Story die Quellen der vorhandenen Themen zu `AGENTS.md`,
+Research/Plan/Tasks und OpenSpec erneut fachlich prüfen und bei Bedarf aktualisiert.
 
 Vertikalen: Themen, Landkarte
 
@@ -714,28 +735,6 @@ Vertikalen: Lernstand, PWA/Zuverlässigkeit
 
 Dokumentation nach Umsetzung: Tatsächlichen Datenfluss, Grenzen und Sicherheitsentscheidung knapp in Produktstand und Architektur ergänzen.
 
-## Das Ergebnis eines Themas vor dem Einstieg erkennen
-
-Lernende sehen beim Öffnen eines Themas, welche konkrete Entscheidung oder
-Tätigkeit sie danach besser beherrschen, und wählen passend zu ihrer Arbeit.
-
-**Randbedingungen.** Lernziel und Alltagsanker ergänzen sich. Das Lernziel
-benennt das Ergebnis, der Alltagsanker die Ausgangssituation.
-
-**Architektur.** Themen besitzt das öffentliche Lernziel und seine Anzeige.
-Bestehende Themen bleiben auch ohne nachgepflegtes Lernziel lesbar.
-
-## Bei einer konkreten Aufgabe gezielt zwischen Treffern wählen
-
-Lernende grenzen eine ergebnislose oder zu breite Suche ein und finden einen
-passenden Einstieg, etwa für die Abnahme einer KI-unterstützten Änderung.
-
-**Randbedingungen.** Die Hilfe berücksichtigt aktive Filter und bietet bei
-unabhängig geprüften Beispielsuchen nachvollziehbare nächste Schritte.
-
-**Architektur.** Themen leitet die Hinweise aus lokalem Filterzustand ab.
-Suchtexte bleiben flüchtig, und das Modell liefert weiterhin Themenfilter.
-
 ## Aus einem Lernpfad direkt in die nächste Lerneinheit starten
 
 Lernende sehen bei einem gewählten Lernpfad den nächsten sinnvollen Einstieg
@@ -747,18 +746,6 @@ gelernter Pfad bietet einen verständlichen Abschluss.
 
 **Architektur.** Themen bestimmt die Empfehlung aus der Pfadfolge und
 übergebenen Themen-IDs. Lernstand bleibt Eigentümer des gespeicherten Status.
-
-## Bei einer Lerncheck-Erklärung direkt zum passenden Beleg springen
-
-Lernende gelangen von einer Erklärung möglichst direkt zur belegenden Passage
-und können nachvollziehen, weshalb eine Antwort zutrifft oder fehlgeht.
-
-**Randbedingungen.** Redaktionell geprüfte Abschnitte oder Audiozeitpunkte
-werden angezeigt, wenn sie stabil referenzierbar sind. Andernfalls bleibt die
-Quellenseite mit einem verständlichen Fundstellenhinweis erreichbar.
-
-**Architektur.** Lernchecks besitzt die Fundstellen der Erklärungen und
-verwendet den bestehenden Vertrag für Themenquellen.
 
 ## Neue und fachlich geänderte Themen als Kurzüberblick lesen
 
@@ -807,41 +794,6 @@ Die Kapitel sind auch per Tastatur bedienbar.
 **Architektur.** Themen besitzt die öffentlichen Kapitelangaben. Audioplayer
 übernimmt die Wiedergabeposition über einen kleinen öffentlichen Vertrag.
 
-## Die Kernaussage einer Folge im Transkript nachschlagen
-
-Lernende finden Fachbegriffe, Codebezeichner und Kernaussagen einer Folge als
-lesbaren Text und können sich beim Hören abschnittsweise orientieren.
-
-**Randbedingungen.** Einstieg mit einer redaktionell geprüften Abschrift zu
-einer ausgelieferten Folge. Fachbegriffe und Referenzen sind am Audio geprüft.
-
-**Architektur.** Themen liefert das Transkript als statischen Inhalt zur
-passenden Audiofassung aus. Die Anzeige setzt keinen Player voraus.
-
-## Den nächsten Praxisschritt nach einem Thema ausprobieren
-
-Lernende wenden eine Methode an einem überschaubaren Beispiel an, etwa indem
-sie für eine KI-unterstützte Änderung überprüfbare Abnahmekriterien formulieren.
-
-**Randbedingungen.** Eine erste Aufgabe enthält Ausgangssituation, erwartetes
-Ergebnis und Kriterien zur eigenen Prüfung. Sie funktioniert mit einem
-bereitgestellten Beispiel ohne Zugang zu einem KI-Dienst.
-
-**Architektur.** Themen besitzt die öffentliche Aufgabe. Arbeitsergebnisse
-verbleiben bei den Lernenden. Der Status „Gelernt“ bleibt an den Lerncheck gebunden.
-
-## Eine Entscheidung mit einem ausgearbeiteten Beispiel vergleichen
-
-Lernende vergleichen nach einer eigenen Entscheidung zwei plausible
-Lösungswege und erkennen, wann welcher Weg im Projekt passt.
-
-**Randbedingungen.** Baut auf [Den nächsten Praxisschritt nach einem Thema ausprobieren](#den-nächsten-praxisschritt-nach-einem-thema-ausprobieren)
-auf. Die Beispiele erläutern Voraussetzungen und Folgen am selben Fall.
-Lernende können den Vergleich selbst aufdecken.
-
-**Architektur.** Themen besitzt Beispiele und Kriterien. Die Ansicht braucht
-weder Eingabespeicherung noch KI-Bewertung.
-
 ## Leicht verwechselbare Methoden anhand einer Arbeitssituation unterscheiden
 
 Lernende vergleichen ähnliche Methoden an einer Entscheidung aus ihrem Alltag
@@ -863,51 +815,6 @@ Beziehungen spiegeln fachliche Voraussetzungen wider, auch über Lernpfade hinwe
 
 **Architektur.** Themen besitzt und validiert die Referenzen. Ziele müssen
 existieren, und die fachlichen Voraussetzungen dürfen keine Zyklen bilden.
-
-## Eine Methode zum Einsatz im eigenen Projekt mitnehmen
-
-Lernende kopieren eine kurze, quellengebundene Checkliste zu einer Methode und
-können sie beim nächsten Review oder bei einer Planung direkt verwenden.
-
-**Randbedingungen.** Die erste Checkliste benennt konkrete Prüfschritte,
-Geltungsbereich und Fundstelle. Kopieren ist eine bewusste Aktion.
-
-**Architektur.** Themen besitzt die Checkliste und ihre Quellenbezüge. Die
-App speichert keine Kopie des Zwischenablageinhalts.
-
-## Einen fälligen Technikstand vor der Anwendung einordnen
-
-Lernende erkennen bei einer zeitabhängigen Empfehlung, worauf sich die
-fachliche Prüfung bezog und wo sie eine neuere Aussage selbst überprüfen können.
-
-**Randbedingungen.** Redaktionell eingeordnete Versions- oder Geltungsbereiche
-und Primärquellen sind bei den betroffenen Aussagen sichtbar. Eine fällige
-Prüfung wird als solche gekennzeichnet.
-
-**Architektur.** Themen besitzt Prüfdatum und Geltungsbereich in strukturierten
-öffentlichen Metadaten. Die App fragt externe Quellen beim Anzeigen nicht ab.
-
-## Nach einem Lerncheck gezielt die eigene Verständnislücke schließen
-
-Lernende öffnen nach einer falschen Antwort gezielt den passenden
-Themenabschnitt und können ihr Verständnis im nächsten Durchlauf prüfen.
-
-**Randbedingungen.** Der Hinweis ergibt sich aus den konkreten Antworten des
-abgeschlossenen Durchlaufs und führt zu einem redaktionell geprüften Abschnitt.
-
-**Architektur.** Lernchecks leitet den Hinweis aus dem flüchtigen Ergebnis ab.
-Themen besitzt die Einstiegspunkte. App verbindet beide über stabile Referenzen.
-
-## Ein hilfreiches Thema für den nächsten Arbeitstag vormerken
-
-Lernende merken ein Thema direkt beim Lesen vor und finden es später in einer
-lokalen Merkliste wieder, etwa zur Vorbereitung auf ein Review.
-
-**Randbedingungen.** Themen lassen sich hinzufügen und entfernen. Die Liste
-bleibt nach einem Reload erhalten und funktioniert für jeden Lernstand.
-
-**Architektur.** Lernstand besitzt die lokale Merkliste nach Themen-ID. Themen
-stellt die Aktionen und die Anzeige über Props bereit.
 
 ## Eine gehörte Folge mit einem kurzen Lerncheck abschließen
 
@@ -955,27 +862,3 @@ Einträge ohne Datum behalten „Gelernt“ und werden nicht als fällig dargest
 
 **Architektur.** Lernstand besitzt die lokalen Bestätigungszeitpunkte und
 Wiederholungsregel. Themen erhält eine schmale Ergebnisliste für die Anzeige.
-
-## Mitgelieferte Folgen bewusst für unterwegs bereithalten
-
-Lernende wählen Folgen für eine Fahrt aus und sehen vorab, welche bereits
-vollständig heruntergeladen und ohne Verbindung abspielbar sind.
-
-**Randbedingungen.** Baut auf [App installieren und Kernabläufe offline nutzen](#app-installieren-und-kernabläufe-offline-nutzen)
-auf. Auswahl, Speicherbedarf, Abbruch, erneuter Versuch und Entfernen sind
-sichtbar. Nur vollständig verfügbare Dateien werden als offline abspielbar angezeigt.
-
-**Architektur.** Die Offline-Funktion verwaltet den versionierten Mediencache.
-Audioplayer spielt die bereitgestellte Fassung über seinen öffentlichen Vertrag.
-
-## Einen vollständigen Entwicklungsfall als Lernprojekt durchspielen
-
-Lernende führen an einem Beispiel eine KI-unterstützte Änderung vom Auftrag bis
-zur Abnahme durch und verbinden die Methoden aus den einzelnen Themen.
-
-**Randbedingungen.** Der erste Fall enthält Ausgangslage, Arbeitsmaterial,
-Zwischenentscheidungen und prüfbare Abnahmekriterien. Er ist mit
-bereitgestellten KI-Beispielausgaben ohne externes Konto durchführbar.
-
-**Architektur.** Themen besitzt den statischen Fall und stabile
-Themenreferenzen. Die Arbeit am Fall bleibt bei den Lernenden.
