@@ -16,11 +16,14 @@ führt die automatisierten Prüfungen auf.
 
 ## Lokale Themensuche
 
-`topics` besitzt die semantische Filterung einschließlich Editor, flüchtigem
-Suchzustand und Web Worker. Ein gepinntes E5-Embeddingmodell berechnet lokal mit
-CPU/WASM einen Vektor für die vollständige Eingabe. Vorbereitete Themenvektoren
-gehören zu sachlichen deutschen Suchabsätzen; die Ergebnisliste behält ihre
-Katalogreihenfolge. Modell, Tokenizer und Runtime liegen als beim Build geprüfte
+`filter` besitzt Schnellfilter, KI-Editor, flüchtigen Suchzustand, Schwerpunkt-
+und Lernpfadauswahl. App übergibt den Hook `useGoalFilter` an `TopicBrowser`.
+`topics` liefert die Suchfelder je Praxisziel und den lokalen Suchclient mit
+Web Worker. Das gepinnte E5-Embeddingmodell berechnet im Browser mit CPU/WASM
+einen Vektor für die vollständige Eingabe. Die Themenansicht verwendet die
+vorbereiteten Zielvektoren und bewahrt die feste Themenreihenfolge.
+Die bisherigen Themenvektoren bleiben für die Qualitätsvergleiche verfügbar.
+Modell, Tokenizer und Runtime liegen als beim Build geprüfte
 statische Dateien auf derselben Website. Öffentliche Modellartefakte dürfen
 gecacht werden. Suchergebnisse werden weder gespeichert noch übertragen. Der Worker wird
 bei Abbruch, Fehler, Zeitüberschreitung oder längerer Inaktivität freigegeben.

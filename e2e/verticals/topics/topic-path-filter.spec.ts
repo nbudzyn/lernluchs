@@ -61,8 +61,14 @@ test("opens all paths without adding list height and preserves explicit selectio
   await page.keyboard.press("Enter");
   await expect(picker).toBeVisible();
   await expect(picker.locator("input:checked")).toHaveCount(0);
+  const filteredCount = await page
+    .getByRole("navigation", { name: "Themen" })
+    .getByRole("listitem")
+    .count();
+  expect(filteredCount).toBeGreaterThan(0);
+  expect(filteredCount).toBeLessThan(51);
   await expect(
-    picker.getByText("0 / 14 Lernpfade (alle Themen)"),
+    picker.getByText(`0 / 14 Lernpfade (${filteredCount} / 51 Themen)`),
   ).toBeVisible();
   await expect(
     page.getByRole("textbox", { name: "Schnellfilter" }),
@@ -71,10 +77,10 @@ test("opens all paths without adding list height and preserves explicit selectio
   await expect(picker.locator("input:checked")).toHaveCount(14);
   await expect(picker).toBeInViewport({ ratio: 1 });
   await expect(
-    picker.getByText("14 / 14 Lernpfade (alle Themen)"),
+    picker.getByText(`14 / 14 Lernpfade (${filteredCount} / 51 Themen)`),
   ).toBeVisible();
   await expect(
-    picker.getByText("14 / 14 Lernpfade (alle Themen)"),
+    picker.getByText(`14 / 14 Lernpfade (${filteredCount} / 51 Themen)`),
   ).toBeInViewport();
   await choices.last().uncheck();
   await expect(picker.locator("input:checked")).toHaveCount(13);

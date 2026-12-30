@@ -9,7 +9,6 @@ Themen besitzt öffentliche versionierte Themen, Quellen, Aktualitätsmetadaten
 und deren Anzeige, keine Fragen oder persönlichen Lernstände.
 Lokale Präferenzen bleiben vom Lernstand getrennt:
 - `lernluchs.topic-list-view.v1`: zuerst Alltagsanker, danach ausdrückliche Auswahl wiederherstellen.
-- `lernluchs.learning-path-filter.v1`: gewählte Pfadnamen; unbekannte ignorieren, ohne gültige Auswahl ungefiltert. Keine Auswahl und bewusste Vollauswahl unterscheiden.
 
 Öffentlicher `index.ts` exportiert Themenliste und unveränderliche `topicReferences`
 (IDs, Titel, Quellen-URLs) zur Check-Verbindung und Inhaltsprüfung.
@@ -46,6 +45,18 @@ Breite die Liste und ruft `onExit` auf. In Hilfe und Impressum löst
 Browser-Zurück in jeder Breite dasselbe aus wie der sichtbare Zurück-Knopf.
 Tabwechsel erzeugen keine Verlaufseinträge. Einzelne Fragen erzeugen keine
 Verlaufseinträge, Browser-Vorwärts bleibt nativ.
+
+## Bestehende Vertikale: Filter
+
+`useGoalFilter` verbindet Bedienung und Auswahl je Praxisziel. Der Vertrag
+in Shared verwendet Themen-IDs und eindeutige Ziel-IDs. Nur ein Ziel, das
+alle Kriterien erfüllt, kann sein Thema sichtbar machen. Der Aufrufer
+liefert Suchfelder, Pfade und einen lokalen Suchclient. Filter liefert
+Bedienelemente, sichtbare Themen-IDs und Aktionen für die Listensteuerung.
+Die App verbindet Themen und Filter ohne gegenseitige Imports.
+
+- `lernluchs.practice-focus-filter.v1` speichert die gewählten Schwerpunkte.
+- `lernluchs.learning-path-filter.v1`: gewählte Pfadnamen; unbekannte ignorieren, ohne gültige Auswahl ungefiltert. Keine Auswahl und bewusste Vollauswahl unterscheiden.
 
 ## Bestehende Vertikale: Hilfe
 

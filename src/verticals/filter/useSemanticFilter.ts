@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createSemanticSearchClient } from "./semanticSearchClient";
-import type { SearchPhase, SemanticSearchClient } from "./semanticSearchClient";
-import { semanticSearchError } from "./semanticSearchError";
-
+import type { GoalSearchClient } from "../../shared/goalFilter";
 type SemanticFilterState =
   | { status: "idle"; query: "" }
-  | { status: "loading"; query: string; phase: SearchPhase }
+  | { status: "loading"; query: string; phase: "loading" | "searching" }
   | { status: "ready"; query: string; ids: string[] }
   | { status: "error"; query: string; details: string };
 
-export function useSemanticFilter(createClient = createSemanticSearchClient) {
-  const client = useRef<SemanticSearchClient | null>(null);
+export function useSemanticFilter(createClient: () => GoalSearchClient) {
+  const client = useRef<GoalSearchClient | null>(null);
   const request = useRef<AbortController | null>(null);
   const [state, setState] = useState<SemanticFilterState>({
     status: "idle",
@@ -52,7 +49,10 @@ export function useSemanticFilter(createClient = createSemanticSearchClient) {
             setState({
               status: "error",
               query,
-              details: semanticSearchError(error),
+              details:
+                error instanceof Error
+                  ? error.name + ": " + error.message
+                  : String(error),
             });
         });
     },

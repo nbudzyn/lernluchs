@@ -1,3 +1,5 @@
+import type { PracticeGoalFocus, LearningPath } from "../../shared/goalFilter";
+export { PracticeGoalFocus, type LearningPath } from "../../shared/goalFilter";
 export type EditorialStatus = "active" | "watching" | "archived" | "replaced";
 
 export type SourceType =
@@ -52,12 +54,6 @@ export type Topic = {
   subtopicCountReason?: string;
 };
 
-export enum PracticeGoalFocus {
-  DevelopWithAI = "DevelopWithAI",
-  BuildAIApplications = "BuildAIApplications",
-  OperateAndGovernAI = "OperateAndGovernAI",
-}
-
 export type Subtopic = {
   // Stable within its topic; never derive from title, position or relevance ID.
   id: string;
@@ -72,11 +68,6 @@ export type Topics = {
   version: string;
   items: Topic[];
   paths?: LearningPath[];
-};
-
-export type LearningPath = {
-  name: string;
-  topicIds: string[];
 };
 
 export type TopicValidation = {

@@ -1,3 +1,4 @@
+import { useGoalFilter } from "../verticals/filter";
 import { useRef, useState } from "react";
 
 import { useProjects } from "../verticals/project-planning";
@@ -63,6 +64,7 @@ export function App() {
   ) {
     return (
       <TopicBrowser
+        useGoalFilter={useGoalFilter}
         browserNavigationEnabled={
           !projectOpen && (!adventureNavigationOwned || activeCheck !== null)
         }

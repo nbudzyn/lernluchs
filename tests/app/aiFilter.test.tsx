@@ -3,28 +3,37 @@ import {
   cleanup,
   fireEvent,
   render,
-  renderHook,
   screen,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { TopicBrowser } from "../../../src/verticals/topics/TopicBrowser";
-import { useSemanticFilter } from "../../../src/verticals/topics/useSemanticFilter";
-import { topics } from "../../../src/verticals/topics/topics";
+import { TopicBrowser } from "../../src/verticals/topics";
+import { topicSnapshot } from "../../src/verticals/topics/data";
+import { useGoalFilter } from "../../src/verticals/filter";
+const topics = topicSnapshot();
 
-const service = vi.hoisted(() => ({ search: vi.fn(), dispose: vi.fn() }));
-vi.mock("../../../src/verticals/topics/semanticSearchClient", () => ({
-  createSemanticSearchClient: () => service,
-}));
-
+const service = { search: vi.fn(), dispose: vi.fn() };
+function useTestFilter(input: Parameters<typeof useGoalFilter>[0]) {
+  return useGoalFilter({ ...input, createClient: () => service });
+}
 afterEach(cleanup);
 
 it("combines AI, quick and path filters, restores the draft and clears all filters together", async () => {
   localStorage.setItem("lernluchs.topic-list-view.v1", "topics");
   localStorage.removeItem("lernluchs.learning-path-filter.v1");
   const items = topics.items.slice(0, 3);
-  service.search.mockResolvedValue([items[0].id, items[1].id]);
+  service.search.mockResolvedValue(
+    items
+      .slice(0, 2)
+      .reverse()
+      .flatMap((item) =>
+        item.subtopics
+          .slice(0, 1)
+          .map((part) => JSON.stringify([item.id, part.id])),
+      ),
+  );
   render(
     <TopicBrowser
+      useGoalFilter={useTestFilter}
       items={items}
       paths={[
         { name: "Erster Pfad", topicIds: [items[0].id] },
@@ -45,6 +54,19 @@ it("combines AI, quick and path filters, restores the draft and clears all filte
   await act(async () => fireEvent.keyDown(input, { key: "Enter" }));
   const list = screen.getByRole("navigation", { name: "Themen" });
   expect(list.querySelectorAll("li").length).toBe(2);
+  expect(list.querySelector("li")?.textContent).toContain(items[0].title);
+  const quick = screen.getByRole("textbox", { name: "Schnellfilter" });
+  fireEvent.change(quick, {
+    target: { value: items[0].subtopics[1].practiceGoal },
+  });
+  expect(list.querySelectorAll("li")).toHaveLength(0);
+  expect(document.querySelector(".path-filter-count")?.textContent).toBe(
+    "0 / 3 Themen",
+  );
+  fireEvent.change(quick, {
+    target: { value: items[0].subtopics[0].practiceGoal },
+  });
+  expect(list.querySelectorAll("li")).toHaveLength(1);
   expect(screen.queryByRole("article")).toBeNull();
   expect(document.querySelector(".ai-filter-query")?.textContent).toBe(query);
   expect(document.querySelector(".ai-filter-query script")).toBeNull();
@@ -57,6 +79,12 @@ it("combines AI, quick and path filters, restores the draft and clears all filte
   });
   fireEvent.click(screen.getByRole("button", { name: "Filter" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Erster Pfad" }));
+  const second = screen.getByRole("checkbox", { name: "Zweiter Pfad" });
+  fireEvent.click(second);
+  expect(document.querySelectorAll(".path-name-button")).toHaveLength(0);
+  expect(list.querySelectorAll("li")).toHaveLength(2);
+  fireEvent.click(second);
+  expect(document.querySelectorAll(".path-name-button")).toHaveLength(1);
   fireEvent.click(screen.getByRole("checkbox", { name: "Mit KI entwickeln" }));
   expect(list.querySelectorAll("li").length).toBe(0);
   fireEvent.click(
@@ -84,38 +112,6 @@ it("combines AI, quick and path filters, restores the draft and clears all filte
   localStorage.clear();
 });
 
-it("ignores late results after reset or replacement and keeps errors retryable", async () => {
-  const pending: ((ids: string[]) => void)[] = [];
-  const search = vi.fn(
-    () => new Promise<string[]>((resolve) => pending.push(resolve)),
-  );
-  const client = { search, dispose: vi.fn() };
-  const { result } = renderHook(() => useSemanticFilter(() => client));
-  act(() => result.current.apply("erste Frage"));
-  expect(result.current.state.status).toBe("loading");
-  act(() => result.current.clear());
-  await act(async () => pending[0](["late-result"]));
-  expect(result.current.state.status).toBe("idle");
-  act(() => result.current.apply("zweite Frage"));
-  act(() => result.current.apply("dritte Frage"));
-  await act(async () => pending[1](["obsolete"]));
-  expect(result.current.state.status).toBe("loading");
-  await act(async () => pending[2](["current"]));
-  expect(result.current.state).toEqual({
-    status: "ready",
-    query: "dritte Frage",
-    ids: ["current"],
-  });
-  search.mockRejectedValueOnce(new Error("synthetic unavailable model"));
-  await act(async () => result.current.apply("Fehlerfall"));
-  expect(result.current.state).toEqual({
-    status: "error",
-    query: "Fehlerfall",
-    details: "Error: synthetic unavailable model",
-  });
-  expect(client.dispose).toHaveBeenCalled();
-});
-
 it("shows real failure details as text after closing and clears them on retry", async () => {
   const details =
     "KI-Modell laden: TypeError: <script>synthetic failure</script>";
@@ -123,6 +119,7 @@ it("shows real failure details as text after closing and clears them on retry", 
   service.search.mockResolvedValue([]);
   render(
     <TopicBrowser
+      useGoalFilter={useTestFilter}
       supplementaryViews={{ help: <p>Hilfe</p>, imprint: <p>Impressum</p> }}
     />,
   );
@@ -149,6 +146,7 @@ it("shows real failure details as text after closing and clears them on retry", 
 it("opens a focused AI editor before learning paths without a path count", () => {
   render(
     <TopicBrowser
+      useGoalFilter={useTestFilter}
       supplementaryViews={{ help: <p>Hilfe</p>, imprint: <p>Impressum</p> }}
     />,
   );

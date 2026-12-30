@@ -1,4 +1,4 @@
-import type { LearningPath } from "./topicContract";
+import type { LearningPath } from "../../shared/goalFilter";
 
 export type PathFilter =
   | { kind: "topic"; id: string }

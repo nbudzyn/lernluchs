@@ -25,23 +25,6 @@ Das Impressum enthält den per Tastatur erreichbaren Link
 Die übrigen Angaben bleiben erhalten. Linkziel und Beschriftung prüfen,
 ohne beim Anzeigen der Seite GitHub aufzurufen.
 
-## GUI vereinfachen – Themen mit gemeinsamem Filter finden
-
-Der Filter wird in eine neue Filter-Vertikale ausgelagert (Ziel: Filter-Oberfläche und -Logik von Themen und Projekten gemeinsam genutzt).
-
-Themen und neue Filter-Vertikale bieten Schnellfilter, Suche mit KI, Filter,
-Schwerpunkte und Lernpfade.
-Ein Thema
-erscheint genau einmal, wenn mindestens ein Praxisziel alle aktiven Kriterien
-erfüllt. Titel und Alltagsanker gelten für alle Praxisziele des Themas.
-Jedes Konzept gehört inhaltlich zu einem oder mehreren passenden Zielen.
-Die bisherige Themenliste als Referenz für Schnellfilter und KI-Suche prüfen.
-Abweichungen durch Zuordnung, kombinierte Kriterien oder KI-Rangfolge vor der
-Übernahme fachlich klären. Sichtbarer Nutzen sind konsistente Trefferzahl, aktive Kriterien
-und Rücksetzen auch bei kombinierten Filtern und verspäteten KI-Ergebnissen.
-
-Keine direkten Abhängigkeiten zwischen den Vertikalen, sondern über app oder shared integrieren (was architektonisch besser ist).
-
 ## GUI vereinfachen – Praxisziele gezielt auswählen
 
 Projekte verwendet bei „Praxisziele auswählen“ die Filter-Vertikale. Nur einzelne passende

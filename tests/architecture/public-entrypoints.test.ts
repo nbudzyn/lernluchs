@@ -28,6 +28,7 @@ describe("public vertical entrypoints", () => {
       .toEqual([
         "architecture-adventure",
         "audio-player",
+        "filter",
         "help",
         "imprint",
         "learning-checks",

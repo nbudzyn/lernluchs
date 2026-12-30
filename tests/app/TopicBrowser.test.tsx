@@ -1,4 +1,4 @@
-import { PracticeGoalFocus } from "../../../src/verticals/topics/topicContract";
+import { PracticeGoalFocus } from "../../src/shared/goalFilter";
 import {
   cleanup,
   fireEvent,
@@ -9,18 +9,24 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ComponentProps } from "react";
-import { ContextualReturnProvider } from "../../../src/shared/contextualReturn";
-import { TopicBrowser as TopicBrowserView } from "../../../src/verticals/topics/TopicBrowser";
-import { topics } from "../../../src/verticals/topics/topics";
+import { ContextualReturnProvider } from "../../src/shared/contextualReturn";
+import { TopicBrowser as TopicBrowserView } from "../../src/verticals/topics";
+import { topicSnapshot } from "../../src/verticals/topics/data";
+import { useGoalFilter } from "../../src/verticals/filter";
+const topics = topicSnapshot();
 
 function TopicBrowser(
-  props: Omit<ComponentProps<typeof TopicBrowserView>, "supplementaryViews"> &
+  props: Omit<
+    ComponentProps<typeof TopicBrowserView>,
+    "supplementaryViews" | "useGoalFilter"
+  > &
     Partial<
       Pick<ComponentProps<typeof TopicBrowserView>, "supplementaryViews">
     >,
 ) {
   return (
     <TopicBrowserView
+      useGoalFilter={useGoalFilter}
       layout={(content, areas) => (
         <>
           <button onClick={() => areas.show("help")}>Hilfe öffnen</button>
@@ -83,7 +89,7 @@ describe("TopicBrowser", () => {
       })),
     );
     try {
-      render(<TopicBrowser />);
+      render(<TopicBrowser items={[item]} />);
       fireEvent.click(screen.getByRole("button", { name: item.title }));
       expect(
         screen.getAllByLabelText(
@@ -1316,7 +1322,7 @@ describe("Lernpfade-Auswahl", () => {
     expect(checkedNames(picker)).toEqual(["Früher", "Später", "Viertes"]);
     expect(
       document.querySelector(".learning-path-picker-count")?.textContent,
-    ).toBe("3 / 3 Lernpfade (alle Themen)");
+    ).toBe("3 / 3 Lernpfade (1 / 4 Themen)");
     fireEvent.click(within(picker).getByRole("checkbox", { name: "Viertes" }));
     expect(checkedNames(picker)).toEqual(["Früher", "Später"]);
     fireEvent.click(within(picker).getByRole("checkbox", { name: "Viertes" }));
@@ -1380,7 +1386,7 @@ describe("Lernpfade-Auswahl", () => {
     if (!reset) throw new Error("Zurücksetzen fehlt in der Lernpfadauswahl.");
     expect(
       document.querySelector(".learning-path-picker-count")?.textContent,
-    ).toBe("1 / 3 Lernpfade (2 / 4 Themen)");
+    ).toBe("1 / 3 Lernpfade (1 / 4 Themen)");
     fireEvent.click(reset);
     expect(checkedNames(picker)).toEqual([]);
     expect(screen.getByRole("group", { name: "Lernpfade auswählen" })).toBe(
@@ -1388,7 +1394,7 @@ describe("Lernpfade-Auswahl", () => {
     );
     expect(
       document.querySelector(".learning-path-picker-count")?.textContent,
-    ).toBe("0 / 3 Lernpfade (alle Themen)");
+    ).toBe("0 / 3 Lernpfade (1 / 4 Themen)");
     expect(
       (
         screen.getByRole("textbox", {
@@ -1467,6 +1473,27 @@ function visibleTitles() {
 }
 
 describe("Schnellfilter", () => {
+  it("requires the same goal for a concept, title or goal text and focus", () => {
+    const gates = topics.items.find(
+      (item) => item.id === "deterministic-agent-verification-gates",
+    )!;
+    render(<TopicBrowser items={[gates]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
+    fireEvent.click(
+      screen.getByRole("checkbox", {
+        name: "KI auswählen, betreiben und verantworten",
+      }),
+    );
+    search("Shell-Hooks");
+    expect.soft(visibleTitles()).toEqual([]);
+    search(gates.subtopics[2].practiceGoal);
+    expect.soft(visibleTitles()).toHaveLength(1);
+    search(gates.subtopics[2].title);
+    expect.soft(visibleTitles()).toHaveLength(1);
+    search(gates.everydayAnchor);
+    expect(visibleTitles()).toHaveLength(1);
+  });
+
   it("clears only text with Escape in the field, preserving the path and focus", () => {
     render(
       <TopicBrowser
