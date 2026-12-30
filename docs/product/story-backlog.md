@@ -64,6 +64,27 @@ Ein Praxisziel kann auf diesem Weg auch entfernt werden (oder nur als vorgesehen
 
 So platzsparsam wie möglich, z.B. über den Link "und drei weitere" oder einen ähnlichen Link, falls das Praxisziel noch nirgendwo zugeordnet ist.
 
+## Code-Review
+Ich möchte Fehler finden, damit der im Browser laufende Code stabil ist, keine Daten verloren gehen und sich das Verhalten durch Professionalität, Verlässlichkeit und Stabilität auszeichnet.
+
+Ich möchte, dass du im gesamten im Browser laufenden eigenen Code für jede Kontrollstruktur (if, while, ganze Methode...)
+- eine Hypothese bildest, was die Kontrollstruktur erreichen möchte (Nachbedingungen)
+- und prüfst, ob dieses erwartete Ziel erreicht wird.
+
+Wo es eine Abweichung gibt, bewerte, ob es sich
+- um einen Bug handelt
+- oder eine "schlummernde Bombe"
+- oder nur ein überraschendes Verhalten.
+
+Berücksichtige bei der Durchsicht auch HTML (intendierte Struktur und Ansicht), CSS (intendierte Funktion) etc., aber keine Build-Skripte und keine Tests.
+
+Ändere keinen Code, führe keine Tests o.Ä. aus.
+
+Gib eine übersichtliche Liste aus, priorisiert nach Fehlergrad und Änderungsrisiko.
+- Jeweils mit klarem Änderungsvorschlag, sodass ein Folge-Agent diese Änderungen umsetzen könnte.
+- Themen, die gemeinsam geändert werden sollten gemeinsam aufführen.
+- Themen sortiert nach Vertikalen - kein Thema mehr als 2 Vertikalen, ggf. Abhängigkeiten nennen.
+
 ## Formulierung in _einfacher Sprache_
 Sämtliche Texte (Fragen, Überschriften, Themenbeschreibungen, Abenteuer...) können alternativ in leichter Sprache beschrieben werden.
 - "Einfache Sprache" nachschlagen!
