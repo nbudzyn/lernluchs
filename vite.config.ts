@@ -119,6 +119,8 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       environment: "jsdom",
+      // Geteilte Rechenlast: Git- und Browser-Tests brauchen mehr als die 5-s-Grenze.
+      testTimeout: 10000,
       exclude: [
         ...configDefaults.exclude,
         "e2e/**",

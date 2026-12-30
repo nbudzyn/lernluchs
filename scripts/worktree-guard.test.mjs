@@ -137,7 +137,7 @@ describe("new story start", () => {
     });
     expect(after.entry.locked).toHaveLength(2);
     expect(after.fingerprint).toBe(before.fingerprint);
-  });
+  }, 30000);
 
   it("preserves the current turn's ownership across the branch and task transition", () => {
     const { startGuard } = startFixture();

@@ -592,7 +592,7 @@ async function readNotebookSharing(dialog) {
           (!result.linkAccess || result.copying !== null)
         );
       },
-      { timeout: 2000, intervals: [100] },
+      { timeout: 5000, intervals: [100] },
     )
     .toBe(true);
   return result;

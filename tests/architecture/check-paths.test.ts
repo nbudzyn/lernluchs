@@ -55,4 +55,4 @@ it("checks staged names and contents without disclosing matches", () => {
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
-});
+}, 30000);

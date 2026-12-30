@@ -23,8 +23,9 @@ const topic = {
   sourceUrls: ["https://example.org/skills", "https://example.org/evals"],
 };
 
-// Der Helfer hält die Bestätigung einer gespeicherten Linkfreigabe zwölf Sekunden offen.
-const shareConfirmCeiling = 20_000;
+// Der Helfer hält die Bestätigung einer gespeicherten Linkfreigabe zwölf Sekunden offen
+// und liest in jeder Runde bis zu fünf Sekunden.
+const shareConfirmCeiling = 30_000;
 
 it("keeps status and browser profiles outside the repository, including dot-prefixed children", () => {
   for (const directory of [".", "profile", "..status"])
