@@ -179,9 +179,6 @@ Vorhandenen Runner anpassen. Grundlage: [Podcast-Ablauf](../content/notebooklm-p
 ## SAST / Semgrep
 Lernluchs hat bereits Linting, Typprüfung und Architekturtests. Was fehlt, ist eine gezielte statische Sicherheitsanalyse (SAST) für den eigenen TypeScript- und React-Code. Für die statische App würde ich mit Regeln für XSS, unsichere HTML-Ausgabe und ungeprüfte URLs anfangen. Semgrep kann dafür mit lokalen Regeln, deaktivierter Telemetrie und ohne Upload der Befunde laufen.
 
-## Secret-Scan mit Gitleaks
-Ein separater Secret-Scan mit Gitleaks, würde zusätzlich versehentlich eingecheckte Schlüssel oder Tokens finden.
-
 ## Kann man Inhalte auch als pre-commiit Hook o.Ä. verlässlich algorithmisch prüfen? Und Mds auslichten
 Kann man Inhalte auch als pre-commiit Hook o.Ä. verlässlich algorithmisch prüfen? Und Mds auslichten?
 

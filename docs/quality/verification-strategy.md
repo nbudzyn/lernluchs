@@ -9,8 +9,8 @@
 | Echte KI-Modelltests | [Nur die beiden Modelltests einzeln starten](#lokale-ki-modelltests) | Gesonderter Lauf |
 | Browser | `.\scripts\local.ps1 e2e` für Desktop und Mobil einschließlich KI | Zusätzlich beide KI-Fälle in Firefox |
 | Sicherheit | [Lokalen OSV-Nachweis prüfen](#osv-lokal-wiederverwenden) | [Scanner und Cache](#technische-ci-ausführung) |
+| Secrets im eigenen Code | [Lokal bereitgestelltes Gitleaks verwenden](#gitleaks-lokal-verwenden) | Eigener Job, Historie bei Änderung am Prüfskript |
 | Vertikalen | `node scripts/check-vertical-scope.mjs` mit Commitbereich | Jeder neue Commit, bei Umbenennung beide Eigentümer |
-
 
 ## Prüfumfang und Nachweise
 
@@ -49,6 +49,29 @@
    Exitcode 0 abschließen. Falls die Sandbox die Erkennung der Paketliste
    verhindert, hilft das Kopieren von Scanner und Paketliste allein nicht.
    Ohne gültigen bisherigen Nachweis bleibt die Prüfung dann offen.
+
+### Gitleaks lokal verwenden
+
+`node scripts/check-secrets.mjs range <base> <head>` prüft nur die Commits des
+Bereichs, `node scripts/check-secrets.mjs history` die gesamte Historie. Das
+Skript lädt nichts herunter. Es verwendet eine bereits vorhandene Gitleaks-Datei
+der freigegebenen Version; sonst bleibt die Prüfung offen und die CI bleibt die
+maßgebliche Schranke.
+
+1. In der eigenen Ablage nachsehen, etwa unter `%LOCALAPPDATA%\Lernluchs\gitleaks`,
+   und die Datei gegen die veröffentlichte Prüfsummenliste der Version prüfen.
+   Unter Windows die konkrete `.exe`-Datei dieser Fassung verwenden. Keine
+   ausführbare Datei unbekannter Herkunft übernehmen.
+2. Die Datei außerhalb des Repositorys ablegen und den Pfad nur für den Lauf
+   über `LERNLUCHS_GITLEAKS` angeben.
+3. Den Bereich der eigenen Commits prüfen. Befunde werden mit Regel und Fundort,
+   aber ohne den getroffenen Schlüsseltext gemeldet; der Bericht liegt in einem
+   temporären Verzeichnis außerhalb des Repositorys.
+
+Die gesamte Historie ist die Stufe `history`. Sie läuft in CI, sobald
+`scripts/check-secrets.mjs` selbst geändert wird, sonst nur auf ausdrücklichen
+Wunsch. Ein Befund bleibt ein Befund. Eine Freigabeliste in `.gitleaks.toml`
+setzt eine begründete Entscheidung in einer eigenen Spec voraus.
 
 ## Dokumentationstests
 
@@ -166,6 +189,18 @@ SHA-256-Wert geprüft. Der Job gleicht `package-lock.json` mit `--offline`
 lokal auf dem Runner ab. Der ausführliche Scanbericht bleibt im temporären
 Verzeichnis des Runners. Gemeldete Schwachstellen und technische Fehler
 lassen auch den bestehenden Pflichtstatus `verify` scheitern.
+
+Der Secret-Scan läuft in einem eigenen Job parallel zur Abhängigkeitsprüfung und
+gehört nicht zu `npm run check`. Das Gitleaks-Binary liegt auf der in
+`scripts/check-secrets.mjs` festgelegten Version fest; das Archiv wird gegen die
+veröffentlichte SHA-256 geprüft, bevor es ausgepackt und ausgeführt wird. Der Job
+stellt Node in derselben Version bereit wie die übrigen CI-Jobs.
+Geprüft wird der neue Commitbereich; ist `scripts/check-secrets.mjs` selbst
+geändert, prüft der Job stattdessen die gesamte Historie. Der JSON-Bericht bleibt
+im temporären Verzeichnis des Runners, das Skript schreibt seinen Prüfvermerk mit
+der gezählten Commitmenge und etwaige Befunde geschwärzt in das Protokoll.
+Befunde und technische Fehler des Werkzeugs lassen den bestehenden
+Pflichtstatus `verify` ebenso scheitern wie gemeldete Schwachstellen.
 
 Beide Workflows verwenden `npm ci --no-audit` ohne npm-Cache-Upload. Auch
 lokale npm-Aufrufe übernehmen aus `.npmrc` standardmäßig `audit=false`.
