@@ -120,6 +120,8 @@ Die einfache-Sprache-Einstellung kann jederzeit geändert werden. Inhaltlich än
 
 Ggf. in eine geringe Anzahl von Stories aufteilen, um der 2-Vertikalen-Grenze zu genügen.
 
+Gib mir vorher 5 alternative Stilproben zur Auswahl.
+
 ## Kreativitätstechnik Bisoziation
 
 Wie kann Lernluchs aus seinem wachsenden, redaktionell geprüften Themenbestand
