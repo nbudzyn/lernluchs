@@ -3,37 +3,61 @@
 Geplante Stories in Umsetzungsreihenfolge. Für Refinement, Aktivierung und
 Umsetzung gilt der [Story-Ablauf](../changes/README.md#eine-backlog-story-vollständig-umsetzen).
 
-## GUI vereinfachen
-Die oberen vier Zeilen sind zu doppelt gemoppelt:
-- "Lernluchs KI - Themen"
-  - Sollte nur "Lernluchs KI" sein
-  - "Projekte" einreihen zwischen Themenübersicht und Architektur-Abenteuer
-    - Kann man auf die "Zurück"-Funktion verzichten?
-    - Zwischen Überschrift "Projekte" (aktuell zwischen "lernluchs KI - Projekte" und "Neues Projekt") entfällt
-- "Themenübersicht"
-- "Themen"
-  - Hilfe und Impressum als Tabs einreihen nach Architektur-Abenteuer
-    - Hilfe ggf. ergänzen um die Inhalte aus Architektur-Abenteuer und Projekte 
-  - Auch mobil in Portrait soll klar erkennbar sein, dass rechts noch Tabs folgen
-- "51 Themen" ist in Ordnung
-- "Themen" / "Kommt mir bekannt vor"
-  - rechts neben "Themen" und dem kleinen "51 Themen" Einordnung
+Für alle Teile von „GUI vereinfachen“ die GUI-Entwürfe von einem Subagenten
+erstellen lassen und vor der jeweiligen Umsetzung zeigen. Bedienfolgen auch
+explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
 
-Im Architektur-Abenteuer:
-- Angefangene Abenteuer bleiben "Karten" wie aktuell
-- Für abgeschlossene Abenteuer nur eine Karte ("1 abgeschlossenes Abenteuer", "17 abgeschlossene Abenteuer")
-  - aufklappbar - weiterhin mit der Möglichkeit zum Umbenennen und Löschen.  
-- Am Ende: "12 Schritte, abgeschlossen"
+## GUI vereinfachen – abgeschlossene Abenteuer bündeln
 
-Bei "Praxisziele auswählen":
-- Der Filter soll genauso sein wie beim Filter bei der Themenliste:
-  - Schnellfilter, Suche mit KI, Filter, Schwerpunkte, Lernpfade
-  - Soll auch bei späteren Filter-Ergänzungen gleich bleiben
-  - Allerdings filtert er bei der Themenliste auf ganze Themen, bei den Praxiszielen nur auf einzelne Praxisziele
-  - Eigene Vertikale für den Filter (falls klare Gründe dagegen sprechen, beim Entwickler melden!). Denkbar, wäre, dass der Filter auch in der Themenliste intern auf Praxisziele filtert und dann alle *Themen* darstellt, wo der Filter *mindestens ein Praxisziel* trifft
+Architektur-Abenteuer zeigt angefangene Geschichten weiter einzeln. Ab der ersten
+abgeschlossenen Geschichte gibt es genau eine aufklappbare Karte „1 abgeschlossenes
+Abenteuer“ bzw. „17 abgeschlossene Abenteuer“ mit tatsächlicher Anzahl.
+Lesen, Umbenennen und Löschen bleiben möglich. Am Ende steht z. B. „12 Schritte,
+abgeschlossen“. Nach Abschluss, Löschen, Abbruch, Speicherfehler und Browserwechsel
+müssen Auswahl, Karte, Anzahl und Lesestand zusammenpassen.
 
-Erst verfeinern. Wenn mehr als 2 Vertikalen betroffen sind, dann in einzelne Stories mit einzelnem fachlichen, sichtbaren Nutzen aufteilen.
-- GUIs in Subagent erstellen lassen und jeweils vorher zeigen
+## GUI vereinfachen – Hauptnavigation
+
+Themen und Architektur-Abenteuer verbinden über App die Bereiche Themenübersicht,
+Projekte, Architektur-Abenteuer, Hilfe und Impressum in dieser Reihenfolge.
+Die bisherigen Infosymbole entfallen. Im mobilen Hochformat sind weitere Tabs
+rechts erkennbar. Tastatur und Scrollen erreichen alle Bereiche. Genau ein
+aktiver Bereich passt zur Ansicht, auch nach Zurück, Vorwärts, Themenbesuch
+aus einer Geschichte und Lerncheck. Projektwechsel mit der Folgestory abstimmen.
+
+## GUI vereinfachen – Projektrückweg
+
+Projekte und ggf. Themen zeigen „Neues Projekt“ ohne doppelte Überschrift „Projekte“.
+Der allgemeine Zurück-Schalter entfällt. Beim direkten Einstieg aus einem Thema
+führt ein gezielter Rückweg zum Ausgangspunkt. Interne Rückwege bleiben erhalten.
+Tabwechsel, gelöschte Projekte und wiederholte Wechsel dürfen keine veralteten
+Ziele oder widersprüchlichen Ansichten öffnen.
+
+## GUI vereinfachen – Hilfe ergänzen
+
+Hilfe erklärt die neue Navigation, Projekte samt Praxiszielen und die Bedienung
+angefangener und abgeschlossener Architektur-Abenteuer anhand der aktuellen UI.
+
+## GUI vereinfachen – Themen mit gemeinsamem Filter finden
+
+Themen und neue Filter-Vertikale bieten Schnellfilter, Suche mit KI, Filter,
+Schwerpunkte und Lernpfade als gemeinsam erweiterbare Oberfläche. Ein Thema
+erscheint genau einmal, wenn mindestens ein Praxisziel alle aktiven Kriterien
+erfüllt. Titel und Alltagsanker gelten für alle Praxisziele des Themas.
+Jedes Konzept gehört inhaltlich zu einem oder mehreren passenden Zielen.
+Die bisherige Themenliste als Referenz für Schnellfilter und KI-Suche prüfen.
+Abweichungen durch Zuordnung, kombinierte Kriterien oder KI-Rangfolge vor der
+Übernahme fachlich klären. Sichtbarer Nutzen sind konsistente Trefferzahl, aktive Kriterien
+und Rücksetzen auch bei kombinierten Filtern und verspäteten KI-Ergebnissen.
+Die lokale Modellausführung verbleibt bei der Themensuche.
+
+## GUI vereinfachen – Praxisziele gezielt auswählen
+
+Projekte und Filter verwenden bei „Praxisziele auswählen“ dieselbe Oberfläche
+wie die Themenliste einschließlich künftiger Ergänzungen. Nur einzelne passende
+Praxisziele anzeigen. Anwendungsstatus und Zuordnungen erhalten. Nach Filterwechsel,
+Projektwechsel und verspäteten Suchantworten dürfen Details und Auswahl nie auf
+falsche Ziele verweisen.
 
 ## Kreativitätstechnik Bisoziation
 

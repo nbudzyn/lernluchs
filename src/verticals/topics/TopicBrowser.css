@@ -1,27 +1,26 @@
 .topic-browser {
   display: grid;
   grid-template-columns: minmax(19rem, 42%) minmax(0, 1fr);
-  max-width: 88rem;
   min-width: 0;
-  margin: 0 auto;
 }
 
 .topic-browser-list,
 .topic-browser-detail {
   min-width: 0;
-  padding: clamp(1.25rem, 2.8vw, 2.5rem);
+  padding: clamp(1.25rem, 2.8vw, 2.5rem) var(--page-gutter);
 }
 
 .topic-browser-list {
+  container-type: inline-size;
   border-right: 1px solid var(--line);
 }
 
 .topic-list-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1rem;
+  gap: 0.25rem 0.6rem;
+  padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--line);
 }
 
@@ -33,7 +32,17 @@
 
 .topic-list-info-actions {
   display: flex;
-  flex: none;
+  justify-self: end;
+}
+
+@container (width < 26rem) {
+  .topic-list-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .topic-list-info-actions {
+    grid-column: 1 / -1;
+  }
 }
 
 .topic-list-header h2 {
@@ -203,15 +212,19 @@
 
 .topic-list-view {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem;
-  margin-top: 1rem;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem;
+  max-width: 17rem;
+  justify-self: end;
 }
 
 .topic-list-view button {
   min-width: 0;
   min-height: 2.75rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
   border: 1px solid var(--line);
   border-radius: 0.2rem;
   background: transparent;
@@ -219,8 +232,12 @@
   cursor: pointer;
 }
 
-.topic-list-view button:hover,
+.topic-list-view button:hover {
+  border-color: var(--accent);
+}
+
 .topic-list-view button[aria-pressed="true"] {
+  border-color: var(--accent);
   background: var(--subtle);
   color: var(--ink);
 }
@@ -495,8 +512,7 @@
   overflow-wrap: anywhere;
 }
 
-.topic-browser-detail article,
-.topic-browser-supplementary {
+.topic-browser-detail article {
   max-width: 47rem;
 }
 
@@ -645,7 +661,7 @@
 
   .topic-browser-list,
   .topic-browser-detail {
-    padding: 1.25rem 1rem 2rem;
+    padding: 1.25rem var(--page-gutter) 2rem;
   }
 
   .topic-browser-list {

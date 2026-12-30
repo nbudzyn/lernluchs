@@ -28,12 +28,12 @@ test("finds everyday anchors, changes the list and retains the topic, path and l
   const titleBox = (await titles.boundingBox())!;
   const anchorBox = (await anchors.boundingBox())!;
   const searchBox = (await search.boundingBox())!;
-  expect(titleBox.x).toBeCloseTo(searchBox.x, 0);
-  expect(anchorBox.x + anchorBox.width).toBeCloseTo(
-    searchBox.x + searchBox.width,
-    0,
+  expect(titleBox.x).toBeGreaterThan(searchBox.x);
+  expect(titleBox.y).toBeCloseTo(anchorBox.y, 0);
+  expect(titleBox.x + titleBox.width).toBeLessThanOrEqual(anchorBox.x);
+  expect(anchorBox.x + anchorBox.width).toBeLessThanOrEqual(
+    searchBox.x + searchBox.width + 1,
   );
-  expect(titleBox.width).toBeCloseTo(anchorBox.width, 0);
   await search.fill(topic.everydayAnchor);
   await expect(list.locator("li")).toHaveCount(1);
   await page

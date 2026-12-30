@@ -106,7 +106,7 @@ test("each published topic starts its corresponding check using the keyboard", a
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /^Lernluchs(?: KI)? [–-] Themen$/,
+        name: /^Lernluchs KI$/,
       }),
     ).toBeVisible();
     const button = page.getByRole("button", {

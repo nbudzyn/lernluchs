@@ -13,6 +13,7 @@ body {
 }
 
 main {
+  --page-gutter: clamp(1rem, 2.8vw, 2.5rem);
   --page: #f8f7f2;
   --surface: #fffefa;
   --subtle: #e2eee9;
@@ -51,9 +52,8 @@ main button {
 }
 
 .topic-stage-header h1 {
-  max-width: 88rem;
-  margin: 0 auto;
-  padding: 1rem clamp(1rem, 2.8vw, 2.5rem);
+  margin: 0;
+  padding: 1rem var(--page-gutter);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.45rem, 2vw, 1.8rem);
   font-weight: 400;
@@ -118,7 +118,7 @@ main:has(> .app-bottom-panel > :not([hidden])) {
 }
 .app-areas .project-tab {
   position: absolute;
-  right: clamp(12px, 3vw, 40px);
+  right: var(--page-gutter);
   top: -54px;
   padding: 7px 13px;
   background: var(--surface);

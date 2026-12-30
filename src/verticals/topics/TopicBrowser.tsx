@@ -655,6 +655,26 @@ export function TopicBrowser({
               </p>
             )}
           </div>
+          <div
+            className="topic-list-view"
+            role="group"
+            aria-label="Listenansicht"
+          >
+            <button
+              type="button"
+              aria-pressed={!showEverydayAnchors}
+              onClick={() => changeListView(false)}
+            >
+              Themen
+            </button>
+            <button
+              type="button"
+              aria-pressed={showEverydayAnchors}
+              onClick={() => changeListView(true)}
+            >
+              Kommt mir bekannt vor
+            </button>
+          </div>
           <div className="topic-list-info-actions">
             <button
               aria-label="Impressum öffnen"
@@ -681,26 +701,6 @@ export function TopicBrowser({
               </svg>
             </button>
           </div>
-        </div>
-        <div
-          className="topic-list-view"
-          role="group"
-          aria-label="Listenansicht"
-        >
-          <button
-            type="button"
-            aria-pressed={!showEverydayAnchors}
-            onClick={() => changeListView(false)}
-          >
-            Themen
-          </button>
-          <button
-            type="button"
-            aria-pressed={showEverydayAnchors}
-            onClick={() => changeListView(true)}
-          >
-            Kommt mir bekannt vor
-          </button>
         </div>
         {focusNotSaved && (
           <p role="status">

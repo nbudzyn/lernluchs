@@ -43,6 +43,55 @@ test("editorial topic design adapts to color scheme and mobile touch", async ({
   ).toBeLessThanOrEqual(390);
 });
 
+test("the list switch stays beside the title and reflects the filtered view", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const views = page.getByRole("group", { name: "Listenansicht" });
+  const heading = page.getByRole("heading", { name: "Themen", exact: true });
+  const filter = page.getByRole("textbox", { name: "Schnellfilter" });
+  await filter.fill("Verantwortung");
+  const rows = page
+    .getByRole("navigation", { name: "Themen" })
+    .getByRole("listitem");
+  const count = await rows.count();
+  expect(count).toBeGreaterThan(0);
+  expect(count).toBeLessThan(topics.items.length);
+  const anchors = "Kommt mir bekannt vor";
+  await views.getByRole("button", { name: anchors }).click();
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect(views.getByRole("button", { pressed: true })).toHaveText(
+      anchors,
+    );
+    const title = await heading.boundingBox();
+    const group = await views.boundingBox();
+    if (!title || !group) throw new Error("Missing list header");
+    expect(group.x).toBeGreaterThanOrEqual(title.x + title.width);
+    expect(group.y).toBeLessThan(title.y + title.height);
+    expect(group.x + group.width).toBeLessThanOrEqual(width);
+    for (const name of ["Themen", anchors]) {
+      await views.getByRole("button", { name }).click();
+      await expect(views.getByRole("button", { pressed: true })).toHaveText(
+        name,
+      );
+      await expect(filter).toHaveValue("Verantwortung");
+      await expect(rows).toHaveCount(count);
+      await expect(page.locator(".topic-list-count")).toHaveText(
+        `${count} / ${topics.items.length} Themen`,
+      );
+      const label =
+        name === "Themen"
+          ? firstTitle
+          : topics.items.find((item) => item.title === firstTitle)!
+              .everydayAnchor;
+      await expect(
+        page.getByRole("button", { name: label, exact: true }),
+      ).toBeVisible();
+    }
+  }
+});
+
 test("wide view restores the same filter, scroll and independent detail after a check", async ({
   page,
 }) => {
@@ -117,6 +166,29 @@ test("wide list opens supplementary views while clearing the topic and retaining
       const browser = await page.locator(".topic-browser").boundingBox();
       const list = await page.locator(".topic-browser-list").boundingBox();
       if (!browser || !list) throw new Error("Missing wide layout");
+      const viewport = await page.evaluate(
+        () => document.documentElement.clientWidth,
+      );
+      expect(browser.x).toBe(0);
+      expect(browser.width).toBe(viewport);
+      const edges = await page.evaluate(() => {
+        const title = document.querySelector("h1")!;
+        const heading = document.querySelector(".topic-list-header")!;
+        const help = document.querySelector(".topic-browser-supplementary")!;
+        return {
+          title:
+            title.getBoundingClientRect().left +
+            parseFloat(getComputedStyle(title).paddingLeft),
+          list: heading.getBoundingClientRect().left,
+          right:
+            document.documentElement.clientWidth -
+            help.getBoundingClientRect().right,
+        };
+      });
+      expect(edges.title).toBeGreaterThan(0);
+      expect(edges.title).toBeLessThanOrEqual(40);
+      expect(edges.list).toBe(edges.title);
+      expect(edges.right).toBeCloseTo(edges.title, 0);
       expect(list.width / browser.width).toBeCloseTo(0.42, 2);
       const icon = page.getByRole("button", {
         name: `Lernpfade von ${firstTitle} filtern`,

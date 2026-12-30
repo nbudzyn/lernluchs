@@ -97,9 +97,13 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByRole("heading", { name: "Lernluchs KI – Themen" }),
+      screen.getByRole("heading", { name: /^Lernluchs KI$/ }),
     ).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Themen" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Projekte" }));
+    expect(
+      screen.getByRole("heading", { name: /^Lernluchs KI$/ }),
+    ).toBeTruthy();
   });
 
   it("starts a check from the list without opening the topic and returns after cancellation", () => {

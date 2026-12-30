@@ -109,7 +109,7 @@ export function App() {
         inert={activeCheck !== null}
       >
         <header className="topic-stage-header">
-          <h1>Lernluchs KI – {projectOpen ? "Projekte" : "Themen"}</h1>
+          <h1>Lernluchs KI</h1>
         </header>
         <LearningStateNotice notice={learningState.notice} />
         <LearningStateNotice notice={sourceCompletion.notice} />

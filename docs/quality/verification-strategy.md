@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Pfade im Index | `node scripts/check-paths.mjs` | Vor Installation |
 | Format, Lint, Typen, Unit, Inhalte, Architektur, Lizenzen, Build | `.\scripts\local.ps1 check` | `npm run check` |
-| Echte KI-Modelltests | `LERNLUCHS_AI_TESTS=1` für den Unit-Lauf mit beiden [Modelldateien](#technische-ci-ausführung) | Gesonderter Lauf |
+| Echte KI-Modelltests | [Nur die beiden Modelltests einzeln starten](#lokale-ki-modelltests) | Gesonderter Lauf |
 | Browser | `.\scripts\local.ps1 e2e` für Desktop und Mobil einschließlich KI | Zusätzlich beide KI-Fälle in Firefox |
 | Sicherheit | `osv-scanner scan source --offline -L package-lock.json` mit aktueller lokaler npm-Datenbank | [Scanner und Cache](#technische-ci-ausführung) |
 | Vertikalen | `node scripts/check-vertical-scope.mjs` mit Commitbereich | Jeder neue Commit, bei Umbenennung beide Eigentümer |
@@ -78,6 +78,27 @@ verwenden; zusätzliche Projektfilter beim lokalen Aufruf ergänzen dessen Auswa
 Reporter und Einmallauf beibehalten. `npm test` nur für ausdrücklich gewünschtes Watchen.
 Runner-Ausgaben vollständig übernehmen. Für Fehlerdetails das genannte lokale
 Rohprotokoll lesen, den Lauf dafür nicht wiederholen.
+
+### Lokale KI-Modelltests
+
+`check` und ungefilterte Unit-Läufe immer ohne `LERNLUCHS_AI_TESTS=1`
+starten. Der Schalter aktiviert sonst auch Such- und Kalibrierungsexperimente
+mit eigenen Ausgabeanforderungen. Diese gehören nicht zur Pflichtsuite.
+
+Nach Bereitstellung der [lokalen Modellartefakte](worktree-setup.md#installation-und-lokale-dateien)
+die beiden in der CI ausgewählten Dateien nacheinander prüfen. Jeden Block
+in einer eigenen neuen PowerShell-Sitzung ausführen, damit die Variable
+auf den jeweiligen Lauf begrenzt bleibt. Beide Exitcodes prüfen.
+
+```powershell
+$env:LERNLUCHS_AI_TESTS = "1"
+.\scripts\local.ps1 unit -File tests/verticals/topics/semanticModel.ai.test.ts
+```
+
+```powershell
+$env:LERNLUCHS_AI_TESTS = "1"
+.\scripts\local.ps1 unit -File tests/verticals/topics/independentSemanticQuality.ai.test.ts
+```
 
 ### Bei einem Timeout
 
