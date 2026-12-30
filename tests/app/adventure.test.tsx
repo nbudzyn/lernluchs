@@ -164,6 +164,34 @@ describe("adventure composition", () => {
       }),
     ).toBeTruthy();
   });
+
+  it("returns an information area into the story and still opens the next topic from there", () => {
+    const topic = "EARS: Anforderungen präzise formulieren";
+    render(<App />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Architektur-Abenteuer" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: `Zum Thema: ${topic}` }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Hilfe öffnen" }));
+    expect(screen.getByRole("region", { name: "Hilfe" })).toBeTruthy();
+    // Der Rückweg des Informationsbereichs führt in die Geschichte, nicht in die
+    // Themenübersicht – und nur dieser eine Rückweg steht bereit.
+    expect(
+      screen.queryByRole("button", { name: "Zur Themenübersicht" }),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Zur Geschichte" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: `Zum Thema: ${topic}` }),
+    );
+    expect(
+      screen.queryByRole("region", { name: "Hilfe" }),
+      "Das angeforderte Thema verdrängt den offenen Informationsbereich.",
+    ).toBeNull();
+    expect(screen.getByRole("article", { name: topic })).toBeTruthy();
+  });
 });
 
 // Festgeschriebene lokale Speicherstände vor der Umstellung, auch ohne Fassungsangabe.

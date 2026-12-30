@@ -6,6 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useContextualReturn } from "../../../src/shared/contextualReturn";
 import { AdventureStudio } from "../../../src/verticals/architecture-adventure/AdventureStudio";
 import {
   currentEdition,
@@ -94,6 +95,12 @@ function begin() {
     screen.getByRole("button", { name: "Architektur-Abenteuer" }),
   );
   fireEvent.click(screen.getByRole("button", { name: "Neue Geschichte" }));
+}
+// Die Themenansicht steht im Test als Platz bereit, der die angebotene Rückkehr
+// der umgebenden Bereiche sichtbar macht.
+function StoryReturnProbe() {
+  const contextual = useContextualReturn();
+  return <p>{contextual?.label ?? "keine Rückkehr"}</p>;
 }
 describe("reading studio", () => {
   it("identifies a collapsed selection and never reuses a deleted story's page", () => {
@@ -342,6 +349,29 @@ describe("reading studio", () => {
     expect(
       screen.getByRole("heading", { name: chapters[1].title }),
     ).toBeTruthy();
+  });
+
+  it("hands the story return to the open information area and offers it only once", () => {
+    const view = render(
+      <AdventureStudio
+        {...props}
+        topicsView={<StoryReturnProbe />}
+        topicAreas={{ active: "help", show: vi.fn() }}
+      />,
+    );
+    begin();
+    fireEvent.click(screen.getAllByRole("button", { name: /Zum Thema/ })[0]);
+    expect(screen.getByText("Zur Geschichte")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Zur Geschichte" })).toBeNull();
+    view.rerender(
+      <AdventureStudio
+        {...props}
+        topicsView={<StoryReturnProbe />}
+        topicAreas={{ active: "topics", show: vi.fn() }}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Zur Geschichte" })).toBeTruthy();
+    expect(screen.queryByText("keine Rückkehr")).toBeNull();
   });
 
   it("creates independent stories, renames and confirms deletion without losing the other path", () => {

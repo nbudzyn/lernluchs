@@ -69,12 +69,13 @@ test("shows the approved imprint with the same presentation as help", async ({
           await expect(open).toBeVisible();
           await checkTabAccess(page, [helpButton, open]);
           await helpButton.click();
-          const help = page.getByRole("region", { name: "Hilfe zu Themen" });
+          const help = page.getByRole("region", { name: "Hilfe" });
           await expect(help).toBeVisible();
           const helpPresentation = await presentation(help);
           const helpWidth = (await help.boundingBox())?.width;
-          if (width < 800)
-            await page.getByRole("button", { name: "Zur Themenliste" }).click();
+          await page
+            .getByRole("button", { name: "Zur Themenübersicht" })
+            .click();
           await open.click();
           const imprint = page.getByRole("region", { name: "Impressum" });
           await expect(imprint).toBeVisible();

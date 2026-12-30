@@ -19,6 +19,7 @@ import { StoryStorageNotice } from "./StoryStorageNotice";
 import { adventures, adventureForStory } from "./adventures";
 import type { AdventureId, TopicReference } from "./contracts";
 import { useAdventureNavigation } from "./useAdventureNavigation";
+import { ContextualReturnProvider } from "../../shared/contextualReturn";
 
 type TopicArea = Exclude<Area, "projects" | "adventure">;
 
@@ -54,6 +55,12 @@ export function AdventureStudio({
   function returnToAdventure() {
     navigation.navigate({ mode: "adventure", returnToStory: false });
   }
+  // Offene Informationsbereiche bieten diesen Rückweg in ihrer eigenen
+  // Zurück-Leiste an, damit er nicht zweimal erscheint.
+  const storyReturn =
+    mode === "topics" && returnToStory
+      ? { label: "Zur Geschichte", returnTo: returnToAdventure }
+      : undefined;
   const previousMode = useRef(mode);
   useLayoutEffect(() => {
     const returning = previousMode.current === "topics" && mode === "adventure";
@@ -167,16 +174,20 @@ export function AdventureStudio({
       <AreaNavigation active={active} select={select} />
       {projects?.view}
       <div hidden={projectOpen}>
-        {mode === "topics" && returnToStory && (
-          <button
-            className="adventure-return"
-            type="button"
-            onClick={returnToAdventure}
-          >
-            Zur Geschichte
-          </button>
-        )}
-        <div hidden={mode !== "topics"}>{topicsView}</div>
+        {mode === "topics" &&
+          returnToStory &&
+          (topicAreas?.active ?? "topics") === "topics" && (
+            <button
+              className="adventure-return"
+              type="button"
+              onClick={returnToAdventure}
+            >
+              Zur Geschichte
+            </button>
+          )}
+        <ContextualReturnProvider value={storyReturn}>
+          <div hidden={mode !== "topics"}>{topicsView}</div>
+        </ContextualReturnProvider>
         <section
           className="adventure-panel"
           hidden={mode !== "adventure"}
