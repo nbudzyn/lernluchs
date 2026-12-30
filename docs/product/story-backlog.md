@@ -3,6 +3,38 @@
 Geplante Stories in Umsetzungsreihenfolge. Für Refinement, Aktivierung und
 Umsetzung gilt der [Story-Ablauf](../changes/README.md#eine-backlog-story-vollständig-umsetzen).
 
+## GUI vereinfachen
+Die oberen vier Zeilen sind zu doppelt gemoppelt:
+- "Lernluchs KI - Themen"
+  - Sollte nur "Lernluchs KI" sein
+  - "Projekte" einreihen zwischen Themenübersicht und Architektur-Abenteuer
+    - Kann man auf die "Zurück"-Funktion verzichten?
+    - Zwischen Überschrift "Projekte" (aktuell zwischen "lernluchs KI - Projekte" und "Neues Projekt") entfällt
+- "Themenübersicht"
+- "Themen"
+  - Hilfe und Impressum als Tabs einreihen nach Architektur-Abenteuer
+    - Hilfe ggf. ergänzen um die Inhalte aus Architektur-Abenteuer und Projekte 
+  - Auch mobil in Portrait soll klar erkennbar sein, dass rechts noch Tabs folgen
+- "51 Themen" ist in Ordnung
+- "Themen" / "Kommt mir bekannt vor"
+  - rechts neben "Themen" und dem kleinen "51 Themen" Einordnung
+
+Im Architektur-Abenteuer:
+- Angefangene Abenteuer bleiben "Karten" wie aktuell
+- Für abgeschlossene Abenteuer nur eine Karte ("1 abgeschlossenes Abenteuer", "17 abgeschlossene Abenteuer")
+  - aufklappbar - weiterhin mit der Möglichkeit zum Umbenennen und Löschen.  
+- Am Ende: "12 Schritte, abgeschlossen"
+
+Bei "Praxisziele auswählen":
+- Der Filter soll genauso sein wie beim Filter bei der Themenliste:
+  - Schnellfilter, Suche mit KI, Filter, Schwerpunkte, Lernpfade
+  - Soll auch bei späteren Filter-Ergänzungen gleich bleiben
+  - Allerdings filtert er bei der Themenliste auf ganze Themen, bei den Praxiszielen nur auf einzelne Praxisziele
+  - Eigene Vertikale für den Filter (falls klare Gründe dagegen sprechen, beim Entwickler melden!). Denkbar, wäre, dass der Filter auch in der Themenliste intern auf Praxisziele filtert und dann alle *Themen* darstellt, wo der Filter *mindestens ein Praxisziel* trifft
+
+Erst verfeinern. Wenn mehr als 2 Vertikalen betroffen sind, dann in einzelne Stories mit einzelnem fachlichen, sichtbaren Nutzen aufteilen.
+- GUIs in Subagent erstellen lassen und jeweils vorher zeigen
+
 ## Kreativitätstechnik Bisoziation
 
 Wie kann Lernluchs aus seinem wachsenden, redaktionell geprüften Themenbestand
@@ -95,12 +127,14 @@ der geprüften Version darf ein geschütztes Update-Werkzeug sie administrativ
 installieren. Freigabe an SHA-256 des vollständigen Pakets binden, Austausch
 nach der Prüfung erkennen und Rückkehr zur vorherigen Version ermöglichen.
 
-## Automatische Diagonse nach fehlgeschlagenen CI-Läufen
+## Automatische Diagnose nach fehlgeschlagenen CI-Läufen
 Bei jedem fehlgeschlagenen CI-Lauf startet automatisch eine Diagnose und meldet dem Entwickler die betroffene Prüfung samt Befund.
 
 ## Podcast Lokale KI einbinden
 Den fertigen Podcast für lokale KI als Sekundärquelle einbinden, falls noch nicht enthalten.:
 https://notebooklm.link.google/MeSnZ81GDllW
+
+Vielleicht alle Podcast durchgehen, an der passenden Stelle einbinden (herunterladen, Sichtbarkeit!). Nicht löschen!
 
 ## NotebookLM-Audios zuverlässig übernehmen und direkte Audiolinks ermitteln
 
