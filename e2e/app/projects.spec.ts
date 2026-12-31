@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { topicReferences } from "../../src/verticals/topics/data";
 test("searches local practice goals and returns to a persistent project", async ({
   page,
 }) => {
@@ -82,7 +83,7 @@ test("searches local practice goals and returns to a persistent project", async 
   await expect(manual).not.toBeChecked();
   await manual.check();
   await expect(manual).toBeChecked();
-  await expect(button("← Zurück")).toHaveCount(0);
+  await expect(button("← Zurück zum Thema")).toHaveCount(0);
   await page.goBack();
   await expect(search).toHaveValue("jetzt baut der Agent alles um");
   await done.first().check();
@@ -167,7 +168,6 @@ test("updates pending adventure choices while keeping a committed decision", asy
       name: /^Vorgesehen: Anforderungen für den Agenten mit passenden EARS/,
     })
     .check();
-  await button("← Zurück").click();
   await button("Architektur-Abenteuer").click();
   await page
     .getByRole("combobox", { name: "Abenteuer", exact: true })
@@ -178,7 +178,7 @@ test("updates pending adventure choices while keeping a committed decision", asy
     await button("Projekte").click();
     await button("Lager").click();
     await implemented.setChecked(value);
-    await button("← Zurück").click();
+    await button("Architektur-Abenteuer").click();
   }
   await setLagerImplemented(true);
   await expect(choice).toBeEnabled();
@@ -187,13 +187,13 @@ test("updates pending adventure choices while keeping a committed decision", asy
   await page.getByLabel("Name", { exact: true }).fill("Halle");
   await button("Projekt anlegen").click();
   await implemented.check();
-  await button("← Zurück").click();
+  await button("Architektur-Abenteuer").click();
   await setLagerImplemented(false);
   await expect(choice).toBeEnabled();
   await button("Projekte").click();
   page.once("dialog", (dialog) => dialog.accept());
   await button("Löschen: Halle").click();
-  await button("← Zurück").click();
+  await button("Architektur-Abenteuer").click();
   await expect(choice).toBeDisabled();
   await setLagerImplemented(true);
   await choice.click();
@@ -204,11 +204,70 @@ test("updates pending adventure choices while keeping a committed decision", asy
   await button("Projekte").click();
   page.once("dialog", (dialog) => dialog.accept());
   await button("Löschen: Lager").click();
-  await button("← Zurück").click();
+  await button("Architektur-Abenteuer").click();
   await expect(next).toBeVisible();
   expect(
     await page.evaluate(() =>
       localStorage.getItem("lernluchs.practice-goal-completion.v1"),
     ),
   ).toBeNull();
+});
+
+test("keeps the practice-goal return through an internal topic visit", async ({
+  page,
+}) => {
+  const topic = topicReferences[0];
+  const goal = topic.subtopics[0];
+  await page.addInitScript(
+    (assignment: { topicId: string; subtopicId: string }) => {
+      window.localStorage.setItem(
+        "lernluchs.projects.v1",
+        JSON.stringify([
+          {
+            id: "0",
+            name: "Nordkai",
+            start: "2026-01-01",
+            assignments: [{ ...assignment, planned: true, implemented: true }],
+          },
+        ]),
+      );
+    },
+    { topicId: topic.id, subtopicId: goal.id },
+  );
+  await page.goto("/");
+  await expect
+    .poll(() =>
+      page.evaluate(() => localStorage.getItem("lernluchs.projects.v1")),
+    )
+    .toContain("Nordkai");
+  await page.getByRole("button", { name: topic.title, exact: true }).click();
+  const goalRow = page
+    .locator("li")
+    .filter({ has: page.getByRole("checkbox", { name: goal.practiceGoal }) })
+    .first();
+  const chip = goalRow.getByRole("button", { name: "Nordkai", exact: true });
+  const topicReturn = page.getByRole("button", {
+    name: "← Zurück zum Thema",
+    exact: true,
+  });
+  const projectReturn = page.getByRole("button", {
+    name: "← Zurück zum Projekt",
+    exact: true,
+  });
+  await expect(chip).toBeVisible();
+  await expect(topicReturn).toHaveCount(0);
+
+  await chip.click();
+  await expect(topicReturn).toBeVisible();
+  await page
+    .getByRole("button", { name: `Info: ${goal.practiceGoal}` })
+    .click();
+  await page.getByRole("button", { name: "Zum Thema →", exact: true }).click();
+  await expect(projectReturn).toBeVisible();
+  await projectReturn.click();
+  await expect(topicReturn).toBeVisible();
+
+  await topicReturn.click();
+  await expect(chip).toBeVisible();
+  await expect(topicReturn).toHaveCount(0);
 });

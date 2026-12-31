@@ -39,7 +39,7 @@ function Editor({
           });
       }}
     >
-      <h3>{project ? "Projekt bearbeiten" : "Projekt anlegen"}</h3>
+      <h2>{project ? "Projekt bearbeiten" : "Projekt anlegen"}</h2>
       <label>
         Name
         <input
@@ -69,11 +69,10 @@ function Editor({
     </form>
   );
 }
-type Props = {
+type ViewProps = {
   goals: readonly Goal[];
   manual: readonly Ref[];
   createSearch: GoalSearch;
-  exit: ReactNode;
   renderTopic: (
     request: {
       id: string;
@@ -82,6 +81,10 @@ type Props = {
     },
     openProject: (id: string) => void,
   ) => ReactNode;
+};
+type Props = ViewProps & {
+  closeVisit: () => void;
+  from?: "topic";
 };
 
 function pushView() {
@@ -109,6 +112,7 @@ export function useProjects() {
     id?: string;
     entry?: string;
     restore: () => void;
+    from?: "topic";
   }>();
   useLayoutEffect(() => {
     if (!view) return;
@@ -120,17 +124,24 @@ export function useProjects() {
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, [view]);
-  function open(id?: string) {
+  function open(id?: string, from?: "topic") {
     const entry = history.state?.[browserHistoryEntryKey];
-    setView({ id, entry, restore: pushView() });
+    setView({ id, entry, restore: pushView(), from });
     window.scrollTo(0, 0);
+  }
+  function close() {
+    // Ein offener Besuch sitzt immer auf einem neueren Eintrag als dem, zu dem
+    // er zurückkehrt. Erreicht der Rückweg seinen Zieleintrag, ist der Besuch
+    // bereits geschlossen; ein weiteres history.back() würde die App verlassen.
+    if (view && history.state?.[browserHistoryEntryKey] !== view.entry)
+      history.back();
   }
   return {
     ...overview,
     open,
     isOpen: !!view,
-    close: () => history.back(),
-    renderProjects: (props: Props) =>
+    close,
+    renderProjects: (props: ViewProps) =>
       view && (
         <Projects
           {...props}
@@ -138,6 +149,8 @@ export function useProjects() {
           stored={stored}
           setStored={setStored}
           initialId={view.id}
+          from={view.from}
+          closeVisit={close}
         />
       ),
   };
@@ -152,7 +165,8 @@ function Projects({
   manual,
   createSearch,
   renderTopic,
-  exit,
+  from,
+  closeVisit,
 }: Props &
   ReturnType<typeof implementedIn> & {
     initialId?: string;
@@ -168,9 +182,25 @@ function Projects({
     request: number;
   }>();
   const origin = useRef<() => void>(() => {});
+  const visitEntry = useRef<string | undefined>(undefined);
+  const topicReturn = from === "topic" && (
+    <button
+      className="return-project return-entry"
+      onClick={closeVisit}
+      type="button"
+    >
+      ← Zurück zum Thema
+    </button>
+  );
+  // Der Eintrag des Themenbesuchs entsteht in `open` über `pushView` und trägt
+  // deshalb immer ein Kennzeichen; ohne Besuch ist er unbestimmt.
+  function backTo(entry: string | undefined) {
+    if (history.state?.[browserHistoryEntryKey] !== entry) history.back();
+  }
   useLayoutEffect(() => {
     if (!topic) return;
-    function restore() {
+    function restore(event: PopStateEvent) {
+      if (event.state?.[browserHistoryEntryKey] !== visitEntry.current) return;
       setTopic(undefined);
       origin.current();
     }
@@ -180,7 +210,7 @@ function Projects({
   if (!stored)
     return (
       <>
-        {exit}
+        {topicReturn}
         <p role="alert">
           Projekte konnten nicht gelesen werden. Die gespeicherten Daten bleiben
           unverändert. Bitte prüfe den Browserspeicher und lade die Seite neu.
@@ -191,6 +221,7 @@ function Projects({
   const current = projects.find((p) => p.id === selected);
   const used = new Set([...implementedGoals, ...manual].map(key));
   function open(goal: Goal) {
+    visitEntry.current = history.state?.[browserHistoryEntryKey];
     origin.current = pushView();
     setTopic({ id: goal.topicId, subtopicId: goal.subtopicId, request: 0 });
   }
@@ -218,7 +249,11 @@ function Projects({
     <div className="projects">
       {topic && (
         <>
-          <button className="return-project" onClick={() => history.back()}>
+          <button
+            className="return-project"
+            onClick={() => backTo(visitEntry.current)}
+            type="button"
+          >
             ← Zurück zum Projekt
           </button>
           {renderTopic(topic, (id) => {
@@ -228,12 +263,12 @@ function Projects({
               setSelected(id);
               setError("");
             }
-            history.back();
+            backTo(visitEntry.current);
           })}
         </>
       )}
       <div className="project-content" hidden={!!topic}>
-        {exit}
+        {topicReturn}
         {error && (
           <div className="project-error" role="alert">
             {error}
@@ -251,8 +286,11 @@ function Projects({
             }}
           />
         ) : (
-          <section className="project-index">
-            <h2>Projekte</h2>
+          <section
+            className="project-index"
+            role="region"
+            aria-label="Projekte"
+          >
             {!projects.length || editing !== undefined ? (
               <Editor
                 key={editing ?? "new"}

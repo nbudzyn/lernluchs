@@ -17,6 +17,7 @@ import {
   WorktreeGuard,
   handleHook,
   inspectWorkspace,
+  parseHookPayload,
 } from "./worktree-guard.mjs";
 
 let directory;
@@ -473,6 +474,107 @@ it("rejects outside paths for direct edits and patch moves", () => {
       ),
     ).toThrow(/Worktree/);
   }
+});
+it("holds one lock per Qwen Code session across its later prompt ids", () => {
+  adopt();
+  const payload = (event, extra = {}) => ({
+    hook_event_name: event,
+    session_id: "qwen-session",
+    prompt_id: "prompt-1",
+    ...extra,
+  });
+  for (const [tool_name, tool_input] of [
+    ["read_file", { file_path: "docs/INDEX.md" }],
+    ["glob", { pattern: "src/**/*.ts" }],
+    ["grep_search", { pattern: "Projekte" }],
+  ]) {
+    expect(
+      () => handleHook(payload("PreToolUse", { tool_name, tool_input }), guard),
+      tool_name,
+    ).not.toThrow();
+  }
+  expect(guard.review().writer).toBeNull();
+  expect(() =>
+    handleHook(
+      payload("PreToolUse", {
+        tool_name: "write_file",
+        tool_input: { file_path: join(workspace.root, "src/main.tsx") },
+      }),
+      guard,
+    ),
+  ).not.toThrow();
+  expect(guard.review().writer.sessionId).toBe("qwen-session");
+  handleHook(
+    payload("PostToolUse", {
+      prompt_id: "prompt-2",
+      tool_name: "edit",
+      tool_input: {},
+    }),
+    guard,
+  );
+  expect(guard.review().writer.sessionId).toBe("qwen-session");
+  expect(() =>
+    handleHook(
+      {
+        hook_event_name: "PreToolUse",
+        session_id: "qwen-other",
+        prompt_id: "prompt-9",
+        tool_name: "edit",
+        tool_input: {
+          file_path: join(workspace.root, "src/main.tsx"),
+          old_string: "a",
+          new_string: "b",
+        },
+      },
+      guard,
+    ),
+  ).toThrow(/belegt/);
+  handleHook(payload("Stop", { prompt_id: "prompt-3" }), guard);
+  expect(guard.review().writer).toBeNull();
+});
+it("keeps Qwen Code write paths and shell directories inside the worktree", () => {
+  const { startGuard, repository } = startFixture();
+  for (const tool_name of ["write_file", "edit", "notebook_edit"]) {
+    expect(
+      () =>
+        handleHook(
+          {
+            hook_event_name: "PreToolUse",
+            session_id: "qwen-session",
+            prompt_id: "prompt-1",
+            tool_name,
+            tool_input: {
+              file_path: join(directory, "outside.txt"),
+              notebook_path: join(directory, "outside.ipynb"),
+            },
+          },
+          startGuard,
+        ),
+      tool_name,
+    ).toThrow(/Worktree/);
+  }
+  expect(() =>
+    handleHook(
+      {
+        hook_event_name: "PreToolUse",
+        session_id: "qwen-session",
+        prompt_id: "prompt-1",
+        tool_name: "run_shell_command",
+        tool_input: { command: "Get-ChildItem", directory: repository },
+      },
+      startGuard,
+    ),
+  ).toThrow(/falschen Worktree/);
+});
+it("reads hook payloads that carry a byte-order mark from the PowerShell stage", () => {
+  const payload = String.fromCharCode(0xfeff) + '{"hook_event_name":"Stop"}';
+  const triple =
+    String.fromCharCode(0xef, 0xbb, 0xbf) + '{"hook_event_name":"Stop"}';
+  for (const text of [payload, triple, '\n {"hook_event_name":"Stop"}\r\n'])
+    expect(parseHookPayload(text), JSON.stringify(text.slice(0, 4))).toEqual({
+      hook_event_name: "Stop",
+    });
+  expect(() => parseHookPayload("keine Struktur")).toThrow(/JSON-Objekt/);
 });
 it("saves tracked and untracked changes locally without editing the worktree", () => {
   mkdirSync(workspace.root);

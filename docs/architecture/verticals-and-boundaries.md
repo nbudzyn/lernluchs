@@ -37,7 +37,9 @@ Lerncheck-Starts nicht rendert. Sein Zurück-Knopf stellt Auswahl, Filter und
 die beiden Scrollpositionen der verlassenen Stelle wieder her.
 Bei einem Bereichswechsel aus Projekten schließt das Studio über die von App
 übergebene Aktion zuerst einen etwaigen Themenbesuch, dann die Projektansicht.
-Die Projektvertikale steuert weiterhin den direkten Rückweg.
+Die Projektansicht hat keinen allgemeinen Zurück-Knopf; der Bereichswechsel
+läuft über die gemeinsame Leiste. Aus einem Praxisziel geöffnet stellt ein
+gerichteter Rückweg die Themenansicht wieder her.
 Für Checks liefert App explizit
 `learningCheck: { status: "closed" } | { status: "open"; onExit: () => void }`;
 fehlend bedeutet geschlossen. Bei offenem Check zeigt Browser-Zurück in jeder
@@ -70,7 +72,9 @@ Tests: `tests/verticals/help/`, `e2e/verticals/help/`.
 
 ## Bestehende Vertikale: Impressum
 
-`imprint` besitzt abgestimmte Autor-/Projekthinweise und Präsentation.
+`imprint` besitzt abgestimmte Autor-/Projekthinweise und Präsentation sowie den
+Verweis auf den eigenen Quellcode. Der Verweis ist ein einfacher Link ohne
+eigene Skripte; das Anzeigen der Ansicht ruft keine fremden Dienste auf.
 Öffentlich: `Imprint` ohne Themen-Daten/Rückrufvertrag; App übergibt JSX an Themen.
 Positionierung, Ansichtswechsel, Scrollwiederherstellung und Rückweg liegen bei Themen.
 Inhaltstests beim Impressum, gemeinsame Navigation unter `e2e/app/`.
@@ -213,6 +217,10 @@ Startdatum und Zuordnungen über stabile ID-Paare. Es liefert über
 `useProjects` die umsetzenden Projekte je Ziel in Listenreihenfolge mit
 ID und Name sowie separat eindeutige umgesetzte Zielreferenzen ohne Namen.
 Themen zeigt die Verweise am Praxisziel und öffnet Projekte über ihre ID.
+Die Übersicht ist eine benannte Region ohne eigene Bereichsüberschrift; die
+Ansichten nutzen die gemeinsame Seiteneinrückung `--page-gutter` ohne
+zusätzliche Breitenbegrenzung. Aus einem Thema geöffnet liefert Projekte einen
+gezielten Rückweg dorthin, sonst keinen allgemeinen Zurück-Schalter.
 Projektumsetzungen ändern die manuellen Markierungen nicht.
 App verbindet die schreibgeschützten Zielreferenzen, die lokale Suche und
 den Themenwechsel von Themen mit den manuellen Markierungen aus Lernstand.

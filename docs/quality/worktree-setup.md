@@ -5,7 +5,7 @@ Schreibbesitz und sichere Übergänge regelt der [Worktree-Ablauf](worktrees.md)
 ## Einrichtung und Chats
 
 1. Dauerhaften Codex-Ordner als eigenes **lokales Projekt** hinzufügen, etwa „Lernluchs – Codex Primary“. Entwickler-Projekt erhalten.
-2. `.codex/hooks.json`, `scripts/worktree-guard.ps1` und `scripts/worktree-guard.mjs` bewusst prüfen und Hooks über die Vertrauensprüfung freigeben; CLI: `/hooks`. Änderungen erneut prüfen. Ohne aktive vertraute Hooks gilt nur der Agentenablauf, keine automatische Schreibsperre. Tatsächliche Hook-Ausführung in einem neuen Chat manuell abnehmen.
+2. `.codex/hooks.json`, `.qwen/settings.json`, `scripts/worktree-guard.ps1` und `scripts/worktree-guard.mjs` bewusst prüfen und Hooks über die Vertrauensprüfung freigeben; CLI: `/hooks`. Änderungen erneut prüfen. Ohne aktive vertraute Hooks gilt nur der Agentenablauf, keine automatische Schreibsperre. Tatsächliche Hook-Ausführung in einem neuen Chat manuell abnehmen.
 3. Dauerhaften Codex-Ordner in IntelliJ als **zweites Projekt in neuem Fenster** öffnen.
 4. Reguläre Chats im dauerhaften Projekt auf **Dieser Computer**, **New worktree AUS** starten.
 5. Für parallele unabhängige Arbeit **New worktree EIN** und den Ausgangsbranch bewusst wählen.

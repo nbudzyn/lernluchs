@@ -15,6 +15,15 @@ export function Imprint() {
           Für die Inhalte verlinkter Websites sind deren jeweilige Anbieter
           verantwortlich. Gesetzliche Verantwortlichkeiten bleiben unberührt.
         </li>
+        <li>
+          <a
+            href="https://github.com/nbudzyn/lernluchs"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Quellcode auf GitHub
+          </a>
+        </li>
       </ul>
     </section>
   );

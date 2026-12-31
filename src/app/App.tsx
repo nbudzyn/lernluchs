@@ -56,11 +56,10 @@ export function App() {
 
   const projectOpen = projects.isOpen;
   const [projectTopic, setProjectTopic] = useState<HTMLDivElement | null>(null);
+  const openProjectFromTopic = (id: string) => projects.open(id, "topic");
   function topicsView(
-    request:
-      | { id: string; request: number; subtopicId?: string }
-      | undefined = requestedTopic,
-    openProject: (id: string) => void = projects.open,
+    request: { id: string; request: number; subtopicId?: string } | undefined,
+    openProject: (id: string) => void,
   ) {
     return (
       <TopicBrowser
@@ -91,15 +90,6 @@ export function App() {
                         <div ref={setProjectTopic}>
                           {topicsView(topic, open)}
                         </div>
-                      ),
-                      exit: (
-                        <button
-                          type="button"
-                          className="project-return"
-                          onClick={projects.close}
-                        >
-                          ← Zurück
-                        </button>
                       ),
                     }),
                   }}
@@ -158,7 +148,7 @@ export function App() {
         <LearningStateNotice notice={learningState.notice} />
         <LearningStateNotice notice={sourceCompletion.notice} />
         <LearningStateNotice notice={practiceGoalCompletion.notice} />
-        {topicsView()}
+        {topicsView(requestedTopic, openProjectFromTopic)}
       </div>
       {activeCheck && (
         <div className="learning-check-overlay">

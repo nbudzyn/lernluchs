@@ -65,7 +65,9 @@ describe("App", () => {
           (p: { id: string }) => p.id === "0",
         ).assignments[0].implemented,
       ).toBe(false);
-      fireEvent.click(screen.getByRole("button", { name: "← Zurück" }));
+      fireEvent.click(
+        screen.getByRole("button", { name: "← Zurück zum Thema" }),
+      );
       expect(await screen.findByRole("checkbox", { name: goal.text })).toBe(
         checkbox,
       );
@@ -81,7 +83,7 @@ describe("App", () => {
       fireEvent.click(
         screen.getByRole("checkbox", { name: "Umgesetzt: " + goal.text }),
       );
-      fireEvent.click(screen.getByRole("button", { name: "← Zurück" }));
+      fireEvent.click(screen.getByRole("button", { name: "Themenübersicht" }));
       await screen.findByRole("checkbox", { name: goal.text });
       expect(row.getByText("1 weiteren").getAttribute("aria-expanded")).toBe(
         "false",

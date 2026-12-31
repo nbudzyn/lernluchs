@@ -412,8 +412,22 @@ function managedCommand(input) {
     command.trim(),
   );
 }
+const readOnlyTools =
+  /^(?:mcp__.*__(?:list_|read_|get_|search_|take_snapshot|take_screenshot)|web|clock|(?:read_file|glob|grep_search|read_mcp_resource|tool_search|list_agents|get_goal|zoom_image|display_image)$)/;
+const writeTools = /apply_patch|edit|write/i;
+
+// Qwen Code führt keine Interrupt-Ereignisse und meldet pro Modell-Turn eine neue
+// prompt_id. Die Sperre gehört zur Sitzung: ein sitzungsfestes Turn-Kennzeichen hält
+// sie über Turns derselben Sitzung stabil, damit ein abgebrochenes Turn die eigene
+// Sitzung nicht als zweite Schreibsitzung abweist.
+function hookTurn(input) {
+  return (
+    input.turn_id ?? (input.prompt_id === undefined ? undefined : "prompt-turn")
+  );
+}
 export function handleHook(input, guard) {
   const event = input.hook_event_name;
+  const turn = hookTurn(input);
   if (event === "SessionStart")
     return {
       hookSpecificOutput: {
@@ -423,14 +437,12 @@ export function handleHook(input, guard) {
     };
   if (event === "PreToolUse") {
     const tool = input.tool_name || "";
-    if (
-      /^(?:mcp__.*__(?:list_|read_|get_|search_|take_snapshot|take_screenshot)|web|clock)/.test(
-        tool,
-      )
-    )
-      return {};
+    if (readOnlyTools.test(tool)) return {};
     const root = guard.review().workspace.root;
-    const supplied = input.tool_input?.workdir ?? input.tool_input?.cwd;
+    const supplied =
+      input.tool_input?.workdir ??
+      input.tool_input?.cwd ??
+      input.tool_input?.directory;
     if (supplied && inspectWorkspace(supplied).root !== root)
       throw new Error("Werkzeug arbeitet im falschen Worktree.");
     if (managedCommand(input.tool_input)) return {};
@@ -447,8 +459,11 @@ export function handleHook(input, guard) {
       )
     )
       return {};
-    if (/apply_patch|Edit|Write/.test(tool)) {
-      const direct = input.tool_input?.file_path ?? input.tool_input?.path;
+    if (writeTools.test(tool)) {
+      const direct =
+        input.tool_input?.file_path ??
+        input.tool_input?.path ??
+        input.tool_input?.notebook_path;
       if (direct && !within(root, resolve(root, direct)))
         throw new Error("Edit verlässt den zugeordneten Worktree.");
       const patch = input.tool_input?.command ?? input.tool_input?.input ?? "";
@@ -459,12 +474,10 @@ export function handleHook(input, guard) {
           throw new Error("Patch verlässt den zugeordneten Worktree.");
       }
     }
-    guard.claim(input.session_id, input.turn_id);
-  } else if (event === "PostToolUse")
-    guard.refresh(input.session_id, input.turn_id);
-  else if (event === "Interrupt")
-    guard.interrupt(input.session_id, input.turn_id);
-  else if (event === "Stop") guard.release(input.session_id, input.turn_id);
+    guard.claim(input.session_id, turn);
+  } else if (event === "PostToolUse") guard.refresh(input.session_id, turn);
+  else if (event === "Interrupt") guard.interrupt(input.session_id, turn);
+  else if (event === "Stop") guard.release(input.session_id, turn);
   else if (event === "SessionEnd") guard.release(input.session_id);
   return {};
 }
@@ -500,6 +513,13 @@ function entryContext(root) {
   };
 }
 
+export function parseHookPayload(text) {
+  // Die PowerShell-Einstufe decodiert stdin nach OEM-Codepage; ein UTF-8-Kennzeichen
+  // kann deshalb als Byte-Triple oder als einzelnes Führungszeichen mitlaufen.
+  const start = text.indexOf("{");
+  if (start < 0) throw new Error("Hook-Payload ohne JSON-Objekt.");
+  return JSON.parse(text.slice(start).trim());
+}
 export function run(args) {
   const [action = "review", ...rest] = args;
   const values = {};
@@ -508,7 +528,8 @@ export function run(args) {
       throw new Error("Ungültige Schutzargumente.");
     values[rest[i].slice(2)] = rest[i + 1];
   }
-  const input = action === "hook" ? JSON.parse(readFileSync(0, "utf8")) : null;
+  const input =
+    action === "hook" ? parseHookPayload(readFileSync(0, "utf8")) : null;
   const guard = guardFor(input?.cwd || process.cwd());
   const session = values.session;
   if (action === "hook") return handleHook(input, guard);

@@ -1,6 +1,13 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "../../src/app/App";
+import { practiceReferences } from "../../src/verticals/topics";
 beforeEach(() => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   localStorage.clear();
@@ -74,3 +81,73 @@ it("switches drafts when editing a different project", () => {
     "2026-02-02",
   );
 });
+it("names the overview region without repeating the area heading", () => {
+  render(<App />);
+  click("Projekte");
+  create("A");
+  click("Projekte anzeigen");
+  const overview = screen.getByRole("region", { name: "Projekte" });
+  expect(
+    within(overview).queryByRole("heading", { name: "Projekte" }),
+  ).toBeNull();
+  expect(
+    within(overview).getByRole("button", { name: "Neues Projekt" }),
+  ).toBeTruthy();
+  click("Neues Projekt");
+  expect(
+    within(overview).getByRole("heading", {
+      level: 2,
+      name: "Projekt anlegen",
+    }),
+  ).toBeTruthy();
+});
+it("offers the targeted return only after entering from a practice goal", async () => {
+  const goal = practiceReferences[0];
+  localStorage.setItem(
+    "lernluchs.projects.v1",
+    JSON.stringify([
+      {
+        id: "0",
+        name: "Nordkai",
+        start: "2026-01-01",
+        assignments: [
+          {
+            topicId: goal.topicId,
+            subtopicId: goal.subtopicId,
+            planned: true,
+            implemented: true,
+          },
+        ],
+      },
+    ]),
+  );
+  render(<App />);
+  click("Projekte");
+  expect(screen.queryByRole("button", { name: "← Zurück" })).toBeNull();
+  expect(
+    screen.queryByRole("button", { name: "← Zurück zum Thema" }),
+  ).toBeNull();
+  click("Themenübersicht");
+  await screen.findByRole("button", { name: "Themen" });
+  click("Themen");
+  click(goal.topic);
+  const goalItem = screen
+    .getByRole("checkbox", { name: goal.text })
+    .closest("li") as HTMLElement;
+  click("Nordkai");
+  expect(
+    await screen.findByRole("button", { name: "← Zurück zum Thema" }),
+  ).toBeTruthy();
+  click("← Zurück zum Thema");
+  await screen.findByRole("checkbox", { name: goal.text });
+  expect(
+    screen.queryByRole("button", { name: "← Zurück zum Thema" }),
+  ).toBeNull();
+  expect(
+    within(goalItem).getByRole("button", { name: "Nordkai" }),
+  ).toBeTruthy();
+});
+
+// Der durchgehende Rundlauf aus Themenbesuch, innerem Themenwechsel und beiden
+// Rückwegen braucht echtes Browser-Verlaufsverhalten; er liegt in
+// e2e/app/projects.spec.ts.

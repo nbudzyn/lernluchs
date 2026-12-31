@@ -1,10 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\local.ps1 *)",
-      "Bash(powershell.exe -NoProfile -File scripts\\local.ps1 *)",
-      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\worktree-guard.ps1 *)",
-      "Bash(powershell.exe -NoProfile -File scripts\\worktree-guard.ps1 *)",
       "Bash(npm run check)",
       "Bash(npm run build)",
       "Bash(npm run lint)",
@@ -96,7 +92,76 @@
       "Bash(group-object *)",
       "Bash(measure-object *)",
       "Bash(format-table *)",
-      "Bash(get-date)"
+      "Bash(get-date)",
+      "Bash(powershell.exe -NoProfile -File scripts/local.ps1 *)",
+      "Bash(powershell.exe -NoProfile -File scripts/worktree-guard.ps1 *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "worktree-guard",
+            "command": "powershell.exe -NoProfile -Command \"& (Join-Path $env:QWEN_PROJECT_DIR 'scripts/worktree-guard.ps1') hook\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "worktree-guard",
+            "command": "powershell.exe -NoProfile -Command \"& (Join-Path $env:QWEN_PROJECT_DIR 'scripts/worktree-guard.ps1') hook\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "worktree-guard",
+            "command": "powershell.exe -NoProfile -Command \"& (Join-Path $env:QWEN_PROJECT_DIR 'scripts/worktree-guard.ps1') hook\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "worktree-guard",
+            "command": "powershell.exe -NoProfile -Command \"& (Join-Path $env:QWEN_PROJECT_DIR 'scripts/worktree-guard.ps1') hook\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "worktree-guard",
+            "command": "powershell.exe -NoProfile -Command \"& (Join-Path $env:QWEN_PROJECT_DIR 'scripts/worktree-guard.ps1') hook\"",
+            "timeout": 3
+          }
+        ]
+      }
     ]
   },
   "$version": 4

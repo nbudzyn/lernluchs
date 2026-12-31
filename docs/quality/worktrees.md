@@ -44,7 +44,7 @@ Sitzung und Turn aus dem aktuellen Hook-Ereignis verwenden; keine IDs erfinden.
 
 - **Neue Story:** sauber, keine aktive Spec, keine fremde oder unterbrochene Sperre. Für den Basisvergleich muss `review` nach `git fetch origin` laufen. Bei fehlenden oder unterschiedlichen `entry.main` und `entry.originMain` anhalten. `start` prüft, ob das lokale `main` den bisherigen Stand enthält. Bei eigener Sperre den tatsächlichen `-Turn` aus `review` übergeben.
 - **Fortsetzung:** passende Story und Diff prüfen; uncommittete Arbeit erhalten. Ohne Sperre kann `adopt` die geprüfte Zuordnung bestätigen. Bei passender Zuordnung sind normale weitere Turns möglich.
-- **Abbruch/Absturz:** Sperre und Änderungen erhalten. `recover` nur nach Prüfung des bisherigen Besitzers: PID und Prozessstartzeit gemeinsam, keine Altersheuristik. Bei lebendem oder unbekanntem Prozess zuerst alten Chat samt Servern/Tests prüfen und stilllegen; erst danach dessen konkrete Sitzung als inaktiv bestätigen. Keine laufende Sitzung übergehen.
+- **Abbruch/Absturz:** Sperre und Änderungen erhalten. `recover` nur nach Prüfung des bisherigen Besitzers: PID und Prozessstartzeit gemeinsam, keine Altersheuristik. Einen Prozessnachweis liefert nur der Codex-Ablauf; eine Sperre aus Qwen Code bleibt unbekannt und braucht die Bestätigung. Bei lebendem oder unbekanntem Prozess zuerst alten Chat samt Servern/Tests prüfen und stilllegen; erst danach dessen konkrete Sitzung als inaktiv bestätigen. Keine laufende Sitzung übergehen.
 
 Alternativen je Situation; Platzhalter ersetzen:
 

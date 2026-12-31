@@ -54,6 +54,10 @@ async function presentation(region: Locator) {
 test("shows the approved imprint with the same presentation as help", async ({
   page,
 }) => {
+  const githubRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/github/i.test(request.url())) githubRequests.push(request.url());
+  });
   const scenarioFailures: string[] = [];
   for (const width of [390, 1280]) {
     for (const colorScheme of ["light", "dark"] as const) {
@@ -91,6 +95,16 @@ test("shows the approved imprint with the same presentation as help", async ({
           await expect(
             imprint.getByText(/Für die Inhalte verlinkter Websites/),
           ).toBeVisible();
+          const source = imprint.getByRole("link", {
+            name: "Quellcode auf GitHub",
+          });
+          await expect(source).toHaveAttribute(
+            "href",
+            "https://github.com/nbudzyn/lernluchs",
+          );
+          await expect(source).toHaveAttribute("target", "_blank");
+          await expect(source).toHaveAttribute("rel", "noreferrer");
+          await checkTabAccess(page, [source]);
           expect(await presentation(imprint)).toEqual(helpPresentation);
           expect((await imprint.boundingBox())?.width).toBe(helpWidth);
           expect(
@@ -107,4 +121,5 @@ test("shows the approved imprint with the same presentation as help", async ({
     }
   }
   expect(scenarioFailures, scenarioFailures.join("\n\n")).toEqual([]);
+  expect(githubRequests, githubRequests.join(", ")).toEqual([]);
 });

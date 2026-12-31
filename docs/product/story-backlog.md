@@ -7,24 +7,6 @@ Für alle Teile von „GUI vereinfachen“ die GUI-Entwürfe von einem Subagente
 erstellen lassen und vor der jeweiligen Umsetzung zeigen. Bedienfolgen auch
 explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
 
-## GUI vereinfachen – Projekte ausrichten, Rückwege klären und Repository verlinken
-
-Projekte und Impressum sind die beiden betroffenen Vertikalen. Projektübersicht,
-Planung und Zielauswahl nutzen wie der App-Titel und das Architektur-Abenteuer
-die volle verfügbare Breite mit gemeinsamen linken und rechten Außenabständen.
-Auf breiten und schmalen Geräten bündige Kanten und Seitenbreite prüfen.
-
-Die Projektübersicht zeigt „Neues Projekt“ ohne doppelte Überschrift „Projekte“.
-Der allgemeine Zurück-Schalter entfällt. Beim direkten Einstieg aus einem Thema
-führt ein gezielter Rückweg zum Ausgangspunkt. Interne Rückwege bleiben erhalten.
-Tabwechsel, gelöschte Projekte und wiederholte Wechsel dürfen keine veralteten
-Ziele oder widersprüchlichen Ansichten öffnen.
-
-Das Impressum enthält den per Tastatur erreichbaren Link
-[Quellcode auf GitHub](https://github.com/nbudzyn/lernluchs).
-Die übrigen Angaben bleiben erhalten. Linkziel und Beschriftung prüfen,
-ohne beim Anzeigen der Seite GitHub aufzurufen.
-
 ## GUI vereinfachen – Praxisziele gezielt auswählen
 
 Projekte verwendet bei „Praxisziele auswählen“ die Filter-Vertikale. Nur einzelne passende
