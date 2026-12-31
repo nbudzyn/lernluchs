@@ -123,7 +123,31 @@ Commit 1 (Filter und Themen, verhaltenserhaltend):
 | GREEN | `PASS Unit/Komponenten: 460 bestanden; 80,78 s; Exitcode 0` (31.12.2026). `tests/app` und die Prüfungen der übrigen Vertikalen sind unverändert; nur die beiden Browser-Selektoren in `e2e/verticals/topics/topic-path-filter.spec.ts` folgen den instanz-generierten IDs (`data-goalfilter`). |
 | REFACTOR | `useSemanticFilter` aufgelöst: die KI-Maschine liegt in `goalFilterStore.ts` (`request`-Identität verwirft verspätete Antworten), `FocusChoices` verliert seinen eigenen Hook, `matchingTopics` nimmt `SearchState` aus Shared, `index.ts` von Filter und Themen nach Adressat gruppiert, DOM-Kennungen über `useId` mit `data-goalfilter`-Merkmale für Prüfskripte. Instanzregel und beide öffentlichen Verträge in [Vertikalen und Grenzen](../../architecture/verticals-and-boundaries.md#übergreifende-grenzen) festgehalten. |
 | Pflichtsuite | `check` mit Exitcode 0: Format, Lint (0 Warnungen), Typprüfung, Runner-Prüfungen, `PASS Unit/Komponenten: 460 bestanden`, Inhalte `47 bestanden`, `no dependency violations found (259 modules, 662 dependencies cruised)`, Vertikalenzuordnung, Lizenzen, Build. `docs`: `PASS Unit/Komponenten: 1 bestanden; Exitcode 0`. `e2e`: `PASS E2E: 139 bestanden, 1 übersprungen; 111,42 s; Exitcode 0` (Chromium Desktop und Mobil, 31.12.2026). |
-| Abnahme | (offen — manuelle Browserabnahme durch den Entwickler, Aufzählung unter „Risiken und Abnahme“) |
+| Abnahme | Positiv. Der Entwickler hat die Browserabnahme am 31.12.2026 bestanden; sie gilt der gemeinsamen Fläche beider Commits (Aufzählung unter „Risiken und Abnahme“). Commit-Freigabe erteilt. |
 
-Commit 2 (Projekte nach Entwurf 2): offen.
+Commit 2 (Projekte nach Entwurf 2):
+
+| Schritt | Ergebnis |
+| --- | --- |
+| RED | `tests/app/projects.test.tsx` zuerst auf das neue Bild gestellt: `FAIL Unit/Komponenten: 3 bestanden, 1 fehlgeschlagen` — „Anwendung“ ist kein `<select>` mehr. Danach umgestellt und zwei Prüfungen ergänzt (Chips einzeln entfernen; Kriterien des Projekts bleiben außerhalb der gemeinsamen Einträge und ohne Lernpfade). |
+| GREEN | `PASS Unit/Komponenten: 462 bestanden; 103,71 s; Exitcode 0` (31.12.2026) — gegenüber Commit 1 genau die zwei neuen Prüfungen. |
+| REFACTOR | Neue Bausteine in Filter: `GoalFilterControls` (Filterzeile, Chip-Leiste mit Einzel-Rückbau, gemeinsame KI-Statuszeile) und `matchingGoals` (Treffer je Einzelziel); die KI-Statuszeile nutzen Themen und Projekte gemeinsam. Projekte: Zeilentabelle, Minisuche, `<select>` und Kurzinfo-Seitenleiste durch Karten mit Kurzinfo in der Karte ersetzt; Kurzinfo und Auswahl hängen an `key(goal)` und an der Treffermenge, die sie öffnete. `GoalSearch`/`useMatches` entfallen — die Suche kommt aus dem Wirkungsbereich. `index.ts` von Projekte nach Adressat gruppiert. |
+| Pflichtsuite | `check` mit Exitcode 0: Format, Lint (0 Warnungen), Typprüfung, Runner-Prüfungen, `PASS Unit/Komponenten: 462 bestanden; 83,45 s`, Inhalte `47 bestanden`, `no dependency violations found (261 modules, 677 dependencies cruised)`, Vertikalenzuordnung, Lizenzen, Build. `docs`: `PASS Unit/Komponenten: 1 bestanden; Exitcode 0`. `e2e`: `PASS E2E: 139 bestanden, 1 übersprungen; 108,72 s; Exitcode 0` (Chromium Desktop und Mobil, 31.12.2026). Zwei Browser-Selektoren folgen dem neuen Bild: die Außenabstände der Planung messen `.project-goals`, `.project-head` und `.goal-filter` statt `.layout`, `.head` und `aside`; die Prüfung „kein Umgesetzt-Verweis“ gilt der sichtbaren Themenansicht, weil die Projektansicht beim Themenbesuch eingehängt bleibt und ihr Karten-Text sonst mitzählt. |
+| Abnahme | Positiv. Derselbe Durchgang des Entwicklers am 31.12.2026 in Chromium Desktop und schmaler Breite schließt die Karte, die Chip-Leiste und beide Rückwege ab (Aufzählung unter „Risiken und Abnahme“). Commit-Freigabe erteilt. |
+
+Abweichungen von Entwurf 2 (bewusst):
+
+- Die Karte ohne Treffer bietet nur „Alle Filter aufheben“; der im Entwurf
+  vorgesehene Knopf „Schwerpunkt wechseln“ entfällt, weil der
+  Schwerpunkte-Knopf direkt darüber liegt und eine Fernsteuerung seiner
+  Popover-Klappe erfordert hätte.
+- Der Schnellfilter durchsucht Zieltext, Alltagsanker, Thema und Kernsatz. Die
+  frühere Minisuche verglich zusätzlich Teilthemen-Titel und alle
+  Themen-Feldinhalte; `practiceReferences` führt diese Felder nicht mit, ihre
+  Aufnahme hätte eine dritte Vertikale in diesem Commit erfordert. Die KI-Suche
+  deckt den vollen Thema-Text weiterhin über ihre Einbettungen ab.
+- Der Knopf „Kurzinfo“ behält die bedienbare Bezeichnung `Info: <Praxisziel>`
+  (sichtbar „Kurzinfo“), damit Prüfskripte und Hilfsmittel ein einzelnes Ziel
+  ansprechen.
+
 

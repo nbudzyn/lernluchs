@@ -1,4 +1,9 @@
-import { createGoalFilterStore, useGoalFilter } from "../verticals/filter";
+import {
+  createGoalFilterStore,
+  useGoalFilter,
+  GoalFilterControls,
+  matchingGoals,
+} from "../verticals/filter";
 import { useEffect, useRef, useState } from "react";
 
 import { useProjects } from "../verticals/project-planning";
@@ -7,7 +12,6 @@ import {
   topicReferences,
   practiceReferences,
   createGoalFilterClient,
-  createGoalSearch,
   learningPaths,
 } from "../verticals/topics";
 import { AdventureStudio } from "../verticals/architecture-adventure";
@@ -56,7 +60,7 @@ export function App() {
     );
   }
 
-  // Ein Wirkungsbereich pro Bereich: hier Themen, Projekte erhalten ihren eigenen.
+  // Ein Wirkungsbereich pro Bereich: Themen persistiert, Projekte ohne eigene Spur.
   const [goalFilter] = useState(() =>
     createGoalFilterStore({
       paths: learningPaths,
@@ -64,7 +68,20 @@ export function App() {
       persistence: "stored",
     }),
   );
-  useEffect(() => () => goalFilter.dispose(), []);
+  const [projectGoalFilter] = useState(() =>
+    createGoalFilterStore({
+      paths: [],
+      createClient: createGoalFilterClient,
+      persistence: "visit",
+    }),
+  );
+  useEffect(
+    () => () => {
+      goalFilter.dispose();
+      projectGoalFilter.dispose();
+    },
+    [],
+  );
   const projectOpen = projects.isOpen;
   const [projectTopic, setProjectTopic] = useState<HTMLDivElement | null>(null);
   const openProjectFromTopic = (id: string) => projects.open(id, "topic");
@@ -99,7 +116,9 @@ export function App() {
                     view: projects.renderProjects({
                       goals: practiceReferences,
                       manual: practiceGoalCompletion.manualPracticeGoals,
-                      createSearch: createGoalSearch,
+                      goalFilter: projectGoalFilter,
+                      goalFilterControls: GoalFilterControls,
+                      matchingGoals,
                       renderTopic: (topic, open) => (
                         <div ref={setProjectTopic}>
                           {topicsView(topic, open, true)}

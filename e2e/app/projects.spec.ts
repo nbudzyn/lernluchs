@@ -66,11 +66,15 @@ test("searches local practice goals and returns to a persistent project", async 
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  const search = page.getByRole("textbox", { name: "Mit lokaler KI suchen" });
-  await search.fill("jetzt baut der Agent alles um");
-  await expect(page.getByText("Lokale KI", { exact: true })).toBeVisible({
-    timeout: 20000,
-  });
+  const aiQuery = "jetzt baut der Agent alles um";
+  const aiChip = page.getByText(`Suche mit KI: ${aiQuery}`);
+  await button("Suche mit KI").click();
+  await page
+    .getByRole("textbox", { name: "Deine Frage oder Stichwörter" })
+    .fill(aiQuery);
+  await page.keyboard.press("Enter");
+  await expect(aiChip).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/^Treffer · \d+$/)).toBeVisible();
   await expect(planned.first()).toBeChecked();
   await page.getByRole("button", { name: /^Info: Umfang/ }).click();
   await expect(
@@ -79,28 +83,31 @@ test("searches local practice goals and returns to a persistent project", async 
   await button("Zum Thema →").click();
   const manual = page.getByRole("checkbox", { name: /^Umfang, Nicht-Ziele/ });
   await expect(manual).toBeInViewport();
-  await expect(page.getByText(/^Umgesetzt in /)).toHaveCount(0);
+  // Beim Themenbesuch bleibt die Projektansicht eingehängt und darf hier nicht mitzählen.
+  await expect(
+    page.locator(".topic-browser").getByText(/^Umgesetzt in /),
+  ).toHaveCount(0);
   await expect(manual).not.toBeChecked();
   await manual.check();
   await expect(manual).toBeChecked();
   await expect(button("← Zurück zum Thema")).toHaveCount(0);
   await page.goBack();
-  await expect(search).toHaveValue("jetzt baut der Agent alles um");
+  await expect(aiChip).toBeVisible();
   await done.first().check();
   await button("Zum Thema →").click();
   await expect(manual).toBeChecked();
   await expect(manual).toBeDisabled();
   await button("Portal").click();
-  await expect(search).toHaveValue("jetzt baut der Agent alles um");
+  await expect(aiChip).toBeVisible();
   await button("Zum Thema →").click();
   const topic = await page
     .getByRole("article")
     .getByRole("heading", { level: 2 })
     .innerText();
   await button("← Zurück zum Projekt").click();
-  await expect(search).toHaveValue("jetzt baut der Agent alles um");
+  await expect(aiChip).toBeVisible();
   await button("Kurzinfo schließen").click();
-  await button("Suche löschen").click();
+  await button(`Suche mit KI: ${aiQuery} entfernen`).click();
   await expect(planned).toHaveCount(116);
   await page.reload();
   await expect(

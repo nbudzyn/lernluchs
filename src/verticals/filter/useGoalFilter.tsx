@@ -12,6 +12,7 @@ import {
 import { pathsForFilter } from "./pathFilter";
 import { AiSearchPicker } from "./AiSearchPicker";
 import { FocusChoices } from "./FocusChoices";
+import { GoalFilterSearchStatus } from "./GoalFilterControls";
 import { createGoalFilterStore } from "./goalFilterStore";
 import { focusLabels, focuses } from "./focusFilter";
 import type { GoalFilterStore, UseGoalFilter } from "../../shared/goalFilter";
@@ -342,37 +343,13 @@ export const useGoalFilter: UseGoalFilter = ({
           {state.search.query && (
             <p className="ai-filter-query">{state.search.query}</p>
           )}
-          {state.search.status === "loading" && (
-            <div className="ai-search-status" role="status">
-              <span className="ai-search-spinner" aria-hidden="true" />
-              <span>
-                {state.search.phase === "loading"
-                  ? "Lokale KI wird geladen. Beim ersten Mal kann das länger dauern."
-                  : "KI sucht passende Themen …"}
-              </span>
-              <button type="button" onClick={actions.clearSearch}>
-                Abbrechen
-              </button>
-            </div>
-          )}
-          {state.search.status === "error" && (
-            <div className="ai-search-status" role="alert">
-              <span>
-                Die lokale KI-Suche ist auf diesem Gerät gerade nicht verfügbar
-                oder hat zu lange gedauert. Schnellfilter und Lernpfade bleiben
-                nutzbar.
-              </span>
-              <button
-                type="button"
-                onClick={() => actions.applySearch(state.search.query)}
-              >
-                Erneut versuchen
-              </button>
-              <p className="ai-search-error-details">
-                <strong>Fehlerdetails:</strong> {state.search.details}
-              </p>
-            </div>
-          )}
+          <GoalFilterSearchStatus
+            search={state.search}
+            itemWord="Themen"
+            usable="Lernpfade"
+            abort={actions.clearSearch}
+            retry={() => actions.applySearch(state.search.query)}
+          />
           <div className="path-filter-options">
             {sortedPaths.map((path) => (
               <button

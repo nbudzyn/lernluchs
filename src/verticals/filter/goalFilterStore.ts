@@ -24,6 +24,7 @@ export type GoalFilterScope = {
  * treffen, berechnet jeder Leser selbst; hier liegt nur die gemeinsame Auswahl.
  */
 export function createGoalFilterStore(scope: GoalFilterScope): GoalFilterStore {
+  // Auch die stored-Rolle eines Aufrufers schreibt nie in einen visit-Bereich.
   const persistent = scope.persistence === "stored";
   let quickFilter = "";
   let focus: PracticeGoalFocus[] = persistent ? readFocus() : [];
@@ -64,13 +65,14 @@ export function createGoalFilterStore(scope: GoalFilterScope): GoalFilterStore {
 
   function setFocus(selection: readonly PracticeGoalFocus[], persist: boolean) {
     focus = [...selection];
-    if (persist) focusNotSaved = !saveFocus(focus);
+    if (persist && persistent) focusNotSaved = !saveFocus(focus);
     publish();
   }
 
   function setPaths(selection: PathSelection, persist: boolean) {
     paths = selection;
-    if (persist) pathsNotSaved = !savePathFilter(selection, scope.paths);
+    if (persist && persistent)
+      pathsNotSaved = !savePathFilter(selection, scope.paths);
     publish();
   }
 
@@ -135,7 +137,7 @@ export function createGoalFilterStore(scope: GoalFilterScope): GoalFilterStore {
     search = { status: "idle", query: "" };
     focus = [];
     paths = null;
-    if (persist) {
+    if (persist && persistent) {
       focusNotSaved = !saveFocus(focus);
       pathsNotSaved = !savePathFilter(paths, scope.paths);
     }

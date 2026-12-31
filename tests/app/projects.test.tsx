@@ -48,10 +48,13 @@ it("plans and implements independently and carries experience over to a new proj
   click("Neues Projekt");
   create("B");
   expect(checks()[0].getAttribute("aria-label")).toContain("Behauptungen");
-  fireEvent.change(screen.getByLabelText("Anwendung"), {
-    target: { value: "used" },
-  });
+  click("Anwendung");
+  fireEvent.click(screen.getByRole("radio", { name: "Bereits angewendet" }));
   expect(checks()).toHaveLength(1);
+  expect(screen.getByText(/^Anwendung: Bereits angewendet/)).toBeTruthy();
+  expect(localStorage.getItem("lernluchs.practice-focus-filter.v1")).toBeNull();
+  click("Anwendung: Bereits angewendet entfernen");
+  expect(checks()).toHaveLength(116);
   expect(screen.getByText(/Umgesetzt in A/)).toBeTruthy();
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw Error();
@@ -146,6 +149,56 @@ it("offers the targeted return only after entering from a practice goal", async 
   expect(
     within(goalItem).getByRole("button", { name: "Nordkai" }),
   ).toBeTruthy();
+});
+
+it("narrows the goal cards to its own criteria and undoes each chip alone", () => {
+  render(<App />);
+  click("Projekte");
+  create("Portal");
+  const cards = () =>
+    Array.from(
+      document.querySelectorAll<HTMLInputElement>(
+        'input[aria-label^="Vorgesehen:"]',
+      ),
+    );
+  expect(cards()).toHaveLength(116);
+  expect(screen.getByText("116 Praxisziele")).toBeTruthy();
+  fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {
+    target: { value: "Behauptungen" },
+  });
+  const hits = cards().length;
+  expect(hits).toBeGreaterThan(0);
+  expect(hits).toBeLessThan(116);
+  expect(screen.getByText(`${hits} von 116 Praxiszielen passen`)).toBeTruthy();
+  click("Schwerpunkte");
+  fireEvent.click(screen.getByRole("checkbox", { name: "Mit KI entwickeln" }));
+  click("Schwerpunkte");
+  expect(screen.getByText(/^Schwerpunkt: Mit KI entwickeln/)).toBeTruthy();
+  click("Schwerpunkt: Mit KI entwickeln entfernen");
+  click("Schnellfilter: Behauptungen entfernen");
+  expect(cards()).toHaveLength(116);
+});
+it("keeps the project criteria out of the shared entries and without learning paths", () => {
+  render(<App />);
+  click("Projekte");
+  create("Portal");
+  fireEvent.change(screen.getByRole("textbox", { name: "Schnellfilter" }), {
+    target: { value: "Agent" },
+  });
+  click("Schwerpunkte");
+  fireEvent.click(screen.getByRole("checkbox", { name: "Mit KI entwickeln" }));
+  click("Schwerpunkte");
+  click("Anwendung");
+  fireEvent.click(screen.getByRole("radio", { name: "Noch nie angewendet" }));
+  expect(localStorage.getItem("lernluchs.practice-focus-filter.v1")).toBeNull();
+  expect(localStorage.getItem("lernluchs.learning-path-filter.v1")).toBeNull();
+  expect(
+    document.querySelectorAll('[data-goalfilter="learning-path-trigger"]'),
+  ).toHaveLength(0);
+  click("Alle Filter aufheben");
+  expect(
+    Array.from(document.querySelectorAll('input[aria-label^="Vorgesehen:"]')),
+  ).toHaveLength(116);
 });
 
 // Der durchgehende Rundlauf aus Themenbesuch, innerem Themenwechsel und beiden

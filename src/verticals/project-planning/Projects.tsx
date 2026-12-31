@@ -1,8 +1,13 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { browserHistoryEntryKey } from "../../shared/browserHistory";
+import type {
+  GoalFilterControls,
+  GoalFilterStore,
+  MatchingGoals,
+} from "../../shared/goalFilter";
 import { GoalList } from "./GoalList";
-import type { Goal, Ref, Project, GoalSearch } from "./planning";
+import type { Goal, Ref, Project } from "./planning";
 import { implementedIn, key, summary } from "./planning";
 import { loadProjects, saveProjects } from "./storage";
 import "./Projects.css";
@@ -72,7 +77,10 @@ function Editor({
 type ViewProps = {
   goals: readonly Goal[];
   manual: readonly Ref[];
-  createSearch: GoalSearch;
+  /** Wirkungsbereich der Projekte, von App angelegt und besuchsbegrenzt. */
+  goalFilter: GoalFilterStore;
+  goalFilterControls: GoalFilterControls;
+  matchingGoals: MatchingGoals;
   renderTopic: (
     request: {
       id: string;
@@ -163,7 +171,9 @@ function Projects({
   forGoal,
   goals,
   manual,
-  createSearch,
+  goalFilter,
+  goalFilterControls,
+  matchingGoals,
   renderTopic,
   from,
   closeVisit,
@@ -277,7 +287,16 @@ function Projects({
         {current ? (
           <GoalList
             key={current.id}
-            {...{ goals, used, forGoal, save, open, createSearch }}
+            {...{
+              goals,
+              used,
+              forGoal,
+              save,
+              open,
+              goalFilter,
+              goalFilterControls,
+              matchingGoals,
+            }}
             project={current}
             back={() => {
               setSelected(undefined);

@@ -18,6 +18,12 @@ export type FilterTopic = {
   id: string;
   goals: { id: string; focus: PracticeGoalFocus; fields: string[] }[];
 };
+/** Ein Einzelziel mit den Feldern, die der Schnellfilter durchsucht. */
+export type FilterGoal = {
+  id: string;
+  focus: PracticeGoalFocus;
+  fields: string[];
+};
 
 /** Auswahl im Lernpfad-Teil; die Zahlen verweisen auf die Reihenfolge des Katalogs. */
 export type PathSelection =
@@ -86,3 +92,36 @@ export type UseGoalFilter = (input: {
   toggleTopic: (id: string) => void;
   reset: () => void;
 };
+
+/** Ein Kriterium als entfernbarer Chip; Beschriftung und Rückbau gehören zusammen. */
+export type GoalFilterCriterion = { label: string; clear: () => void };
+
+/** Vertrag der kompakten Filterbedienung mit Chip-Leiste. */
+export type GoalFilterControlsProps = {
+  store: GoalFilterStore;
+  /** Besuche ohne eigene Spur: die Aktionen schreiben auch nicht in gemeinsame Einträge. */
+  temporary?: boolean;
+  /** Trefferzähler des Aufrufers, in seiner Sprache. */
+  counter: ReactNode;
+  /** Worauf die Suche sucht, zum Beispiel „Themen“ oder „Praxisziele“. */
+  itemWord: string;
+  /** Was trotz KI-Fehler bedienbar bleibt, zum Beispiel „Schwerpunkte“. */
+  usable: string;
+  /** Eigene Knöpfe des Aufrufers in derselben Zeile, zum Beispiel ein Bereichsfilter. */
+  buttons?: ReactNode;
+  /** Kriterien des Aufrufers, die zusätzlich als Chip erscheinen. */
+  extra?: readonly GoalFilterCriterion[];
+  /** Übernimmt „Alle Filter aufheben“, wenn der Aufrufer weitere Kriterien hält. */
+  reset?: () => void;
+};
+export type GoalFilterControls = (props: GoalFilterControlsProps) => ReactNode;
+
+/** Welche Einzelziele treffen die Kriterien? Die Reihenfolge der Eingabe bleibt. */
+export type MatchingGoals = <T extends FilterGoal>(
+  goals: readonly T[],
+  criteria: {
+    selection: readonly PracticeGoalFocus[];
+    quickFilter: string;
+    aiState: SearchState;
+  },
+) => T[];

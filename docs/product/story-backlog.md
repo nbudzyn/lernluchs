@@ -229,6 +229,9 @@ privat ist.
   `imprint`, `learning-checks`, `learning-state` sowie jedes `data.ts`.
 - Rein verschiebende Änderung ohne Verhaltensänderung; jede öffentliche Signatur
   bleibt unverändert.
+- `createGoalSearch` in `topics` hat seit dem Umbau der Projekte-Auswahl keinen Nutzer
+  mehr. Sein Entfernen ändert eine öffentliche Signatur und gehört deshalb nicht in
+  diese Geschichte, sondern in eine eigene mit Begründung.
 - Die Instanzregel in
   [Vertikalen und Grenzen](../architecture/verticals-and-boundaries.md#übergreifende-grenzen)
   ist die Maßgabe; fehlende Gruppenkommentare sind der Befund.

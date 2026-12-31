@@ -1,3 +1,4 @@
+import type { PracticeGoalFocus } from "../../shared/goalFilter";
 export type Ref = { readonly topicId: string; readonly subtopicId: string };
 export type Goal = Ref & {
   readonly rank: number;
@@ -5,11 +6,7 @@ export type Goal = Ref & {
   readonly topic: string;
   readonly anchor: string;
   readonly overview: string;
-};
-export type GoalSearch = () => {
-  dispose: () => void;
-  literal: (query: string) => readonly Goal[];
-  search: (query: string, signal: AbortSignal) => Promise<readonly Goal[]>;
+  readonly focus: PracticeGoalFocus;
 };
 export type Assignment = Ref & { planned: boolean; implemented: boolean };
 export type Project = {
@@ -19,6 +16,12 @@ export type Project = {
   assignments: Assignment[];
 };
 export const key = (g: Ref) => JSON.stringify([g.topicId, g.subtopicId]);
+/** Sicht auf ein Ziel für die Filterung: Kennung, Schwerpunkt und Durchsuchbares. */
+export const goalView = (g: Goal) => ({
+  id: key(g),
+  focus: g.focus,
+  fields: [g.text, g.anchor, g.topic, g.overview],
+});
 export function assignment(project: Project, goal: Ref) {
   return project.assignments.find(
     (a) => a.topicId === goal.topicId && a.subtopicId === goal.subtopicId,

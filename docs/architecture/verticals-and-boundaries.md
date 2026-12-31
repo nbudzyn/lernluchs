@@ -58,13 +58,17 @@ Treffermenge. Der Vertrag in Shared verwendet Themen-IDs und eindeutige Ziel-IDs
 Nur ein Ziel, das alle Kriterien erfüllt, kann sein Thema sichtbar machen.
 
 Zwei öffentliche Einstiege über `index.ts`:
-- `createGoalFilterStore({ paths, createClient, persistence })` legt einen Wirkungsbereich an. `persistence: "stored"` liest und schreibt die gemeinsamen Einträge, `"visit"` berührt sie nicht. Der Store hält unveränderliche Zustandsmomente, bietet `subscribe`/`getSnapshot` für `useSyncExternalStore`, getrennte `stored`- und `visit`-Aktionen sowie `dispose` für die Suchlaufzeit. Welche Einträge treffen, berechnet jeder Leser aus seinen eigenen; der Store kennt keine Einträge des Aufrufers.
+- `createGoalFilterStore({ paths, createClient, persistence })` legt einen Wirkungsbereich an. `persistence: "stored"` liest und schreibt die gemeinsamen Einträge, `"visit"` berührt sie nicht; die `stored`-Rolle eines Aufrufers schreibt nie in einen `"visit"`-Bereich. Der Store hält unveränderliche Zustandsmomente, bietet `subscribe`/`getSnapshot` für `useSyncExternalStore`, getrennte `stored`- und `visit`-Aktionen sowie `dispose` für die Suchlaufzeit. Welche Einträge treffen, berechnet jeder Leser aus seinen eigenen; der Store kennt keine Einträge des Aufrufers.
 - `useGoalFilter` ist die GUI-Anpassung: sie hängt eine Ansicht an einen Wirkungsbereich, liefert Bedienelemente, sichtbare Themen-IDs und Aktionen für die Listensteuerung. Ohne `store` gehört der Wirkungsbereich der Ansicht selbst; `temporaryFilters` schaltet sie auf die besuchsbegrenzte Aktionenrolle.
 
 `TopicBrowser` erhält beides als Props und reicht `createClient` selbst durch.
 `showsGoalFilterControls` entscheidet, welche Ansicht die Filterelemente anzeigt;
 nur diese schreibt. App legt die Wirkungsbereiche an und verbindet sie mit den
 Ansichten, ohne gegenseitige Imports der Vertikalen.
+
+Zwei weitere Bausteine für Vertikalen ohne Themenliste, von App als Props gereicht:
+- `GoalFilterControls` ist die kompakte Filterbedienung mit Chip-Leiste: Schnellfilter, „Schwerpunkte“, „Suche mit KI“, die gemeinsame KI-Statuszeile und ein Chip pro Kriterium mit Einzel-Rückbau sowie „Alle Filter aufheben“. Der Aufrufer liefert Zähltext, eigene Knöpfe und eigene Kriterien als Chips; `temporary` stellt sie auf die besuchsbegrenzte Aktionenrolle.
+- `matchingGoals` entscheidet, welche Einzelziele die Kriterien treffen; die Reihenfolge der Eingabe bleibt. Der Vertrag (`FilterGoal`: Kennung, Schwerpunkt, Suchfelder) liegt in Shared.
 
 - `lernluchs.practice-focus-filter.v1` speichert die gewählten Schwerpunkte.
 - `lernluchs.learning-path-filter.v1`: gewählte Pfadnamen; unbekannte ignorieren, ohne gültige Auswahl ungefiltert. Keine Auswahl und bewusste Vollauswahl unterscheiden.
@@ -243,7 +247,29 @@ Ansichten nutzen die gemeinsame Seiteneinrückung `--page-gutter` ohne
 zusätzliche Breitenbegrenzung. Aus einem Thema geöffnet liefert Projekte einen
 gezielten Rückweg dorthin, sonst keinen allgemeinen Zurück-Schalter.
 Projektumsetzungen ändern die manuellen Markierungen nicht.
-App verbindet die schreibgeschützten Zielreferenzen, die lokale Suche und
-den Themenwechsel von Themen mit den manuellen Markierungen aus Lernstand.
-Nur die Themensuche ruft das lokale Modell auf. Ihr Build-Index enthält
+App verbindet die schmalen Zielreferenzen und den Themenwechsel von Themen mit
+den manuellen Markierungen aus Lernstand.
+
+Die Zielauswahl ist eine Kartenliste in einer Spalte, in jeder Breite gleich:
+Projektkopf als Abschnittszeile, darunter die Filterbedienung der Filter-Vertikale
+(`GoalFilterControls`) mit Chip-Leiste, darunter die Karten. Ein Praxisziel ist
+eine Karte mit Zieltext, Thema, den beiden Umschaltern „Vorgesehen“ und
+„Umgesetzt“ (`input[type="checkbox"]` mit Namen `Vorgesehen: …` bzw.
+`Umgesetzt: …`) und dem Knopf „Kurzinfo“, der die Kurzinfo innerhalb der Karte
+aufklappt. Kurzinfo und Auswahl hängen an der Zielkennung (`key` über Themen-
+und Teilthemen-ID) und an der Treffermenge, die sie geöffnet hat: Jede Änderung
+eines Kriteriums schließt die Kurzinfo, kein Häkchen wandert auf ein anderes Ziel.
+Gruppen: „Für dich vorgeschlagen“ und „Weitere Praxisziele“ ohne Kriterium,
+„Treffer“ mit Kriterium, darüber „Für dieses Projekt vorgesehen“ für gesetzte
+Zuordnungen, die der aktuelle Filter nicht trifft. Der Anwendungsstatus
+(„Alle“, „Noch nie angewendet“, „Bereits angewendet“) ist dritter Knopf derselben
+Zeile und erscheint als Chip; er ist ein Kriterium des Projektbereichs, nicht der
+Filter-Vertikale. Lernpfade gibt es hier nicht.
+Projekte rechnet die Treffer selbst gegen seine Ziele (`matchingGoals` aus Filter
+über Kennung, Schwerpunkt und Suchfeldern) und erhält Reihenfolge und
+Vorschlagsgruppe aus `orderedGoals`.
+Der Wirkungsbereich der Projekte ist ein eigener Store (`paths: []`,
+`persistence: "visit"`) von App; er liest und schreibt die gemeinsamen Einträge
+der Themen nicht und bedient sich ausschließlich der `visit`-Aktionen.
+Die Themensuche ruft weiterhin nur das lokale Modell auf; ihr Build-Index enthält
 zusätzlich getrennte Vektoren für öffentliche Praxisziele.

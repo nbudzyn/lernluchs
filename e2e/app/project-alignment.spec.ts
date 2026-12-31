@@ -55,13 +55,17 @@ test("aligns project views with the shared page gutters", async ({ page }) => {
         await page.getByLabel("Startdatum").fill("2026-01-01");
         await button("Projekt anlegen").click();
         const planning = await contentEdges(
-          page.locator(".project-content .layout"),
+          page.locator(".project-content .project-goals"),
         );
         expect(planning.left, "Planung links").toBeCloseTo(guide.left, 0);
         expect(planning.right, "Planung rechts").toBeCloseTo(guide.right, 0);
-        const goals = await boxEdges(page.locator(".project-content .head"));
+        const goals = await boxEdges(
+          page.locator(".project-content .project-head"),
+        );
         expect(goals.left, "Zielauswahl links").toBeCloseTo(guide.left, 0);
-        const side = await boxEdges(page.locator(".project-content aside"));
+        const side = await boxEdges(
+          page.locator(".project-content .goal-filter"),
+        );
         expect(side.right, "Zielauswahl rechts").toBeCloseTo(guide.right, 0);
         await withoutSideBreak(page, "Planung mit Zielauswahl");
         await button("Projekte anzeigen").click();

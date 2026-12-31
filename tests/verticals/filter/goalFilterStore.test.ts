@@ -114,6 +114,11 @@ it("writes only through the stored actions of its own scope", () => {
   store.visit.setFocus([PracticeGoalFocus.DevelopWithAI]);
   store.visit.setPaths({ kind: "topic", id: "t1" });
   expect(localStorage.getItem(focusKey)).toBeNull();
+  const limited = createGoalFilterStore(scope({ persistence: "visit" }));
+  limited.stored.setFocus([PracticeGoalFocus.OperateAndGovernAI]);
+  limited.stored.reset();
+  expect(localStorage.getItem(focusKey)).toBeNull();
+  expect(localStorage.getItem(pathKey)).toBeNull();
   store.stored.setFocus([PracticeGoalFocus.DevelopWithAI]);
   expect(localStorage.getItem(focusKey)).toBe(
     JSON.stringify([PracticeGoalFocus.DevelopWithAI]),
