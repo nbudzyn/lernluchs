@@ -7,57 +7,46 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
-import {
-  pathsForFilter,
-  readPathFilter,
-  savePathFilter,
-  type PathFilter,
-} from "./pathFilter";
+import { pathsForFilter } from "./pathFilter";
 import { AiSearchPicker } from "./AiSearchPicker";
-import { useSemanticFilter } from "./useSemanticFilter";
-import { FocusChoices, useFocusFilter } from "./FocusChoices";
-import type { UseGoalFilter } from "../../shared/goalFilter";
+import { FocusChoices } from "./FocusChoices";
+import { createGoalFilterStore } from "./goalFilterStore";
+import { focusLabels, focuses } from "./focusFilter";
+import type { GoalFilterStore, UseGoalFilter } from "../../shared/goalFilter";
 import "./GoalFilter.css";
 
 export const useGoalFilter: UseGoalFilter = ({
   items,
   paths,
-  temporaryFilters,
+  store,
+  temporaryFilters = false,
   createClient,
   onSelectPath,
   onClear,
 }) => {
   const instance = useId();
-  const {
-    selection,
-    change: changeFocus,
-    active: focusActive,
-    description,
-    notSaved: focusNotSaved,
-  } = useFocusFilter(temporaryFilters);
-  const [filter, setFilter] = useState<PathFilter>(() => readPathFilter(paths));
-  const [pathFilterNotSaved, setPathFilterNotSaved] = useState(false);
-  const changePathFilter = useCallback(
-    (next: PathFilter) => {
-      setFilter(next);
-      if (temporaryFilters) return;
-      setPathFilterNotSaved(!savePathFilter(next, paths));
-    },
-    [temporaryFilters, paths],
+  const [ownStore] = useState(() =>
+    createGoalFilterStore({ paths, createClient, persistence: "stored" }),
   );
-  const [quickFilter, setQuickFilter] = useState("");
-  const aiFilter = useSemanticFilter(createClient);
+  // Ohne Vorgabe gehört der Wirkungsbereich dieser Ansicht, sonst dem Erzeuger.
+  const scope: GoalFilterStore = store ?? ownStore;
+  const state = useSyncExternalStore(scope.subscribe, scope.getSnapshot);
+  const actions = temporaryFilters ? scope.visit : scope.stored;
+  const selection = state.paths;
+  const description = state.focus.map((value) => focusLabels[value]).join(", ");
+  const focusActive =
+    state.focus.length > 0 && state.focus.length < focuses.length;
+  const aiTrigger = useRef<HTMLButtonElement>(null);
+  const aiPickerId = instance + "ai-picker";
+  const pathPickerId = instance + "path-picker";
   const [aiPickerOpen, setAiPickerOpen] = useState(false);
   const [aiDraft, setAiDraft] = useState("");
-  const aiTrigger = useRef<HTMLButtonElement>(null);
   function applyAiSearch(query: string, restoreFocus = true) {
     setAiPickerOpen(false);
-    if (
-      query.trim() !== aiFilter.state.query ||
-      aiFilter.state.status === "error"
-    )
-      aiFilter.apply(query);
+    if (query.trim() !== state.search.query || state.search.status === "error")
+      actions.applySearch(query);
     if (restoreFocus) aiTrigger.current?.focus({ preventScroll: true });
   }
   const [pathPickerOpen, setPathPickerOpen] = useState(false);
@@ -80,7 +69,7 @@ export const useGoalFilter: UseGoalFilter = ({
       window.removeEventListener("resize", fitPicker);
       window.removeEventListener("scroll", fitPicker);
     };
-  }, [pathPickerOpen, filter, quickFilter]);
+  }, [pathPickerOpen, selection, state.quickFilter]);
   const closePathPicker = useCallback((restoreFocus: boolean) => {
     setPathPickerOpen(false);
     if (restoreFocus) {
@@ -117,31 +106,34 @@ export const useGoalFilter: UseGoalFilter = ({
       return first.topicIds.length - second.topicIds.length;
     });
   }, [items, paths]);
-  const activePaths = pathsForFilter(filter, paths);
+  const activePaths = pathsForFilter(selection, paths);
   const pathFilterActive =
     activePaths.length > 0 &&
-    !(filter?.kind === "paths" && activePaths.length === paths.length);
+    !(selection?.kind === "paths" && activePaths.length === paths.length);
   const sortedPaths = pathFilterActive
     ? orderedPaths.filter((path) => activePaths.includes(path))
     : [];
   const visibleItems = matchingTopics(items, {
     paths: sortedPaths,
-    selection: focusActive ? selection : [],
-    quickFilter,
-    aiState: aiFilter.state,
+    selection: focusActive ? state.focus : [],
+    quickFilter: state.quickFilter,
+    aiState: state.search,
   });
-  function toggleTopic(id: string) {
-    const nextFilter: PathFilter =
-      filter?.kind === "topic" && filter.id === id
-        ? null
-        : { kind: "topic", id };
-    changePathFilter(nextFilter);
-  }
+  const toggleTopic = useCallback(
+    (id: string) => {
+      actions.setPaths(
+        selection?.kind === "topic" && selection.id === id
+          ? null
+          : { kind: "topic", id },
+      );
+    },
+    [actions, selection],
+  );
 
   function selectPath(index: number) {
-    if (filter?.kind === "path" && filter.index === index) return;
+    if (selection?.kind === "path" && selection.index === index) return;
     onSelectPath();
-    changePathFilter({ kind: "path", index });
+    actions.setPaths({ kind: "path", index });
   }
 
   function toggleSelectedPath(index: number) {
@@ -150,34 +142,31 @@ export const useGoalFilter: UseGoalFilter = ({
       ? indices.filter((current) => current !== index)
       : [...indices, index];
 
-    changePathFilter(next.length ? { kind: "paths", indices: next } : null);
+    actions.setPaths(next.length ? { kind: "paths", indices: next } : null);
   }
 
   function resetPathFilter() {
-    changePathFilter(null);
+    actions.setPaths(null);
   }
 
-  function reset() {
-    changePathFilter(null);
-    changeFocus([]);
-    setQuickFilter("");
-    aiFilter.clear();
-    setAiPickerOpen(false);
+  const reset = useCallback(() => {
+    actions.reset();
     setPathPickerOpen(false);
-  }
+    setAiPickerOpen(false);
+  }, [actions]);
   function clearFilter() {
     onClear(visibleItems[0]?.id);
     reset();
   }
   const controls = (
     <>
-      {focusNotSaved && (
+      {state.focusNotSaved && (
         <p role="status">
           Die Schwerpunktwahl konnte nicht gespeichert werden und gilt nur für
           diesen Besuch.
         </p>
       )}
-      {pathFilterNotSaved && (
+      {state.pathsNotSaved && (
         <p role="status">
           Diese Lernpfadauswahl gilt für diesen Besuch. Dein Browser konnte die
           Lernpfadauswahl nicht speichern.
@@ -199,14 +188,15 @@ export const useGoalFilter: UseGoalFilter = ({
             <button
               type="button"
               className="learning-path-picker-trigger"
+              data-goalfilter="ai-search-trigger"
               ref={aiTrigger}
               aria-expanded={aiPickerOpen}
-              aria-controls="ai-search-picker"
+              aria-controls={aiPickerId}
               onClick={() => {
                 if (aiPickerOpen) applyAiSearch(aiDraft);
                 else {
                   closePathPicker(false);
-                  setAiDraft(aiFilter.state.query);
+                  setAiDraft(state.search.query);
                   setAiPickerOpen(true);
                 }
               }}
@@ -218,11 +208,12 @@ export const useGoalFilter: UseGoalFilter = ({
               <button
                 type="button"
                 className="learning-path-picker-trigger"
+                data-goalfilter="learning-path-trigger"
                 ref={pathPickerTriggerRef}
                 title={description || undefined}
                 aria-description={description || undefined}
                 aria-expanded={pathPickerOpen}
-                aria-controls="learning-path-picker"
+                aria-controls={pathPickerId}
                 onClick={() => {
                   if (aiPickerOpen) applyAiSearch(aiDraft, false);
                   if (pathPickerOpen) closePathPicker(true);
@@ -230,9 +221,9 @@ export const useGoalFilter: UseGoalFilter = ({
                 }}
               >
                 Filter{" "}
-                {selection.length > 0 && (
+                {state.focus.length > 0 && (
                   <strong className="focus-badge" aria-hidden="true">
-                    {selection.length}
+                    {state.focus.length}
                   </strong>
                 )}
                 <span aria-hidden="true">{pathPickerOpen ? "▴" : "▾"}</span>
@@ -243,19 +234,23 @@ export const useGoalFilter: UseGoalFilter = ({
         <input
           id={instance + "quick-filter"}
           type="text"
-          value={quickFilter}
-          onChange={(event) => setQuickFilter(event.target.value)}
+          value={state.quickFilter}
+          onChange={(event) => actions.setQuickFilter(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Escape" && quickFilter && !pathPickerOpen) {
+            if (
+              event.key === "Escape" &&
+              state.quickFilter &&
+              !pathPickerOpen
+            ) {
               event.preventDefault();
-              setQuickFilter("");
+              actions.setQuickFilter("");
             }
           }}
         />
-        {!quickFilter &&
-          selection.length > 0 &&
+        {!state.quickFilter &&
+          state.focus.length > 0 &&
           !pathFilterActive &&
-          !aiFilter.state.query && (
+          !state.search.query && (
             <button
               className="focus-clear"
               type="button"
@@ -266,13 +261,14 @@ export const useGoalFilter: UseGoalFilter = ({
               ×
             </button>
           )}
-        {quickFilter && !pathFilterActive && !aiFilter.state.query && (
+        {state.quickFilter && !pathFilterActive && !state.search.query && (
           <button type="button" onClick={clearFilter}>
             Filter aufheben
           </button>
         )}
         {aiPickerOpen && (
           <AiSearchPicker
+            id={aiPickerId}
             draft={aiDraft}
             onDraftChange={setAiDraft}
             trigger={aiTrigger}
@@ -282,10 +278,11 @@ export const useGoalFilter: UseGoalFilter = ({
         {pathPickerOpen && (
           <section
             className="learning-path-picker"
-            id="learning-path-picker"
+            data-goalfilter="learning-path-picker"
+            id={pathPickerId}
             ref={pathPickerRef}
           >
-            <FocusChoices selection={selection} change={changeFocus} />
+            <FocusChoices selection={state.focus} change={actions.setFocus} />
             <div className="learning-path-picker-header">
               <div className="learning-path-picker-heading">
                 <h3>Lernpfade</h3>
@@ -325,7 +322,7 @@ export const useGoalFilter: UseGoalFilter = ({
           </section>
         )}
       </div>
-      {(pathFilterActive || aiFilter.state.query) && (
+      {(pathFilterActive || state.search.query) && (
         <section
           className="path-filter-summary"
           aria-label={pathFilterActive ? "Aktive Lernpfade" : "KI-Filter"}
@@ -342,23 +339,23 @@ export const useGoalFilter: UseGoalFilter = ({
             </button>
           </div>
           {focusActive && <p>{description}</p>}
-          {aiFilter.state.query && (
-            <p className="ai-filter-query">{aiFilter.state.query}</p>
+          {state.search.query && (
+            <p className="ai-filter-query">{state.search.query}</p>
           )}
-          {aiFilter.state.status === "loading" && (
+          {state.search.status === "loading" && (
             <div className="ai-search-status" role="status">
               <span className="ai-search-spinner" aria-hidden="true" />
               <span>
-                {aiFilter.state.phase === "loading"
+                {state.search.phase === "loading"
                   ? "Lokale KI wird geladen. Beim ersten Mal kann das länger dauern."
                   : "KI sucht passende Themen …"}
               </span>
-              <button type="button" onClick={aiFilter.clear}>
+              <button type="button" onClick={actions.clearSearch}>
                 Abbrechen
               </button>
             </div>
           )}
-          {aiFilter.state.status === "error" && (
+          {state.search.status === "error" && (
             <div className="ai-search-status" role="alert">
               <span>
                 Die lokale KI-Suche ist auf diesem Gerät gerade nicht verfügbar
@@ -367,12 +364,12 @@ export const useGoalFilter: UseGoalFilter = ({
               </span>
               <button
                 type="button"
-                onClick={() => aiFilter.apply(aiFilter.state.query)}
+                onClick={() => actions.applySearch(state.search.query)}
               >
                 Erneut versuchen
               </button>
               <p className="ai-search-error-details">
-                <strong>Fehlerdetails:</strong> {aiFilter.state.details}
+                <strong>Fehlerdetails:</strong> {state.search.details}
               </p>
             </div>
           )}
@@ -381,7 +378,7 @@ export const useGoalFilter: UseGoalFilter = ({
               <button
                 key={paths.indexOf(path)}
                 aria-pressed={
-                  filter?.kind === "path" && paths[filter.index] === path
+                  selection?.kind === "path" && paths[selection.index] === path
                 }
                 className="path-name-button"
                 onClick={() => selectPath(paths.indexOf(path))}
@@ -398,11 +395,11 @@ export const useGoalFilter: UseGoalFilter = ({
   return {
     controls,
     visibleIds: new Set(visibleItems.map((item) => item.id)),
-    loading: aiFilter.state.status === "loading",
-    active: Boolean(quickFilter || focusActive || aiFilter.state.query),
+    loading: state.search.status === "loading",
+    active: Boolean(state.quickFilter || focusActive || state.search.query),
     pathFilterActive,
-    pathSelection: filter,
-    selectedTopic: filter?.kind === "topic" ? filter.id : undefined,
+    pathSelection: selection,
+    selectedTopic: selection?.kind === "topic" ? selection.id : undefined,
     toggleTopic,
     reset,
   };

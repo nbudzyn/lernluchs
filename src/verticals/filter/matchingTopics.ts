@@ -2,8 +2,8 @@ import type {
   FilterTopic,
   LearningPath,
   PracticeGoalFocus,
+  SearchState,
 } from "../../shared/goalFilter";
-import type { useSemanticFilter } from "./useSemanticFilter";
 
 export function matchingTopics(
   items: FilterTopic[],
@@ -14,9 +14,9 @@ export function matchingTopics(
     aiState,
   }: {
     paths: LearningPath[];
-    selection: PracticeGoalFocus[];
+    selection: readonly PracticeGoalFocus[];
     quickFilter: string;
-    aiState: ReturnType<typeof useSemanticFilter>["state"];
+    aiState: SearchState;
   },
 ) {
   const activeIds = new Set(paths.flatMap((path) => path.topicIds));

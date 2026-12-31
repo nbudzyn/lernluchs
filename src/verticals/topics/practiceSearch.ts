@@ -18,8 +18,11 @@ export const practiceReferences = Object.freeze(
     )
     .sort((a, b) => a.rank - b.rank),
 );
+/** Der Filter sucht nach einzelnen Praxiszielen; beide Wirkungsbereiche nutzen diesen Client. */
+export const createGoalFilterClient = () =>
+  createSemanticSearchClient(undefined, true);
 export function createGoalSearch() {
-  const client = createSemanticSearchClient(undefined, true);
+  const client = createGoalFilterClient();
   return {
     dispose: client.dispose,
     async search(query: string, signal: AbortSignal) {

@@ -1,12 +1,14 @@
-import { useGoalFilter } from "../verticals/filter";
-import { useRef, useState } from "react";
+import { createGoalFilterStore, useGoalFilter } from "../verticals/filter";
+import { useEffect, useRef, useState } from "react";
 
 import { useProjects } from "../verticals/project-planning";
 import {
   TopicBrowser,
   topicReferences,
   practiceReferences,
+  createGoalFilterClient,
   createGoalSearch,
+  learningPaths,
 } from "../verticals/topics";
 import { AdventureStudio } from "../verticals/architecture-adventure";
 import { useAudioPlayer } from "../verticals/audio-player";
@@ -54,16 +56,28 @@ export function App() {
     );
   }
 
+  // Ein Wirkungsbereich pro Bereich: hier Themen, Projekte erhalten ihren eigenen.
+  const [goalFilter] = useState(() =>
+    createGoalFilterStore({
+      paths: learningPaths,
+      createClient: createGoalFilterClient,
+      persistence: "stored",
+    }),
+  );
+  useEffect(() => () => goalFilter.dispose(), []);
   const projectOpen = projects.isOpen;
   const [projectTopic, setProjectTopic] = useState<HTMLDivElement | null>(null);
   const openProjectFromTopic = (id: string) => projects.open(id, "topic");
   function topicsView(
     request: { id: string; request: number; subtopicId?: string } | undefined,
     openProject: (id: string) => void,
+    showsGoalFilterControls: boolean,
   ) {
     return (
       <TopicBrowser
         useGoalFilter={useGoalFilter}
+        goalFilter={goalFilter}
+        showsGoalFilterControls={showsGoalFilterControls}
         browserNavigationEnabled={
           !projectOpen && (!adventureNavigationOwned || activeCheck !== null)
         }
@@ -88,7 +102,7 @@ export function App() {
                       createSearch: createGoalSearch,
                       renderTopic: (topic, open) => (
                         <div ref={setProjectTopic}>
-                          {topicsView(topic, open)}
+                          {topicsView(topic, open, true)}
                         </div>
                       ),
                     }),
@@ -148,7 +162,7 @@ export function App() {
         <LearningStateNotice notice={learningState.notice} />
         <LearningStateNotice notice={sourceCompletion.notice} />
         <LearningStateNotice notice={practiceGoalCompletion.notice} />
-        {topicsView(requestedTopic, openProjectFromTopic)}
+        {topicsView(requestedTopic, openProjectFromTopic, !projectOpen)}
       </div>
       {activeCheck && (
         <div className="learning-check-overlay">

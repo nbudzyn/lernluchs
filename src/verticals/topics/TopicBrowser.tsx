@@ -13,8 +13,8 @@ import "./TopicBrowser.css";
 import { bundledAudioUrl, isBundledAudioPath } from "./bundledAudio";
 import { relevanceAssessments } from "./relevance";
 import { RelevanceIndicator, RelevanceLegend } from "./RelevanceIndicator";
-import type { UseGoalFilter } from "../../shared/goalFilter";
-import { createSemanticSearchClient } from "./semanticSearchClient";
+import type { GoalFilterStore, UseGoalFilter } from "../../shared/goalFilter";
+import { createGoalFilterClient } from "./practiceSearch";
 import { filterTopic } from "./filterTopic";
 import { PracticeGoals, PracticeGoalIndicator } from "./PracticeGoals";
 import type { PracticeGoalCompletion } from "./PracticeGoals";
@@ -236,6 +236,8 @@ function InformationBackButton({ onReturn }: { onReturn: () => void }) {
 
 export function TopicBrowser({
   useGoalFilter,
+  goalFilter,
+  showsGoalFilterControls = true,
   items = topics.items,
   paths = topics.paths ?? [],
   learnedTopicIds = [],
@@ -254,6 +256,10 @@ export function TopicBrowser({
   browserNavigationEnabled = true,
 }: PracticeGoalCompletion & {
   useGoalFilter: UseGoalFilter;
+  /** Wirkungsbereich der Filterkriterien; ohne Angabe gehört er dieser Ansicht. */
+  goalFilter?: GoalFilterStore;
+  /** Nur die sichtbare Fläche hängt die Filterbedienung ein. */
+  showsGoalFilterControls?: boolean;
   browserNavigationEnabled?: boolean;
   requestedTopic?: {
     readonly id: string;
@@ -332,8 +338,9 @@ export function TopicBrowser({
   } = useGoalFilter({
     items: filterItems,
     paths,
+    store: goalFilter,
     temporaryFilters,
-    createClient: () => createSemanticSearchClient(undefined, true),
+    createClient: createGoalFilterClient,
     onSelectPath() {
       anchor.current = null;
       scrollToPath.current = true;
@@ -602,7 +609,7 @@ export function TopicBrowser({
             Auswahl nicht speichern.
           </p>
         )}
-        {controls}
+        {showsGoalFilterControls && controls}
         <nav aria-label="Themen" aria-busy={loading}>
           {visibleItems.length === 0 && !loading && (
             <p role="status">Keine Themen gefunden.</p>

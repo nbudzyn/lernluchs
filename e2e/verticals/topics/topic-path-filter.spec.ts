@@ -16,7 +16,7 @@ test("opens all paths without adding list height and preserves explicit selectio
   });
   const withoutTrigger = await navigation.boundingBox();
   await page
-    .locator('[aria-controls="learning-path-picker"]')
+    .locator('[data-goalfilter="learning-path-trigger"]')
     .evaluate((button) => {
       button.style.display = "";
     });
@@ -24,7 +24,7 @@ test("opens all paths without adding list height and preserves explicit selectio
     start && withoutTrigger && Math.abs(start.y - withoutTrigger.y),
   ).toBeLessThan(1);
   await trigger.click();
-  const picker = page.locator("#learning-path-picker");
+  const picker = page.locator('[data-goalfilter="learning-path-picker"]');
   const pickerBox = await picker.boundingBox();
   expect(pickerBox && pickerBox.y + pickerBox.height).toBeLessThanOrEqual(
     (page.viewportSize()?.height ?? 0) - 8,

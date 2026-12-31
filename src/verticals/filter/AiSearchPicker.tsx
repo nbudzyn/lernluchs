@@ -2,16 +2,22 @@ import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 
 export function AiSearchPicker({
+  id,
   draft,
   onDraftChange,
   trigger,
   onApply,
 }: {
+  id: string;
   draft: string;
   onDraftChange: (draft: string) => void;
   trigger: RefObject<HTMLButtonElement | null>;
   onApply: (query: string, restoreFocus?: boolean) => void;
 }) {
+  const heading = id + "heading";
+  const query = id + "query";
+  const keys = id + "keys";
+  const local = id + "local";
   const picker = useRef<HTMLElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -32,9 +38,10 @@ export function AiSearchPicker({
   return (
     <section
       role="dialog"
-      aria-labelledby="ai-search-heading"
+      aria-labelledby={heading}
       className="learning-path-picker ai-search-picker"
-      id="ai-search-picker"
+      data-goalfilter="ai-search-picker"
+      id={id}
       ref={picker}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
@@ -45,7 +52,7 @@ export function AiSearchPicker({
       }}
     >
       <div className="learning-path-picker-heading">
-        <h3 id="ai-search-heading">Suche mit KI</h3>
+        <h3 id={heading}>Suche mit KI</h3>
         <div className="learning-path-picker-actions">
           <button
             type="button"
@@ -61,14 +68,14 @@ export function AiSearchPicker({
           </button>
         </div>
       </div>
-      <label htmlFor="ai-search-query">Deine Frage oder Stichwörter</label>
+      <label htmlFor={query}>Deine Frage oder Stichwörter</label>
       <textarea
-        id="ai-search-query"
+        id={query}
         ref={input}
         value={draft}
         maxLength={2000}
         rows={5}
-        aria-describedby="ai-search-keys ai-search-local"
+        aria-describedby={keys + " " + local}
         onChange={(event) => onDraftChange(event.target.value)}
         onKeyDown={(event) => {
           if (
@@ -81,10 +88,10 @@ export function AiSearchPicker({
           }
         }}
       />
-      <p id="ai-search-keys" className="ai-search-hint">
+      <p id={keys} className="ai-search-hint">
         Enter übernimmt · Umschalt+Enter für eine neue Zeile
       </p>
-      <p id="ai-search-local" className="ai-search-hint">
+      <p id={local} className="ai-search-hint">
         Die Suche läuft auf deinem Gerät. Beim ersten Mal werden etwa 310 MB
         Modelldaten geladen. Das kann etwas dauern.
       </p>

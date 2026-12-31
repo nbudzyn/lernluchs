@@ -3,20 +3,6 @@
 Geplante Stories in Umsetzungsreihenfolge. Für Refinement, Aktivierung und
 Umsetzung gilt der [Story-Ablauf](../changes/README.md#eine-backlog-story-vollständig-umsetzen).
 
-
-## GUI vereinfachen – Praxisziele gezielt auswählen
-
-Projekte verwendet bei „Praxisziele auswählen“ die Filter-Vertikale. Nur einzelne passende
-Praxisziele anzeigen. Anwendungsstatus und Zuordnungen erhalten. Nach Filterwechsel,
-Projektwechsel und verspäteten Suchantworten dürfen Details und Auswahl nie auf
-falsche Ziele verweisen.
-
-Keine direkten Abhängigkeiten zwischen den Vertikalen, sondern über app oder shared integrieren (was architektonisch besser ist).
-
-GUI-Entwürfe von einem Subagenten
-erstellen lassen und vor der jeweiligen Umsetzung zeigen. Bedienfolgen auch
-explorativ im isolierten lokalen Playwright-Browser auf Konsistenz prüfen.
-
 ## Ein einzelnes Praxisziel aus den Themendetails per Klick und Projektauswahl einem bestehenden Projekt hinzufügen - als vorgesehen oder *vorgesehen und umgesetzt*
 
 Ein einzelnes Praxisziel aus den Themendetails per Klick und Projektauswahl einem bestehenden Projekt hinzufügen - als vorgesehen oder *vorgesehen und umgesetzt*
@@ -230,6 +216,47 @@ Welches ist die code-mäßig größte Vertikale? Kann man den Code in zwei oder 
 
 Ziel:
 - Änderungen am Rest (nach der Ausgliederung) ist einfacher, schneller und risikoloser
+
+## Öffentliche Grenze jeder Vertikalen nach Adressat gruppieren
+
+Die `index.ts` von Filter und Themen ist nach Adressat gruppiert und kommentiert
+(„für App“, „als Props-Wert für eine Vertikale“, „UI-freie Daten für Prüfungen“);
+die übrigen Vertikalen listen ihre Exporte ohne diese Gliederung. Aus der Datei soll
+auf den Blick hervorgehen, was App anlegen oder als Props-Wert reichen darf und was
+privat ist.
+
+- Betroffen: `project-planning`, `architecture-adventure`, `audio-player`, `help`,
+  `imprint`, `learning-checks`, `learning-state` sowie jedes `data.ts`.
+- Rein verschiebende Änderung ohne Verhaltensänderung; jede öffentliche Signatur
+  bleibt unverändert.
+- Die Instanzregel in
+  [Vertikalen und Grenzen](../architecture/verticals-and-boundaries.md#übergreifende-grenzen)
+  ist die Maßgabe; fehlende Gruppenkommentare sind der Befund.
+
+**Akzeptanz:**
+- Jede `index.ts` ist nach Adressat gruppiert; ein Export ohne Adressat ist begründet oder entfällt.
+- Pflichtsuite grün, keine Änderung an Verhalten, Signaturen oder Prüfaussagen.
+
+## Inhalte des Architektur-Abenteuers in einen eigenen Ordner mit Einbahnrichtung auslagern
+
+Die inhaltlichen Bausteine des Abenteuers liegen neben Studio und Navigation im
+selben Ordner; die Lesbarkeit ist dadurch richtungslos. Auszulagern nach
+`src/verticals/architecture-adventure/content/` mit einer klaren Lesbarkeitsrichtung:
+Content liest nur `shared` und eigene Dateien, Studio und Navigation lesen Content —
+nie umgekehrt. Braucht eine Content-Datei Vertragstypen des Studios, einen zusätzlichen
+Ordner (etwa `content/contracts/`) unterhalb von Content anlegen statt die Richtung
+aufzubrechen.
+
+- Eigene Spec nötig: die Story berührt eine dritte Vertikale und braucht einen eigenen Commit.
+- Die Digest-Wacht über veröffentlichten Bausteinrevisionen und Fassungen bleibt maßgeblich;
+  Inhalte selbst dürfen sich nicht ändern.
+- Abhängigkeitsrichtung dauerhaft prüfen: zusätzliche Regel in
+  `dependency-cruiser.cjs` für `content` ohne Importe aus dem Rest der Vertikalen.
+
+**Akzeptanz:**
+- Kein Content-Modul importiert aus dem übergeordneten Ordner der Vertikalen; die Regel prüft das.
+- Alle veröffentlichten Bausteinrevisionen und Fassungen bleiben bitgleich (Digest-Wacht grün).
+- Studio und Navigation verhalten sich unverändert; Pflichtsuite grün.
 
 ## Technische Freigaben für Browsersteuerung gezielt vermeiden
 
