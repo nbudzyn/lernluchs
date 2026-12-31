@@ -243,6 +243,40 @@ Keine zusätzlichen Freigabe-Rückfragen an den Benutzer für Standardprozesse (
 - `npm ci`, Audit und Pflichtsuite laufen mit der festgelegten vorhandenen Node-24-Laufzeit; keine darauf zurückzuführenden Engine-Warnungen. CI und Entwicklungsdokumentation passen zu den geprüften Anforderungen.
 - Andere Projekte und die globale Node-Auswahl bleiben unverändert. Diese Story bleibt von Sicherheitspatches und der allgemeinen Freigabekonfiguration getrennt.
 
+## Hot-Reload der Projektansicht ohne komplette Neuladung nutzen
+
+Bei der manuellen Abnahme von
+[Spec 0138](../changes/implemented/0138-projects-alignment-and-repository-link.md)
+meldete die Entwicklungsvorschau bei jeder Änderung an
+`src/verticals/project-planning/Projects.tsx`:
+`[vite] (client) hmr invalidate … Could not Fast Refresh ("useProjects" export is incompatible)`.
+Die Datei exportiert den Hook `useProjects`; die Ansicht `Projects` bleibt
+Modul-privat. `vite.config.ts` verwendet `react()` mit Standardwerten, Fast Refresh
+ist also eingeschaltet. Der Hinweis nennt den Hook-Export als Grund: React Fast
+Refresh übernimmt ein Modul nicht, wenn eines seiner Exporte keine Komponente ist,
+und die Seite lädt komplett neu. Bedienzustände wie ein geöffnetes Projekt mit
+gesetzter Zielauswahl müssen dann im Browser jedes Mal neu aufgebaut werden.
+
+**Umfang:** Ursache am tatsächlichen Startweg belegen und die engste Änderung wählen,
+die das Modul Fast-Refresh-fähig macht — etwa Hook und Ansicht in zwei Dateien
+derselben Vertikale trennen. Weitere Module ohne Komponente als Export gezielt
+mit erfassen und ihr Verhalten in derselben Protokollprüfung messen, etwa
+`src/verticals/filter/useGoalFilter.tsx`, `src/verticals/filter/FocusChoices.tsx`
+und `src/verticals/audio-player/useAudioPlayer.tsx`. Umfang und Reihenfolge vor
+Aktivierung abstimmen; die Grenze von zwei Vertikalen je Commit einhalten und vor
+einer Erweiterung über Projekte hinaus den Entwickler fragen.
+
+Fachliches Verhalten, Speicherung, Aussehen und Produktionsbuild bleiben unverändert.
+Konfiguration des React-Plugins oder neue Abhängigkeiten nur nach belegter
+Notwendigkeit und begründeter Freigabe in der Spec.
+
+**Akzeptanz:**
+- Nach einer ausschließlich die Ansicht betreffenden Änderung lädt die Entwicklungsvorschau nicht komplett neu, der Protokollhinweis bleibt aus und geöffnete Bedienzustände bleiben erhalten; an zwei getrennten Änderungen ist das Protokoll als Nachweis festgehalten.
+- Eine Änderung am Hook darf weiterhin neu laden; dieses Verhalten ist als Grenze benannt und nicht als Fehler der Story dokumentiert.
+- Verhaltenserhaltendes Refactoring: grüne Prüfungen vor und nach dem Umbau, keine neue Anforderung; die betroffene Vertikale prüft ihre Tests selbst, die Pflichtsuite bleibt grün.
+- Architekturgrenzen bleiben unverändert verletztfrei, keine vertikalsübergreifenden Imports, keine Änderungen an App-Verträgen, Speichern oder Gestaltung.
+- Die manuelle Abnahme erfolgt in der lokalen Entwicklungsvorschau; ein Produktionsverhalten wird nicht vermutet, sondern nur das beobachtete Protokoll ausgewertet.
+
 ## Parallele Codex-Instanzen ohne gemeinsame Browserbelegung arbeiten lassen
 
 Eine parallele Instanz meldete einen belegten DevTools-Browser und wich auf den
