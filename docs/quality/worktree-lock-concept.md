@@ -2,24 +2,11 @@
 
 ## Schutzwirkung und Grenzen
 
-Im wiederverwendeten Codex-Worktree bleibt die Schreibsperre sinnvoll. Bei
-aktiven, vertrauenswürdigen Hooks weist der Guard unterstützte Werkzeugaufrufe
-eines zweiten schreibenden Chats im selben Worktree ab. Das schützt
-uncommittete Änderungen vor Überschreiben und die laufende Story vor
-konkurrierenden Branchwechseln. Die gespeicherte Zuordnung von Branch und
-aktiver Spec sichert die Story-Fortsetzung. Nach einem Abbruch erhält der
-Wiederaufnahmeablauf die Arbeit und verlangt eine Prüfung des Schreibbesitzes.
-
-Der Mutex serialisiert kurze Guard-Aufrufe pro Worktree. Die gespeicherte
-Schreibsperre gilt für den Chat-Turn. Manuelle Änderungen aus IDE oder Terminal
-und bereits gestartete Hintergrundprozesse liegen außerhalb der Hook-Kontrolle.
-Bei inaktiven oder nicht vertrauten Hooks beruht der Schutz auf dem
-[Worktree-Ablauf](worktrees.md#vor-dem-ersten-edit).
-
-Gleichzeitig arbeitende Chats nutzen eigene Worktrees und Story-Branches.
-Eine rechnerweite Schreibsperre ist dafür nicht nötig. Die Schreibsperre
-koordiniert Chat-Turns. Die Test-Runner haben keine rechnerweite Warteschlange
-und warten nicht automatisch auf freie Ports.
+[Schreibsperren](../../.agents/skills/enforce-git-worktree-locks/SKILL.md) schützen
+unterstützte Aufrufe im selben Worktree. Die Zuordnung von Branch und Spec bleibt
+erhalten. Ohne aktive vertrauenswürdige Hooks gilt nur der
+[Arbeitsablauf](worktrees.md#vor-dem-ersten-edit). Kein Schutz vor IDE, externen
+Prozessen oder Portkonflikten. Keine rechnerweite Warteschlange.
 
 ## E2E- und Modelltests koordinieren
 

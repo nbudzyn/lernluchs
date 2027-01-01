@@ -3,14 +3,8 @@
 ## Vor dem ersten Edit
 
 `powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review` genügt.
-[Git-Worktrees nutzen](../../.agents/skills/manage-git-worktrees/SKILL.md).
-Zuordnung, Branch, aktive Spec, Änderungen und Schreibbesitz prüfen.
-Kein zusätzliches `git status`. Vorhandene Diffs gezielt lesen.
-
-| Ergebnis | Weiter |
-| --- | --- |
-| Passende Story und eigener aktueller, nicht unterbrochener Turn | Vorhandene Änderungen erhalten und fortsetzen. |
-| Neue Story, bestehende Arbeit ohne Sperre oder unterbrochene beziehungsweise fremde Sperre | Passenden Fall unter [Start, Fortsetzung und Wiederaufnahme](#start-fortsetzung-und-wiederaufnahme) lesen. Bis zur geklärten Zuordnung und Schreibberechtigung nichts ändern. |
+[Git-Worktrees nutzen](../../.agents/skills/manage-git-worktrees/SKILL.md). Arbeitsort, Branch, aktive Spec, Änderungen und Schreibbesitz prüfen. Kein zusätzliches `git status`. Vorhandene Diffs gezielt lesen.
+Passende Story im eigenen aktuellen, ununterbrochenen Turn fortsetzen. Sonst vor Änderungen [Zuordnung klären](#start-fortsetzung-und-wiederaufnahme).
 
 ## Feste Arbeitsorte
 
@@ -25,10 +19,8 @@ Bei unklarer Zuordnung vor Änderungen nachfragen.
 | Dauerhafter Codex-Arbeitsplatz | `<CODEX_WORKTREE>` | wechselnd `codex/<story>` |
 | Parallele Entwicklung | eigener temporärer Codex-Worktree; tatsächlichen Pfad nennen | eigener `codex/<story>`-Branch |
 
-Der dauerhafte Codex-Worktree ist mit `git worktree lock` gegen Entfernen und
-Pruning geschützt. Entwickler-Worktree und dessen Branch-Referenz bleiben auch bei
-Integrationsaufträgen unverändert. Kein `--force` zum Umgehen der Branch-Belegung.
-Worktrees ersetzen keine Sandbox; Zugriffsrechte nicht global aufweiten.
+Dauerhaften Worktree mit `git worktree lock` schützen. Entwickler-Checkout und
+Branch-Referenz auch bei Integration unverändert lassen. Keine globale Rechteausweitung.
 
 ## Einmalige Einrichtung und neue Chats
 
@@ -37,13 +29,11 @@ Für Projektanlage, bewusstes Hook-Vertrauen und IDE-Einrichtung die
 
 ## Start, Fortsetzung und Wiederaufnahme
 
-Den [Einstiegscheck](#vor-dem-ersten-edit) ausführen. Der Fingerabdruck muss
-für eine Übernahme unverändert sein. Pro Arbeitsordner schreibt höchstens ein Chat.
-Sitzung und Turn aus dem aktuellen Hook-Ereignis verwenden; keine IDs erfinden.
+Den [Einstiegscheck](#vor-dem-ersten-edit) ausführen. Sitzung und Turn aus aktuellen Hook-Ereignissen übernehmen. Pro Ordner nur ein schreibender Chat.
 
-- **Neue Story:** sauber, keine aktive Spec, keine fremde oder unterbrochene Sperre. Für den Basisvergleich muss `review` nach `git fetch origin` laufen. Bei fehlenden oder unterschiedlichen `entry.main` und `entry.originMain` anhalten. `start` prüft, ob das lokale `main` den bisherigen Stand enthält. Bei eigener Sperre den tatsächlichen `-Turn` aus `review` übergeben.
-- **Fortsetzung:** passende Story und Diff prüfen; uncommittete Arbeit erhalten. Ohne Sperre kann `adopt` die geprüfte Zuordnung bestätigen. Bei passender Zuordnung sind normale weitere Turns möglich.
-- **Abbruch/Absturz:** Sperre und Änderungen erhalten. `recover` nur nach Prüfung des bisherigen Besitzers: PID und Prozessstartzeit gemeinsam, keine Altersheuristik. Einen Prozessnachweis liefert nur der Codex-Ablauf; eine Sperre aus Qwen Code bleibt unbekannt und braucht die Bestätigung. Bei lebendem oder unbekanntem Prozess zuerst alten Chat samt Servern/Tests prüfen und stilllegen; erst danach dessen konkrete Sitzung als inaktiv bestätigen. Keine laufende Sitzung übergehen.
+- **Neu:** sauber, keine aktive Spec oder fremde/unterbrochene Sperre. Nach `git fetch origin` erneut `review`. Nur bei vorhandenen identischen `entry.main` und `entry.originMain` starten. `start` prüft, dass main den Stand enthält. Bei eigener Sperre `-Turn` aus `review`.
+- **Fortsetzung:** Story und Diff prüfen, Arbeit erhalten. Ohne Sperre Zuordnung ggf. mit `adopt` bestätigen.
+- **Abbruch:** [Wiederaufnahme](../../.agents/skills/enforce-git-worktree-locks/SKILL.md) beachten. Nur Codex liefert Prozessnachweis. Qwen-Besitz bleibt unbekannt. Bei lebendem oder unbekanntem Besitzer alten Chat samt Servern und Tests prüfen und stilllegen, erst dann konkrete Sitzung bestätigen.
 
 Alternativen je Situation; Platzhalter ersetzen:
 
@@ -55,23 +45,17 @@ powershell.exe -NoProfile -File scripts/worktree-guard.ps1 recover -Session AKTU
 powershell.exe -NoProfile -File scripts/worktree-guard.ps1 recover -Session AKTUELLE_SITZUNG -Review FINGERABDRUCK -ConfirmInactive ALTE_SITZUNG
 ```
 
-Geänderter Fingerabdruck verlangt erneute Prüfung. Ein Windows-Mutex serialisiert
-Schutzoperationen. Status liegt unter `%LOCALAPPDATA%\Lernluchs\codex-worktrees\<Pfad-Hash>`;
-beschädigten Status nicht überschreiben. Sitzungsdaten, Sicherungen und Fehlermeldungen
-bleiben lokal außerhalb von Git.
+Geänderter Fingerabdruck verlangt erneute Prüfung. Ein Windows-Mutex serialisiert Guard-Aufrufe.
+Status unter `%LOCALAPPDATA%\Lernluchs\codex-worktrees\<Pfad-Hash>` bei Schäden nicht überschreiben.
+Sitzungsdaten, Sicherungen und Fehler bleiben lokal außerhalb von Git.
 
-Hooks schützen unterstützte Werkzeugaufrufe, keine beliebigen externen Änderungen.
-Auch lesende/umhüllende Aufrufe können eine Schreibsperre setzen.
-`Stop` am regulären Turn-Ende und `SessionEnd` geben nur die passende Sperre frei;
-die Story-Zuordnung bleibt. Nach Unterbrechung bleibt die Sperre bis zur geprüften
-Wiederaufnahme erhalten, auch wenn ein Interrupt-Hook beim Absturz ausfällt.
+[Hook-Verfahren](../../.agents/skills/enforce-git-worktree-locks/SKILL.md) beachten.
+Auch umhüllende oder lesende Aufrufe können sperren. Nach Abbruch kann die Sperre
+auch ohne Interrupt erhalten bleiben. Story-Zuordnung bleibt über das Turn-Ende hinaus.
 
 ## Eigene Änderungen, Abbruch und Integration
 
-Eigene Korrekturen im zugeordneten Projekt nach Ende des Agenten-Turns vornehmen
-und danach mitteilen. Unabhängige Entwicklerarbeit bleibt im Entwickler-Checkout.
-
-Bei Abbruch Story beibehalten. Vor beauftragter Bereinigung lokal sichern:
+Eigene Korrekturen nach Turn-Ende im zugeordneten Projekt mitteilen. Unabhängige Arbeit im Entwickler-Checkout lassen. Abbruch erhält Story. Vor beauftragter Bereinigung lokal sichern:
 
 ```powershell
 powershell.exe -NoProfile -File scripts/worktree-guard.ps1 checkpoint -Session AKTUELLE_SITZUNG

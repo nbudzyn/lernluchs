@@ -19,3 +19,4 @@ description: Wiederkehrende Umwege auswerten, Agenten-Skills anlegen, aktualisie
 
 - Jeden Ordner einzeln an einer Aufgabe mit anderer Technik und Anforderungsquelle durchspielen. Metadaten, Verweise, Erkennung und betroffene Skripte prüfen.
 - Pflichtabläufe im Projekt direkt verlinken. Regelabdeckung und Textumfang vorher und nachher vergleichen. Qualität vor Kürze.
+- Bei jeder Änderung die Skill-Übersicht des Projekts mitpflegen. Je Skill Problem, Vorgehen, Werkzeuge und Link prüfen. Umbenennungen und entfernte Skills nachziehen.

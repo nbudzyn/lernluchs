@@ -9,27 +9,14 @@
 2. [Testgetrieben umsetzen](#tdd-und-spec-nachweise).
 3. [Abschluss](#abschluss-und-archivierung) einschließlich [Pflichtprüfungen](../quality/verification-strategy.md#prüfumfang-und-nachweise) durchführen und zur Abnahme vorlegen.
 
-Neue Ideen in Umsetzungsreihenfolge ins Backlog aufnehmen.
-
 ## Erste Backlog-Story vorbereiten
 
-[Story verfeinern](../../.agents/skills/refine-user-stories/SKILL.md).
-Betroffene Vertikalen bestimmen und Ergebnis im [Backlog](../product/story-backlog.md) festhalten.
-Produktstories müssen im Browser nachvollziehbaren Geschäftswert liefern.
-Reine Refactoring- und Dokumentations-Stories sind zulässig.
+[Markdown-Specs verwalten](../../.agents/skills/manage-markdown-specs/SKILL.md).
+[Story verfeinern](../../.agents/skills/refine-user-stories/SKILL.md), betroffene Vertikalen und Ergebnis im Backlog festhalten.
+Produktstories liefern im Browser nachvollziehbaren Geschäftswert. Reines Refactoring und Dokumentation sind zulässig.
 
-Zur Aktivierung:
-
-1. Überschrift und vollständigen Inhalt wortgetreu nach `active/` übernehmen.
-2. Übernahme prüfen, danach die Story vollständig aus dem Backlog entfernen.
-3. Ziel/Nicht-Ziele, Vertikalen, Entscheidungen, Risiken, Abnahme und Nachweise ergänzen, analog zu [0005](implemented/0005-weave-next-learning-path.md).
-4. Bei reinem Aktivierungsauftrag („Aktiviere die erste Story“, „Erzeuge eine active Spec“) hier enden.
-
-Die **eine** Spec liegt direkt unter `active/` und hat einen kurzen englischen Namen
-ohne Datum oder Nummer. Nicht anwendbare Nachweise begründen.
-Vor dem Commit keine offenen Platzhalter.
-
-Zentrale Dokumente erst mit der Umsetzung um geltende Entscheidungen und Nachweise ergänzen.
+Bei Aktivierung genau eine Spec direkt in `active/`, kurzer englischer Name ohne Datum oder Nummer.
+Aufbau wie [0005](implemented/0005-weave-next-learning-path.md). „Erzeuge eine active Spec“ beauftragt nur die Aktivierung.
 
 ## TDD und Spec-Nachweise
 
@@ -52,7 +39,5 @@ anwenden und Verfahrensänderungen mit dem Entwickler abstimmen. Sonst kein Eint
 [Qualitätsstrategie](../quality/verification-strategy.md#prüfumfang-und-nachweise) vorbereiten.
 Für beauftragte Integration gilt der [Worktree-Ablauf](../quality/worktrees.md#eigene-änderungen-abbruch-und-integration).
 
-Nach fertiger Änderung, grünen Prüfungen und manueller Abnahme die ausgefüllte
-Spec direkt nach `implemented/` verschieben: nächste vierstellige Nummer nach
-Abschlussreihenfolge, ohne Datums-/Commit-Kennung. Archivierte Specs nicht ändern;
-Korrekturen erhalten eine neue Spec. Archivierung und Änderung gehören in denselben Commit.
+Nach Prüfungen und Abnahme die vollständige Spec im selben Commit nach `implemented/` verschieben.
+Nächste vierstellige Nummer in Abschlussreihenfolge, ohne Datum oder Commit-Kennung.

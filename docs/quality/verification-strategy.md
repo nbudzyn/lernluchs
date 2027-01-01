@@ -23,60 +23,19 @@
 
 ### OSV lokal wiederverwenden
 
-1. Vor Download oder erneutem Scan prüfen, ob bereits ein erfolgreicher
-   lokaler Offline-Scan mit aktueller npm-Datenbank vom selben Prüftag,
-   gleicher Scannerversion und unveränderten Prüfoptionen vorliegt.
-   Die gescannte `package-lock.json` muss nachweislich identisch sein.
-   Bei einem bekannten, damals unveränderten Commitstand genügt
-   `git diff --exit-code <geprüfter-Commit> -- package-lock.json`.
-   Bei Exitcode 0 den Nachweis übernehmen und als wiederverwendet kennzeichnen.
-2. Bei geändertem oder unklarem Stand neu prüfen. Einen vorhandenen
-   vertrauenswürdigen OSV-Scanner in der CI-Version und die aktuelle öffentliche
-   npm-Datenbank eines eigenen früheren Laufs auch worktreeübergreifend
-   verwenden. Unter Windows zuerst unter `%LOCALAPPDATA%\Lernluchs\osv-offline`
-   und in eigenen temporären OSV-Verzeichnissen nachsehen. Keine ausführbaren
-   Dateien unbekannter Herkunft übernehmen. Die Aktualität anhand des
-   ursprünglichen Downloads prüfen, nicht anhand des Kopierdatums.
-3. Das Verzeichnis mit `osv-scalibr/npm/all.zip` direkt verwenden oder das
-   Archiv unter Beibehaltung dieser Struktur in einen temporären Ordner
-   außerhalb des Repositorys kopieren. Bei Kopien SHA-256 mit dem Original
-   vergleichen. `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` für den Prozess auf
-   das Verzeichnis oberhalb von `osv-scalibr` setzen. Nur bei fehlender oder
-   veralteter Datenbank das öffentliche Archiv gemäß CI aktualisieren.
-4. `osv-scanner scan source --offline -L package-lock.json` ausführen.
-   Der Scanner muss Pakete aus der angegebenen Datei erfasst haben und mit
-   Exitcode 0 abschließen. Falls die Sandbox die Erkennung der Paketliste
-   verhindert, hilft das Kopieren von Scanner und Paketliste allein nicht.
-   Ohne gültigen bisherigen Nachweis bleibt die Prüfung dann offen.
+[OSV offline](../../.agents/skills/scan-npm-dependencies-with-osv/SKILL.md) anwenden.
+Unter Windows zuerst `%LOCALAPPDATA%\Lernluchs\osv-offline` und eigene temporäre OSV-Ordner prüfen.
+Bei blockierter Paketerkennung bleibt der Nachweis ohne gültiges Vorresultat offen.
 
 ### Gitleaks lokal verwenden
 
-`node scripts/check-secrets.mjs range <base> <head>` prüft nur die Commits des
-Bereichs, `node scripts/check-secrets.mjs history` die gesamte Historie. Das
-Skript lädt nichts herunter. Es verwendet eine bereits vorhandene Gitleaks-Datei
-der freigegebenen Version; sonst bleibt die Prüfung offen und die CI bleibt die
-maßgebliche Schranke.
-
-1. In der eigenen Ablage nachsehen, etwa unter `%LOCALAPPDATA%\Lernluchs\gitleaks`,
-   und die Datei gegen die veröffentlichte Prüfsummenliste der Version prüfen.
-   Unter Windows die konkrete `.exe`-Datei dieser Fassung verwenden. Keine
-   ausführbare Datei unbekannter Herkunft übernehmen.
-2. Die Datei außerhalb des Repositorys ablegen und den Pfad nur für den Lauf
-   über `LERNLUCHS_GITLEAKS` angeben.
-3. Den Bereich der eigenen Commits prüfen. Werkzeugbericht und Fundmeldung sind
-   geschwärzt (`--redact`); der Bericht liegt in einem temporären Verzeichnis
-   außerhalb des Repositorys.
-
-Die gesamte Historie ist die Stufe `history`. Sie läuft in CI, sobald
-`scripts/check-secrets.mjs` oder `.gitleaksignore` geändert wird, sonst nur auf
-ausdrücklichen Wunsch. Die Freigabeliste ändert die Prüfwirkung, deshalb prüft
-ausgerechnet ihr Commit die Historie, nicht nur den eigenen Bereich. Ein Befund
-bleibt ein Befund: Freigegeben wird einzeln über `.gitleaksignore` im
-Repository-Stamm, je Fingerprint aus Commit, Datei, Regel und Zeile, mit
-Begründung in einer eigenen Spec. Das Skript übergibt die Datei ausdrücklich;
-ohne sie meldet das Werkzeug jeden Befund. Eine Freigabe für ganze Regeln oder
-Dateipfade ist nicht vorgesehen. Der Prüfvermerk nennt die angewandte Liste mit
-ihrer Eintragszahl.
+[Git-Scan](../../.agents/skills/scan-git-secrets-with-gitleaks/SKILL.md) über
+`node scripts/check-secrets.mjs range <base> <head>` für eigene Commits.
+Geprüfte EXE in CI-Version etwa aus `%LOCALAPPDATA%\Lernluchs\gitleaks`
+prozesslokal über `LERNLUCHS_GITLEAKS` angeben. Kein Download durch das Skript.
+Fehlt sie, lokale Prüfung offenlassen. CI bleibt verbindlich.
+`history` bei Änderungen an Prüfskript oder `.gitleaksignore`, sonst nur auf Wunsch.
+Einzelfreigaben in eigener Spec begründen.
 
 ## Dokumentationstests
 
@@ -159,55 +118,18 @@ lesen und den dort beschriebenen Melde- und Entscheidungsablauf anwenden.
 
 ## Runner-Implementierung
 
-Die Silent-Runner starten den installierten Testprozess über
-`scripts/test-runner.mjs` genau einmal. `--silent` entfernt npm-Banner.
-Auch `npm run check` nutzt den Runner; dessen Selbsttests gehören zur Pflichtsuite.
-
-- Erfolg: eine Zeile mit Anzahl, Laufzeit und Exitcode; übersprungene Tests separat, ausschließlich übersprungen als `SKIP`.
-- Flaky E2E: `WARN` mit Diagnose, auch nach erfolgreichen nativen Playwright-Retries. Der Runner selbst wiederholt keine Tests.
-- Fehler: Diagnose, Soll/Ist, Stack, Quellstellen und Artefaktpfade vollständig erhalten. Nur erkannte Erfolgs-Fortschrittszeilen und Farbsteuerzeichen entfernen; unbekannte Ausgaben nicht abschneiden.
-- Native Exitcodes erhalten. Bei Exitcode 0 ohne gültigen, nichtleeren, widerspruchsfreien Bericht: Exitcode 2. Prozessfehler bleiben Fehler trotz bestandener Einzeltests.
-
-Jeder Lauf speichert Rohtext, stdout/stderr, JSON-Bericht und Größenmessung in
-einem neuen Betriebssystem-Temp-Verzeichnis; Fehler nennen den Pfad.
-`--log-dir ABSOLUTER_PFAD` erlaubt ein neues Messverzeichnis außerhalb des Repositorys.
-Protokolle bleiben lokal, außerhalb von Git und externen Diensten.
-Vorhandene Protokolle bei Bedarf gezielt lesen.
+[Silent-Runner](../../.agents/skills/run-silent-vitest-playwright-tests/SKILL.md)
+über `scripts/test-runner.mjs` auch bei `npm run check`. Selbsttests sind Pflicht.
+`--silent` entfernt npm-Banner. Pro Lauf auch Größenmessung speichern.
+`--log-dir ABSOLUTER_PFAD` wählt einen neuen externen Ordner. Fehler nennen
+den Pfad. Rohdaten lokal außerhalb von Git und externen Diensten halten.
 
 ## Technische CI-Ausführung
 
-Bei Pull Requests und Pushes auf `main` verwendet CI die öffentliche
-npm-Schwachstellendatenbank von OSV aus dem für diesen Lauf sichtbaren
-GitHub-Cache. Der Cache-Schlüssel gilt für den Kalendertag in
-`Europe/Berlin`. Fehlt er, lädt CI das öffentliche Archiv vor dem Checkout
-herunter, prüft es und speichert ausschließlich dieses Archiv im Cache.
-GitHub begrenzt den Cache-Zugriff auf bestimmte Branches. Zwei parallele
-Erstläufe oder Branches ohne Zugriff auf denselben Cache können das Archiv
-erneut herunterladen. Die CI startet keinen Lauf per Zeitplan.
-
-Der Linux-Scanner ist fest versioniert und wird gegen den veröffentlichten
-SHA-256-Wert geprüft. Der Job gleicht `package-lock.json` mit `--offline`
-lokal auf dem Runner ab. Der ausführliche Scanbericht bleibt im temporären
-Verzeichnis des Runners. Gemeldete Schwachstellen und technische Fehler
-lassen auch den bestehenden Pflichtstatus `verify` scheitern.
-
-Der Secret-Scan läuft in einem eigenen Job parallel zur Abhängigkeitsprüfung und
-gehört nicht zu `npm run check`. Das Gitleaks-Binary liegt auf der in
-`scripts/check-secrets.mjs` festgelegten Version fest; das Archiv wird gegen die
-veröffentlichte SHA-256 geprüft, bevor es ausgepackt und ausgeführt wird. Der Job
-stellt Node in derselben Version bereit wie die übrigen CI-Jobs.
-Geprüft wird der neue Commitbereich; ist `scripts/check-secrets.mjs` oder
-`.gitleaksignore` geändert, prüft der Job stattdessen die gesamte Historie. Der
-JSON-Bericht bleibt im temporären Verzeichnis des Runners, das Skript schreibt
-seinen Prüfvermerk mit der gezählten Commitmenge, der angewandten Freigabeliste
-und etwaigen Befunden geschwärzt in das Protokoll.
-Befunde und technische Fehler des Werkzeugs lassen den bestehenden
-Pflichtstatus `verify` ebenso scheitern wie gemeldete Schwachstellen.
-
-Beide Workflows verwenden `npm ci --no-audit` ohne npm-Cache-Upload. Auch
-lokale npm-Aufrufe übernehmen aus `.npmrc` standardmäßig `audit=false`.
-Installationen können einzelne Paketdateien von ihren Paketquellen abrufen.
-Browser siehe [Installation](worktree-setup.md#installation-und-lokale-dateien).
+- PR und Push auf `main`, kein Zeitplan. [OSV](../../.agents/skills/scan-npm-dependencies-with-osv/SKILL.md) vor Checkout mit Tagescache (Europe/Berlin) nur für das geprüfte öffentliche npm-Archiv. Parallele Erstläufe und getrennte Branch-Caches können mehrfach laden. Versionierter Linux-Scanner mit SHA-256, Scan lokal auf Runner.
+- [Gitleaks](../../.agents/skills/scan-git-secrets-with-gitleaks/SKILL.md) parallel außerhalb von `npm run check`, Version aus `scripts/check-secrets.mjs`, Archiv per SHA-256 prüfen. Gleiche Node-Version, neuer Commitbereich bzw. Historie wie oben. Geschwärzter Prüfvermerk mit Commitanzahl und Freigabeliste.
+- Beide Berichte bleiben temporär. Funde und technische Fehler blockieren `verify`.
+- Beide Workflows verwenden `npm ci --no-audit` ohne npm-Cache-Upload. Lokal `audit=false` per `.npmrc`. Paketquellen bleiben erreichbar. [Browserinstallation](worktree-setup.md#installation-und-lokale-dateien).
 
 1. Prettier für Code, Tests und Konfiguration einschließlich YAML; Markdown ist ausgenommen.
 2. Type-Aware-Oxlint; Warnungen lassen das Gate scheitern.

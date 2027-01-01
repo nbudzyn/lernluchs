@@ -22,14 +22,9 @@ Keine globale Umstellung oder pauschale Sandbox-Freigabe.
 
 ## Vor jedem Lesen und Tool-Aufruf
 
-- Freigegebene Einzelbefehle einzeln und unverändert aufrufen.
-- Bei „erste Story“ nur bis zur nächsten gleichrangigen Backlog-Überschrift lesen.
-- Vor Aktivierung gelten die Indexlinks. Lies keine unpassenden Specs.
-- Verwende gelesene Dokumente in der Session wieder. Lies sie nur bei Änderungen oder konkreter Unsicherheit erneut.
-- Begrenze umfangreiche Tool-Aufrufe auf eine konkrete offene Frage.
-- Erfolg: nur Ergebnis, Exitcode, Anzahl und Laufzeit ausgeben. Fehler: nur betroffene Prüfungen mit vollständigen Fehlerdetails ausgeben.
-  Exitcodes nie durch Ausgabekürzung verdecken.
-- Melde knapp. Der Abschluss nennt Ergebnis, Prüfstatus und offene Schritte.
+[Kontext und Ausgabe](.agents/skills/manage-agent-instructions/SKILL.md) beachten.
+Freigegebene Einzelbefehle einzeln und unverändert ausführen.
+Vor Aktivierung nur passende Indexlinks und Specs lesen.
 
 ## Nicht verhandelbar
 

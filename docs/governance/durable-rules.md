@@ -20,17 +20,14 @@ Handlungsschranken: [AGENTS.md](../../AGENTS.md); Pflichtlektüre je Aufgabe: [I
 
 ## Architektur und Änderungen
 
-- Fachlogik bleibt in Vertikalen mit eigenen Daten und eigener Anzeige. Vertikalgrenze und frühzeitige Rückfrage: [AGENTS.md](../../AGENTS.md#nicht-verhandelbar).
-- `src/app` komponiert nur, ohne fachliche Anzeige- oder Datenlogik. App importiert Vertikalen nur über `index.ts` (UI) und optional `data.ts` (UI-freie Daten/Validierung); App darf Shared nutzen.
-- Vertikalen importieren nur eigene Module, Shared und externe Bibliotheken, auch bei Typimporten. Shared importiert innerhalb der Anwendung nur Shared.
-- Vertikalen verbergen interne Daten und Implementierungsdetails. Schmale Props, Callbacks und JSX-Eingaben gehören zur konsumierenden Vertikale; App verbindet die öffentlichen Verträge explizit.
-- Alle Vertikalen sollen Deep Modules sein: Eine kleine, verständliche öffentliche Schnittstelle kapselt umfangreiche fachliche Funktionalität und deren Komplexität. Interne Abläufe und Datenstrukturen bleiben verborgen; reine Durchreiche-Schichten ohne Kapselungsnutzen vermeiden. Maßstab ist das Verhältnis von Funktionalität zu Schnittstellenkomplexität, nicht die Dateigröße ([Ousterhout](https://web.stanford.edu/~ouster/cgi-bin/book.php)).
-- Produktcode erlaubt statische Imports und dynamische Imports mit festem Pfad. Berechnete Modulpfade, CommonJS-Verbindungen, `eval`/`Function` und automatische Modulregistrierung per Dateisuche sind ausgeschlossen. `import.meta.env` bleibt für explizite Umgebungskonfiguration erlaubt.
-- Typabhängigkeiten in Produktcode und Tests verwenden statische `import type`-Deklarationen, keine Inline-Typimporte wie `type T = import("…").T`. Die statische Prüfung ist eine Entwicklungsleitplanke, keine Sicherheitsgrenze gegen absichtliche Verschleierung.
+[Vertikale Architektur](../../.agents/skills/design-vertical-slice-architecture/SKILL.md) und
+[TypeScript-Grenzen](../../.agents/skills/enforce-typescript-module-boundaries/SKILL.md) gelten einschließlich Typen und Tests.
+
+- Fachlogik, Daten und Anzeige gehören der Vertikale. `src/app` komponiert nur über `index.ts` (UI) und optional `data.ts` (UI-frei) sowie Shared. Schmale Props, Callbacks und JSX-Eingaben gehören der konsumierenden Vertikale.
+- Shared enthält nur Datentypen, IDs und Validierung. Vertikalen importieren nur eigene Module, Shared und externe Bibliotheken.
+- Im Produktcode nur statische Importe und feste dynamische Pfade. Kein CommonJS, `eval`, `Function` oder Dateisuche zur Registrierung. Nur `import.meta.env` für Umgebungskonfiguration. Typabhängigkeiten auch in Tests statisch mit `import type`.
 - Farben, Schriftrollen und Grundstile gelten gemeinsam. Layout und Komponentenstile bleiben lokal; Vertikal-CSS referenziert keine fremden Vertikal-Klassen. Übergebene Inhalte werden durch eigene Container positioniert.
 - Architekturausnahmen benötigen eine eigene Spec, Begründung und zusätzliche automatisierte Architekturtests.
-- Öffentliche, stabile Verträge bleiben klein. Gemeinsamer Code enthält nur Datentypen, IDs und Validierung, keine fachliche Abkürzung.
-- Ungültige Zustände sollen nicht ausdrückbar sein.
 
 ## Abhängigkeiten und Sicherheit
 
