@@ -14,12 +14,11 @@
 
 ## Prüfumfang und Nachweise
 
-- Während der Umsetzung gezielt prüfen. Vollständige lokale Pflichtsuite nach letzter produktrelevanter Änderung und vor Commit: [CI-Umfang](#derzeit-ausgeführte-ci-prüfungen) mit der nachfolgend beschriebenen lokalen Browserauswahl. Produktrelevant sind Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten und Prüfskripte.
+- [Prüfungen auswählen](../../.agents/skills/plan-verification/SKILL.md). Nach letzter produktrelevanter Änderung und vor Commit die vollständige lokale Pflichtsuite belegen. Es gilt der [CI-Umfang](#derzeit-ausgeführte-ci-prüfungen) mit lokaler Browserauswahl für Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten und Prüfskripte.
 - Browserauswahl und Befehle stehen unter [lokalen Testaufrufen](#lokale-testaufrufe-und-ausgabe).
   Den zusätzlichen Firefox-Nachweis liefert der erfolgreiche CI-Lauf des betreffenden Commits.
-- Grüne Nachweise nur bei relevanter Änderung oder unklarem Stand wiederholen. Sie gelten bis zum Commit bei eindeutigem, für die Prüfung unverändertem Stand; reine Spec-Nachweise und Archivierung entwerten sie nicht.
-- Geänderte Testeingaben entwerten die betroffenen grünen Nachweise auch bei unverändertem Testcode. Dazu gehören importierte Dokumentation, Fixtures und geprüfte Konfiguration; ein Vergleich nur von Produkt- und Testdateien genügt dann nicht.
-- Reine Dokumentations-/IDE-Änderungen inhaltlich passend prüfen, ohne App-E2E. Reine Dokumentationsänderungen benötigen keine Browserprüfung; der Nutzer bestätigt stattdessen die manuelle Dokumentenabnahme.
+- Reine Spec-Nachweise und Archivierung entwerten grüne Ergebnisse bis zum Commit nicht, sofern keine Testeingaben betroffen sind.
+- Reine Dokumentations-/IDE-Änderungen inhaltlich ohne App-E2E prüfen. Bei reiner Dokumentation ersetzt die manuelle Dokumentenabnahme durch den Nutzer die Browserprüfung.
 - Produktrelevante Änderungen spätestens unmittelbar vor Commit lokal im Browser prüfen. Aussagekräftigen Storyablauf vorher festlegen; Desktop-/Mobiltests decken die übrige Breite ab. Browser, Ablauf und Ergebnis in der Spec festhalten. Keine zusätzliche Dokumentenabnahme als Regelschritt für Produktstories.
 
 ### OSV lokal wiederverwenden
@@ -91,6 +90,7 @@ oder Markdown-Dateinamen verwenden. Der Testbereich ist keine fachliche Vertikal
 
 ## Testorganisation
 
+[Regressionstests zuschneiden](../../.agents/skills/design-regression-tests/SKILL.md).
 Unit-Tests für `X.ts` in `X.test.ts`, Komponententests für `X.tsx` in `X.test.tsx`;
 E2E je Nutzerablauf/Funktion, etwa `learning-check.spec.ts`.
 Vertikaltests importieren eigene Interna, Shared und gemeinsame Testhilfen,
@@ -104,12 +104,7 @@ Datenregressionen bleiben beim Besitzer. Gemeinsame Testhilfen importieren keine
 Vertikalen. Gemeinsame E2E-Hilfen liegen unter `e2e/shared/`.
 Glob-Dateisuche ist für Architekturprüfungen erlaubt.
 
-Dieselbe Anforderung über alle betreffenden Datensätze in einem Test prüfen;
-verschiedene Anforderungen behalten eigene Tests. Fehler nennen Datenkennung und
-verletzte Regel. Unabhängige Datensätze auch nach Fehlern weiterprüfen, etwa mit
-Vitest-Soft-Assertions oder E2E-Fehlersammlung.
-Vor neuen RED-Tests prüfen, ob bestehende Tests erweiterbar/verallgemeinerbar sind;
-neue Tests nur für bisher nicht abgedeckte eigenständige Anforderungen.
+Für unabhängige Fälle z. B. Vitest-Soft-Assertions oder E2E-Fehlersammlung nutzen.
 
 ## Lokale Testaufrufe und Ausgabe
 

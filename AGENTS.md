@@ -2,7 +2,8 @@
 
 Lies zuerst `docs/INDEX.md` und bestimme alle Pflichtlektüren für den Auftrag.
 Bei Story-Arbeit lies danach die relevante aktive Spec oder Backlog-Story.
-Lies nur die verlinkten Abschnitte, die auf den Auftrag zutreffen.
+Lies die zutreffenden Abschnitte und die dort verlinkten Skills verbindlich,
+auch wenn das Werkzeug sie nicht automatisch auswählt.
 
 ## Arbeitsort
 

@@ -3,7 +3,8 @@
 ## Vor dem ersten Edit
 
 `powershell.exe -NoProfile -File scripts/worktree-guard.ps1 review` genügt.
-Arbeitsort, Branch, aktive Spec, Änderungen und Schreibbesitz prüfen.
+[Git-Worktrees nutzen](../../.agents/skills/manage-git-worktrees/SKILL.md).
+Zuordnung, Branch, aktive Spec, Änderungen und Schreibbesitz prüfen.
 Kein zusätzliches `git status`. Vorhandene Diffs gezielt lesen.
 
 | Ergebnis | Weiter |
@@ -25,10 +26,8 @@ Bei unklarer Zuordnung vor Änderungen nachfragen.
 | Parallele Entwicklung | eigener temporärer Codex-Worktree; tatsächlichen Pfad nennen | eigener `codex/<story>`-Branch |
 
 Der dauerhafte Codex-Worktree ist mit `git worktree lock` gegen Entfernen und
-Pruning geschützt. Diese Sperre ist unabhängig von der Schreibsperre je Chat.
-
-Entwickler-Worktree und dessen ausgecheckte Branch-Referenz bleiben unverändert,
-auch bei Integrationsaufträgen. Kein `--force` zum Umgehen der Branch-Belegung.
+Pruning geschützt. Entwickler-Worktree und dessen Branch-Referenz bleiben auch bei
+Integrationsaufträgen unverändert. Kein `--force` zum Umgehen der Branch-Belegung.
 Worktrees ersetzen keine Sandbox; Zugriffsrechte nicht global aufweiten.
 
 ## Einmalige Einrichtung und neue Chats
@@ -72,8 +71,7 @@ Wiederaufnahme erhalten, auch wenn ein Interrupt-Hook beim Absturz ausfällt.
 Eigene Korrekturen im zugeordneten Projekt nach Ende des Agenten-Turns vornehmen
 und danach mitteilen. Unabhängige Entwicklerarbeit bleibt im Entwickler-Checkout.
 
-Abbruch verwirft nichts und wechselt keine Story. Vor ausdrücklich beauftragter
-Bereinigung lokal sichern:
+Bei Abbruch Story beibehalten. Vor beauftragter Bereinigung lokal sichern:
 
 ```powershell
 powershell.exe -NoProfile -File scripts/worktree-guard.ps1 checkpoint -Session AKTUELLE_SITZUNG
@@ -107,15 +105,14 @@ Alle Edits und Tests bleiben im zugeordneten Worktree.
 
 ## Worktrees sicher entfernen
 
-Eigene Server/IDE schließen, Git-Status und ignorierte Dateien prüfen und sichern.
-`git worktree list` zeigt Pfad und Branch/detached HEAD.
+Vorbereitung gemäß [Git-Worktrees](../../.agents/skills/manage-git-worktrees/SKILL.md).
 
 - **Codex-verwaltet:** Codex-Archivierung verwenden; sie sichert Git-Zustand, nicht benötigte ignorierte Dateien.
 - **Dauerhafter Codex-Arbeitsplatz:** behalten. Nur nach ausdrücklicher Entscheidung, Stilllegung und Sicherung erst `git worktree unlock '<CODEX_WORKTREE>'`, dann regulär entfernen.
 - **Andere manuelle Worktrees:** aus einem anderen Checkout `git worktree remove 'ABSOLUTER_WORKTREE_PFAD'`. Kein `--force` als Standard; Ablehnungsgrund klären. Branch nur gesondert und bei gesicherter Integration löschen.
 
-Nie Worktree-Ordner rekursiv löschen. `git worktree prune --dry-run` dient nur zur
-Diagnose bereits fehlender Ordner. Festen Hauptcheckout erhalten.
+`git worktree prune --dry-run` dient nur zur Diagnose bereits fehlender Ordner.
+Festen Hauptcheckout erhalten.
 
 ## Quellen
 

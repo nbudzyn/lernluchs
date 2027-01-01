@@ -7,7 +7,7 @@ gemeinsam. Beispiele, Quellennachweise und Archiv nur bei Bedarf.
 | Wenn du … | lies zuerst |
 | --- | --- |
 | den Entwicklungsablauf klären oder eine Story vollständig umsetzen willst | [Story-Ablauf](changes/README.md#eine-backlog-story-vollständig-umsetzen) |
-| eine Implementierung beginnst oder fortsetzt | [Worktree-Einstiegscheck](quality/worktrees.md#vor-dem-ersten-edit) |
+| eine Implementierung beginnst oder fortsetzt | [Worktree-Einstiegscheck](quality/worktrees.md#vor-dem-ersten-edit), [Git-Worktrees nutzen](../.agents/skills/manage-git-worktrees/SKILL.md) |
 | Worktrees oder Hook-Vertrauen einrichtest | [Einrichtung und Chats](quality/worktree-setup.md#einrichtung-und-chats) |
 | Abhängigkeiten oder Modellartefakte in einem Worktree bereitstellst | [Installation und lokale Dateien](quality/worktree-setup.md#installation-und-lokale-dateien) |
 | Apps oder Tests in mehreren Worktrees startest | [Parallele App- und Teststarts](quality/worktree-setup.md#parallele-app--und-teststarts) |
@@ -30,23 +30,23 @@ gemeinsam. Beispiele, Quellennachweise und Archiv nur bei Bedarf.
 | die aktuelle Relevanz einer KI-Technologie für eine Entwicklungsaufgabe bewertest | [Zehn Ermittlungswege](product/ai-technology-relevance.md) |
 | ein neues Thema anlegst | die vollständige [redaktionelle Richtlinie](content/editorial-policy.md) und [Quellenregeln](content/source-selection.md) |
 | Fragen erstellst, änderst oder prüfst | [Regeln für Fragen](content/question-authoring.md) |
-| Tests anlegst oder änderst | [Testorganisation](quality/verification-strategy.md#testorganisation) |
+| Tests anlegst oder änderst | [Testorganisation](quality/verification-strategy.md#testorganisation), [Tests entwerfen](../.agents/skills/design-regression-tests/SKILL.md) |
 | CI, Sicherheit oder Releases änderst | [Technische CI-Ausführung](quality/verification-strategy.md#technische-ci-ausführung) |
 | die Silent-Runner änderst | [Runner-Implementierung](quality/verification-strategy.md#runner-implementierung) |
 | Tests lokal ausführen willst | [Verbindliche Silent-Runner und Ausgabe](quality/verification-strategy.md#lokale-testaufrufe-und-ausgabe) |
 | ein Test-Timeout auftritt | nur dann [Timeout-Diagnose und Entwicklerentscheidung](quality/timeout-diagnostics.md) |
 | Code, Tests, Laufzeitinhalte, App-Konfiguration, Abhängigkeiten oder Prüfskripte änderst | [Produkt und Datenschutz](governance/durable-rules.md#produkt-und-datenschutz) |
-| den Prüfumfang für Änderungen einschließlich Doku oder IDE festlegst | [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise) |
+| den Prüfumfang für Änderungen einschließlich Doku oder IDE festlegst | [Prüfumfang und Nachweise](quality/verification-strategy.md#prüfumfang-und-nachweise), [Prüfungen planen](../.agents/skills/plan-verification/SKILL.md) |
 | Dokumentation prüfst | [Dokumentationstests](quality/verification-strategy.md#dokumentationstests) |
 | produktrelevante Arbeit abschließt | [Pflichtprüfungen](quality/verification-strategy.md#derzeit-ausgeführte-ci-prüfungen) |
 | Abhängigkeiten änderst | [Abhängigkeiten und Sicherheit](governance/durable-rules.md#abhängigkeiten-und-sicherheit) |
-| die erste Story verfeinerst oder aktivierst | [Erste Backlog-Story vorbereiten](changes/README.md#erste-backlog-story-vorbereiten) |
-| implementierst | [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise) |
-| das letzte GREEN einer Story erreicht hast | [Reviewvertrag und Übergabe](quality/code-review.md) |
-| einen Commit vorbereitest | [Abschluss und Archivierung](changes/README.md#abschluss-und-archivierung) |
+| eine Story verfeinerst oder aktivierst | [Erste Backlog-Story vorbereiten](changes/README.md#erste-backlog-story-vorbereiten), [Story verfeinern](../.agents/skills/refine-user-stories/SKILL.md) |
+| implementierst | [TDD und Spec-Nachweise](changes/README.md#tdd-und-spec-nachweise), [Testgetrieben entwickeln](../.agents/skills/implement-with-tdd/SKILL.md) |
+| das letzte GREEN einer Story erreicht hast | [Reviewvertrag und Übergabe](quality/code-review.md), [Änderungen prüfen](../.agents/skills/review-code-changes/SKILL.md) |
+| eine Story abschließt oder einen Commit vorbereitest | [Abschluss und Archivierung](changes/README.md#abschluss-und-archivierung), [Abnahme vorbereiten](../.agents/skills/prepare-change-handoff/SKILL.md) |
+| Skills anlegst, änderst oder übertragbare Erkenntnisse auswertest | [Skills pflegen](../.agents/skills/maintain-agent-skills/SKILL.md) |
 
-Bei konkreten Fragen zu Schutzwirkung, Hooks oder Testisolation steht das
-[Schreibsperren-Konzept](quality/worktree-lock-concept.md) zur Verfügung.
+Zu Schutzwirkung, Hooks und Testisolation siehe [Schreibsperren-Konzept](quality/worktree-lock-concept.md).
 
 ## Geltungsreihenfolge
 
