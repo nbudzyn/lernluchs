@@ -3,6 +3,29 @@
 Geplante Stories in Umsetzungsreihenfolge. Für Refinement, Aktivierung und
 Umsetzung gilt der [Story-Ablauf](../changes/README.md#eine-backlog-story-vollständig-umsetzen).
 
+## Steuerdateien bottom-up in inhaltlich zusammengehörige lokale Skills aufteilen
+Steuerdateien (...md) bottom-up in inhaltlich zusammengehörige
+lokale Skills aufteilen
+
+Am Ende möchte ich alle Inhalte, die auch für ein anderes Projekt relevant sein könnten als separaten Skill vorliegen haben.
+- Skills nur lokal im Projekt, sodass Folge-Agenten Änderungen dort weiter pflegen können.
+- Die Skills sollten möglichst unabhängig sein, sodass man eine "beliebige" Auswahl in ein anderes (neues oder bestehendes) Projekt übernehmen kann.
+- Die Skills sollten möglichst weitergegeben werden können - auf einen anderen Rechner, an einen anderen Entwickler.
+- Ein Skill soll alles enthalten, was er braucht (Sub-Dateien).
+  - Brauchen zwei potenzielle Skills dieselben Dateien (z.B. Skripte o.Ä.), dann besser bei einem einzelnen Skill belassen und nicht trennen. - Oder die benötigten Dateien auftrennen.
+- Skills sollen projektunabhängig verwendbar sein.
+- Wenn möglich Skills so schneiden, dass einige von ihnen technologie-unabhängig sind (z.B. auch für eine Java-Server-Anwendung oder für eine Angular- oder C#-Client-Server-Anwendung geeignet sind).
+
+Skills auf Englisch benennen und auf Deutsch schreiben (knappe Formulierungen, Stichpunkte statt Fließtext).
+- Skills standardmäßig benennen (Kleinbuchstaben, Minuszeichen)
+- Wenn ein Skill technologieabhängig ist, dann Technologie im Skill-Namen nennen.
+
+Skills dürfen keine Referenzen zu Lernluchs enthalten - diese Informationen bleiben als projektspezifische Steuerdateien in Lernluchs.
+
+Vorher mit dem Entwickler abstimmen: Wie viele Skills werden sich in etwa ergeben?
+
+Die Ergebnis-Qualität in diesem Projekt (Lernluchs) darf NICHT LEIDEN (das hat Vorrang).
+
 ## Ein einzelnes Praxisziel aus den Themendetails per Klick und Projektauswahl einem bestehenden Projekt hinzufügen - als vorgesehen oder *vorgesehen und umgesetzt*
 
 Ein einzelnes Praxisziel aus den Themendetails per Klick und Projektauswahl einem bestehenden Projekt hinzufügen - als vorgesehen oder *vorgesehen und umgesetzt*
@@ -59,26 +82,6 @@ Die einfache-Sprache-Einstellung kann jederzeit geändert werden. Inhaltlich än
 Ggf. in eine geringe Anzahl von Stories aufteilen, um der 2-Vertikalen-Grenze zu genügen.
 
 Gib mir vorher 5 alternative Stilproben zur Auswahl.
-
-## Steuerdateien bottom-up in inhaltlich zusammengehörige 
-lokale Skills aufteilen
-Steuerdateien (...md) bottom-up in inhaltlich zusammengehörige
-lokale Skills aufteilen
-
-Am Ende möchte ich alle Inhalte, die auch für ein anderes Projekt relevant sein könnten als separaten Skill vorliegen haben.
-- Skills nur lokal im Projekt, sodass Folge-Agenten Änderungen dort weiter pflegen können.
-- Die Skills sollten möglichst unabhängig sein, sodass man eine "beliebige" Auswahl in ein anderes (neues oder bestehendes) Projekt übernehmen kann.
-- Die Skills sollten möglichst weitergegeben werden können - auf einen anderen Rechner, an einen anderen Entwickler.
-- Ein Skill soll alles enthalten, was er braucht (Sub-Dateien).
-  - Brauchen zwei potenzielle Skills dieselben Dateien (z.B. Skripte o.Ä.), dann besser bei einem einzelnen Skill belassen und nicht trennen. - Oder die benötigten Dateien auftrennen.
-- Skills sollen projektunabhängig verwendbar sein.
-- Wenn möglich Skills so schneiden, dass einige von ihnen technologie-unabhängig sind (z.B. auch für eine Java-Server-Anwendung oder für eine Angular- oder C#-Client-Server-Anwendung geeignet sind).
-
-Skills dürfen keine Referenzen zu Lernluchs enthalten - diese Informationen bleiben als projektspezifische Steuerdateien in Lernluchs.
-
-Vorher mit dem Entwickler abstimmen: Wie viele Skills werden sich in etwa ergeben?
-
-Die Ergebnis-Qualität in diesem Projekt (Lernluchs) darf NICHT LEIDEN (das hat Vorrang).
 
 ## Kreativitätstechnik Bisoziation
 
