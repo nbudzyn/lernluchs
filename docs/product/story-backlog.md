@@ -58,7 +58,7 @@ Die einfache-Sprache-Einstellung kann jederzeit geändert werden. Inhaltlich än
 
 Ggf. in eine geringe Anzahl von Stories aufteilen, um der 2-Vertikalen-Grenze zu genügen.
 
-Gib mir vorher 5 alternative Stilproben zur Auswahl.
+Gib mir vorher 10 alternative Stilproben zur Auswahl (auf Basis eine Original-Absatzes). Verwende gern unterschiedliche Subagenten, damit die Stilproben auch verschieden werden, und lass am Ende den Subagenten die Arbeit machen, dessen Stilprobe "gewinnt".
 
 ## Kreativitätstechnik Bisoziation
 
